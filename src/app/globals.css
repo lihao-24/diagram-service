@@ -339,6 +339,97 @@ a {
   line-height: 1;
 }
 
+.new-diagram-menu__file-input {
+  display: none;
+}
+
+.import-drawer {
+  display: grid;
+  gap: 16px;
+}
+
+.import-drawer__status {
+  border: 1px solid oklch(0.78 0.07 165);
+  border-radius: var(--radius-control);
+  background: oklch(0.96 0.03 165);
+  color: oklch(0.35 0.08 165);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.import-drawer__status--error {
+  border-color: oklch(0.78 0.07 25);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.import-drawer__preview {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.import-drawer__meta {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.import-drawer__meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 10px;
+}
+
+.import-drawer__meta dt {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.import-drawer__meta dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-size: 13px;
+}
+
+.import-drawer__field {
+  display: grid;
+  gap: 7px;
+}
+
+.import-drawer__field span {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.import-drawer__field input {
+  min-height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0 12px;
+}
+
+.import-drawer__field input:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 2px;
+}
+
+.import-drawer__actions {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+}
+
 .diagram-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -522,6 +613,11 @@ a {
   .new-diagram-button {
     justify-content: center;
     width: 100%;
+  }
+
+  .import-drawer__actions {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .diagram-grid {
