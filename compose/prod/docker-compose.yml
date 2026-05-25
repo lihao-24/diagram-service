@@ -1,0 +1,12 @@
+services:
+  diagram-service:
+    build:
+      context: ../..
+    container_name: diagram-service
+    restart: unless-stopped
+    ports:
+      - "3020:3020"
+    env_file:
+      - ../../env/prod.env
+    volumes:
+      - /Users/hao/Desktop/lihao-data/diagram-service:/app/data

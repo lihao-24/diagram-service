@@ -70,3 +70,27 @@ https://diagram.lihao66.top/drawio/
 - `docs/reference/architecture.md`：目标架构和模块边界。
 - `docs/reference/data-and-storage.md`：数据模型、版本、草稿和备份策略。
 - `docs/reference/drawio-integration.md`：draw.io vendored 静态资源和 iframe 集成约定。
+
+## 本地开发
+
+```bash
+pnpm install
+pnpm dev
+```
+
+默认开发端口为 `3020`。
+
+## 验证
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+## 生产部署
+
+```bash
+docker compose -f compose/prod/docker-compose.yml up -d --build
+```
