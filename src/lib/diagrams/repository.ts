@@ -265,12 +265,21 @@ export function createDiagramRepository(db: Database.Database) {
 
       if (!version) throw new Error("Version not found");
 
-      return this.createVersion({
+      const restoredVersion = this.createVersion({
         userId: input.userId,
         diagramId: input.diagramId,
         xml: version.xml,
         saveReason: "restore",
       });
+
+      db.prepare(
+        `
+        DELETE FROM diagram_autosaves
+        WHERE diagram_id = @diagramId
+      `,
+      ).run({ diagramId: input.diagramId });
+
+      return { ...restoredVersion, xml: version.xml };
     },
 
     deleteDiagram(input: DiagramInput): void {

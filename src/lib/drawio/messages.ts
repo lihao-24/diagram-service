@@ -46,6 +46,19 @@ export function isDrawioMessage(value: unknown): value is DrawioMessage {
   return false;
 }
 
+export function parseDrawioMessage(value: unknown): DrawioMessage | null {
+  if (isDrawioMessage(value)) return value;
+
+  if (typeof value !== "string") return null;
+
+  try {
+    const parsed = JSON.parse(value) as unknown;
+    return isDrawioMessage(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export function isAllowedDrawioOrigin(origin: string, appOrigin: string) {
   return origin === appOrigin;
 }

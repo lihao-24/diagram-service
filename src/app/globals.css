@@ -665,7 +665,8 @@ a {
 }
 
 .save-status--dirty::before,
-.save-status--saving-draft::before {
+.save-status--saving-draft::before,
+.save-status--saving-version::before {
   background: var(--color-warning);
 }
 
@@ -674,7 +675,8 @@ a {
   background: var(--color-success);
 }
 
-.save-status--draft-failed::before {
+.save-status--draft-failed::before,
+.save-status--version-failed::before {
   background: var(--color-danger);
 }
 

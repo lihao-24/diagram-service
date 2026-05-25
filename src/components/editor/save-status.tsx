@@ -3,6 +3,8 @@ export type SaveStatusValue =
   | "saving-draft"
   | "draft-saved"
   | "draft-failed"
+  | "saving-version"
+  | "version-failed"
   | "version-saved";
 
 const label: Record<SaveStatusValue, string> = {
@@ -10,6 +12,8 @@ const label: Record<SaveStatusValue, string> = {
   "saving-draft": "正在保存草稿",
   "draft-saved": "草稿已保存",
   "draft-failed": "草稿保存失败",
+  "saving-version": "正在保存版本",
+  "version-failed": "版本保存失败",
   "version-saved": "版本已保存",
 };
 

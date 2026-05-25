@@ -8,22 +8,28 @@ import { VersionHistory } from "@/components/editor/version-history";
 import type { DiagramVersion } from "@/lib/diagrams/types";
 
 type EditorToolsDrawerProps = {
+  currentXml: string;
   currentVersionId: string | null;
   open: boolean;
+  svgExportStatus: "idle" | "exporting" | "failed";
+  title: string;
   versions: DiagramVersion[];
   onClose: () => void;
-  onExport?: (format: "xml" | "svg") => void;
-  onRestoreVersion?: (versionId: string) => void;
+  onRequestSvgExport: () => void;
+  onRestoreVersion: (versionId: string) => Promise<void>;
 };
 
 type ToolsTab = "versions" | "export";
 
 export function EditorToolsDrawer({
+  currentXml,
   currentVersionId,
   open,
+  svgExportStatus,
+  title,
   versions,
   onClose,
-  onExport,
+  onRequestSvgExport,
   onRestoreVersion,
 }: EditorToolsDrawerProps) {
   const [tab, setTab] = useState<ToolsTab>("versions");
@@ -40,15 +46,22 @@ export function EditorToolsDrawer({
             content: (
               <VersionHistory
                 currentVersionId={currentVersionId}
-                versions={versions}
                 onRestoreVersion={onRestoreVersion}
+                versions={versions}
               />
             ),
           },
           {
             value: "export",
             label: "导出",
-            content: <ExportPanel onExport={onExport} />,
+            content: (
+              <ExportPanel
+                currentXml={currentXml}
+                svgStatus={svgExportStatus}
+                title={title}
+                onRequestSvgExport={onRequestSvgExport}
+              />
+            ),
           },
         ]}
       />

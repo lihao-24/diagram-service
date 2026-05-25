@@ -1,8 +1,26 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EditorShell } from "@/components/editor/editor-shell";
 
+const fetchMock = vi.fn();
+
 describe("EditorShell", () => {
+  beforeEach(() => {
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValue({
+      ok: true,
+      json: async () => ({ id: "v2", xml: "<mxfile>restored</mxfile>" }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("confirm", vi.fn(() => true));
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
   it("renders topbar and drawio iframe", () => {
     render(
       <EditorShell
@@ -18,5 +36,174 @@ describe("EditorShell", () => {
     expect(screen.getByText("系统架构图")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "保存版本" })).toBeInTheDocument();
     expect(screen.getByTitle("draw.io editor")).toBeInTheDocument();
+  });
+
+  it("ignores messages from windows other than the drawio iframe", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    window.dispatchEvent(
+      new MessageEvent("message", {
+        origin: window.location.origin,
+        source: window,
+        data: { event: "autosave", xml: "<mxfile>outside</mxfile>" },
+      }),
+    );
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1600);
+    });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("does not autosave unchanged xml", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    window.dispatchEvent(
+      new MessageEvent("message", {
+        origin: window.location.origin,
+        source: (screen.getByTitle("draw.io editor") as HTMLIFrameElement).contentWindow,
+        data: { event: "autosave", xml: "<mxfile></mxfile>" },
+      }),
+    );
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1600);
+    });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("loads restored xml into state and iframe after restore", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>current</mxfile>"
+        versions={[
+          {
+            id: "v2",
+            versionNumber: 2,
+            saveReason: "manual",
+            createdAt: "2026-05-25T12:00:00.000Z",
+          },
+          {
+            id: "v1",
+            versionNumber: 1,
+            saveReason: "initial",
+            createdAt: "2026-05-25T11:00:00.000Z",
+          },
+        ]}
+        draft={{
+          id: "draft-1",
+          diagramId: "d1",
+          xml: "<mxfile>stale-draft</mxfile>",
+          clientSessionId: "session-1",
+          createdAt: "2026-05-25T12:30:00.000Z",
+        }}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    fireEvent.click(screen.getByRole("button", { name: "打开图表工具" }));
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole("button", { name: "恢复为新版本" })[1]!);
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1/versions/v1/restore", {
+      method: "POST",
+    });
+    expect(iframe).toHaveAttribute("data-initial-xml", "<mxfile>restored</mxfile>");
+    expect(postMessage).toHaveBeenCalledWith(
+      { action: "load", xml: "<mxfile>restored</mxfile>" },
+      window.location.origin,
+    );
+  });
+
+  it("aborts an in-flight draft save before restore", async () => {
+    const signals: AbortSignal[] = [];
+    fetchMock.mockImplementation((url: string, init?: RequestInit) => {
+      if (url.endsWith("/draft")) {
+        return new Promise(() => {
+          if (init?.signal) {
+            signals.push(init.signal);
+          }
+        });
+      }
+
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({ id: "v2", xml: "<mxfile>restored</mxfile>" }),
+      });
+    });
+
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>current</mxfile>"
+        versions={[
+          {
+            id: "v2",
+            versionNumber: 2,
+            saveReason: "manual",
+            createdAt: "2026-05-25T12:00:00.000Z",
+          },
+          {
+            id: "v1",
+            versionNumber: 1,
+            saveReason: "initial",
+            createdAt: "2026-05-25T11:00:00.000Z",
+          },
+        ]}
+        draft={null}
+      />,
+    );
+
+    window.dispatchEvent(
+      new MessageEvent("message", {
+        origin: window.location.origin,
+        source: (screen.getByTitle("draw.io editor") as HTMLIFrameElement).contentWindow,
+        data: { event: "autosave", xml: "<mxfile>draft</mxfile>" },
+      }),
+    );
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1600);
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/diagrams/d1/draft",
+      expect.objectContaining({ signal: signals[0] }),
+    );
+    expect(signals[0]?.aborted).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "打开图表工具" }));
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole("button", { name: "恢复为新版本" })[1]!);
+    });
+
+    expect(signals[0]?.aborted).toBe(true);
+    expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1/versions/v1/restore", {
+      method: "POST",
+    });
   });
 });

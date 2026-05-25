@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { EditorToolsDrawer } from "@/components/editor/editor-tools-drawer";
 import { SaveStatus, type SaveStatusValue } from "@/components/editor/save-status";
+import { safeFileName } from "@/lib/diagrams/export";
 import type { DiagramDraft, DiagramVersion } from "@/lib/diagrams/types";
 import { buildDrawioEditorUrl } from "@/lib/drawio/editor-url";
-import { isAllowedDrawioOrigin, isDrawioMessage } from "@/lib/drawio/messages";
+import { isAllowedDrawioOrigin, parseDrawioMessage } from "@/lib/drawio/messages";
 
 type EditorShellProps = {
   diagramId: string;
@@ -19,29 +21,213 @@ type EditorShellProps = {
 };
 
 export function EditorShell({ diagramId, title, initialXml, versions, draft }: EditorShellProps) {
+  const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatusValue>(draft ? "draft-saved" : "version-saved");
+  const [currentXml, setCurrentXml] = useState(draft?.xml ?? initialXml);
+  const [svgExportStatus, setSvgExportStatus] = useState<"idle" | "exporting" | "failed">("idle");
   const editorUrl = useMemo(() => buildDrawioEditorUrl(), []);
   const currentVersionId = versions[0]?.id ?? null;
+  const clientSessionId = useMemo(() => crypto.randomUUID(), []);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const latestXmlRef = useRef(draft?.xml ?? initialXml);
+  const lastPersistedXmlRef = useRef(draft?.xml ?? initialXml);
+  const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autosaveAbortRef = useRef<AbortController | null>(null);
+  const draftRequestIdRef = useRef(0);
+
+  function downloadFile(input: { content: string; fileName: string; mimeType: string }) {
+    const blob = new Blob([input.content], { type: input.mimeType });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = input.fileName;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function syncCurrentXml(xml: string) {
+    latestXmlRef.current = xml;
+    setCurrentXml(xml);
+  }
+
+  function loadXmlIntoEditor(xml: string) {
+    syncCurrentXml(xml);
+    iframeRef.current?.contentWindow?.postMessage(
+      {
+        action: "load",
+        xml,
+      },
+      window.location.origin,
+    );
+  }
+
+  function scheduleDraftSave(xml: string) {
+    if (autosaveTimerRef.current) {
+      clearTimeout(autosaveTimerRef.current);
+    }
+
+    setSaveStatus("dirty");
+    autosaveTimerRef.current = setTimeout(async () => {
+      const requestId = draftRequestIdRef.current + 1;
+      draftRequestIdRef.current = requestId;
+      autosaveAbortRef.current?.abort();
+      const abortController = new AbortController();
+      autosaveAbortRef.current = abortController;
+      setSaveStatus("saving-draft");
+
+      try {
+        const response = await fetch(`/api/diagrams/${diagramId}/draft`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ xml, clientSessionId }),
+          signal: abortController.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to save draft");
+        }
+
+        if (draftRequestIdRef.current === requestId) {
+          lastPersistedXmlRef.current = xml;
+          setSaveStatus("draft-saved");
+        }
+      } catch {
+        if (draftRequestIdRef.current === requestId) {
+          setSaveStatus("draft-failed");
+        }
+      } finally {
+        if (draftRequestIdRef.current === requestId) {
+          autosaveAbortRef.current = null;
+        }
+      }
+    }, 1500);
+  }
+
+  function cancelDraftSave() {
+    if (autosaveTimerRef.current) {
+      clearTimeout(autosaveTimerRef.current);
+      autosaveTimerRef.current = null;
+    }
+    autosaveAbortRef.current?.abort();
+    autosaveAbortRef.current = null;
+    draftRequestIdRef.current += 1;
+  }
+
+  async function handleManualSave() {
+    cancelDraftSave();
+
+    setSaveStatus("saving-version");
+
+    try {
+      const response = await fetch(`/api/diagrams/${diagramId}/versions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ xml: latestXmlRef.current }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to save version");
+      }
+
+      setSaveStatus("version-saved");
+      lastPersistedXmlRef.current = latestXmlRef.current;
+      router.refresh();
+    } catch {
+      setSaveStatus("version-failed");
+    }
+  }
+
+  async function handleRestoreVersion(versionId: string) {
+    cancelDraftSave();
+
+    const response = await fetch(`/api/diagrams/${diagramId}/versions/${versionId}/restore`, {
+      method: "POST",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to restore version");
+    }
+
+    const restored = (await response.json()) as { xml?: unknown };
+    if (typeof restored.xml === "string") {
+      lastPersistedXmlRef.current = restored.xml;
+      loadXmlIntoEditor(restored.xml);
+      setSaveStatus("version-saved");
+    }
+
+    router.refresh();
+  }
+
+  function requestSvgExport() {
+    setSvgExportStatus("exporting");
+    iframeRef.current?.contentWindow?.postMessage(
+      {
+        action: "export",
+        format: "svg",
+        xml: latestXmlRef.current,
+      },
+      window.location.origin,
+    );
+  }
 
   useEffect(() => {
     function handleMessage(event: MessageEvent) {
-      if (!isAllowedDrawioOrigin(event.origin, window.location.origin) || !isDrawioMessage(event.data)) {
+      const message = parseDrawioMessage(event.data);
+      if (
+        event.source !== iframeRef.current?.contentWindow ||
+        !isAllowedDrawioOrigin(event.origin, window.location.origin) ||
+        !message
+      ) {
         return;
       }
 
-      if (event.data.event === "autosave") {
+      if (message.event === "autosave") {
+        if (message.xml === latestXmlRef.current && message.xml === lastPersistedXmlRef.current) {
+          return;
+        }
+
+        syncCurrentXml(message.xml);
+        scheduleDraftSave(message.xml);
+      }
+
+      if (message.event === "save") {
+        syncCurrentXml(message.xml);
         setSaveStatus("dirty");
       }
 
-      if (event.data.event === "save") {
-        setSaveStatus("dirty");
+      if (message.event === "export" && message.format === "svg") {
+        downloadFile({
+          fileName: `${safeFileName(title)}.svg`,
+          content: message.data,
+          mimeType: "image/svg+xml;charset=utf-8",
+        });
+        setSvgExportStatus("idle");
       }
     }
 
     window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
-  }, []);
+    return () => {
+      window.removeEventListener("message", handleMessage);
+      cancelDraftSave();
+    };
+  }, [clientSessionId, diagramId, title]);
+
+  useEffect(() => {
+    if (svgExportStatus !== "exporting") return;
+
+    const timer = setTimeout(() => {
+      setSvgExportStatus("failed");
+    }, 10000);
+
+    return () => clearTimeout(timer);
+  }, [svgExportStatus]);
 
   return (
     <div className="editor-shell" data-diagram-id={diagramId}>
@@ -55,7 +241,7 @@ export function EditorShell({ diagramId, title, initialXml, versions, draft }: E
 
         <div className="editor-topbar__actions">
           <SaveStatus value={saveStatus} />
-          <Button variant="primary" onClick={() => setSaveStatus("version-saved")}>
+          <Button variant="primary" onClick={handleManualSave}>
             保存版本
           </Button>
           <IconButton ariaLabel="打开图表工具" onClick={() => setDrawerOpen(true)}>
@@ -66,18 +252,24 @@ export function EditorShell({ diagramId, title, initialXml, versions, draft }: E
 
       <main className="editor-frame-wrap">
         <iframe
+          ref={iframeRef}
           className="editor-frame"
           title="draw.io editor"
           src={editorUrl}
-          data-initial-xml={initialXml}
+          data-initial-xml={currentXml}
         />
       </main>
 
       <EditorToolsDrawer
+        currentXml={currentXml}
         currentVersionId={currentVersionId}
         open={drawerOpen}
+        svgExportStatus={svgExportStatus}
+        title={title}
         versions={versions}
         onClose={() => setDrawerOpen(false)}
+        onRequestSvgExport={requestSvgExport}
+        onRestoreVersion={handleRestoreVersion}
       />
     </div>
   );

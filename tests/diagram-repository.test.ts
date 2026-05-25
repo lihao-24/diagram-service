@@ -2,6 +2,7 @@ import Database from "better-sqlite3";
 import { describe, expect, it } from "vitest";
 import { runMigrations } from "@/lib/db/migrate";
 import { createDiagramRepository } from "@/lib/diagrams/repository";
+import type { DiagramVersion } from "@/lib/diagrams/types";
 
 describe("diagram repository", () => {
   it("creates a diagram with an initial manual version", () => {
@@ -100,5 +101,45 @@ describe("diagram repository", () => {
     expect(editable?.versions.map((version) => version.versionNumber)).toEqual([2, 1]);
     expect(editable?.draft?.xml).toBe("<mxfile>draft</mxfile>");
     expect(repo.getDiagramForEdit({ userId: "user-2", diagramId: diagram.id })).toBeNull();
+  });
+
+  it("clears stale draft after restoring a version", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+    const diagram = repo.createBlankDiagram({
+      userId: "user-1",
+      title: "Restore",
+      xml: "<mxfile>one</mxfile>",
+    });
+
+    repo.createVersion({
+      userId: "user-1",
+      diagramId: diagram.id,
+      xml: "<mxfile>two</mxfile>",
+      saveReason: "manual",
+    });
+    repo.saveDraft({
+      userId: "user-1",
+      diagramId: diagram.id,
+      xml: "<mxfile>stale-draft</mxfile>",
+      clientSessionId: "session-1",
+    });
+
+    const initialVersion = (repo
+      .listVersions({ userId: "user-1", diagramId: diagram.id }) as DiagramVersion[])
+      .find((version) => version.versionNumber === 1);
+
+    const restored = repo.restoreVersion({
+      userId: "user-1",
+      diagramId: diagram.id,
+      versionId: initialVersion!.id,
+    });
+
+    expect(restored.xml).toBe("<mxfile>one</mxfile>");
+    expect(repo.getDraft({ userId: "user-1", diagramId: diagram.id })).toBeNull();
+    expect(repo.getDiagramForEdit({ userId: "user-1", diagramId: diagram.id })?.xml).toBe(
+      "<mxfile>one</mxfile>",
+    );
   });
 });
