@@ -1,0 +1,51 @@
+export type DrawioEvent =
+  | "init"
+  | "load"
+  | "save"
+  | "autosave"
+  | "export"
+  | "exit";
+
+export type DrawioMessage =
+  | { event: "init" }
+  | { event: "save"; xml: string }
+  | { event: "autosave"; xml: string }
+  | { event: "export"; data: string; format: "xml" | "svg" }
+  | { event: "exit" };
+
+const knownEvents = new Set<string>([
+  "init",
+  "save",
+  "autosave",
+  "export",
+  "exit",
+]);
+
+export function isDrawioMessage(value: unknown): value is DrawioMessage {
+  if (!value || typeof value !== "object") return false;
+
+  const message = value as { data?: unknown; event?: unknown; format?: unknown; xml?: unknown };
+  if (typeof message.event !== "string" || !knownEvents.has(message.event)) {
+    return false;
+  }
+
+  switch (message.event) {
+    case "init":
+    case "exit":
+      return true;
+    case "save":
+    case "autosave":
+      return typeof message.xml === "string";
+    case "export":
+      return (
+        typeof message.data === "string" &&
+        (message.format === "xml" || message.format === "svg")
+      );
+  }
+
+  return false;
+}
+
+export function isAllowedDrawioOrigin(origin: string, appOrigin: string) {
+  return origin === appOrigin;
+}
