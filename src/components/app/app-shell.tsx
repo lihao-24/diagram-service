@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 type AppShellProps = {
   userEmail: string | null;
@@ -11,9 +12,9 @@ export function AppShell({ userEmail, children }: AppShellProps) {
   return (
     <div className="app-shell">
       <header className="global-topbar">
-        <a className="brand" href="/diagrams">
+        <Link className="brand" href="/diagrams">
           diagram-service
-        </a>
+        </Link>
         <button className="user-menu-button" aria-label="用户菜单" type="button">
           {initial}
         </button>

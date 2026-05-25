@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -64,51 +64,54 @@ export function EditorShell({ diagramId, title, initialXml, versions, draft }: E
     );
   }
 
-  function scheduleDraftSave(xml: string) {
-    if (autosaveTimerRef.current) {
-      clearTimeout(autosaveTimerRef.current);
-    }
-
-    setSaveStatus("dirty");
-    autosaveTimerRef.current = setTimeout(async () => {
-      const requestId = draftRequestIdRef.current + 1;
-      draftRequestIdRef.current = requestId;
-      autosaveAbortRef.current?.abort();
-      const abortController = new AbortController();
-      autosaveAbortRef.current = abortController;
-      setSaveStatus("saving-draft");
-
-      try {
-        const response = await fetch(`/api/diagrams/${diagramId}/draft`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ xml, clientSessionId }),
-          signal: abortController.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to save draft");
-        }
-
-        if (draftRequestIdRef.current === requestId) {
-          lastPersistedXmlRef.current = xml;
-          setSaveStatus("draft-saved");
-        }
-      } catch {
-        if (draftRequestIdRef.current === requestId) {
-          setSaveStatus("draft-failed");
-        }
-      } finally {
-        if (draftRequestIdRef.current === requestId) {
-          autosaveAbortRef.current = null;
-        }
+  const scheduleDraftSave = useCallback(
+    (xml: string) => {
+      if (autosaveTimerRef.current) {
+        clearTimeout(autosaveTimerRef.current);
       }
-    }, 1500);
-  }
 
-  function cancelDraftSave() {
+      setSaveStatus("dirty");
+      autosaveTimerRef.current = setTimeout(async () => {
+        const requestId = draftRequestIdRef.current + 1;
+        draftRequestIdRef.current = requestId;
+        autosaveAbortRef.current?.abort();
+        const abortController = new AbortController();
+        autosaveAbortRef.current = abortController;
+        setSaveStatus("saving-draft");
+
+        try {
+          const response = await fetch(`/api/diagrams/${diagramId}/draft`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ xml, clientSessionId }),
+            signal: abortController.signal,
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to save draft");
+          }
+
+          if (draftRequestIdRef.current === requestId) {
+            lastPersistedXmlRef.current = xml;
+            setSaveStatus("draft-saved");
+          }
+        } catch {
+          if (draftRequestIdRef.current === requestId) {
+            setSaveStatus("draft-failed");
+          }
+        } finally {
+          if (draftRequestIdRef.current === requestId) {
+            autosaveAbortRef.current = null;
+          }
+        }
+      }, 1500);
+    },
+    [clientSessionId, diagramId],
+  );
+
+  const cancelDraftSave = useCallback(() => {
     if (autosaveTimerRef.current) {
       clearTimeout(autosaveTimerRef.current);
       autosaveTimerRef.current = null;
@@ -116,7 +119,7 @@ export function EditorShell({ diagramId, title, initialXml, versions, draft }: E
     autosaveAbortRef.current?.abort();
     autosaveAbortRef.current = null;
     draftRequestIdRef.current += 1;
-  }
+  }, []);
 
   async function handleManualSave() {
     cancelDraftSave();
@@ -217,7 +220,7 @@ export function EditorShell({ diagramId, title, initialXml, versions, draft }: E
       window.removeEventListener("message", handleMessage);
       cancelDraftSave();
     };
-  }, [clientSessionId, diagramId, title]);
+  }, [cancelDraftSave, scheduleDraftSave, title]);
 
   useEffect(() => {
     if (svgExportStatus !== "exporting") return;

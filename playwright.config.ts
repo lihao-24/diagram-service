@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const browserChannel = process.env.E2E_USE_BUNDLED_CHROMIUM === "1" ? undefined : "chrome";
+const browserChannel = process.env.E2E_USE_SYSTEM_CHROME === "1" ? "chrome" : undefined;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -17,5 +17,6 @@ export default defineConfig({
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"], channel: browserChannel } },
+    { name: "mobile", use: { ...devices["Pixel 7"], channel: browserChannel } },
   ],
 });
