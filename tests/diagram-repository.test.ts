@@ -69,4 +69,36 @@ describe("diagram repository", () => {
 
     expect(repo.listVersions({ userId: "user-1", diagramId: diagram.id })).toHaveLength(1);
   });
+
+  it("loads editable diagram data only for the owner", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+    const diagram = repo.createBlankDiagram({
+      userId: "user-1",
+      title: "Editable",
+      xml: "<mxfile>one</mxfile>",
+    });
+
+    repo.createVersion({
+      userId: "user-1",
+      diagramId: diagram.id,
+      xml: "<mxfile>two</mxfile>",
+      saveReason: "manual",
+    });
+    repo.saveDraft({
+      userId: "user-1",
+      diagramId: diagram.id,
+      xml: "<mxfile>draft</mxfile>",
+      clientSessionId: "session-1",
+    });
+
+    const editable = repo.getDiagramForEdit({ userId: "user-1", diagramId: diagram.id });
+
+    expect(editable?.title).toBe("Editable");
+    expect(editable?.xml).toBe("<mxfile>two</mxfile>");
+    expect(editable?.versions.map((version) => version.versionNumber)).toEqual([2, 1]);
+    expect(editable?.draft?.xml).toBe("<mxfile>draft</mxfile>");
+    expect(repo.getDiagramForEdit({ userId: "user-2", diagramId: diagram.id })).toBeNull();
+  });
 });

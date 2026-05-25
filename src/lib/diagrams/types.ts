@@ -16,3 +16,19 @@ export type DiagramDraft = {
   clientSessionId: string;
   createdAt: string;
 };
+
+export type DiagramVersion = {
+  id: string;
+  versionNumber: number;
+  saveReason: SaveReason;
+  createdAt: string;
+};
+
+export type DiagramForEdit = {
+  id: string;
+  title: string;
+  xml: string;
+  currentVersionId: string | null;
+  versions: DiagramVersion[];
+  draft: DiagramDraft | null;
+};

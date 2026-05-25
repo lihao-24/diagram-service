@@ -1,6 +1,6 @@
 import type Database from "better-sqlite3";
 import { randomUUID } from "node:crypto";
-import type { DiagramDraft, DiagramSummary, SaveReason } from "@/lib/diagrams/types";
+import type { DiagramDraft, DiagramForEdit, DiagramSummary, DiagramVersion, SaveReason } from "@/lib/diagrams/types";
 
 type CreateDiagramInput = { userId: string; title: string; xml: string };
 type DiagramInput = { userId: string; diagramId: string };
@@ -89,6 +89,43 @@ export function createDiagramRepository(db: Database.Database) {
           )
           .get(input) as DiagramDraft | undefined) ?? null
       );
+    },
+
+    getDiagramForEdit(input: DiagramInput): DiagramForEdit | null {
+      const diagram = db
+        .prepare(
+          `
+          SELECT
+            d.id,
+            d.title,
+            d.current_version_id AS currentVersionId,
+            v.xml
+          FROM diagrams d
+          LEFT JOIN diagram_versions v ON v.id = d.current_version_id
+          WHERE d.id = @diagramId
+            AND d.user_id = @userId
+            AND d.deleted_at IS NULL
+        `,
+        )
+        .get(input) as
+        | {
+            id: string;
+            title: string;
+            currentVersionId: string | null;
+            xml: string | null;
+          }
+        | undefined;
+
+      if (!diagram || diagram.xml === null) return null;
+
+      return {
+        id: diagram.id,
+        title: diagram.title,
+        xml: diagram.xml,
+        currentVersionId: diagram.currentVersionId,
+        versions: this.listVersions(input) as DiagramVersion[],
+        draft: this.getDraft(input),
+      };
     },
 
     saveDraft(input: DraftInput): DiagramDraft {
