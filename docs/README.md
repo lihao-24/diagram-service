@@ -12,7 +12,9 @@
 
 ## 文档状态
 
-当前所有文档都是初步方案文档，不代表已经存在代码实现。
+`docs/reference/` 记录当前已落地实现和仍然有效的系统边界。阶段性设计和实施计划保留在 `docs/superpowers/` 下，作为本轮 MVP 任务来源和历史记录。
+
+当前实现已经包含应用代码、SQLite schema、API routes、UI、测试和部署骨架；但 `public/drawio/` 仍只有开发占位页，尚未包含真实 diagrams.net / draw.io 静态构建。
 
 后续建议按需增加：
 

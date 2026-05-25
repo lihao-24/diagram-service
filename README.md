@@ -2,7 +2,9 @@
 
 `diagram-service` 是个人图表服务，目标是提供类似 KnowNest 和 image-service 的自有入口，用于管理、编辑、保存和恢复 draw.io / diagrams.net 图表。
 
-当前项目处于方案文档阶段，尚未初始化应用代码。
+当前项目已落地第一版 MVP 骨架：Next.js App Router、Supabase Auth 边界、SQLite 数据层、图表库 UI、导入确认、编辑器外壳、草稿/版本 API、E2E smoke 和 Docker 部署骨架。
+
+注意：`public/drawio/index.html` 当前仍是开发占位页，尚未替换为真实 diagrams.net / draw.io 静态构建。真实编辑器加载、XML 往返和 SVG 导出需要在 vendored 资源落地后重新验证。
 
 ## 目标
 
@@ -89,8 +91,24 @@ pnpm test
 pnpm build
 ```
 
+E2E smoke：
+
+```bash
+E2E_AUTH_BYPASS=1 E2E_USE_SYSTEM_CHROME=1 pnpm e2e
+```
+
+`E2E_USE_SYSTEM_CHROME=1` 用于当前机器缺少 Playwright bundled Chromium 时改用系统 Google Chrome。
+
 ## 生产部署
 
 ```bash
 docker compose -f compose/prod/docker-compose.yml up -d --build
+```
+
+生产环境需要提供 `env/prod.env`，至少包含：
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=replace-me
+DIAGRAM_DATA_DIR=/app/data
 ```

@@ -20,9 +20,11 @@ diagram-service
   -> Next.js 页面和 API
   -> Supabase Auth
   -> SQLite
-  -> public/drawio/ 静态编辑器
-  -> 本地磁盘预览/导出缓存
+  -> public/drawio/ 静态编辑器位置
+  -> 本地磁盘数据目录
 ```
+
+当前实现已包含 Next.js App Router 页面、API routes、Supabase Auth helper、SQLite 连接/schema/repository、图表库、导入确认、编辑器外壳和部署骨架。`public/drawio/` 目前只有开发占位页和 vendoring 说明，尚未包含真实 draw.io 静态构建。
 
 ## 核心边界
 
@@ -73,6 +75,12 @@ src/lib/diagrams/
 
 src/lib/drawio/
   iframe 消息类型、消息校验、编辑器配置和导出格式
+
+public/drawio/
+  draw.io 静态资源位置；当前为开发占位，不能视为真实编辑器资源
+
+compose/prod/
+  生产 Docker Compose 骨架
 ```
 
 ## 生产端口建议
@@ -84,6 +92,7 @@ src/lib/drawio/
 ## 主要风险
 
 - draw.io vendored 静态资源升级可能带来 iframe 消息协议或资源路径变化。
+- 当前真实 draw.io 静态资源尚未落地，编辑器 iframe 只能加载占位页；真实编辑、保存和 SVG 导出必须在资源替换后重新验收。
 - draw.io 不是 React 组件，不能假设能被 Next.js 组件生命周期直接控制。
 - 图表 XML 可能包含用户私密信息，日志和错误上报不能记录完整 XML。
 - 自动保存过于频繁会导致版本表快速膨胀，需要节流和保留策略。

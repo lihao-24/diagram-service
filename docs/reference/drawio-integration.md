@@ -18,6 +18,8 @@ diagram-service 编辑页
 https://diagram.lihao66.top
 ```
 
+当前 `public/drawio/index.html` 是开发占位页，用于保证 iframe 路径存在；真实 diagrams.net / draw.io 静态构建尚未 vendored。替换真实资源应作为独立变更，并记录来源版本和获取方式。
+
 ## 为什么不做组件化
 
 draw.io 是完整 Web 应用，不是为 React/Next.js 组件化嵌入设计的组件库。
@@ -55,6 +57,7 @@ draw.io iframe 负责：
 
 - 限定 iframe src 为本站 `/drawio/` 路径。
 - 校验 `postMessage` 的 `origin`。
+- 校验消息来源必须是当前 draw.io iframe 的 `contentWindow`。
 - 校验消息结构和事件类型。
 - 忽略未知事件。
 - 保存 API 必须重新做服务端鉴权，不能只相信前端消息。
@@ -78,3 +81,5 @@ draw.io 资源建议作为 vendored 第三方产物处理：
 - 自动保存草稿能在刷新后继续。
 - 导出 SVG 可用于列表预览。
 - iframe 消息只接受预期来源和预期事件。
+
+当前已实现父页面消息边界、保存/草稿/恢复/导出父侧 wiring 和 E2E shell smoke；由于真实 draw.io 资源尚未落地，上述编辑器能力仍需在 vendored 资源替换后完成浏览器验收。

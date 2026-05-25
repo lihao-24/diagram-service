@@ -3,9 +3,10 @@
 ## 项目定位
 
 - `diagram-service` 是个人图表服务，目标是成为类似 KnowNest 和 image-service 的自有 Web 服务。
-- 当前阶段只有初步方案文档，尚未创建应用代码、依赖、数据库 schema 或 Docker 配置。
+- 当前已初始化 Next.js App Router 应用、Supabase Auth 边界、SQLite schema/repository、Quiet Workshop UI、API routes、编辑器外壳、E2E smoke 和 Docker 部署骨架。
 - 核心方案是将 draw.io / diagrams.net 作为 vendored 静态编辑器资源集成在本项目中，并通过 iframe + `postMessage` 使用。
 - `diagram-service` 负责登录、图表列表、保存、自动保存、版本历史、恢复、导入导出和部署；draw.io 只负责编辑器 UI 和图表编辑能力。
+- 当前 `public/drawio/index.html` 只是开发占位页，尚未 vendored 真实 diagrams.net / draw.io 静态构建；真实编辑、SVG 导出和 iframe 行为需要在替换资源后重新验证。
 
 ## 先读入口
 
@@ -21,18 +22,17 @@
 - `AGENTS.md`：AI 工作入口。
 - `docs/README.md`：文档目录索引。
 - `docs/reference/`：当前稳定方案事实。
-
-后续实现时建议逐步增加：
-
 - `src/app/`：Next.js 页面、布局和 API routes。
+- `src/components/`：Quiet Workshop UI、图表库、导入面板和编辑器外壳组件。
 - `src/lib/auth/`：Supabase Auth helper。
 - `src/lib/db/`：SQLite 连接、schema 和查询 helper。
 - `src/lib/diagrams/`：图表、版本、草稿和导入导出逻辑。
 - `src/lib/drawio/`：iframe 消息协议、导出格式和编辑器配置。
-- `public/drawio/`：vendored draw.io 静态资源。
+- `public/drawio/`：draw.io 静态资源位置；当前只有开发占位和 vendoring 说明。
 - `compose/prod/`：生产 Docker Compose。
 - `env/`：本地和生产 `.env.example`。
-- `tests/`：数据层、API 和集成消息协议测试。
+- `tests/`：单元/组件/数据层/API 和消息协议测试。
+- `e2e/`：Playwright smoke tests。
 
 ## 架构边界
 
@@ -55,13 +55,12 @@
 
 ## 常用验证
 
-当前尚无代码。后续初始化 Next.js 后，建议使用：
-
 - 安装依赖：`pnpm install`
 - 本地开发：`pnpm dev`
 - Lint：`pnpm lint`
 - 类型检查：`pnpm typecheck`
 - 测试：`pnpm test`
+- E2E：`E2E_AUTH_BYPASS=1 E2E_USE_SYSTEM_CHROME=1 pnpm e2e`
 - 构建：`pnpm build`
 - 空白和换行检查：`git diff --check`
 
