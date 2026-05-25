@@ -1,0 +1,72 @@
+import Database from "better-sqlite3";
+import { describe, expect, it } from "vitest";
+import { runMigrations } from "@/lib/db/migrate";
+import { createDiagramRepository } from "@/lib/diagrams/repository";
+
+describe("diagram repository", () => {
+  it("creates a diagram with an initial manual version", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+
+    const diagram = repo.createBlankDiagram({
+      userId: "user-1",
+      title: "未命名图表 2026-05-25 21:30",
+      xml: "<mxfile></mxfile>",
+    });
+
+    const diagrams = repo.listDiagrams({ userId: "user-1", query: "" });
+    expect(diagrams).toHaveLength(1);
+    expect(diagrams[0]?.id).toBe(diagram.id);
+    expect(diagrams[0]?.currentVersionNumber).toBe(1);
+  });
+
+  it("stores one autosave draft per diagram", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+    const diagram = repo.createBlankDiagram({
+      userId: "user-1",
+      title: "Draft",
+      xml: "<mxfile></mxfile>",
+    });
+
+    repo.saveDraft({
+      userId: "user-1",
+      diagramId: diagram.id,
+      xml: "<mxfile>one</mxfile>",
+      clientSessionId: "a",
+    });
+    repo.saveDraft({
+      userId: "user-1",
+      diagramId: diagram.id,
+      xml: "<mxfile>two</mxfile>",
+      clientSessionId: "a",
+    });
+
+    const draft = repo.getDraft({ userId: "user-1", diagramId: diagram.id });
+    expect(draft?.xml).toBe("<mxfile>two</mxfile>");
+  });
+
+  it("does not create a version for another user's diagram", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+    const diagram = repo.createBlankDiagram({
+      userId: "user-1",
+      title: "Owned",
+      xml: "<mxfile></mxfile>",
+    });
+
+    expect(() =>
+      repo.createVersion({
+        userId: "user-2",
+        diagramId: diagram.id,
+        xml: "<mxfile>cross-user</mxfile>",
+        saveReason: "manual",
+      }),
+    ).toThrow("Diagram not found");
+
+    expect(repo.listVersions({ userId: "user-1", diagramId: diagram.id })).toHaveLength(1);
+  });
+});
