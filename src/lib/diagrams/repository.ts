@@ -11,9 +11,47 @@ function nowIso() {
   return new Date().toISOString();
 }
 
+function seedE2EDiagram(db: Database.Database, userId: string) {
+  if (process.env.E2E_AUTH_BYPASS !== "1" || userId !== "e2e-user") {
+    return;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("E2E_AUTH_BYPASS cannot be enabled in production");
+  }
+
+  const diagram = db.prepare("SELECT id FROM diagrams WHERE id = 'test-diagram'").get();
+  if (diagram) return;
+
+  const createdAt = nowIso();
+  db.transaction(() => {
+    db.prepare(
+      `
+      INSERT INTO diagrams (id, user_id, title, created_at, updated_at)
+      VALUES ('test-diagram', @userId, 'E2E Test Diagram', @createdAt, @createdAt)
+    `,
+    ).run({ userId, createdAt });
+
+    db.prepare(
+      `
+      INSERT INTO diagram_versions (id, diagram_id, version_number, xml, save_reason, created_at)
+      VALUES ('test-diagram-version-1', 'test-diagram', 1, '<mxfile></mxfile>', 'initial', @createdAt)
+    `,
+    ).run({ createdAt });
+
+    db.prepare(
+      `
+      UPDATE diagrams
+      SET current_version_id = 'test-diagram-version-1'
+      WHERE id = 'test-diagram'
+    `,
+    ).run();
+  })();
+}
+
 export function createDiagramRepository(db: Database.Database) {
   return {
     listDiagrams(input: { userId: string; query: string }): DiagramSummary[] {
+      seedE2EDiagram(db, input.userId);
       return db
         .prepare(
           `
@@ -92,6 +130,7 @@ export function createDiagramRepository(db: Database.Database) {
     },
 
     getDiagramForEdit(input: DiagramInput): DiagramForEdit | null {
+      seedE2EDiagram(db, input.userId);
       const diagram = db
         .prepare(
           `
