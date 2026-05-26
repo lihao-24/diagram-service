@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DiagramLibrary } from "@/components/diagrams/diagram-library";
 
@@ -42,6 +42,14 @@ describe("DiagramLibrary", () => {
     render(<DiagramLibrary diagrams={[]} userEmail="hao@example.com" />);
     expect(screen.getByText("还没有图表")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "新建空白图表" })).toBeInTheDocument();
+  });
+
+  it("renders empty state import action", () => {
+    render(<DiagramLibrary diagrams={[]} userEmail="hao@example.com" query="" />);
+
+    const emptyState = screen.getByText("还没有图表").closest("section");
+    expect(emptyState).not.toBeNull();
+    expect(within(emptyState as HTMLElement).getByRole("button", { name: "导入文件" })).toBeInTheDocument();
   });
 
   it("renders a search form with the current query", () => {
