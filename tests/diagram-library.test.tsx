@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DiagramLibrary } from "@/components/diagrams/diagram-library";
 
@@ -74,6 +74,32 @@ describe("DiagramLibrary", () => {
     fireEvent.click(screen.getByRole("button", { name: "系统架构图 更多操作" }));
 
     expect(screen.getByRole("button", { name: "删除图表" })).toBeInTheDocument();
+  });
+
+  it("deletes a diagram from the card menu", async () => {
+    fetchMock.mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" query="" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "系统架构图 更多操作" }));
+    fireEvent.click(screen.getByRole("button", { name: "删除图表" }));
+    fireEvent.click(screen.getByRole("button", { name: "删除图表" }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1", { method: "DELETE" });
+    });
+  });
+
+  it("shows a failure message when deleting a diagram fails", async () => {
+    fetchMock.mockRejectedValue(new Error("Network error"));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" query="" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "系统架构图 更多操作" }));
+    fireEvent.click(screen.getByRole("button", { name: "删除图表" }));
+    fireEvent.click(screen.getByRole("button", { name: "删除图表" }));
+
+    expect(await screen.findByText("删除失败，请重试。")).toBeInTheDocument();
   });
 
   it("creates a blank diagram from the empty state", async () => {

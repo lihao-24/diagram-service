@@ -29,6 +29,8 @@ export function DiagramCardMenu({ diagramId, title }: DiagramCardMenuProps) {
       }
       setConfirmOpen(false);
       router.refresh();
+    } catch {
+      setFailed(true);
     } finally {
       setDeleting(false);
     }
