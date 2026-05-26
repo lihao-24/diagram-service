@@ -15,9 +15,11 @@ export function AppShell({ userEmail, children }: AppShellProps) {
         <Link className="brand" href="/diagrams">
           diagram-service
         </Link>
-        <button className="user-menu-button" aria-label="用户菜单" type="button">
-          {initial}
-        </button>
+        <form action="/auth/logout" method="post">
+          <button className="user-menu-button" aria-label="退出登录" title="退出登录" type="submit">
+            {initial}
+          </button>
+        </form>
       </header>
       {children}
     </div>

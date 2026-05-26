@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { CreateBlankDiagramButton } from "@/components/diagrams/create-blank-diagram-button";
 
 export function EmptyState() {
   return (
@@ -10,7 +10,7 @@ export function EmptyState() {
         <h2>还没有图表</h2>
         <p>从空白画布开始，或导入现有 draw.io 文件。</p>
       </div>
-      <Button variant="primary">新建空白图表</Button>
+      <CreateBlankDiagramButton>新建空白图表</CreateBlankDiagramButton>
     </section>
   );
 }

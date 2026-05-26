@@ -1,6 +1,8 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { DiagramLibrary } from "@/components/diagrams/diagram-library";
+
+const fetchMock = vi.fn();
 
 const diagrams = [
   {
@@ -14,17 +16,47 @@ const diagrams = [
 ];
 
 describe("DiagramLibrary", () => {
-  it("renders library title, search, new action, and cards", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    fetchMock.mockReset();
+  });
+
+  it("renders library title, search, new action, cards, and logout", () => {
     render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" />);
     expect(screen.getByRole("heading", { name: "图表库" })).toBeInTheDocument();
     expect(screen.getByPlaceholderText("搜索图表标题")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /新建/ })).toBeInTheDocument();
+    expect(screen.getByLabelText("新建图表菜单")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "退出登录" })).toBeInTheDocument();
     expect(screen.getByText("系统架构图")).toBeInTheDocument();
   });
 
-  it("renders empty state", () => {
+  it("renders empty state with a working create action", () => {
     render(<DiagramLibrary diagrams={[]} userEmail="hao@example.com" />);
     expect(screen.getByText("还没有图表")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "新建空白图表" })).toBeInTheDocument();
+  });
+
+  it("opens new diagram menu with blank and import actions", async () => {
+    render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" />);
+
+    fireEvent.click(screen.getByLabelText("新建图表菜单"));
+
+    expect(screen.getByRole("button", { name: "空白图表" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "导入文件" })).toBeInTheDocument();
+  });
+
+  it("creates a blank diagram from the empty state", async () => {
+    fetchMock.mockResolvedValue({
+      ok: true,
+      json: async () => ({ id: "new-diagram" }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<DiagramLibrary diagrams={[]} userEmail="hao@example.com" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "新建空白图表" }));
+
+    expect(fetchMock).toHaveBeenCalledWith("/api/diagrams", { method: "POST" });
+    expect(await screen.findByRole("button", { name: "创建中" })).toBeInTheDocument();
   });
 });

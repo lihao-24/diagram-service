@@ -2,9 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { CreateBlankDiagramButton } from "@/components/diagrams/create-blank-diagram-button";
 import { ImportDrawer } from "@/components/diagrams/import-drawer";
-import { Button } from "@/components/ui/button";
-import { Menu } from "@/components/ui/menu";
 import { parseImportCandidate, type ImportCandidate } from "@/lib/diagrams/import";
 
 export function NewDiagramMenu() {
@@ -50,18 +49,20 @@ export function NewDiagramMenu() {
 
   return (
     <>
-      <Menu
-        label="新建图表菜单"
-        items={[
-          { label: "空白图表", onSelect: () => undefined },
-          { label: "导入文件", onSelect: () => fileInputRef.current?.click() },
-        ]}
-      >
-        <Button variant="primary" className="new-diagram-button">
+      <details className="ui-menu">
+        <summary className="ui-button ui-button--primary new-diagram-button" aria-label="新建图表菜单">
           <span aria-hidden="true">+</span>
           新建
-        </Button>
-      </Menu>
+        </summary>
+        <div className="ui-menu__content">
+          <CreateBlankDiagramButton className="ui-menu__item" menuItem>
+            空白图表
+          </CreateBlankDiagramButton>
+          <button className="ui-menu__item" onClick={() => fileInputRef.current?.click()} type="button">
+            导入文件
+          </button>
+        </div>
+      </details>
       <input
         ref={fileInputRef}
         className="new-diagram-menu__file-input"
