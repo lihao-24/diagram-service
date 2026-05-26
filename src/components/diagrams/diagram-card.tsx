@@ -1,5 +1,5 @@
 import type { DiagramSummary } from "@/lib/diagrams/types";
-import { IconButton } from "@/components/ui/icon-button";
+import { DiagramCardMenu } from "@/components/diagrams/diagram-card-menu";
 
 type DiagramCardProps = {
   diagram: DiagramSummary;
@@ -41,9 +41,7 @@ export function DiagramCard({ diagram }: DiagramCardProps) {
             {diagram.currentVersionNumber ? ` · v${diagram.currentVersionNumber}` : ""}
           </p>
         </div>
-        <IconButton ariaLabel={`${diagram.title} 更多操作`} className="diagram-card__menu-button">
-          ⋯
-        </IconButton>
+        <DiagramCardMenu diagramId={diagram.id} title={diagram.title} />
       </div>
     </article>
   );

@@ -68,6 +68,14 @@ describe("DiagramLibrary", () => {
     expect(screen.getByRole("button", { name: "导入文件" })).toBeInTheDocument();
   });
 
+  it("renders delete action in diagram card menu", () => {
+    render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" query="" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "系统架构图 更多操作" }));
+
+    expect(screen.getByRole("button", { name: "删除图表" })).toBeInTheDocument();
+  });
+
   it("creates a blank diagram from the empty state", async () => {
     fetchMock.mockResolvedValue({
       ok: true,

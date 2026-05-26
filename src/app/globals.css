@@ -212,6 +212,27 @@ a {
   color: var(--color-danger);
 }
 
+.diagram-card-menu {
+  position: relative;
+}
+
+.diagram-card-menu__content {
+  top: 36px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dialog-error {
+  margin: 10px 0 0;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
 .ui-tabs__list {
   display: flex;
   gap: 4px;
