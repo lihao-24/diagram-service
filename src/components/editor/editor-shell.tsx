@@ -28,17 +28,20 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     draft && currentVersionCreatedAt
       ? new Date(draft.createdAt).getTime() > new Date(currentVersionCreatedAt).getTime()
       : false;
+  const shouldUseDraft = Boolean(draft && (!currentVersionCreatedAt || draftIsNewer));
+  const initialEditorXml = shouldUseDraft && draft ? draft.xml : initialXml;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showDraftChoice, setShowDraftChoice] = useState(Boolean(draftIsNewer));
-  const [saveStatus, setSaveStatus] = useState<SaveStatusValue>(draft ? "draft-saved" : "version-saved");
-  const [currentXml, setCurrentXml] = useState(draft?.xml ?? initialXml);
+  const [draftChoiceError, setDraftChoiceError] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<SaveStatusValue>(shouldUseDraft ? "draft-saved" : "version-saved");
+  const [currentXml, setCurrentXml] = useState(initialEditorXml);
   const [svgExportStatus, setSvgExportStatus] = useState<"idle" | "exporting" | "failed">("idle");
   const editorUrl = useMemo(() => buildDrawioEditorUrl(), []);
   const currentVersionId = versions[0]?.id ?? null;
   const clientSessionId = useMemo(() => crypto.randomUUID(), []);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const latestXmlRef = useRef(draft?.xml ?? initialXml);
-  const lastPersistedXmlRef = useRef(draft?.xml ?? initialXml);
+  const latestXmlRef = useRef(initialEditorXml);
+  const lastPersistedXmlRef = useRef(initialEditorXml);
   const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autosaveAbortRef = useRef<AbortController | null>(null);
   const draftRequestIdRef = useRef(0);
@@ -272,18 +275,34 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
 
       <Dialog open={showDraftChoice} onClose={() => setShowDraftChoice(false)} title="发现未保存草稿">
         <p>草稿比上次保存版本更新。你可以继续草稿，或丢弃草稿并使用上次保存版本。</p>
+        {draftChoiceError ? <p className="dialog-error">{draftChoiceError}</p> : null}
         <div className="dialog-actions">
-          <Button onClick={() => setShowDraftChoice(false)} variant="primary">
+          <Button
+            onClick={() => {
+              setDraftChoiceError(null);
+              setShowDraftChoice(false);
+            }}
+            variant="primary"
+          >
             继续编辑草稿
           </Button>
           <Button
             onClick={async () => {
-              await fetch(`/api/diagrams/${diagramId}/draft`, { method: "DELETE" });
-              loadXmlIntoEditor(initialXml);
-              lastPersistedXmlRef.current = initialXml;
-              setSaveStatus("version-saved");
-              setShowDraftChoice(false);
-              router.refresh();
+              try {
+                const response = await fetch(`/api/diagrams/${diagramId}/draft`, { method: "DELETE" });
+                if (!response.ok) {
+                  throw new Error("Failed to delete draft");
+                }
+
+                setDraftChoiceError(null);
+                loadXmlIntoEditor(initialXml);
+                lastPersistedXmlRef.current = initialXml;
+                setSaveStatus("version-saved");
+                setShowDraftChoice(false);
+                router.refresh();
+              } catch {
+                setDraftChoiceError("草稿处理失败，请重试。");
+              }
             }}
             variant="secondary"
           >

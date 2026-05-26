@@ -235,6 +235,28 @@ describe("EditorShell", () => {
     expect(screen.getByRole("button", { name: "使用上次保存版本" })).toBeInTheDocument();
   });
 
+  it("uses the saved version when an older draft exists", () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt="2026-05-25T10:05:00.000Z"
+        versions={[]}
+        draft={{
+          id: "draft-1",
+          diagramId: "d1",
+          xml: "<mxfile>stale-draft</mxfile>",
+          clientSessionId: "s1",
+          createdAt: "2026-05-25T10:00:00.000Z",
+        }}
+      />,
+    );
+
+    expect(screen.queryByText("发现未保存草稿")).not.toBeInTheDocument();
+    expect(screen.getByTitle("draw.io editor")).toHaveAttribute("data-initial-xml", "<mxfile>saved</mxfile>");
+  });
+
   it("discards a newer draft and reloads the saved version", async () => {
     render(
       <EditorShell
@@ -267,5 +289,69 @@ describe("EditorShell", () => {
       window.location.origin,
     );
     expect(screen.queryByText("发现未保存草稿")).not.toBeInTheDocument();
+  });
+
+  it("keeps the draft choice open when discarding the draft fails", async () => {
+    fetchMock.mockResolvedValueOnce({ ok: false });
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt="2026-05-25T10:00:00.000Z"
+        versions={[]}
+        draft={{
+          id: "draft-1",
+          diagramId: "d1",
+          xml: "<mxfile>draft</mxfile>",
+          clientSessionId: "s1",
+          createdAt: "2026-05-25T10:05:00.000Z",
+        }}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "使用上次保存版本" }));
+    });
+
+    expect(screen.getByText("发现未保存草稿")).toBeInTheDocument();
+    expect(screen.getByText("草稿处理失败，请重试。")).toBeInTheDocument();
+    expect(iframe).toHaveAttribute("data-initial-xml", "<mxfile>draft</mxfile>");
+    expect(postMessage).not.toHaveBeenCalled();
+  });
+
+  it("keeps the draft choice open when discarding the draft rejects", async () => {
+    fetchMock.mockRejectedValueOnce(new Error("network"));
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt="2026-05-25T10:00:00.000Z"
+        versions={[]}
+        draft={{
+          id: "draft-1",
+          diagramId: "d1",
+          xml: "<mxfile>draft</mxfile>",
+          clientSessionId: "s1",
+          createdAt: "2026-05-25T10:05:00.000Z",
+        }}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "使用上次保存版本" }));
+    });
+
+    expect(screen.getByText("发现未保存草稿")).toBeInTheDocument();
+    expect(screen.getByText("草稿处理失败，请重试。")).toBeInTheDocument();
+    expect(iframe).toHaveAttribute("data-initial-xml", "<mxfile>draft</mxfile>");
+    expect(postMessage).not.toHaveBeenCalled();
   });
 });
