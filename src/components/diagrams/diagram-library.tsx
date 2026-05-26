@@ -3,6 +3,7 @@ import { DiagramCard } from "@/components/diagrams/diagram-card";
 import { EmptyState } from "@/components/diagrams/empty-state";
 import { NewDiagramMenu } from "@/components/diagrams/new-diagram-menu";
 import type { DiagramSummary } from "@/lib/diagrams/types";
+import Link from "next/link";
 
 type DiagramLibraryProps = {
   diagrams: DiagramSummary[];
@@ -33,9 +34,9 @@ export function DiagramLibrary({ diagrams, query = "", userEmail }: DiagramLibra
           <section className="empty-state">
             <h2>没有匹配的图表</h2>
             <p>换一个标题关键词再试。</p>
-            <a className="ui-button ui-button--secondary" href="/diagrams">
+            <Link className="ui-button ui-button--secondary" href="/diagrams">
               清空搜索
-            </a>
+            </Link>
           </section>
         ) : diagrams.length === 0 ? (
           <EmptyState />
