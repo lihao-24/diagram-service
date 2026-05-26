@@ -11,18 +11,25 @@ import { safeFileName } from "@/lib/diagrams/export";
 import type { DiagramDraft, DiagramVersion } from "@/lib/diagrams/types";
 import { buildDrawioEditorUrl } from "@/lib/drawio/editor-url";
 import { isAllowedDrawioOrigin, parseDrawioMessage } from "@/lib/drawio/messages";
+import { Dialog } from "@/components/ui/dialog";
 
 type EditorShellProps = {
   diagramId: string;
   title: string;
   initialXml: string;
+  currentVersionCreatedAt: string | null;
   versions: DiagramVersion[];
   draft: DiagramDraft | null;
 };
 
-export function EditorShell({ diagramId, title, initialXml, versions, draft }: EditorShellProps) {
+export function EditorShell({ diagramId, title, initialXml, currentVersionCreatedAt, versions, draft }: EditorShellProps) {
   const router = useRouter();
+  const draftIsNewer =
+    draft && currentVersionCreatedAt
+      ? new Date(draft.createdAt).getTime() > new Date(currentVersionCreatedAt).getTime()
+      : false;
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [showDraftChoice, setShowDraftChoice] = useState(Boolean(draftIsNewer));
   const [saveStatus, setSaveStatus] = useState<SaveStatusValue>(draft ? "draft-saved" : "version-saved");
   const [currentXml, setCurrentXml] = useState(draft?.xml ?? initialXml);
   const [svgExportStatus, setSvgExportStatus] = useState<"idle" | "exporting" | "failed">("idle");
@@ -262,6 +269,28 @@ export function EditorShell({ diagramId, title, initialXml, versions, draft }: E
           data-initial-xml={currentXml}
         />
       </main>
+
+      <Dialog open={showDraftChoice} onClose={() => setShowDraftChoice(false)} title="发现未保存草稿">
+        <p>草稿比上次保存版本更新。你可以继续草稿，或丢弃草稿并使用上次保存版本。</p>
+        <div className="dialog-actions">
+          <Button onClick={() => setShowDraftChoice(false)} variant="primary">
+            继续编辑草稿
+          </Button>
+          <Button
+            onClick={async () => {
+              await fetch(`/api/diagrams/${diagramId}/draft`, { method: "DELETE" });
+              loadXmlIntoEditor(initialXml);
+              lastPersistedXmlRef.current = initialXml;
+              setSaveStatus("version-saved");
+              setShowDraftChoice(false);
+              router.refresh();
+            }}
+            variant="secondary"
+          >
+            使用上次保存版本
+          </Button>
+        </div>
+      </Dialog>
 
       <EditorToolsDrawer
         currentXml={currentXml}

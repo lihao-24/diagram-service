@@ -60,3 +60,11 @@ export async function POST(request: Request, context: RouteContext) {
     throw error;
   }
 }
+
+export async function DELETE(_request: Request, context: RouteContext) {
+  const user = await requireAuthenticatedUser();
+  const { diagramId } = await context.params;
+  const repo = createDiagramRepository(getDatabase());
+  repo.deleteDraft({ userId: user.id, diagramId });
+  return NextResponse.json({ ok: true });
+}

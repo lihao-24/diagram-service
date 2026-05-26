@@ -21,6 +21,7 @@ export default async function DiagramEditorPage({
       diagramId={diagram.id}
       title={diagram.title}
       initialXml={diagram.xml}
+      currentVersionCreatedAt={diagram.currentVersionCreatedAt}
       versions={diagram.versions}
       draft={diagram.draft}
     />

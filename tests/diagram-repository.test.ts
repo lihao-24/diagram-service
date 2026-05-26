@@ -103,6 +103,30 @@ describe("diagram repository", () => {
     expect(repo.getDiagramForEdit({ userId: "user-2", diagramId: diagram.id })).toBeNull();
   });
 
+  it("returns current version timestamp for edit conflict checks", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+    const userId = "user-1";
+    const created = repo.createBlankDiagram({ userId, title: "A", xml: "<mxfile>v1</mxfile>" });
+    const edit = repo.getDiagramForEdit({ userId, diagramId: created.id });
+
+    expect(edit?.currentVersionCreatedAt).toEqual(expect.any(String));
+  });
+
+  it("deletes an autosave draft", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+    const userId = "user-1";
+    const created = repo.createBlankDiagram({ userId, title: "A", xml: "<mxfile>v1</mxfile>" });
+    repo.saveDraft({ userId, diagramId: created.id, xml: "<mxfile>draft</mxfile>", clientSessionId: "s1" });
+
+    repo.deleteDraft({ userId, diagramId: created.id });
+
+    expect(repo.getDraft({ userId, diagramId: created.id })).toBeNull();
+  });
+
   it("clears stale draft after restoring a version", () => {
     const db = new Database(":memory:");
     runMigrations(db);

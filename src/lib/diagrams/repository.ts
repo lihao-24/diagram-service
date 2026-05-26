@@ -138,6 +138,7 @@ export function createDiagramRepository(db: Database.Database) {
             d.id,
             d.title,
             d.current_version_id AS currentVersionId,
+            v.created_at AS currentVersionCreatedAt,
             v.xml
           FROM diagrams d
           LEFT JOIN diagram_versions v ON v.id = d.current_version_id
@@ -151,6 +152,7 @@ export function createDiagramRepository(db: Database.Database) {
             id: string;
             title: string;
             currentVersionId: string | null;
+            currentVersionCreatedAt: string | null;
             xml: string | null;
           }
         | undefined;
@@ -162,6 +164,7 @@ export function createDiagramRepository(db: Database.Database) {
         title: diagram.title,
         xml: diagram.xml,
         currentVersionId: diagram.currentVersionId,
+        currentVersionCreatedAt: diagram.currentVersionCreatedAt,
         versions: this.listVersions(input) as DiagramVersion[],
         draft: this.getDraft(input),
       };
@@ -205,6 +208,20 @@ export function createDiagramRepository(db: Database.Database) {
       const draft = this.getDraft({ userId: input.userId, diagramId: input.diagramId });
       if (!draft) throw new Error("Draft was not saved");
       return draft;
+    },
+
+    deleteDraft(input: DiagramInput): void {
+      db.prepare(
+        `
+        DELETE FROM diagram_autosaves
+        WHERE diagram_id IN (
+          SELECT id FROM diagrams
+          WHERE id = @diagramId
+            AND user_id = @userId
+            AND deleted_at IS NULL
+        )
+      `,
+      ).run(input);
     },
 
     createVersion(input: VersionInput) {

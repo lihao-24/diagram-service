@@ -27,6 +27,7 @@ describe("EditorShell", () => {
         diagramId="d1"
         title="系统架构图"
         initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
         versions={[]}
         draft={null}
       />,
@@ -44,6 +45,7 @@ describe("EditorShell", () => {
         diagramId="d1"
         title="系统架构图"
         initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
         versions={[]}
         draft={null}
       />,
@@ -70,6 +72,7 @@ describe("EditorShell", () => {
         diagramId="d1"
         title="系统架构图"
         initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
         versions={[]}
         draft={null}
       />,
@@ -96,6 +99,7 @@ describe("EditorShell", () => {
         diagramId="d1"
         title="系统架构图"
         initialXml="<mxfile>current</mxfile>"
+        currentVersionCreatedAt={null}
         versions={[
           {
             id: "v2",
@@ -160,6 +164,7 @@ describe("EditorShell", () => {
         diagramId="d1"
         title="系统架构图"
         initialXml="<mxfile>current</mxfile>"
+        currentVersionCreatedAt={null}
         versions={[
           {
             id: "v2",
@@ -205,5 +210,62 @@ describe("EditorShell", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1/versions/v1/restore", {
       method: "POST",
     });
+  });
+
+  it("prompts when a newer draft exists", () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt="2026-05-25T10:00:00.000Z"
+        versions={[]}
+        draft={{
+          id: "draft-1",
+          diagramId: "d1",
+          xml: "<mxfile>draft</mxfile>",
+          clientSessionId: "s1",
+          createdAt: "2026-05-25T10:05:00.000Z",
+        }}
+      />,
+    );
+
+    expect(screen.getByText("发现未保存草稿")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "继续编辑草稿" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "使用上次保存版本" })).toBeInTheDocument();
+  });
+
+  it("discards a newer draft and reloads the saved version", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt="2026-05-25T10:00:00.000Z"
+        versions={[]}
+        draft={{
+          id: "draft-1",
+          diagramId: "d1",
+          xml: "<mxfile>draft</mxfile>",
+          clientSessionId: "s1",
+          createdAt: "2026-05-25T10:05:00.000Z",
+        }}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "使用上次保存版本" }));
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1/draft", { method: "DELETE" });
+    expect(iframe).toHaveAttribute("data-initial-xml", "<mxfile>saved</mxfile>");
+    expect(postMessage).toHaveBeenCalledWith(
+      { action: "load", xml: "<mxfile>saved</mxfile>" },
+      window.location.origin,
+    );
+    expect(screen.queryByText("发现未保存草稿")).not.toBeInTheDocument();
   });
 });

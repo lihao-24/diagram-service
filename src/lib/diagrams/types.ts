@@ -25,10 +25,11 @@ export type DiagramVersion = {
 };
 
 export type DiagramForEdit = {
+  currentVersionCreatedAt: string | null;
+  currentVersionId: string | null;
+  draft: DiagramDraft | null;
   id: string;
   title: string;
-  xml: string;
-  currentVersionId: string | null;
   versions: DiagramVersion[];
-  draft: DiagramDraft | null;
+  xml: string;
 };
