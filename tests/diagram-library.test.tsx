@@ -30,6 +30,14 @@ describe("DiagramLibrary", () => {
     expect(screen.getByText("系统架构图")).toBeInTheDocument();
   });
 
+  it("renders user menu with account and logout action", () => {
+    render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" query="" />);
+
+    expect(screen.getByLabelText("用户菜单")).toBeInTheDocument();
+    expect(screen.getByText("hao@example.com")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "退出登录" })).toBeInTheDocument();
+  });
+
   it("renders empty state with a working create action", () => {
     render(<DiagramLibrary diagrams={[]} userEmail="hao@example.com" />);
     expect(screen.getByText("还没有图表")).toBeInTheDocument();

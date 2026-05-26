@@ -366,6 +366,18 @@ a {
   letter-spacing: 0;
 }
 
+.user-menu {
+  position: relative;
+}
+
+.user-menu > summary {
+  list-style: none;
+}
+
+.user-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
 .user-menu-button {
   display: inline-grid;
   width: 34px;
@@ -378,6 +390,25 @@ a {
   cursor: pointer;
   font-size: 13px;
   font-weight: 700;
+}
+
+.user-menu__content {
+  position: absolute;
+  right: 0;
+  z-index: 30;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.user-menu__content p {
+  margin: 0 0 6px;
+  padding: 8px 10px;
+  color: var(--color-text-muted);
+  font-size: 13px;
 }
 
 .user-menu-button:focus-visible,
