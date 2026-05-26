@@ -36,6 +36,21 @@ describe("DiagramLibrary", () => {
     expect(screen.getByRole("button", { name: "新建空白图表" })).toBeInTheDocument();
   });
 
+  it("renders a search form with the current query", () => {
+    render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" query="系统" />);
+
+    expect(screen.getByRole("search")).toBeInTheDocument();
+    expect(screen.getByLabelText("搜索图表标题")).toHaveValue("系统");
+    expect(screen.getByRole("button", { name: "搜索" })).toBeInTheDocument();
+  });
+
+  it("renders search empty state with clear action", () => {
+    render(<DiagramLibrary diagrams={[]} userEmail="hao@example.com" query="不存在" />);
+
+    expect(screen.getByText("没有匹配的图表")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "清空搜索" })).toHaveAttribute("href", "/diagrams");
+  });
+
   it("opens new diagram menu with blank and import actions", async () => {
     render(<DiagramLibrary diagrams={diagrams} userEmail="hao@example.com" />);
 

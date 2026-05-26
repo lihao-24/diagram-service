@@ -6,10 +6,13 @@ import type { DiagramSummary } from "@/lib/diagrams/types";
 
 type DiagramLibraryProps = {
   diagrams: DiagramSummary[];
+  query?: string;
   userEmail: string | null;
 };
 
-export function DiagramLibrary({ diagrams, userEmail }: DiagramLibraryProps) {
+export function DiagramLibrary({ diagrams, query = "", userEmail }: DiagramLibraryProps) {
+  const hasQuery = query.trim().length > 0;
+
   return (
     <AppShell userEmail={userEmail}>
       <main className="library-page">
@@ -18,12 +21,23 @@ export function DiagramLibrary({ diagrams, userEmail }: DiagramLibraryProps) {
             <h1>图表库</h1>
             <p>管理、导入和打开你的 draw.io 图表</p>
           </div>
-          <div className="library-actions">
-            <input aria-label="搜索图表标题" placeholder="搜索图表标题" />
+          <form className="library-actions" action="/diagrams" role="search">
+            <input aria-label="搜索图表标题" name="q" placeholder="搜索图表标题" defaultValue={query} />
+            <button className="ui-button ui-button--secondary" type="submit">
+              搜索
+            </button>
             <NewDiagramMenu />
-          </div>
+          </form>
         </section>
-        {diagrams.length === 0 ? (
+        {diagrams.length === 0 && hasQuery ? (
+          <section className="empty-state">
+            <h2>没有匹配的图表</h2>
+            <p>换一个标题关键词再试。</p>
+            <a className="ui-button ui-button--secondary" href="/diagrams">
+              清空搜索
+            </a>
+          </section>
+        ) : diagrams.length === 0 ? (
           <EmptyState />
         ) : (
           <section className="diagram-grid" aria-label="图表列表">
