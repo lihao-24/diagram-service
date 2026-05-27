@@ -1,11 +1,7 @@
-# draw.io vendored assets
+# Vendored draw.io
 
-Place the built diagrams.net / draw.io static editor files here.
+Source: https://github.com/jgraph/drawio/releases/download/v30.0.2/draw.war
+Version: v30.0.2
+Imported at: 2026-05-27
 
-Rules:
-
-- Do not store user diagrams in this directory.
-- Record the upstream version and retrieval method when assets are added or upgraded.
-- Upgrade draw.io in a dedicated change, separate from business feature work.
-- After upgrading, verify iframe load, XML load, manual save, autosave, export SVG, and keyboard shortcuts.
-
+Do not edit draw.io as React components. Upgrade this directory in a dedicated change and rerun iframe, XML load, autosave, manual save, SVG export, and keyboard shortcut checks.
