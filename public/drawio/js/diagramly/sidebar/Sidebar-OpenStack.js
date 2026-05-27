@@ -22,7 +22,7 @@
 		this.addOpenStackGenericPalette(w, h, s, gn, dt, 'C82128', 'Red');
 		this.setCurrentSearchEntryLibrary();
 	};
-	
+
 	Sidebar.prototype.addOpenStackGenericPalette = function(w, h, s, gn, dt, fillColor, fillString)
 	{
 		s = 'fillColor=#' + fillColor + ';' + s;
@@ -67,7 +67,7 @@
 			this.createVertexTemplateEntry(s + 'swift_container;',
 				w, h, '', 'Swift Container', null, null, this.getTagsForStencil(gn, 'swift container', dt).join(' '))
 		];
-			
+
 		this.addPalette('openstack' + fillString, 'OpenStack / ' + fillString, false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)

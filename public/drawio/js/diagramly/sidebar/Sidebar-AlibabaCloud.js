@@ -20,7 +20,7 @@
 	Sidebar.prototype.addAlibabaCloudGeneralPalette = function(d, dt, sb, s)
 	{
 		var gn = 'buildings';
-		
+
 		var fns = [
 			this.createVertexTemplateEntry(s + 'abap_business_application_platform;',
 				d * 1.82, d * 1.65, '', 'ABAP Business Application Platform', false, null, this.getTagsForStencil(gn, 'abap business application platform', dt).join(' ')),
@@ -643,8 +643,8 @@
 			this.createVertexTemplateEntry(s + 'yida;',
 				d * 1.58, d * 1.58, '', 'Yida', false, null, this.getTagsForStencil(gn, 'yida', dt).join(' '))
 		];
-			   	
-   		this.addPalette('alibaba_cloud', 'Alibaba Cloud', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('alibaba_cloud', 'Alibaba Cloud', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -652,5 +652,5 @@
 			}
 		}));
 	};
-	
+
 })();

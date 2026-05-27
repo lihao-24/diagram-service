@@ -111,13 +111,13 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
 
         if (typeof label == 'object')
         {
-            label = (label.visibility || '') + label.id + 
-                    (label.parameters != null? '(' + label.parameters + ')' : '') + 
+            label = (label.visibility || '') + label.id +
+                    (label.parameters != null? '(' + label.parameters + ')' : '') +
                     (label.returnType? ' : ' + label.returnType : '');
                     // TODO label.classifier ($ underline, * italic) but we don't use HTML labels so far
         }
 
-        label = (label? label.replace(/\\n/g, '\n').replace(/<br\s*\/?>/gi, '\n') : '') + 
+        label = (label? label.replace(/\\n/g, '\n').replace(/<br\s*\/?>/gi, '\n') : '') +
             (type ? '<' + type + '>' : '');
 
         var m;
@@ -252,12 +252,12 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
     function addNode(node, parent, drawGraph, noPosFix)
     {
         var v;
-        
+
         if (!noPosFix)
         {
             fixNodePos(node);
         }
-        
+
         if (node.clusterNode)
         {
             node.shape = node.clusterData.shape;
@@ -282,7 +282,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
 
                 var rowCount = 1 + (annotations.length / 2) + Math.max(members.length, 0.5) + Math.max(methods.length, 0.5);
                 var rowHeight = (node.height - 8) / rowCount; // 8 is separator line height
-                
+
                 v = insertVertex(drawGraph, parent, null, annotationsStr + formatLabel(node.labelText, node.type), node.x, node.y, node.width, node.height, 'swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=' + (rowHeight * (1 + annotations.length / 2)) + ';horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;');
                 var y = rowHeight + (members.length == 0? rowHeight / 2 : 0);
 
@@ -320,8 +320,8 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             case 'process':
             case 'rectangle':
             case 'proc':
-                v = simpleShape((node.shape == 'rounded' || node.type == 'round' || IsStateDiagram ? ('rounded=1;absoluteArcSize=1;arcSize=' + (node.mindmap ? '7;' : '14;')) : '') + 
-                        'whiteSpace=wrap;strokeWidth=2;' + 
+                v = simpleShape((node.shape == 'rounded' || node.type == 'round' || IsStateDiagram ? ('rounded=1;absoluteArcSize=1;arcSize=' + (node.mindmap ? '7;' : '14;')) : '') +
+                        'whiteSpace=wrap;strokeWidth=2;' +
                         (node.type == 'group'? 'verticalAlign=top;' : ''), node, parent, drawGraph);
             break;
             case 'question':
@@ -475,7 +475,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                     case 'control':
                     case 'entity':
                     case 'database':
-                        
+
                     break;
                     default:
                         typeStyle += 'size=' + node.size + ';';
@@ -497,9 +497,9 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                 node.labelText = node.type || '';
                 var typeWidth = node.type? node.type.length * 10 : 0;
                 v = simpleShape('shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=' + typeWidth, node, parent, drawGraph);
-                
+
                 insertVertex(drawGraph, v, null, formatLabel(node.title), typeWidth, 0, node.width - typeWidth, 20, 'text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;');
-                
+
                 for (var i = 0; node.sections != null && i < node.sections.length; i++)
                 {
                     var section = node.sections[i];
@@ -510,7 +510,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             case 'erdEntity':
                 var attributes = node.entityData.attributes || [];
                 var rowCount = attributes.length;
-                var rowHeight = (node.height - 25) / rowCount; // 25 is header height                
+                var rowHeight = (node.height - 25) / rowCount; // 25 is header height
                 var y = rowHeight;
                 var typeColW = 0, nameColW = 0, keyColW = 0, keyTypeColW = 0, commentColW = 0;
 
@@ -527,7 +527,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                     commentColW = Math.max(commentColW, attributes[i].attributeComment? attributes[i].attributeComment.length * 6 : 0);
                 }
 
-                v = insertVertex(drawGraph, parent, null, formatLabel(node.entityData.alias? node.entityData.alias : node.labelText), node.x, node.y, Math.max(nameColW + typeColW + keyColW + keyTypeColW + commentColW, node.width), node.height, 'shape=table;startSize=' + (attributes.length == 0? node.height : 25) + 
+                v = insertVertex(drawGraph, parent, null, formatLabel(node.entityData.alias? node.entityData.alias : node.labelText), node.x, node.y, Math.max(nameColW + typeColW + keyColW + keyTypeColW + commentColW, node.width), node.height, 'shape=table;startSize=' + (attributes.length == 0? node.height : 25) +
                                 ';container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;');
 
                 for (var i = 0; i < attributes.length; i++)
@@ -536,7 +536,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                     var cellStyle = 'shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=2;overflow=hidden;fontSize=11;';
                     insertVertex(drawGraph, row, null, formatLabel(attributes[i].attributeType), 0, 0, typeColW, rowHeight, cellStyle);
                     insertVertex(drawGraph, row, null, formatLabel(attributes[i].attributeName), 0, 0, Math.max(nameColW, node.width - typeColW - keyColW - keyTypeColW - commentColW), rowHeight, cellStyle);
-                    
+
                     if (keyColW > 0)
                     {
                         insertVertex(drawGraph, row, null, formatLabel(attributes[i].attributeKeyType), 0, 0, keyColW, rowHeight, cellStyle);
@@ -594,13 +594,13 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             break;
             case 'gitBranch':
                 v = simpleShape('line;dashed=1;strokeWidth=1;backgroundOutline=0;html=1;' +
-                        (node.height > node.width? 'direction=south;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;spacingBottom=10;spacing=0;' : 
+                        (node.height > node.width? 'direction=south;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;spacingBottom=10;spacing=0;' :
                             'labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=35;spacingTop=0;spacing=0;') +
                         (node.isHidden? 'strokeColor=none;' : 'labelBackgroundColor=' + node.color[1] + ';fontColor=' + node.color[0] + ';'), node, parent, drawGraph);
             break;
             case 'gitCommit':
                 var typeStyle = '';
-                
+
                 switch (node.type)
                 {
                     case 0:
@@ -622,7 +622,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
 
                 v = simpleShape('ellipse;verticalAlign=middle;labelPosition=left;verticalLabelPosition=middle;align=right;rotation=300;spacingRight=4;labelBackgroundColor=default;strokeWidth=5;' +
                         typeStyle + ';', node, parent, drawGraph);
-                        
+
                 switch (node.type)
                 {
                     case 1:
@@ -801,8 +801,8 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                 var lblTop = node.pos == 't';
                 node.height = constraint? (node.width / node.imageAspectRatio) : (node.assetHeight || node.height);
 
-                v = simpleShape('shape=image;imageAspect=' + (constraint? '1;' : '0;') + 
-                        (lblTop? 'verticalLabelPosition=top;verticalAlign=bottom;' : 'verticalLabelPosition=bottom;verticalAlign=top;') + 
+                v = simpleShape('shape=image;imageAspect=' + (constraint? '1;' : '0;') +
+                        (lblTop? 'verticalLabelPosition=top;verticalAlign=bottom;' : 'verticalLabelPosition=bottom;verticalAlign=top;') +
                         'image=' + node.img, node, parent, drawGraph);
             break;
             default: // rectangle
@@ -887,7 +887,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                 return prefex + 'Arrow=oval;' + prefex + 'Size=10;' + prefex + 'Fill=1';
             case 'arrow_cross':
                 return prefex + 'Arrow=cross';
-            case 'zero_or_more':   
+            case 'zero_or_more':
             case 'ZERO_OR_MORE':
                 return prefex + 'Arrow=ERzeroToMany;' + prefex + 'Size=10;';
             case 'only_one':
@@ -943,7 +943,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                 style.push('dashed=1;dashPattern=8 8');
             break;
         }
-        
+
         if (edgeInfo.classes && edgeInfo.classes.indexOf('note-edge') != -1)
         {
             style.push('dashed=1');
@@ -989,7 +989,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
         }
 
         var lbl = edgeInfo.label;
-        
+
         if (edgeInfo.relationship)
         {
             lbl = edgeInfo.relationship.type? '<<' + edgeInfo.relationship.type + '>>' :
@@ -1014,7 +1014,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
         }
 
         var e = drawGraph.insertEdge(parent, null, formatLabel(lbl), source, target, getEdgeStyle(edgeInfo));
-        
+
         var svalign = 'middle';
         var shalign = 'center';
         var tvalign = 'middle';
@@ -1059,7 +1059,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             // Elk only
             var pSrcGeo = isElk && !sameParent && source.parent && source.parent.geometry? source.parent.geometry : {x: 0, y: 0, width: 0, height: 0};
             var pTrgGeo = isElk && !sameParent && target.parent && target.parent.geometry? target.parent.geometry : {x: 0, y: 0, width: 0, height: 0};
-            
+
             var exitX = twoDec((ps.x - srcGeo.x - pSrcGeo.x) / srcGeo.width);
             var exitY = twoDec((ps.y - srcGeo.y - pSrcGeo.y) / srcGeo.height);
             var entryX = twoDec((pe.x - trgGeo.x - pTrgGeo.x) / trgGeo.width);
@@ -1184,7 +1184,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                 edgeStyle = 'endArrow=classic;dashed=1;dashPattern=2 3;endSize=10;';
             break;
         }
-        
+
         if (mxMermaidToDrawio.htmlLabels)
         {
             edgeStyle += 'html=1;';
@@ -1193,7 +1193,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
         var source = findTerminal(msg, nodesMap, 'startx');
         var target = findTerminal(msg, nodesMap, 'stopx');
         var selfLoop = source == target;
-        var e = drawGraph.insertEdge(null, null, formatLabel(msg.message), source, target, 
+        var e = drawGraph.insertEdge(null, null, formatLabel(msg.message), source, target,
                 (selfLoop? 'curved=1;' : 'verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;') +
                 edgeStyle);
 
@@ -1217,7 +1217,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
 
         return e;
     };
-    
+
     function convertSequenceDiagram(graph, drawGraph)
     {
         var nodesMap = {}, actorWidth = 0;
@@ -1237,7 +1237,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
         for (var i = 0; i < graph.actors.length; i++)
         {
             var actor = graph.actors[i];
-            
+
             if (nodesMap[actor.name]) continue;
 
             actor.shape = 'lifeline';
@@ -1265,7 +1265,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             var activation = graph.activations[i];
             var actor = nodesMap[activation.actor];
             var actorGeo = actor.geometry;
-            
+
             // Correct the y position of the activation
             while (j < msgYs.length && msgYs[j] < activation.starty)
             {
@@ -1296,7 +1296,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
         for (var i = 0; i < graph.loops.length; i++)
         {
             var loop = graph.loops[i];
-            
+
             loop.x = loop.startx;
             loop.y = loop.starty;
             loop.width = loop.stopx - loop.startx;
@@ -1322,7 +1322,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
         for (var i = 0; i < graph.actors.length; i++)
         {
             var actor = graph.actors[i];
-            
+
             if (actor.type == 'actor' && !actor.secondPass)
             {
                 var v = nodesMap[actor.name];
@@ -1432,7 +1432,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             Object.assign(commit, graph.commits[name]);
             var branch = branchMap[isTD? commit.x : commit.y];
             commit.shape = 'gitCommit';
-            
+
             if (isTD)
             {
                 commit.pos = commit.x;
@@ -1455,7 +1455,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
 
             for (var i = 0; i < commit.parents.length; i++)
             {
-                var parent = commit.parents[i]; 
+                var parent = commit.parents[i];
                 var parentCommit = graph.commitPos[parent];
                 parentPos = parentCommit.pos != null ? parentCommit.pos : (isTD? parentCommit.x : parentCommit.y);
                 edges.push({ source: parent, target: name, color: commit.pos >= parentPos ? branch.color : branchMap[parentPos].color, clr2: branch.color});
@@ -1467,7 +1467,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             var edge = edges[i];
             var src = commitMap[edge.source], trg = commitMap[edge.target];
             var e = drawGraph.insertEdge(null, null, null, src, trg, 'rounded=1;endArrow=none;endFill=0;strokeWidth=8;');
-            
+
             var overlapClr = false;
 
             if (isTD)
@@ -1642,12 +1642,12 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                         node.shape = 'rect';
                         node.type = 'round';
                 }
-                
+
                 if (!isNaN(node.x) && !isNaN(node.y))
                 {
                     nodesMap[node.id] = addNode(node, null, drawGraph);
                 }
-                
+
                 var edges = nodes[i]._private.edges;
 
                 for (var j = 0; j < edges.length; j++)
@@ -1699,7 +1699,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
                         node.type = 'round';
                         node.mindmap = true;
                 }
-                
+
                 if (!isNaN(node.x) && !isNaN(node.y))
                 {
                     nodesMap[node.id] = addNode(node, null, drawGraph);
@@ -1752,7 +1752,7 @@ mxMermaidToDrawio = function(graph, diagramtype, extra)
             edge.v = edge.sourceId;
             edge.w = edge.targetId;
             var edgeInfo = edge.edgeData || {};
-            
+
             if (edge.labels && edge.labels[0])
             {
                 edgeInfo.label = edge.labels[0].text;

@@ -13,10 +13,10 @@
 					var search = window.location.href;
 					var idx1 = search.indexOf('access_token=');
 					var code = null;
-					
+
 					if (idx1 >= 0)
 					{
-            			var idx2 = search.indexOf('&', idx1);
+			var idx2 = search.indexOf('&', idx1);
 						code = search.substring(idx1 + 13, idx2);
 					}
 

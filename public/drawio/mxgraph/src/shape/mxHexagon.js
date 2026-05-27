@@ -4,9 +4,9 @@
  */
 /**
  * Class: mxHexagon
- * 
+ *
  * Implementation of the hexagon shape.
- * 
+ *
  * Constructor: mxHexagon
  *
  * Constructs a new hexagon shape.

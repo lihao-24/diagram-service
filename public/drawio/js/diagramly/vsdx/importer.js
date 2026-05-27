@@ -24,7 +24,7 @@ var com;
                     this.RESPONSE_DIAGRAM_START = "";
                     this.RESPONSE_DIAGRAM_END = "</diagram>";
                     this.RESPONSE_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><mxfile>";
-                    
+
                     /**
                      * Stores the vertexes imported.
                      */
@@ -41,7 +41,7 @@ var com;
                      * Stores the parents of the shapes imported.
                      */
                     this.parentsMap = ({});
-                    
+
                     this.layerNames = [];
                     /**
                      * Set to true if you want to display spline debug data
@@ -53,27 +53,27 @@ var com;
                 }
                 mxVsdxCodec.vsdxPlaceholder_$LI$ = function ()
                 {
-                		if (mxVsdxCodec.vsdxPlaceholder == null)
-                		{
-                			var tmp = "dmlzaW8=";
-                			mxVsdxCodec.vsdxPlaceholder = (window.atob) ? atob(tmp) : Base64.decode(tmp, true);
-                		}
+		if (mxVsdxCodec.vsdxPlaceholder == null)
+		{
+			var tmp = "dmlzaW8=";
+			mxVsdxCodec.vsdxPlaceholder = (window.atob) ? atob(tmp) : Base64.decode(tmp, true);
+		}
 
-                		return mxVsdxCodec.vsdxPlaceholder;
+		return mxVsdxCodec.vsdxPlaceholder;
                 };
-                
+
                 mxVsdxCodec.parsererrorNS_$LI$ = function ()
                 {
 					mxVsdxCodec.parsererrorNS = mxConstants.NS_XHTML;
-	
+
 //            		if (mxVsdxCodec.parsererrorNS == null)
 //            		{
 //            			mxVsdxCodec.parsererrorNS = "";
-//            			
-//            			if (window.DOMParser) 
+//
+//            			if (window.DOMParser)
 //            			{
 //	            			var parser = new DOMParser();
-//	            			
+//
 //	            			try
 //	            			{
 //	            				mxVsdxCodec.parsererrorNS = parser.parseFromString('<', 'text/xml').getElementsByTagName("parsererror")[0].namespaceURI;
@@ -85,38 +85,38 @@ var com;
 //            			}
 //        			}
 
-            		return mxVsdxCodec.parsererrorNS;
+		return mxVsdxCodec.parsererrorNS;
                 };
-                
-                mxVsdxCodec.parseXml = function (xml) 
+
+                mxVsdxCodec.parseXml = function (xml)
                 {
-                	try
-                	{
-                		var doc = mxUtils.parseXml(xml);
-                		
-                		if (doc.getElementsByTagNameNS(mxVsdxCodec.parsererrorNS, 'parsererror').length > 0)
-                		{
-                			return null;
-                		}
-                		else
-            			{
-                			return doc;
-            			}
-                	}
-                	catch (e) 
-                	{
-                		//IE11 throw an exception on XML syntax error
-                		return null; 
-                	}
+	try
+	{
+		var doc = mxUtils.parseXml(xml);
+
+		if (doc.getElementsByTagNameNS(mxVsdxCodec.parsererrorNS, 'parsererror').length > 0)
+		{
+			return null;
+		}
+		else
+			{
+			return doc;
+			}
+	}
+	catch (e)
+	{
+		//IE11 throw an exception on XML syntax error
+		return null;
+	}
                 };
-                
+
                 //TODO Optimize this function
-                mxVsdxCodec.decodeUTF16LE = function ( binaryStr ) 
+                mxVsdxCodec.decodeUTF16LE = function ( binaryStr )
                 {
                     var cp = "";
-                    for( var i = 0; i < binaryStr.length; i+=2) 
+                    for( var i = 0; i < binaryStr.length; i+=2)
                     {
-                        cp += String.fromCharCode( 
+                        cp += String.fromCharCode(
                              binaryStr.charCodeAt(i) |
                             ( binaryStr.charCodeAt(i+1) << 8 )
                         );
@@ -124,8 +124,8 @@ var com;
 
                     return cp ;
                 }
-                
-                mxVsdxCodec.prototype.scaleGraph = function(graph, scale) 
+
+                mxVsdxCodec.prototype.scaleGraph = function(graph, scale)
                 {
                     if (scale !== 1) {
                         var model = graph.getModel();
@@ -138,15 +138,15 @@ var com;
                                         this.scaleRect(geo, scale);
                                         this.scaleRect(geo.alternateBounds, scale);
                                         if (model.isEdge(c)) {
-                                        	this.scalePoint(geo.sourcePoint, scale);
-                                        	this.scalePoint(geo.targetPoint, scale);
-                                        	this.scalePoint(geo.offset, scale);
+	this.scalePoint(geo.sourcePoint, scale);
+	this.scalePoint(geo.targetPoint, scale);
+	this.scalePoint(geo.offset, scale);
                                             var points = geo.points;
                                             if (points != null) {
                                                 for (var index125 = 0; index125 < points.length; index125++) {
                                                     var p = points[index125];
                                                     {
-                                                    	this.scalePoint(p, scale);
+	this.scalePoint(p, scale);
                                                     }
                                                 }
                                             }
@@ -157,14 +157,14 @@ var com;
                         }
                     }
                 };
-                
+
                 mxVsdxCodec.incorrectXMLReqExp = [
-                	{
-                		regExp: /\&(?!amp;|lt;|gt;|quot;|#)/g,
-                		repl: '&amp;'
-                	}
+	{
+		regExp: /\&(?!amp;|lt;|gt;|quot;|#)/g,
+		repl: '&amp;'
+	}
                 ];
-                
+
                 /**
                  * Parses the input VSDX format and uses the information to populate
                  * the specified graph.
@@ -183,13 +183,13 @@ var com;
                     var docData = ({});
                     var mediaData = ({});
 
-                    var allDone = function () 
+                    var allDone = function ()
                     {
 	                    var path = mxVsdxCodec.vsdxPlaceholder + "/document.xml";
 	                    var rootDoc = (function (m, k) { return m[k] ? m[k] : null; })(docData, path);
 	                    var rootChild = rootDoc.firstChild;
 	                    while (rootChild != null && !(rootChild.nodeType == 1)) {
-	                    	rootChild = rootChild.nextSibling;
+		rootChild = rootChild.nextSibling;
 	                    }
 	                    ;
 	                    if (rootChild != null && (rootChild.nodeType == 1)) {
@@ -204,7 +204,7 @@ var com;
 	                    {
 	                        var array122 = (function (m) { if (m.entries == null)
 	                            m.entries = []; return m.entries; })(pages);
-                            
+
                             mxVsdxCodec.pageTitleMap = {};
                             mxVsdxCodec.pageIdsSet = {};
 
@@ -224,7 +224,7 @@ var com;
 	                            {
 	                                var page_1 = entry.getValue();
 	                                //As per many requests, include all pages in the output
-	                                //if (!page_1.isBackground()) 
+	                                //if (!page_1.isBackground())
 	                                {
 	                                    var graph_1 = this_1.createMxGraph();
 	                                    graph_1.getModel().beginUpdate();
@@ -234,44 +234,44 @@ var com;
 
 	                                    this_1.postImportPage(page_1, graph_1, function()
 	                                    {
-	                                    	this_1.sanitiseGraph(graph_1);
+		this_1.sanitiseGraph(graph_1);
 		                                    /* append */ (function (sb) { return sb.str = sb.str.concat(_this.RESPONSE_DIAGRAM_START); })(xmlBuilder);
 		                                    /* append */ (function (sb) { return sb.str = sb.str.concat(_this.processPage(graph_1, page_1)); })(xmlBuilder);
 		                                    /* append */ (function (sb) { return sb.str = sb.str.concat(_this.RESPONSE_DIAGRAM_END); })(xmlBuilder);
-		                                    
+
 		                                    if (index121 < array122.length - 1)
-		                                	{
-		    	                            	_loop_1(index121 + 1, remaining);
-		                                	}
-		    	                            else
-		                                	{
-		    	                            	remaining();
-		                                	}
+			{
+				_loop_1(index121 + 1, remaining);
+			}
+			                            else
+			{
+				remaining();
+			}
 	                                    });
 	                                }
 	                            }
 	                        };
 	                        var this_1 = _this;
-	                        
+
 	                        if (array122.length > 0)
-                        	{
-	                        	_loop_1(0, remaining);
-                        	}
+	{
+		_loop_1(0, remaining);
+	}
 	                        else
 	                        {
-	                        	remaining();
+		remaining();
 	                        }
 	                    }
-	                    
+
 	                    function remaining()
 	                    {
 		                    /* append */ (function (sb) { return sb.str = sb.str.concat(_this.RESPONSE_END); })(xmlBuilder);
 		                    var dateAfter = new Date();
-	                       	//console.log("File processed in " + (dateAfter - dateBefore) + "ms");
+		//console.log("File processed in " + (dateAfter - dateBefore) + "ms");
 		                    //console.log(xmlBuilder.str);
-		                    if (callback) 
+		                    if (callback)
 		                    {
-	                     		callback(xmlBuilder.str);
+			callback(xmlBuilder.str);
 		                    }
 	                    }
                     };
@@ -279,105 +279,105 @@ var com;
                     var dateBefore = new Date();
                     var filesCount = 0;
                     var processedFiles = 0;
-                    
+
                     var doneCheck = function()
                     {
-	                    	if (processedFiles == filesCount)
-	                    	{
-	                    		var dateAfter = new Date();
+		if (processedFiles == filesCount)
+		{
+			var dateAfter = new Date();
 		                         //console.log(processedFiles + " File extracted in " + (dateAfter - dateBefore) + "ms");
-		                     	try
-		                    	{
-		                     		allDone();
-		                    	}
-		                    	catch(e)
-		                    	{
-		                    		console.log(e);
-		                    		
-		                    		if (onerror != null) 
-		                    		{
-		                    			onerror(e);
-		                    		}
-		                    		else
-		                    		{
-		                    			callback("");
-		                    		}
-		                    	}
+			try
+			{
+				allDone();
+			}
+			catch(e)
+			{
+				console.log(e);
 
-	                    	}
+				if (onerror != null)
+				{
+					onerror(e);
+				}
+				else
+				{
+					callback("");
+				}
+			}
+
+		}
                     };
-                    
+
                     JSZip.loadAsync(file)
                     .then(function(zip)
                     {
-                    	if (Object.keys(zip.files).length == 0)
-                    	{
-                    		if (onerror != null)
-                    		{
-                    			onerror();
-                    		}
-                    	}
-                    	else
-                    	{
+	if (Object.keys(zip.files).length == 0)
+	{
+		if (onerror != null)
+		{
+			onerror();
+		}
+	}
+	else
+	{
 	                        var dateAfter = new Date();
-	                       	//console.log(" (loaded in " + (dateAfter - dateBefore) + "ms)");
-	                        zip.forEach(function (relativePath, zipEntry) 
-	                        {  
-	        					var filename = zipEntry.name;
-	                        	var name = filename.toLowerCase();
-	        					var nameLen = name.length;
+		//console.log(" (loaded in " + (dateAfter - dateBefore) + "ms)");
+	                        zip.forEach(function (relativePath, zipEntry)
+	                        {
+						var filename = zipEntry.name;
+		var name = filename.toLowerCase();
+						var nameLen = name.length;
 	                            if (name.indexOf('.xml') == nameLen - 4 || name.indexOf('.rels') == nameLen - 5) //xml files
 	                            {
-	                            	filesCount++;
-	        	                    zipEntry.async("string").then(function (str) 
-	        	                  	{
-        	                    		if (!(str.length === 0)) {
-	        	    						//UTF-8 BOM causes exception while parsing, so remove it
-	        	    						//TODO is the text encoding will be correct or string must be re-read as UTF-8?
+		filesCount++;
+		                    zipEntry.async("string").then(function (str)
+			{
+			if (!(str.length === 0)) {
+								//UTF-8 BOM causes exception while parsing, so remove it
+								//TODO is the text encoding will be correct or string must be re-read as UTF-8?
 	                                        if (str.charCodeAt(0) == 65279)
-                                        	{
+	{
 	                                            str = str.substring(1);
-                                        	}
-	                                        
+	}
+
 	                                        var doc = mxVsdxCodec.parseXml(str);
-	                                        
-	                                        if (doc == null) 
+
+	                                        if (doc == null)
 	                                        {
-	                                        	if (str.charCodeAt(1) === 0 && str.charCodeAt(3) === 0 && str.charCodeAt(5) === 0)
-                                        		{
-	                                        		doc = mxVsdxCodec.parseXml(mxVsdxCodec.decodeUTF16LE(str));
-                                        		}
-	                                        	else
-                                        		{
-	                                        		for (var r = 0; r < mxVsdxCodec.incorrectXMLReqExp.length; r++)
-                                        			{
-	                                        			if (mxVsdxCodec.incorrectXMLReqExp[r].regExp.test(str))
-                                        				{
-	                                        				str = str.replace(mxVsdxCodec.incorrectXMLReqExp[r].regExp, mxVsdxCodec.incorrectXMLReqExp[r].repl);
-                                        				}
-                                        			}
-	                                        		
-	                                        		doc = mxVsdxCodec.parseXml(str);
-                                        		}
-	                                        	//TODO add any other non-standard encoding that may be needed 
+		if (str.charCodeAt(1) === 0 && str.charCodeAt(3) === 0 && str.charCodeAt(5) === 0)
+		{
+			doc = mxVsdxCodec.parseXml(mxVsdxCodec.decodeUTF16LE(str));
+		}
+		else
+		{
+			for (var r = 0; r < mxVsdxCodec.incorrectXMLReqExp.length; r++)
+			{
+				if (mxVsdxCodec.incorrectXMLReqExp[r].regExp.test(str))
+				{
+					str = str.replace(mxVsdxCodec.incorrectXMLReqExp[r].regExp, mxVsdxCodec.incorrectXMLReqExp[r].repl);
+				}
+			}
+
+			doc = mxVsdxCodec.parseXml(str);
+		}
+		//TODO add any other non-standard encoding that may be needed
 	                                        }
-	                                        
+
 	                                        if (doc != null)
-                                        	{
+	{
 		                                        doc.vsdxFileName = filename;
 		                                        /* put */ (docData[filename] = doc);
-                                        	}
+	}
 	                                    }
-		        	                    	processedFiles++;
-		
-		        	                    	doneCheck();
-	        	                   	});
+				processedFiles++;
+
+				doneCheck();
+			});
 	                            }
 	                            else if (name.indexOf(mxVsdxCodec.vsdxPlaceholder + "/media") === 0)//binary files
-	                           	{
-	                            	filesCount++;
-	                            	if ((function (str, searchString) { var pos = str.length - searchString.length; var lastIndex = str.indexOf(searchString, pos); return lastIndex !== -1 && lastIndex === pos; })(name, ".emf"))
-	                            	{
+		{
+		filesCount++;
+		if ((function (str, searchString) { var pos = str.length - searchString.length; var lastIndex = str.indexOf(searchString, pos); return lastIndex !== -1 && lastIndex === pos; })(name, ".emf"))
+		{
                                         zipEntry.async("arraybuffer").then(function(buffer)
                                         {
                                             try
@@ -395,37 +395,37 @@ var com;
                                             processedFiles++;
                                             doneCheck();
                                         });
-	                            	}
-	                            	else if ((function (str, searchString) { var pos = str.length - searchString.length; var lastIndex = str.indexOf(searchString, pos); return lastIndex !== -1 && lastIndex === pos; })(name, ".bmp")) {
-	                            		if (JSZip.support.uint8array) 
-	                            		{
-			                            	zipEntry.async("uint8array").then(function (bmpData) 
-			           	                  	{
-			                            		var bitmap = new BmpDecoder(bmpData);
-			                            		
-			                            		var c = document.createElement("canvas");
-			                            		c.width = bitmap.width;
-			                              	  	c.height = bitmap.height;
-			                            		var ctx = c.getContext("2d");
-			                            		ctx.putImageData(bitmap.imageData, 0, 0);
-			                            		var jpgData = c.toDataURL("image/jpeg");
+		}
+		else if ((function (str, searchString) { var pos = str.length - searchString.length; var lastIndex = str.indexOf(searchString, pos); return lastIndex !== -1 && lastIndex === pos; })(name, ".bmp")) {
+			if (JSZip.support.uint8array)
+			{
+				zipEntry.async("uint8array").then(function (bmpData)
+					{
+					var bitmap = new BmpDecoder(bmpData);
+
+					var c = document.createElement("canvas");
+					c.width = bitmap.width;
+					c.height = bitmap.height;
+					var ctx = c.getContext("2d");
+					ctx.putImageData(bitmap.imageData, 0, 0);
+					var jpgData = c.toDataURL("image/jpeg");
 	                                            /* put */ (mediaData[filename] = jpgData.substr(23)); //23 is the length of "data:image/jpeg;base64,"
-	
-			        	                    	processedFiles++;
-			        	                    	doneCheck();
-			           	                   	});
-	                            		}
-	                            	}
-	                            	else
-	                            	{
-		                            	zipEntry.async("base64").then(function (base64Str) 
-		           	                  	{
+
+					processedFiles++;
+					doneCheck();
+					});
+			}
+		}
+		else
+		{
+			zipEntry.async("base64").then(function (base64Str)
+				{
 	//	                                    if ((function (str, searchString) { var pos = str.length - searchString.length; var lastIndex = str.indexOf(searchString, pos); return lastIndex !== -1 && lastIndex === pos; })(name, ".bmp")) {
-	//	                                        try 
+	//	                                        try
 	//	                                        {
 	//	    	                            		//convert BMP files to PNG
 	//		                                    	var bmpImg = new Image();
-	//		                                        
+	//
 	//		                                        bmpImg.onload = function() {
 	//		                                            var c = document.createElement("canvas");
 	//		                                            c.width = bmpImg.width;
@@ -433,37 +433,37 @@ var com;
 	//		                                            var ctx = c.getContext("2d");
 	//		                                            ctx.drawImage(bmpImg, 0, 0);
 	//		                                            var jpgData = c.toDataURL("image/jpeg");
-	//		                                            
+	//
 	//		                                            /* put */ (mediaData[filename] = jpgData.substr(23)); //23 is the length of "data:image/jpeg;base64,"
-	//		                                            
+	//
 	//		                                            processedFiles++;
 	//		                                            doneCheck();
 	//		                                        };
-	//	
+	//
 	//		                                        bmpImg.src = "data:image/bmp;base64," + base64Str;
 	//	                                        }
 	//	                                        catch (e) {} //conversion failed. Nothing can be done!
 	//	                                    }
-	//	                                    else 
+	//	                                    else
 	//	                                    {
 			                                    /* put */ (mediaData[filename] = base64Str);
-			                                	
-			        	                    	processedFiles++;
-			        	                    	doneCheck();
+
+					processedFiles++;
+					doneCheck();
 	//	                                    }
-		           	                   	});
-	                            	}
-	                           	}
+				});
+		}
+		}
 	                        });
 
-                    	}
+	}
                     }, function (e) {
-                    		//console.log("Error!" + e.message);
-                    		if (onerror != null)
-                    		{
-                    			onerror(e);
-                    		}
-                    });                    
+		//console.log("Error!" + e.message);
+		if (onerror != null)
+		{
+			onerror(e);
+		}
+                    });
                 };
                 mxVsdxCodec.prototype.createMxGraph = function () {
                     var graph = new Graph();
@@ -479,16 +479,16 @@ var com;
                     var node = codec.encode(graph.getModel());
                     node.setAttribute("style", "default-style2");
                     var modelString = mxUtils.getXml(node);
-                    
+
                     var output = "";
                     if (page != null) {
                         //var pageName_1 = org.apache.commons.lang3.StringEscapeUtils.escapeXml11(page.getPageName());
-                    	//TODO FIXME htmlEntities is not exactly as escapeXml11 but close
+	//TODO FIXME htmlEntities is not exactly as escapeXml11 but close
                         var pageName_1 = mxUtils.htmlEntities(page.getPageName()) + (page.isBackground()? ' (Background)' : '');
                         var pageNameU = mxUtils.htmlEntities(page.getPageNameU());
                         output += '<diagram name="' + pageName_1 + '" id="' + pageNameU.replace(/\s/g, '_') + '">';
                     }
-                    
+
                     output += Graph.compress(modelString);
                     return output;
                 };
@@ -568,7 +568,7 @@ var com;
                                 var parent_1 = rel.parentNode;
                                 var rootChild = childDoc.firstChild;
                                 while (rootChild != null && !(rootChild.nodeType == 1)) {
-                                	rootChild = rootChild.nextSibling;
+	rootChild = rootChild.nextSibling;
                                 }
                                 ;
                                 if (rootChild != null && (rootChild.nodeType == 1)) {
@@ -592,7 +592,7 @@ var com;
                 mxVsdxCodec.prototype.layerIndexToNames = function (indexes)
                 {
                     var names = [];
-                    
+
                     if (indexes)
                     {
                         for (var i = 0; i < indexes.length; i++)
@@ -619,30 +619,30 @@ var com;
                  * @param {*} parent The parent of the elements to be imported.
                  * @return {number}
                  */
-                mxVsdxCodec.prototype.importPage = function (page, graph, parent, noSanitize) 
+                mxVsdxCodec.prototype.importPage = function (page, graph, parent, noSanitize)
                 {
-                	//BackPages can include another backPage, so it is recursive
-                	var backPage = page.getBackPage();
-                    
-                	if (backPage != null) 
+	//BackPages can include another backPage, so it is recursive
+	var backPage = page.getBackPage();
+
+	if (backPage != null)
                     {
                         graph.getModel().setValue(graph.getDefaultParent(), page.getPageName());
                         var backCell = new mxCell(backPage.getPageName());
                         graph.addCell(backCell, graph.getModel().getRoot(), 0, null, null);
                         this.importPage(backPage, graph, graph.getDefaultParent());
                     }
-                	
-                	//TODO KNOWN ISSUE: VSDX layers are virtual grouping where parts of a group can be members of a layers while the remaining group members belong to another layer
-                	//					This cannot be done in draw.io currently
-                	//					Also, layers should NOT affect cells order. So, as a best effort solution, layers should be orders such that the cells order is maintained
-                	
-                	//add page layers
-                	var layers = page.getLayers();
+
+	//TODO KNOWN ISSUE: VSDX layers are virtual grouping where parts of a group can be members of a layers while the remaining group members belong to another layer
+	//					This cannot be done in draw.io currently
+	//					Also, layers should NOT affect cells order. So, as a best effort solution, layers should be orders such that the cells order is maintained
+
+	//add page layers
+	var layers = page.getLayers();
                     var shapes = page.getShapes();
                     var hiddenTags = [];
 
                     //console.log('layers', layers);
-					
+
                     for (var k = 0; k < layers.length; k++)
                     {
                         var layer = layers[k];
@@ -662,13 +662,13 @@ var com;
                         }
                     }
 
-                	//add shapes
+	//add shapes
                     var entries = (function (a) { var i = 0; return { next: function () { return i < a.length ? a[i++] : null; }, hasNext: function () { return i < a.length; } }; })(/* entrySet */ (function (m) { if (m.entries == null)
                         m.entries = []; return m.entries; })(shapes));
                     var pageHeight = page.getPageDimensions().y;
                     var pageId = page.getId();
 
-                    while ((entries.hasNext())) 
+                    while ((entries.hasNext()))
                     {
                         var entry = entries.next();
                         var shape = entry.getValue();
@@ -708,9 +708,9 @@ var com;
                                 if (m.entries[i].key.equals != null && m.entries[i].key.equals(k) || m.entries[i].key === k) {
                                     return m.entries[i].value;
                                 } return null; })(this.parentsMap, edgeShapeEntry.getKey()), edgeShapeEntry.getValue(), pageHeight);
-                            
+
                             var layers = this.layerIndexToNames(edgeShapeEntry.getValue().layerMember);
-                            
+
                             if (layers != null)
                             {
                                 graph.addTagsForCells([edge], layers);
@@ -723,7 +723,7 @@ var com;
                     {
                         var tags = graph.getAllTags();
                         var emptyTags = false;
-	
+
                         for (var i = 0; i < this.layerNames.length; i++)
                         {
                             if (mxUtils.indexOf(tags, this.layerNames[i]) < 0)
@@ -740,7 +740,7 @@ var com;
                             graph.addTagsForCells([dummyCell], this.layerNames);
                             dummyCell.setVisible(false);
                         }
-                        
+
                         graph.setHiddenTags(hiddenTags);
                     }
 
@@ -751,17 +751,17 @@ var com;
 
                     return pageHeight;
                 };
-                
+
                 /**
                  * This function is for doing any async processing needed after importing a page
                  */
                 mxVsdxCodec.prototype.postImportPage = function(page, graph, callback)
                 {
-                	try
-                	{
-                		var me = this;
-                		var toCropImgs = [];
-	                	
+	try
+	{
+		var me = this;
+		var toCropImgs = [];
+
                         function checkShapes(shapes)
                         {
                             if (shapes != null)
@@ -771,7 +771,7 @@ var com;
                                 for (var i = 0; i < shapes.length; i++)
                                 {
                                     var shape = shapes[i].value || {};
-                                    
+
                                     if (shape.toBeCroppedImg)
                                     {
                                         toCropImgs.push(shape);
@@ -784,88 +784,88 @@ var com;
 
                         checkShapes(page.getShapes());
 
-	                	if (toCropImgs.length > 0)
-                		{
-	                		function cropImage(index, callback)
-	                		{
-	                			function next()
-	                			{
-	                				if (index < toCropImgs.length - 1)
-	                				{
-		                				cropImage(index + 1, callback);
-	                				}
-		                			else
-	                				{
-		                				callback();
-	                				}
-	                			};
-	                			
-	                			var shape = toCropImgs[index];
-	                			var imgInfo = shape.toBeCroppedImg;
-	                			
-	                			var cell = (function (m, k) { if (m.entries == null)
+		if (toCropImgs.length > 0)
+		{
+			function cropImage(index, callback)
+			{
+				function next()
+				{
+					if (index < toCropImgs.length - 1)
+					{
+						cropImage(index + 1, callback);
+					}
+					else
+					{
+						callback();
+					}
+				};
+
+				var shape = toCropImgs[index];
+				var imgInfo = shape.toBeCroppedImg;
+
+				var cell = (function (m, k) { if (m.entries == null)
 	                                m.entries = []; for (var i = 0; i < m.entries.length; i++)
 	                                if (m.entries[i].key.equals != null && m.entries[i].key.equals(k) || m.entries[i].key === k) {
 	                                    return m.entries[i].value;
 	                                } return null; })(me.vertexMap, new com.mxgraph.io.vsdx.ShapePageId(page.Id, shape.Id));
-	                            
-	                			var img = new Image();
-	                			
-	                			img.onload = function()
-	                			{
-	                				var data = imgInfo.iData;
+
+				var img = new Image();
+
+				img.onload = function()
+				{
+					var data = imgInfo.iData;
                                     var type = imgInfo.iType;
-                                    
-	                				try
-		                			{
+
+					try
+					{
                                         //TODO There is still some minor inaccuracy in width/height
                                         var scaleX = img.width / imgInfo.imgWidth;
                                         var scaleY = img.height / imgInfo.imgHeight;
-		                				var offsetX = (-imgInfo.imgOffsetX) * scaleX;
-		                				var offsetY = (imgInfo.imgHeight - imgInfo.height + imgInfo.imgOffsetY) * scaleY;
-		                			    var c = document.createElement("canvas");
-		                			    c.width = imgInfo.width * scaleX;
-		                              	c.height = imgInfo.height * scaleY;
+						var offsetX = (-imgInfo.imgOffsetX) * scaleX;
+						var offsetY = (imgInfo.imgHeight - imgInfo.height + imgInfo.imgOffsetY) * scaleY;
+					    var c = document.createElement("canvas");
+					    c.width = imgInfo.width * scaleX;
+			c.height = imgInfo.height * scaleY;
                                         var ctx = c.getContext("2d");
                                         ctx.fillStyle = "#FFFFFF";
                                         ctx.fillRect(0, 0, c.width, c.height);
                                         ctx.drawImage(img, offsetX, offsetY, c.width, c.height, 0, 0, c.width, c.height);
-		                            	var jpgData = c.toDataURL("image/jpeg");
+			var jpgData = c.toDataURL("image/jpeg");
 	                                    data = jpgData.substr(23); //23 is the length of "data:image/jpeg;base64,"
                                         type = 'jpg';
-		                			}
-	                				catch(e) 
-	                				{
-	                					console.log(e);
-	                				}
-	                				
-	                				cell.style += ';image=data:image/' + type + ',' + data;
-	                			    next();
-	                			};
-	                			
-	                			img.src = 'data:image/' + imgInfo.iType + ';base64,' + imgInfo.iData;
+					}
+					catch(e)
+					{
+						console.log(e);
+					}
 
-	                			img.onerror = function()
-	                			{
-	                				cell.style += ';image=data:image/' + imgInfo.iType + ',' + imgInfo.iData;
-	                				next();
-	                			}
-	                		};
-	                		
-	                		cropImage(0, callback);
-                		}
-	                	else
-                		{
-	                		callback();
-	                	}
-                	}
-                	catch(e)
-                	{
+					cell.style += ';image=data:image/' + type + ',' + data;
+				    next();
+				};
+
+				img.src = 'data:image/' + imgInfo.iType + ';base64,' + imgInfo.iData;
+
+				img.onerror = function()
+				{
+					cell.style += ';image=data:image/' + imgInfo.iType + ',' + imgInfo.iData;
+					next();
+				}
+			};
+
+			cropImage(0, callback);
+		}
+		else
+		{
+			callback();
+		}
+	}
+	catch(e)
+	{
                         console.log(e);
                         callback();
-                	}
+	}
                 };
-                
+
                 /**
                  * Adds a vertex to the graph if 'shape' is a vertex or add the shape to edgeShapeMap if it is an edge.
                  * This method doesn't import sub-shapes of 'shape'.
@@ -911,7 +911,7 @@ var com;
                                     m.entries[i].value = v;
                                     return;
                                 } m.entries.push({ key: k, value: v, getKey: function () { return this.key; }, getValue: function () { return this.value; } }); })(this.vertexShapeMap, new com.mxgraph.io.vsdx.ShapePageId(pageId, id), shape);
-                            
+
                             if (v1 != null)
                             {
                                 var lnkObj = shape.getHyperlink();
@@ -935,7 +935,7 @@ var com;
 
 							// Add Shape properties
 							var props = shape.getProperties();
-							
+
 							for (var i = 0; i < props.length; i++)
 							{
 								try
@@ -972,14 +972,14 @@ var com;
 									}
 								}
 							}
-							
+
                             return v1;
                         }
-                        else 
+                        else
                         {
                             // When an edge is a group, we need to process the children (and keep the edge, so no fill (color) for the group)
                             // TODO Not the best results (e.g, an extra edge is added in some cases), but covers most cases
-                            if (shape.isGroup()) 
+                            if (shape.isGroup())
                             {
                                 this.addGroup(graph, shape, parent, pageId, parentHeight, true);
                             }
@@ -1157,7 +1157,7 @@ var com;
                         }
                     }
                     ;
-                    if (group.children && group.geometry.height == 0 && potH > 0) 
+                    if (group.children && group.geometry.height == 0 && potH > 0)
                     {
                         group.geometry.height = potH;
 
@@ -1220,14 +1220,14 @@ var com;
                         }
                         ;
                     }
-                    
+
                     /* put */ (function (m, k, v) { if (m.entries == null)
                     m.entries = []; for (var i = 0; i < m.entries.length; i++)
                     if (m.entries[i].key.equals != null && m.entries[i].key.equals(k) || m.entries[i].key === k) {
                         m.entries[i].value = v;
                         return;
                     } m.entries.push({ key: k, value: v, getKey: function () { return this.key; }, getValue: function () { return this.value; } }); })(this.vertexMap, new com.mxgraph.io.vsdx.ShapePageId(pageId, shape.getId()), group);
-                    
+
                     return group;
                 };
                 mxVsdxCodec.rotatedEdgePoint = function (pt, rotation, cx, cy) {
@@ -1294,32 +1294,32 @@ var com;
                     }
                     return null;
                 };
-                
-                
-                mxVsdxCodec.calculateAbsolutePoint = function (cell) 
+
+
+                mxVsdxCodec.calculateAbsolutePoint = function (cell)
                 {
                     var x = 0, y = 0;
                     while (cell != null)
                     {
                         var geo = cell.geometry;
 
-                        if (geo != null) 
+                        if (geo != null)
                         {
                             x += geo.x;
-                            y += geo.y;                
+                            y += geo.y;
                         }
                         cell = cell.parent;
                     }
 
                     return new mxPoint(x, y);
                 }
-                
-                mxVsdxCodec.prototype.processEdgeGeo = function (edgeShape, edge, parentHeight) 
+
+                mxVsdxCodec.prototype.processEdgeGeo = function (edgeShape, edge, parentHeight)
                 {
                     try
                     {
                         var rows = edgeShape.geomList.geomList[0].rows;
-                        
+
                         // Detect Line jumps (best effort)
                         for (var i = 0; i < rows.length; i++)
                         {
@@ -1329,14 +1329,14 @@ var com;
                                 break;
                             }
                         }
-                        
+
                         // Handle NURBS - convert to curved edge
                         for (var i = 0; i < rows.length; i++)
                         {
                             if (rows[i] instanceof com.mxgraph.io.vsdx.geometry.NURBSTo)
                             {
                                 var result = edgeShape.getControlPoints(parentHeight);
-                                
+
                                 if (result != null && result.points != null && result.points.length > 0)
                                 {
                                     // Use curved style - if isBezier, add bezier=1
@@ -1350,7 +1350,7 @@ var com;
                                         edge.style += 'curved=1;';
                                     }
                                     var geo = edge.getGeometry();
-                                    
+
                                     if (geo != null)
                                     {
                                         geo.points = result.points;
@@ -1362,17 +1362,17 @@ var com;
                     }
                     catch(e){} // Ignore
                 };
-				
+
                 function addEdgeSublabel(graph, edge, edgeShape, rotation, lblOffset)
                 {
                     var label = edgeShape.createLabelSubShape(graph, edge);
 
                     if (label != null)
                     {
-                        if (rotation !== 0) 
+                        if (rotation !== 0)
                         {
                             var lblRot = label.getStyle().match(/;rotation=(\d+\.*\d+)/);
-                            
+
                             if (lblRot != null)
                             {
                                 rotation += parseFloat(lblRot[1]);
@@ -1433,15 +1433,15 @@ var com;
                         if (m.entries[i].key.equals != null && m.entries[i].key.equals(k) || m.entries[i].key === k) {
                             return m.entries[i].value;
                         } return null; })(this.vertexMap, new com.mxgraph.io.vsdx.ShapePageId(pageId, sourceSheet)) : null;
-                    
+
                     var removeFirstPt = true;
 					//Treat source with zero height/width as null since constraint calc will be invalid
-                    if (source == null || source.geometry.width == 0 || source.geometry.height == 0) 
+                    if (source == null || source.geometry.width == 0 || source.geometry.height == 0)
                     {
                         source = graph.insertVertex(parent, null, null, Math.floor(Math.round(beginXY.x * 100) / 100), Math.floor(Math.round(beginXY.y * 100) / 100), 0, 0);
                     }
                     else if (source.style && source.style.indexOf(';rotation=') == -1)
-            		{
+		{
                         var absOriginFrom = mxVsdxCodec.calculateAbsolutePoint(source);
                         var absBeginXY = mxVsdxCodec.calculateAbsolutePoint(parent);
                         var srcGeo = source.geometry;
@@ -1451,12 +1451,12 @@ var com;
                                 (absBeginXY.y + beginXY.y - absOriginFrom.y)
                                         / srcGeo.height);
                         //TODO fromConstraint rotation support
-            		}
+		}
                     else
-                	{
-                    	removeFirstPt = false;
-                	}
-                    
+	{
+	removeFirstPt = false;
+	}
+
                     var toConstraint = null;
                     var toSheet = connect.getTargetToSheet();
                     var target = toSheet != null ? (function (m, k) { if (m.entries == null)
@@ -1464,15 +1464,15 @@ var com;
                         if (m.entries[i].key.equals != null && m.entries[i].key.equals(k) || m.entries[i].key === k) {
                             return m.entries[i].value;
                         } return null; })(this.vertexMap, new com.mxgraph.io.vsdx.ShapePageId(pageId, toSheet)) : null;
-                    
+
                     var removeLastPt = true;
 					//Treat target with zero height/width as null since constraint calc will be invalid
-                    if (target == null || target.geometry.width == 0 || target.geometry.height == 0) 
+                    if (target == null || target.geometry.width == 0 || target.geometry.height == 0)
                     {
                         target = graph.insertVertex(parent, null, null, Math.floor(Math.round(endXY.x * 100) / 100), Math.floor(Math.round(endXY.y * 100) / 100), 0, 0);
                     }
                     else if (target.style && target.style.indexOf(';rotation=') == -1)
-            		{
+		{
                         var absOriginTo = mxVsdxCodec.calculateAbsolutePoint(target);
                         var absEndXY = mxVsdxCodec.calculateAbsolutePoint(parent);
                         var trgGeo = target.geometry;
@@ -1482,12 +1482,12 @@ var com;
                                 (absEndXY.y + endXY.y - absOriginTo.y)
                                         / trgGeo.height);
                         //TODO toConstraint rotation support
-            		}
-                    else 
+		}
+                    else
                     {
-                    	removeLastPt = false;
+	removeLastPt = false;
                     }
-                    
+
                     var styleMap = edgeShape.getStyleFromEdgeShape(parentHeight);
                     var edge;
                     var rotation = edgeShape.getRotation();
@@ -1495,14 +1495,14 @@ var com;
                     var hasSubLabel = edgeShape.isDisplacedLabel() || edgeShape.isRotatedLabel() || rotation !== 0;
                     var lblOffset = edgeShape.getLblEdgeOffset(graph.getView(), points);
 
-                    if (!hasSubLabel) 
+                    if (!hasSubLabel)
                     {
                         textLabel = edgeShape.getTextLabel(true);
                     }
 
                     edge = graph.insertEdge(parent, null, textLabel, source, target, com.mxgraph.io.vsdx.mxVsdxUtils.getStyleString(styleMap, "="));
-                    
-                    if (hasSubLabel) 
+
+                    if (hasSubLabel)
                     {
                         addEdgeSublabel(graph, edge, edgeShape, rotation, lblOffset);
                     }
@@ -1517,61 +1517,61 @@ var com;
                         graph.setConnectionConstraint(edge, source, true,
                                 new mxConnectionConstraint(fromConstraint, false));
                     }
-                    
+
                     if (removeFirstPt)
                     {
                         points.shift();
                     }
-                    
+
                     if (toConstraint != null)
                     {
                         graph.setConnectionConstraint(edge, target, false,
                                 new mxConnectionConstraint(toConstraint, false));
                     }
-                    
+
                     if (removeLastPt)
                     {
                         points.pop();
                     }
-                    
+
                     var edgeGeometry = graph.getModel().getGeometry(edge);
-                    
+
                     //when source.parent != target.parent the front end will change the edge parent to parent 1 but waypoints are not corrected
                     if (source.parent != target.parent && parent != null && parent.id != 1 && source.parent.id == 1)
-                	{
-                    	var accX = 0;
-                    	var accY = 0;
-                    	
-                    	var prnt = parent;
-                    	
-                    	do 
-                    	{
-                        	var prntGeo = prnt.geometry;
-                        	
-                            if (prntGeo != null) 
+	{
+	var accX = 0;
+	var accY = 0;
+
+	var prnt = parent;
+
+	do
+	{
+	var prntGeo = prnt.geometry;
+
+                            if (prntGeo != null)
                             {
-                            	accX += prntGeo.x;
-                            	accY += prntGeo.y;
+	accX += prntGeo.x;
+	accY += prntGeo.y;
                             }
                             prnt = prnt.parent;
-                    	}
-                    	while(prnt != null);
-                    	
-                    	edge.parent = source.parent;
-                    	
-                    	for (var i = 0; i < points.length; i++)
-                		{
-                    		points[i].x += accX;
-                    		points[i].y += accY;
-                		}
-                	}
-                    
+	}
+	while(prnt != null);
+
+	edge.parent = source.parent;
+
+	for (var i = 0; i < points.length; i++)
+		{
+		points[i].x += accX;
+		points[i].y += accY;
+		}
+	}
+
                     edgeGeometry.points = (points);
                     // NURBS/curve handling is done in processEdgeGeo
 					this.processEdgeGeo(edgeShape, edge, parentHeight) ;
 
                     var layers = this.layerIndexToNames(edgeShape.layerMember);
-                            
+
                     if (layers != null)
                     {
                         graph.addTagsForCells([edge], layers);
@@ -1604,8 +1604,8 @@ var com;
                     var textLabel = "";
                     var hasSubLabel = edgeShape.isDisplacedLabel() || edgeShape.isRotatedLabel() || rotation !== 0;
                     var lblOffset = edgeShape.getLblEdgeOffset(graph.getView(), points);
-                    
-                    if (!hasSubLabel) 
+
+                    if (!hasSubLabel)
                     {
                         textLabel = edgeShape.getTextLabel(true);
                     }
@@ -1618,7 +1618,7 @@ var com;
                         edge = graph.addEdge(edge, parent, null, null, edgeShape.getShapeIndex() + this.shapeIndexShift++);
                     }
 
-                    if (hasSubLabel) 
+                    if (hasSubLabel)
                     {
                         addEdgeSublabel(graph, edge, edgeShape, rotation, lblOffset);
                     }
@@ -1689,27 +1689,27 @@ var com;
                             model.remove(removeChild);
                         }
                     }
-                    
+
                     //Check for -ve width/height cells and correct it
                     var geo = cell.geometry;
-                    
-                    if (geo != null)
-                	{
-                    	if (geo.height < 0)
-                		{
-                    		geo.height = Math.abs(geo.height);
-                    		geo.y -= geo.height;
-                    		cell.style += ';flipV=1;';
-                		}
 
-                    	if (geo.width < 0)
-                		{
-                    		geo.width = Math.abs(geo.width);
-                    		geo.x -= geo.width;
-                    		cell.style += ';flipH=1;';
-                		}
-                	}
-                    
+                    if (geo != null)
+	{
+	if (geo.height < 0)
+		{
+		geo.height = Math.abs(geo.height);
+		geo.y -= geo.height;
+		cell.style += ';flipV=1;';
+		}
+
+	if (geo.width < 0)
+		{
+		geo.width = Math.abs(geo.width);
+		geo.x -= geo.width;
+		cell.style += ';flipH=1;';
+		}
+	}
+
                     if (childCount > 0) {
                         childCount = model.getChildCount(cell);
                     }
@@ -1746,10 +1746,10 @@ var com;
                     return _this;
                 }
                 mxVssxCodec.prototype.decodeVssx = function (file, callback, charset, onerror) {
-                	var _this = this;
+	var _this = this;
                     var library = { str: "<mxlibrary>[", toString: function () { return this.str; } };
-                    this.decodeVsdx(file, function(shapesInPages) 
-            		{
+                    this.decodeVsdx(file, function(shapesInPages)
+		{
                         /* append */ (function (sb) { return sb.str = sb.str.concat(shapesInPages); })(library);
                         var masterShapes = _this.vsdxModel.getMasterShapes();
                         var page = (function (a) { var i = 0; return { next: function () { return i < a.length ? a[i++] : null; }, hasNext: function () { return i < a.length; } }; })(/* values */ (function (m) { var r = []; if (m.entries == null)
@@ -1764,36 +1764,36 @@ var com;
                                     var master = array129[index128];
                                     {
                                         var shapeGraph = this_1.createMxGraph();
-                                        
+
                                         var scale = 1;
-                                        
+
                                         if (master.pageSheet != null)
-                                    	{
-                                        	 var dScaleV = 1, pScaleV = 1;
-                                        	 var dScale = master.pageSheet["DrawingScale"];
-                                             
-                                        	 if (dScale != null) 
+	{
+	 var dScaleV = 1, pScaleV = 1;
+	 var dScale = master.pageSheet["DrawingScale"];
+
+	 if (dScale != null)
                                              {
-                                        		 dScaleV = parseFloat(dScale.getAttribute("V")) || 1;
+		 dScaleV = parseFloat(dScale.getAttribute("V")) || 1;
                                              }
-                                             
-                                        	 var pScale = master.pageSheet["PageScale"];
-                                             
-                                        	 if (pScale != null) 
+
+	 var pScale = master.pageSheet["PageScale"];
+
+	 if (pScale != null)
                                              {
-                                        		 pScaleV = parseFloat(pScale.getAttribute("V")) || 1;
+		 pScaleV = parseFloat(pScale.getAttribute("V")) || 1;
                                              }
-                                        	 
-                                        	 scale = pScaleV / dScaleV;
-                                    	}
+
+	 scale = pScaleV / dScaleV;
+	}
 
                                         var hasCells = false;
-                                        
+
                                         for (var chI = 0; master.firstLevelShapes != null && chI < master.firstLevelShapes.length; chI++)
                                         {
 	                                        var shapeElem = master.firstLevelShapes[chI].getShape();
 	                                        var shape = new com.mxgraph.io.vsdx.VsdxShape(page, shapeElem, !page.isEdge(shapeElem), masterShapes, null, this_1.vsdxModel);
-	
+
 	                                        var cell = null;
 	                                        if (shape.isVertex()) {
 	                                            /* clear */ this_1.edgeShapeMap.entries = [];
@@ -1818,14 +1818,14 @@ var com;
 	                                        else {
 	                                            cell = this_1.addUnconnectedEdge(shapeGraph, null, shape, 1169);
 	                                        }
-	                                        
+
 	                                        hasCells |= (cell != null);
                                         }
-                                        
-                                        if (hasCells) 
+
+                                        if (hasCells)
                                         {
-                                        	this_1.scaleGraph(shapeGraph, scale);
-                                        	var size = this_1.normalizeGraph(shapeGraph);
+	this_1.scaleGraph(shapeGraph, scale);
+	var size = this_1.normalizeGraph(shapeGraph);
                                             this_1.sanitiseGraph(shapeGraph);
                                             if (shapeGraph.getModel().getChildCount(shapeGraph.getDefaultParent()) === 0)
                                                 return "continue";
@@ -1840,9 +1840,9 @@ var com;
                                             /* append */ (function (sb) { return sb.str = sb.str.concat(",\"title\":"); })(shapes_1);
                                             var shapeName_1 = master.getName();
                                             if (shapeName_1 == null)
-                                        	{
-                                            	shapeName_1 = "";
-                                        	}
+	{
+	shapeName_1 = "";
+	}
                                             shapeName_1 = mxUtils.htmlEntities(JSON.stringify(shapeName_1));
                                             /* append */ (function (sb) { return sb.str = sb.str.concat(shapeName_1); })(shapes_1);
                                             /* append */ (function (sb) { return sb.str = sb.str.concat("}"); })(shapes_1);
@@ -1859,23 +1859,23 @@ var com;
                         }
                         /* append */ (function (sb) { return sb.str = sb.str.concat("]</mxlibrary>"); })(library);
                         if (callback)
-                    	{
-	                    	try
-	                    	{
-	                    		callback(library.str);
-	                    	}
-	                    	catch(e)
-	                    	{
-	                    		if (onerror != null) 
-	                    		{
-	                    			onerror(e);
-	                    		}
-	                    		else
-	                    		{
-	                    			callback("");
-	                    		}
-	                    	}
-                    	}
+	{
+		try
+		{
+			callback(library.str);
+		}
+		catch(e)
+		{
+			if (onerror != null)
+			{
+				onerror(e);
+			}
+			else
+			{
+				callback("");
+			}
+		}
+	}
                     }, charset);
                 };
                 mxVssxCodec.prototype.normalizeGeo = function (cell) {
@@ -1899,86 +1899,86 @@ var com;
                     }
                     return geo;
                 };
-                
-                mxVssxCodec.prototype.normalizeGraph = function (graph) 
-                {
-                	//Find minX/Y, maxX/Y
-                	var minX, minY, maxX, maxY;
 
-                	function getDimMinMax(pt)
-                	{
-                		if (pt != null)
-                		{
-                			if (minX == null)
-	            			{
-	                			minX = pt.x; minY = pt.y; maxX = pt.x + (pt.width || 0); maxY = pt.y + (pt.height || 0);
-	            			}
-	                		else
-                			{
-	                			minX = Math.min(pt.x, minX);
-	                			minY = Math.min(pt.y, minY);
-	                			maxX = Math.max(pt.x + (pt.width || 0), maxX);
-	                			maxY = Math.max(pt.y + (pt.height || 0), maxY);
-                			}
-                		}
-                	};
-                	
-                	for (var id in graph.model.cells)
-            		{
-                		var cell = graph.model.cells[id];
-                		var geo = cell.geometry;
-                		
-                		if (geo != null && cell.parent.id == 1)
-                		{
-                			if (cell.vertex)
-                			{
-                				getDimMinMax(geo);
-                			}
-                			else
-            				{
-                				getDimMinMax(geo.sourcePoint);
+                mxVssxCodec.prototype.normalizeGraph = function (graph)
+                {
+	//Find minX/Y, maxX/Y
+	var minX, minY, maxX, maxY;
+
+	function getDimMinMax(pt)
+	{
+		if (pt != null)
+		{
+			if (minX == null)
+				{
+				minX = pt.x; minY = pt.y; maxX = pt.x + (pt.width || 0); maxY = pt.y + (pt.height || 0);
+				}
+			else
+			{
+				minX = Math.min(pt.x, minX);
+				minY = Math.min(pt.y, minY);
+				maxX = Math.max(pt.x + (pt.width || 0), maxX);
+				maxY = Math.max(pt.y + (pt.height || 0), maxY);
+			}
+		}
+	};
+
+	for (var id in graph.model.cells)
+		{
+		var cell = graph.model.cells[id];
+		var geo = cell.geometry;
+
+		if (geo != null && cell.parent.id == 1)
+		{
+			if (cell.vertex)
+			{
+				getDimMinMax(geo);
+			}
+			else
+				{
+				getDimMinMax(geo.sourcePoint);
 							    getDimMinMax(geo.targetPoint);
 							    var points = geo.points;
-							    
-							    for (var i = 0; points != null && i < points.length; i++) 
+
+							    for (var i = 0; points != null && i < points.length; i++)
 								{
-							        getDimMinMax(points[i]);   
+							        getDimMinMax(points[i]);
 							    }
-            				}
-                		}
-            		}
-                	
-                	//Remove minX, minY from all geo and fix edges also
-                	var srcP = {x: minX, y: minY};
-                	
-                	for (var id in graph.model.cells)
-            		{
-                		var cell = graph.model.cells[id];
-                		var geo = cell.geometry;
-                		
-                		if (geo != null && cell.parent.id == 1)
-                		{
-	                		geo.x -= minX;
-	                		geo.y -= minY;
-                	
-	                		if (cell.isEdge())
-	            			{
+				}
+		}
+		}
+
+	//Remove minX, minY from all geo and fix edges also
+	var srcP = {x: minX, y: minY};
+
+	for (var id in graph.model.cells)
+		{
+		var cell = graph.model.cells[id];
+		var geo = cell.geometry;
+
+		if (geo != null && cell.parent.id == 1)
+		{
+			geo.x -= minX;
+			geo.y -= minY;
+
+			if (cell.isEdge())
+				{
 		                        this.transPoint(geo.sourcePoint, srcP);
-	                			this.transPoint(geo.targetPoint, srcP);
+				this.transPoint(geo.targetPoint, srcP);
 		                        this.transPoint(geo.offset, srcP);
 		                        var points = geo.points;
-		                        
-	                            for (var i = 0; points != null && i < points.length; i++) 
+
+	                            for (var i = 0; points != null && i < points.length; i++)
 	                            {
 	                                this.transPoint(points[i], srcP);
 	                            }
-	            			}
-                		}
-            		}
+				}
+		}
+		}
 
-                	return {width: maxX - minX, height: maxY - minY}
+	return {width: maxX - minX, height: maxY - minY}
                 };
-                
+
                 mxVssxCodec.prototype.transPoint = function (p, srcP) {
                     if (p != null) {
                         p.x = (p.x - srcP.x);
@@ -1996,7 +1996,7 @@ var com;
                     var shapes = { str: "", toString: function () { return this.str; } };
                     var comma = "";
                     {
-                    	var this_2 = this;
+	var this_2 = this;
                         for (var id in model.cells) {
                             var c = model.cells[id];
                             {
@@ -2137,9 +2137,9 @@ var com;
                             try {
                                 if (val != null && !(val.length === 0)) {
                                     var fVal = parseFloat(val);
-                                    
+
                                     if (isFinite(fVal))
-                                    	return fVal;
+	return fVal;
                                 }
                             }
                             catch (e) {
@@ -2870,11 +2870,11 @@ var com;
                         var _loop_1 = function (index124) {
                             var row = this_1.rows[index124];
                             {
-                                /* append */ 
-                            	(function (sb) 
+                                /* append */
+	(function (sb)
                                 {
-                            		//Some files has null rows
-                                	return sb.str = sb.str.concat(row != null? row.handle(p, shape) : ''); 
+		//Some files has null rows
+	return sb.str = sb.str.concat(row != null? row.handle(p, shape) : '');
                                 })(geomElemParsed);
                             }
                         };
@@ -2900,10 +2900,10 @@ var com;
                          * @return {number}
                          */
                         mxVsdxGeometry$0.prototype.compare = function (r1, r2) {
-                        	//Some files has null rows
-                        	var r1i = r1 != null? r1.getIndex() : 0;
-                        	var r2i = r2 != null? r2.getIndex() : 0;
-                        	
+	//Some files has null rows
+	var r1i = r1 != null? r1.getIndex() : 0;
+	var r2i = r2 != null? r2.getIndex() : 0;
+
                             return r1i - r2i;
                         };
                         return mxVsdxGeometry$0;
@@ -2984,18 +2984,18 @@ var com;
                     mxVsdxGeometryList.prototype.hasGeom = function () {
                         return !(this.geomList.length == 0);
                     };
-                    
+
                     mxVsdxGeometryList.prototype.getGeoCount = function () {
-                    	var count = 0;
-                		
-                		for (var i = 0; i < this.geomList.length; i++) 
-                		{
-                			if (!this.geomList[i].isNoShow()) 
-                				count++;
-                		}
-                		
-                		return count;
-                	};
+	var count = 0;
+
+		for (var i = 0; i < this.geomList.length; i++)
+		{
+			if (!this.geomList[i].isNoShow())
+				count++;
+		}
+
+		return count;
+	};
                     /*private*/ mxVsdxGeometryList.prototype.rotatedPoint = function (pt, cos, sin) {
                         var x1 = pt.x * cos - pt.y * sin;
                         var y1 = pt.y * cos + pt.x * sin;
@@ -3024,7 +3024,7 @@ var com;
                                         var row = rows[index129];
                                         {
                                             //FIXME We don't support a moveTo inside the edge path
-                                        	if (index129 == 0 && row != null && row instanceof com.mxgraph.io.vsdx.geometry.MoveTo) {
+	if (index129 == 0 && row != null && row instanceof com.mxgraph.io.vsdx.geometry.MoveTo) {
                                                 offsetX = row.x != null ? row.x : 0;
                                                 offsetY = row.y != null ? row.y : 0;
                                             }
@@ -3067,8 +3067,8 @@ var com;
                             this.closePath(parsedGeom, lastGeoStyle);
                         }
                         /* append */ (function (sb) { return sb.str = sb.str.concat("</foreground></shape>"); })(parsedGeom);
-						
-						//If the geomertry has no move, it will cause errors in SVG. So, ignore this shape 
+
+						//If the geomertry has no move, it will cause errors in SVG. So, ignore this shape
 						//A path with no move in the beginning is invalid
 						//https://www.w3.org/TR/SVG11/paths.html#PathDataMovetoCommands
 						//https://stackoverflow.com/questions/56275231/do-all-svg-paths-have-to-start-with-a-move
@@ -3077,18 +3077,18 @@ var com;
 						{
 							return '';
 						}*/
-						
+
                         return parsedGeom.str;
                     };
                     /*private*/ mxVsdxGeometryList.prototype.processGeo = function (shape, p, parsedGeom, lastGeoStyle, withFill) {
-                    	var rounding = shape.getRounding();
-                    	var roundingStr = '';
-                        
+	var rounding = shape.getRounding();
+	var roundingStr = '';
+
                         if (rounding > 0)
-                    	{
-                        	roundingStr = ' rounded="1" arcSize="' + (rounding * com.mxgraph.io.vsdx.mxVsdxUtils.conversionFactor) + '" ';
-                    	}
-                        
+	{
+	roundingStr = ' rounded="1" arcSize="' + (rounding * com.mxgraph.io.vsdx.mxVsdxUtils.conversionFactor) + '" ';
+	}
+
                         var _loop_2 = function (index130) {
                             var geo = this_2.geomList[index130];
                             {
@@ -3237,17 +3237,17 @@ var com;
                                     }
                                     ;
                                 }
-                            } 
+                            }
                             else if (child.nodeType == 1 && child.nodeName == "PageSheet")
-                        	{
-                            	this.pageSheet = {};
-                            	var cells = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(child, "Cell");
-                                
-                            	for (var i = 0; i < cells.length; i++) 
+	{
+	this.pageSheet = {};
+	var cells = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(child, "Cell");
+
+	for (var i = 0; i < cells.length; i++)
                                 {
                                     this.pageSheet[cells[i].getAttribute("N")] = cells[i];
                                 }
-                        	}
+	}
                             child = child.nextSibling;
                         }
                         ;
@@ -3260,13 +3260,13 @@ var com;
                      * @param {*} shapeElem
                      * @param {com.mxgraph.io.vsdx.mxVsdxModel} model
                      */
-                    mxVsdxMaster.prototype.processMasterShape = function (shapeElem, model, internal) 
+                    mxVsdxMaster.prototype.processMasterShape = function (shapeElem, model, internal)
                     {
-                    	if (!internal) 
-                		{
-                    		this.firstLevelShapes = [];
-                		}
-                    	
+	if (!internal)
+		{
+		this.firstLevelShapes = [];
+		}
+
                         var shapeChild = shapeElem.firstChild;
                         while ((shapeChild != null)) {
                             if ((shapeChild != null && (shapeChild.nodeType == 1)) && (function (o1, o2) { if (o1 && o1.equals) {
@@ -3288,36 +3288,36 @@ var com;
                                         var masterShape = new com.mxgraph.io.vsdx.Shape(shape, model);
                                         this.masterShape = (this.masterShape == null) ? masterShape : this.masterShape;
                                         /* put */ (this.childShapes[shapeId] = masterShape);
-                                        
-                                        if (!internal) 
-                                		{
-                                    		this.firstLevelShapes.push(masterShape);
-                                		}
-                                        
+
+                                        if (!internal)
+		{
+		this.firstLevelShapes.push(masterShape);
+		}
+
                                         this.processMasterShape(shape, model, true);
                                     }
                                     shapesChild = shapesChild.nextSibling;
                                 }
                                 ;
                             }
-                            else if (shapeChild != null && shapeChild.nodeType == 1 && shapeChild.nodeName == "Connects") 
+                            else if (shapeChild != null && shapeChild.nodeType == 1 && shapeChild.nodeName == "Connects")
                             {
-                            	this.connects = {};
+	this.connects = {};
                                 var connectsChild = shapeChild.firstChild;
-                                
-                                while (connectsChild != null) 
+
+                                while (connectsChild != null)
                                 {
-                                    if (connectsChild != null && connectsChild.nodeType == 1 && connectsChild.nodeName == "Connect") 
+                                    if (connectsChild != null && connectsChild.nodeType == 1 && connectsChild.nodeName == "Connect")
                                     {
                                         var connectElem = connectsChild;
                                         var connect = new com.mxgraph.io.vsdx.mxVsdxConnect(connectElem);
                                         this.connects[connect.getFromSheet()] = connect;
                                     }
-                                    
+
                                     connectsChild = connectsChild.nextSibling;
                                 }
                             }
-                            
+
                             shapeChild = shapeChild.nextSibling;
                         }
                         ;
@@ -3636,8 +3636,8 @@ var com;
                     mxVsdxModel.prototype.getThemes = function () {
                         return this.themes;
                     };
-                    
-                    mxVsdxModel.prototype.getDefaultTheme = function () 
+
+                    mxVsdxModel.prototype.getDefaultTheme = function ()
                     {
                         if (this.defaultTheme == null && this.themes.entries != null && this.themes.entries.length > 0)
                         {
@@ -3646,7 +3646,7 @@ var com;
 
                         return this.defaultTheme;
                     };
-                    
+
                     mxVsdxModel.prototype.getRelationship = function (rid, path) {
                         var relsDoc = (function (m, k) { return m[k] ? m[k] : null; })(this.xmlDocs, path);
                         if (relsDoc == null || rid == null || (rid.length === 0)) {
@@ -3764,35 +3764,35 @@ var com;
                                     /* put */ (this.cellElements[n] = cellElem);
                                 }
                             }
-                            
+
                             var sections = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(pageSheet, "Section");
-                            for (var i134 = 0; i134 < sections.length; i134++) 
+                            for (var i134 = 0; i134 < sections.length; i134++)
                             {
-                            	var secElem = sections[i134];
-                            	var n = secElem.getAttribute("N");
-                            	
-                            	if (n == "Layer")
-                        		{
-                            		 var layers = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(secElem, "Row");
-                            		 
-                            		 for (var i135 = 0; i135 < layers.length; i135++)
-                        			 {
-                            			 var layerAtts = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(layers[i135], "Cell");
-                            			 var layerObj = {};
-                            			 
-                            			 for (var i136 = 0; i136 < layerAtts.length; i136++)
-                            			 {
-                            				 layerObj[layerAtts[i136].getAttribute("N")] = layerAtts[i136].getAttribute("V");
-                            			 }
+	var secElem = sections[i134];
+	var n = secElem.getAttribute("N");
+
+	if (n == "Layer")
+		{
+		 var layers = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(secElem, "Row");
+
+		 for (var i135 = 0; i135 < layers.length; i135++)
+			 {
+			 var layerAtts = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(layers[i135], "Cell");
+			 var layerObj = {};
+
+			 for (var i136 = 0; i136 < layerAtts.length; i136++)
+			 {
+				 layerObj[layerAtts[i136].getAttribute("N")] = layerAtts[i136].getAttribute("V");
+			 }
 
                                          if (layerObj.Name == null)
                                          {
                                             layerObj.Name = 'Layer ' + i135;
                                          }
-                                         
-                            			 this.layers[parseInt(layers[i135].getAttribute("IX"))] = layerObj;
-                        			 }
-                        		}
+
+			 this.layers[parseInt(layers[i135].getAttribute("IX"))] = layerObj;
+			 }
+		}
                             }
                         }
                         this.parseNodes(pageElem, model, "pages");
@@ -3949,8 +3949,8 @@ var com;
                                     else {
                                         return o1 === o2;
                                     } })(masterId, "")) {
-                                    	var subShape = masterTmp.getSubShape(masterId)
-                                    	//Some files has non-existing master sub-shapes
+	var subShape = masterTmp.getSubShape(masterId)
+	//Some files has non-existing master sub-shapes
                                         elem = subShape != null? subShape.getShape() : elem;
                                     }
                                     isEdge = this.isEdge(elem);
@@ -4708,7 +4708,7 @@ var com;
                         try
                         {
                             var fillColorStyle = quickStyleVals.getQuickStyleFillColor();
-                            
+
                             switch ((quickStyleVals.getQuickStyleFillMatrix())) {
                                 case 1:
                                 case 2:
@@ -4752,21 +4752,21 @@ var com;
                                 }
                             }
                             var styleVariation = quickStyleVals.getQuickStyleVariation();
-                            
+
                             //TODO This is the best efforts of interpreting the documentation and also this article https://visualsignals.typepad.co.uk/vislog/2013/05/visio-2013-themes-in-the-shapesheet-part-2.html
-                            if (retColor != null && (styleVariation & 8) > 0) 
+                            if (retColor != null && (styleVariation & 8) > 0)
                             {
                                 var bkgHSLClr = this.getStyleColor(8).toHsl();
                                 var lineClr = this.getLineColor$com_mxgraph_io_vsdx_theme_QuickStyleVals(quickStyleVals);
                                 var lineHSLClr = typeof lineClr == 'object'? lineClr.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(lineClr).toHsl();
                                 var fillHSLClr = typeof retColor == 'object'? retColor.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(retColor).toHsl();
-                                
-                                
-                                if (Math.abs(bkgHSLClr.getLum() - fillHSLClr.getLum()) >= 0.1666) 
+
+
+                                if (Math.abs(bkgHSLClr.getLum() - fillHSLClr.getLum()) >= 0.1666)
                                 {
                                     //nothing
                                 }
-                                else if (bkgHSLClr.getLum() <= 0.7292) 
+                                else if (bkgHSLClr.getLum() <= 0.7292)
                                 {
                                     retColor = new com.mxgraph.io.vsdx.theme.Color(255, 255, 255);
                                 }
@@ -4777,7 +4777,7 @@ var com;
                             }
                         }
                         catch(e) {} // Ignore errors
-                        
+
                         return retColor;
                     };
                     mxVsdxTheme.prototype.getFillColor = function (quickStyleVals, getGradient) {
@@ -4854,27 +4854,27 @@ var com;
                             lineClr = this.getStyleColor(lineColorStyle);
                         }
                         var styleVariation = quickStyleVals.getQuickStyleVariation();
-                        
+
                         //TODO This is the best efforts of interpreting the documentation and also this article https://visualsignals.typepad.co.uk/vislog/2013/05/visio-2013-themes-in-the-shapesheet-part-2.html
-                        if ((styleVariation & 4) > 0) 
+                        if ((styleVariation & 4) > 0)
                         {
-                        	var bkgHSLClr = this.getStyleColor(8).toHsl();
-                        	var fillColor = this.getFillColor$com_mxgraph_io_vsdx_theme_QuickStyleVals(quickStyleVals);
+	var bkgHSLClr = this.getStyleColor(8).toHsl();
+	var fillColor = this.getFillColor$com_mxgraph_io_vsdx_theme_QuickStyleVals(quickStyleVals);
                             var fillHSLClr = typeof fillColor == 'object'? fillColor.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(fillColor).toHsl();
                             var lineHSLClr = typeof lineClr == 'object'? lineClr.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(lineClr).toHsl();
-                            
-                            if (Math.abs(bkgHSLClr.getLum() - lineHSLClr.getLum()) >= 0.1666) 
+
+                            if (Math.abs(bkgHSLClr.getLum() - lineHSLClr.getLum()) >= 0.1666)
                             {
-                            	//nothing
+	//nothing
                             }
-                            else if (bkgHSLClr.getLum() <= 0.7292) 
+                            else if (bkgHSLClr.getLum() <= 0.7292)
                             {
-                            	lineClr = new com.mxgraph.io.vsdx.theme.Color(255, 255, 255);
+	lineClr = new com.mxgraph.io.vsdx.theme.Color(255, 255, 255);
                             }
                             else if (Math.abs(bkgHSLClr.getLum() - fillHSLClr.getLum()) > Math.abs(bkgHSLClr.getLum() - lineHSLClr.getLum()))
-                        	{
-                            	lineClr = fillColor;
-                        	}
+	{
+	lineClr = fillColor;
+	}
                         }
                         return lineClr;
                     };
@@ -5007,43 +5007,43 @@ var com;
                             txtColor = this.getStyleColor(fontColorStyle);
                         }
                         var styleVariation = quickStyleVals.getQuickStyleVariation();
-                        
+
                         //TODO This is the best efforts of interpreting the documentation and also this article https://visualsignals.typepad.co.uk/vislog/2013/05/visio-2013-themes-in-the-shapesheet-part-2.html
-                        if ((styleVariation & 2) > 0) 
+                        if ((styleVariation & 2) > 0)
                         {
-                        	var bkgHSLClr = this.getStyleColor(8).toHsl();
-                        	var txtHSLClr = typeof txtColor == 'object'? txtColor.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(txtColor).toHsl();
-                        	var fillColor = this.getFillColor$com_mxgraph_io_vsdx_theme_QuickStyleVals(quickStyleVals);
+	var bkgHSLClr = this.getStyleColor(8).toHsl();
+	var txtHSLClr = typeof txtColor == 'object'? txtColor.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(txtColor).toHsl();
+	var fillColor = this.getFillColor$com_mxgraph_io_vsdx_theme_QuickStyleVals(quickStyleVals);
                             var fillHSLClr = typeof fillColor == 'object'? fillColor.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(fillColor).toHsl();
                             var lineClr = this.getLineColor$com_mxgraph_io_vsdx_theme_QuickStyleVals(quickStyleVals);
                             var lineHSLClr = typeof lineClr == 'object'? lineClr.toHsl() : com.mxgraph.io.vsdx.theme.Color.decodeColorHex(lineClr).toHsl();
-                            
-                            if (Math.abs(bkgHSLClr.getLum() - txtHSLClr.getLum()) >= 0.1666) 
+
+                            if (Math.abs(bkgHSLClr.getLum() - txtHSLClr.getLum()) >= 0.1666)
                             {
-                            	//nothing
+	//nothing
                             }
-                            else if (bkgHSLClr.getLum() <= 0.7292) 
+                            else if (bkgHSLClr.getLum() <= 0.7292)
                             {
-                            	txtColor = new com.mxgraph.io.vsdx.theme.Color(255, 255, 255);
+	txtColor = new com.mxgraph.io.vsdx.theme.Color(255, 255, 255);
                             }
                             else
-                        	{
-                            	var lineDiff = Math.abs(bkgHSLClr.getLum() - lineHSLClr.getLum());
-                            	var fillDiff = Math.abs(bkgHSLClr.getLum() - fillHSLClr.getLum());
-                            	var txtDiff = Math.abs(bkgHSLClr.getLum() - txtHSLClr.getLum());
-                            	var max = Math.max(lineDiff, fillDiff, txtDiff);
-                            	
-                            	if (max == lineDiff)
-                        		{
-                            		txtColor = lineClr;
-                        		}
-                            	else if (max == fillDiff)
-                        		{
-                            		txtColor = fillColor;
-                        		}
-                        	}
+	{
+	var lineDiff = Math.abs(bkgHSLClr.getLum() - lineHSLClr.getLum());
+	var fillDiff = Math.abs(bkgHSLClr.getLum() - fillHSLClr.getLum());
+	var txtDiff = Math.abs(bkgHSLClr.getLum() - txtHSLClr.getLum());
+	var max = Math.max(lineDiff, fillDiff, txtDiff);
+
+	if (max == lineDiff)
+		{
+		txtColor = lineClr;
+		}
+	else if (max == fillDiff)
+		{
+		txtColor = fillColor;
+		}
+	}
                         }
-                        
+
                         return txtColor;
                     };
                     mxVsdxTheme.prototype.getFontColor = function (quickStyleVals, fontColors) {
@@ -5235,7 +5235,7 @@ var com;
                                     style = style + key + asig;
                                 }
                                 catch (e) {
-                                	//console.error("mxVsdxUtils.getStyleString," + e + ",style.length=" + style.length + ",key.length=" + key.length + ",asig.length=" + asig.length);
+	//console.error("mxVsdxUtils.getStyleString," + e + ",style.length=" + style.length + ",key.length=" + key.length + ",asig.length=" + asig.length);
                                 }
                                 ;
                             }
@@ -5348,10 +5348,10 @@ var com;
 					    var d1 = sign(x, y, ax, ay, bx, by);
 					    var d2 = sign(x, y, bx, by, cx, cy);
 					    var d3 = sign(x, y, cx, cy, ax, ay);
-					
+
 					    var has_neg = (d1 < 0) || (d2 < 0) || (d3 < 0);
 					    var has_pos = (d1 > 0) || (d2 > 0) || (d3 > 0);
-					
+
 					    return !(has_neg && has_pos);
                     };
                     return mxVsdxUtils;
@@ -5649,13 +5649,13 @@ var com;
                             return new Color((color >> 16) & 255, (color >> 8) & 255, color & 255);
                         };
                         Color.prototype.toHexStr = function () {
-                        	var r = this.red.toString(16);
-                        	r = r.length == 1 ? '0' + r : r;
-                        	var g = this.green.toString(16);
-                        	g = g.length == 1 ? '0' + g : g;
-                        	var b = this.blue.toString(16);
-                        	b = b.length == 1 ? '0' + b : b;
-                        	
+	var r = this.red.toString(16);
+	r = r.length == 1 ? '0' + r : r;
+	var g = this.green.toString(16);
+	g = g.length == 1 ? '0' + g : g;
+	var b = this.blue.toString(16);
+	b = b.length == 1 ? '0' + b : b;
+
                             return "#" + r + g + b;
                         };
                         Color.prototype.getGradientClr = function () {
@@ -7043,7 +7043,7 @@ var com;
                                 var sweep = (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1);
                                 var sf = (sweep > 0) ? "0" : "1";
                                 var laf = "0";
-                                if (com.mxgraph.io.vsdx.mxVsdxUtils.isInsideTriangle(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y)) // && this.isReflexAngle(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y)) { //Inside triangle works alone in all test cases so far 
+                                if (com.mxgraph.io.vsdx.mxVsdxUtils.isInsideTriangle(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y)) // && this.isReflexAngle(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y)) { //Inside triangle works alone in all test cases so far
 								{
                                     laf = "1";
                                 }
@@ -9112,18 +9112,18 @@ var com;
                 var Shape = (function (_super) {
                     __extends(Shape, _super);
                     function Shape(shape, model) {
-                    	//BUG in JSweet, fields default values and explicit assignments are not the same (defaults are before super() and assignments are after)!
-                    	var _this = this;
-                    	
+	//BUG in JSweet, fields default values and explicit assignments are not the same (defaults are before super() and assignments are after)!
+	var _this = this;
+
                         _this.text = null;
                         _this.fields = null;
                         _this.geom = null;
                         _this.imageData = null;
                         _this.theme = null;
                         _this.quickStyleVals = null;
-                        
+
                         _this = _super.call(this, shape, model) || this;
-                        
+
                         /**
                          * List of paragraphs in this shape
                          */
@@ -9169,20 +9169,20 @@ var com;
                          * Last fld IX referenced in the Text Element.
                          */
                         _this.fld = "0";
-                        
+
                         _this.width = _this.getScreenNumericalValue$org_w3c_dom_Element$double(/* get */ (function (m, k) { return m[k] ? m[k] : null; })(_this.cellElements, com.mxgraph.io.vsdx.mxVsdxConstants.WIDTH), 0);
                         _this.height = _this.getScreenNumericalValue$org_w3c_dom_Element$double(/* get */ (function (m, k) { return m[k] ? m[k] : null; })(_this.cellElements, com.mxgraph.io.vsdx.mxVsdxConstants.HEIGHT), 0);
                         return _this;
                     }
-                    Shape.UNICODE_LINE_SEP_$LI$ = function () 
+                    Shape.UNICODE_LINE_SEP_$LI$ = function ()
                     {
-                    	if (Shape.UNICODE_LINE_SEP == null)
-                		{
-                    		Shape.ERROR_IMAGE = "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+DQo8IS0tIENyZWF0ZWQgd2l0aCBJbmtzY2FwZSAoaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvKSAtLT4NCjxzdmcNCiAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyINCiAgIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiDQogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiDQogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIg0KICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIg0KICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIg0KICAgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiDQogICB3aWR0aD0iMjUwIg0KICAgaGVpZ2h0PSIyNTAiDQogICBpZD0ic3ZnMzMxOSINCiAgIHNvZGlwb2RpOnZlcnNpb249IjAuMzIiDQogICBpbmtzY2FwZTp2ZXJzaW9uPSIwLjQ2Ig0KICAgdmVyc2lvbj0iMS4wIg0KICAgc29kaXBvZGk6ZG9jbmFtZT0ibm9waG90b19pLnN2ZyINCiAgIGlua3NjYXBlOm91dHB1dF9leHRlbnNpb249Im9yZy5pbmtzY2FwZS5vdXRwdXQuc3ZnLmlua3NjYXBlIj4NCiAgPGRlZnMNCiAgICAgaWQ9ImRlZnMzMzIxIj4NCiAgICA8aW5rc2NhcGU6cGVyc3BlY3RpdmUNCiAgICAgICBzb2RpcG9kaTp0eXBlPSJpbmtzY2FwZTpwZXJzcDNkIg0KICAgICAgIGlua3NjYXBlOnZwX3g9IjAgOiA1MjYuMTgxMDkgOiAxIg0KICAgICAgIGlua3NjYXBlOnZwX3k9IjAgOiAxMDAwIDogMCINCiAgICAgICBpbmtzY2FwZTp2cF96PSI3NDQuMDk0NDggOiA1MjYuMTgxMDkgOiAxIg0KICAgICAgIGlua3NjYXBlOnBlcnNwM2Qtb3JpZ2luPSIzNzIuMDQ3MjQgOiAzNTAuNzg3MzkgOiAxIg0KICAgICAgIGlkPSJwZXJzcGVjdGl2ZTMzMjciIC8+DQogICAgPGlua3NjYXBlOnBlcnNwZWN0aXZlDQogICAgICAgaWQ9InBlcnNwZWN0aXZlMzM0MiINCiAgICAgICBpbmtzY2FwZTpwZXJzcDNkLW9yaWdpbj0iMzcyLjA0NzI0IDogMzUwLjc4NzM5IDogMSINCiAgICAgICBpbmtzY2FwZTp2cF96PSI3NDQuMDk0NDggOiA1MjYuMTgxMDkgOiAxIg0KICAgICAgIGlua3NjYXBlOnZwX3k9IjAgOiAxMDAwIDogMCINCiAgICAgICBpbmtzY2FwZTp2cF94PSIwIDogNTI2LjE4MTA5IDogMSINCiAgICAgICBzb2RpcG9kaTp0eXBlPSJpbmtzY2FwZTpwZXJzcDNkIiAvPg0KICA8L2RlZnM+DQogIDxzb2RpcG9kaTpuYW1lZHZpZXcNCiAgICAgaWQ9ImJhc2UiDQogICAgIHBhZ2Vjb2xvcj0iI2ZmZmZmZiINCiAgICAgYm9yZGVyY29sb3I9IiM2NjY2NjYiDQogICAgIGJvcmRlcm9wYWNpdHk9IjEuMCINCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCINCiAgICAgaW5rc2NhcGU6cGFnZXNoYWRvdz0iMiINCiAgICAgaW5rc2NhcGU6em9vbT0iMi4yNDI5NDI3Ig0KICAgICBpbmtzY2FwZTpjeD0iMTIxLjk3NjQ4Ig0KICAgICBpbmtzY2FwZTpjeT0iMTIyLjQ0MTk4Ig0KICAgICBpbmtzY2FwZTpkb2N1bWVudC11bml0cz0icHgiDQogICAgIGlua3NjYXBlOmN1cnJlbnQtbGF5ZXI9ImxheWVyMSINCiAgICAgc2hvd2dyaWQ9ImZhbHNlIg0KICAgICBpbmtzY2FwZTp3aW5kb3ctd2lkdGg9IjE2NjQiDQogICAgIGlua3NjYXBlOndpbmRvdy1oZWlnaHQ9Ijg0NCINCiAgICAgaW5rc2NhcGU6d2luZG93LXg9Ii0zIg0KICAgICBpbmtzY2FwZTp3aW5kb3cteT0iLTE4IiAvPg0KICA8bWV0YWRhdGENCiAgICAgaWQ9Im1ldGFkYXRhMzMyNCI+DQogICAgPHJkZjpSREY+DQogICAgICA8Y2M6V29yaw0KICAgICAgICAgcmRmOmFib3V0PSIiPg0KICAgICAgICA8ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD4NCiAgICAgICAgPGRjOnR5cGUNCiAgICAgICAgICAgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIgLz4NCiAgICAgICAgPGRjOnRpdGxlPkZvdG9ncmFmaWVydmVyYm90PC9kYzp0aXRsZT4NCiAgICAgICAgPGRjOmRhdGU+MjAwOC0wNi0yOTwvZGM6ZGF0ZT4NCiAgICAgICAgPGRjOmNyZWF0b3I+DQogICAgICAgICAgPGNjOkFnZW50Pg0KICAgICAgICAgICAgPGRjOnRpdGxlPlRvcnJzdGVuIFNrb21wPC9kYzp0aXRsZT4NCiAgICAgICAgICA8L2NjOkFnZW50Pg0KICAgICAgICA8L2RjOmNyZWF0b3I+DQogICAgICAgIDxkYzpyaWdodHM+DQogICAgICAgICAgPGNjOkFnZW50Pg0KICAgICAgICAgICAgPGRjOnRpdGxlPlRvcnN0ZW4gU2tvbXA8L2RjOnRpdGxlPg0KICAgICAgICAgIDwvY2M6QWdlbnQ+DQogICAgICAgIDwvZGM6cmlnaHRzPg0KICAgICAgICA8ZGM6cHVibGlzaGVyPg0KICAgICAgICAgIDxjYzpBZ2VudD4NCiAgICAgICAgICAgIDxkYzp0aXRsZT5Ub3JzdGVuIFNrb21wPC9kYzp0aXRsZT4NCiAgICAgICAgICA8L2NjOkFnZW50Pg0KICAgICAgICA8L2RjOnB1Ymxpc2hlcj4NCiAgICAgICAgPGRjOmxhbmd1YWdlPmRlX0RFPC9kYzpsYW5ndWFnZT4NCiAgICAgICAgPGRjOnN1YmplY3Q+DQogICAgICAgICAgPHJkZjpCYWc+DQogICAgICAgICAgICA8cmRmOmxpPlBpa3RvZ3JhbW07IEZvdG9ncmFmaWVydmVyYm90PC9yZGY6bGk+DQogICAgICAgICAgPC9yZGY6QmFnPg0KICAgICAgICA8L2RjOnN1YmplY3Q+DQogICAgICAgIDxkYzpkZXNjcmlwdGlvbj5Gb3RvZ3JhZmllcnZlcmJvdCBhbHMgUGlrdG9ncmFtbSA8L2RjOmRlc2NyaXB0aW9uPg0KICAgICAgICA8Y2M6bGljZW5zZQ0KICAgICAgICAgICByZGY6cmVzb3VyY2U9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL3B1YmxpY2RvbWFpbi8iIC8+DQogICAgICA8L2NjOldvcms+DQogICAgICA8Y2M6TGljZW5zZQ0KICAgICAgICAgcmRmOmFib3V0PSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9saWNlbnNlcy9wdWJsaWNkb21haW4vIj4NCiAgICAgICAgPGNjOnBlcm1pdHMNCiAgICAgICAgICAgcmRmOnJlc291cmNlPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyNSZXByb2R1Y3Rpb24iIC8+DQogICAgICAgIDxjYzpwZXJtaXRzDQogICAgICAgICAgIHJkZjpyZXNvdXJjZT0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjRGlzdHJpYnV0aW9uIiAvPg0KICAgICAgICA8Y2M6cGVybWl0cw0KICAgICAgICAgICByZGY6cmVzb3VyY2U9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL25zI0Rlcml2YXRpdmVXb3JrcyIgLz4NCiAgICAgIDwvY2M6TGljZW5zZT4NCiAgICA8L3JkZjpSREY+DQogIDwvbWV0YWRhdGE+DQogIDxnDQogICAgIGlua3NjYXBlOmxhYmVsPSJFYmVuZSAxIg0KICAgICBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIg0KICAgICBpZD0ibGF5ZXIxIj4NCiAgICA8cGF0aA0KICAgICAgIHN0eWxlPSJmaWxsOiMwMDAwMDA7ZmlsbC1vcGFjaXR5OjEiDQogICAgICAgZD0iTSAxNjQuNTMxMjUgNjIuNjg3NSBDIDE2Mi43OTExNSA2Mi42ODc1MDEgMTYxLjM3NSA2NC4wNzI0MTYgMTYxLjM3NSA2NS44MTI1IEwgMTYxLjM3NSA2OC43NSBMIDM4LjM3NSA2OC43NSBDIDM1LjA5MjI5OCA2OC43NDk5OTkgMzIuNDY4NzUgNzEuMzczNTQ4IDMyLjQ2ODc1IDc0LjY1NjI1IEwgMzIuNDY4NzUgMTgxLjM3NSBDIDMyLjQ2ODc1IDE4NC42NTc3IDM1LjA5MjMwNyAxODcuMzEyNTEgMzguMzc1IDE4Ny4zMTI1IEwgMjExLjYyNSAxODcuMzEyNSBDIDIxNC45MDc2OSAxODcuMzEyNSAyMTcuNTMxMjcgMTg0LjY1NzcgMjE3LjUzMTI1IDE4MS4zNzUgTCAyMTcuNTMxMjUgNzQuNjU2MjUgQyAyMTcuNTMxMjUgNzEuMzczNTUxIDIxNC45MDc2OCA2OC43NSAyMTEuNjI1IDY4Ljc1IEwgMjAyLjA2MjUgNjguNzUgTCAyMDIuMDYyNSA2NS44MTI1IEMgMjAyLjA2MjUgNjQuMDcyNDEgMjAwLjY0NjM1IDYyLjY4NzUgMTk4LjkwNjI1IDYyLjY4NzUgTCAxNjQuNTMxMjUgNjIuNjg3NSB6IE0gNDYuODEyNSA3OCBMIDg4LjY1NjI1IDc4IEMgOTAuMzk2MzQyIDc4IDkxLjgxMjUgNzkuMzg0OTA3IDkxLjgxMjUgODEuMTI1IEwgOTEuODEyNSA5Ni4zMTI1IEMgOTEuODEyNSA5OC4wNTI1OTIgOTAuMzk2MzQzIDk5LjQzNzUgODguNjU2MjUgOTkuNDM3NSBMIDQ2LjgxMjUgOTkuNDM3NSBDIDQ1LjA3MjQwOCA5OS40Mzc1IDQzLjY4NzUgOTguMDUyNTkzIDQzLjY4NzUgOTYuMzEyNSBMIDQzLjY4NzUgODEuMTI1IEMgNDMuNjg3NSA3OS4zODQ5MDggNDUuMDcyNDA3IDc4IDQ2LjgxMjUgNzggeiBNIDE0NiA4OC4yMTg3NSBDIDE2Ny43MzQ3NSA4OC4yMTg3NTMgMTg1LjM3NSAxMDYuMTUwNzEgMTg1LjM3NSAxMjguMjUgQyAxODUuMzc0OTkgMTUwLjM0OTI4IDE2Ny43MzQ3NCAxNjguMjgxMjUgMTQ2IDE2OC4yODEyNSBDIDEyNC4yNjUyNyAxNjguMjgxMjYgMTA2LjYyNSAxNTAuMzQ5MjkgMTA2LjYyNSAxMjguMjUgQyAxMDYuNjI1IDEwNi4xNTA3MSAxMjQuMjY1MjYgODguMjE4NzUgMTQ2IDg4LjIxODc1IHogTSAxNDYgOTEuNzE4NzUgQyAxMjYuMTY1NTcgOTEuNzE4NzUgMTEwLjA2MjUgMTA4LjA4Mjg5IDExMC4wNjI1IDEyOC4yNSBDIDExMC4wNjI1IDE0OC40MTcxMSAxMjYuMTY1NTcgMTY0Ljc4MTI2IDE0NiAxNjQuNzgxMjUgQyAxNjUuODM0NDMgMTY0Ljc4MTI1IDE4MS45Mzc1IDE0OC40MTcxIDE4MS45Mzc1IDEyOC4yNSBDIDE4MS45Mzc1IDEwOC4wODI4OSAxNjUuODM0NDMgOTEuNzE4NzUgMTQ2IDkxLjcxODc1IHogTSAxNDYgOTYuNTkzNzUgQyAxNjMuMTc3NjggOTYuNTkzNzUyIDE3Ny4xMjUgMTEwLjc4NDIgMTc3LjEyNSAxMjguMjUgQyAxNzcuMTI0OTkgMTQ1LjcxNTggMTYzLjE3NzY5IDE1OS44NzUgMTQ2IDE1OS44NzUgQyAxMjguODIyMzEgMTU5Ljg3NSAxMTQuODc1IDE0NS43MTU4IDExNC44NzUgMTI4LjI1IEMgMTE0Ljg3NSAxMTAuNzg0MTkgMTI4LjgyMjMxIDk2LjU5Mzc1IDE0NiA5Ni41OTM3NSB6IE0gMTc2LjUgMTcyLjcxODc1IEwgMjA2LjE4NzUgMTcyLjcxODc1IEMgMjA3LjQyMTM4IDE3Mi43MTg3NSAyMDguNDA2MjUgMTczLjEyNzgzIDIwOC40MDYyNSAxNzMuNjI1IEwgMjA4LjQwNjI1IDE3Ny45Njg3NSBDIDIwOC40MDYyNSAxNzguNDY1OTIgMjA3LjQyMTM4IDE3OC44NDM3NSAyMDYuMTg3NSAxNzguODQzNzUgTCAxNzYuNSAxNzguODQzNzUgQyAxNzUuMjY2MTEgMTc4Ljg0Mzc1IDE3NC4yODEyNSAxNzguNDY1OTIgMTc0LjI4MTI1IDE3Ny45Njg3NSBMIDE3NC4yODEyNSAxNzMuNjI1IEMgMTc0LjI4MTI1IDE3My4xMjc4MyAxNzUuMjY2MTIgMTcyLjcxODc1IDE3Ni41IDE3Mi43MTg3NSB6ICINCiAgICAgICBpZD0icmVjdDMyMDkiIC8+DQogICAgPHBhdGgNCiAgICAgICBzdHlsZT0iZmlsbDojYzQyNjFkO2ZpbGwtb3BhY2l0eToxIg0KICAgICAgIGQ9Ik0gMjAgMCBDIDE4LjU1OTkzOCAwIDE3LjE2NDc0NyAwLjE1MDk4NjY2IDE1LjgxMjUgMC40Mzc1IEMgMTUuMjEwMjkxIDAuNTY1MTk1NzggMTQuNjExOTEzIDAuNzI2MjExMjYgMTQuMDMxMjUgMC45MDYyNSBDIDEzLjU1NDc3MyAxLjA1Mzk4NTIgMTMuMDg1MzQ5IDEuMjI0ODUzNiAxMi42MjUgMS40MDYyNSBDIDEyLjMyODc2NiAxLjUyMzA3MzkgMTIuMDM5MDMzIDEuNjUwOTE4MiAxMS43NSAxLjc4MTI1IEMgMTEuMzQ3Mjc4IDEuOTYyMzU5OCAxMC45NTA0MDYgMi4xMzc0MTY1IDEwLjU2MjUgMi4zNDM3NSBDIDEwLjUyMTU1NSAyLjM2NTU2ODggMTAuNDc4MjczIDIuMzg0MTU1NSAxMC40Mzc1IDIuNDA2MjUgQyAxMC40MTY5MzQgMi40MTczNzU0IDEwLjM5NTUyMiAyLjQyNjMwNDkgMTAuMzc1IDIuNDM3NSBDIDkuODMyNjg2MSAyLjczMzM0NDYgOS4zMjI2NDQ4IDMuMDYzMjQ1MiA4LjgxMjUgMy40MDYyNSBDIDguMjgzMTIyMSAzLjc2MjE4NjUgNy43NzI3NzI4IDQuMTU4OTIwOSA3LjI4MTI1IDQuNTYyNSBDIDcuMjc1MDU1IDQuNTY3NTg2NiA3LjI1NjE4ODggNC41NTc0MDYxIDcuMjUgNC41NjI1IEMgNy4yMzg1NDc5IDQuNTcxOTQzNCA3LjIzMDE4MDYgNC41ODQyODE2IDcuMjE4NzUgNC41OTM3NSBDIDcuMTA0NzM1MiA0LjY4ODAxNTkgNi45ODY4NTA3IDQuNzc4MjY4NyA2Ljg3NSA0Ljg3NSBDIDYuNTE1NzAyMSA1LjE4NjQyNjQgNi4xNzk3OTA5IDUuNTA3NzA5MSA1Ljg0Mzc1IDUuODQzNzUgQyA1LjQwNDQwMjUgNi4yODE4MDc4IDQuOTkwNzQ0OSA2Ljc0MTM1NTQgNC41OTM3NSA3LjIxODc1IEMgNC41NzkwMDg2IDcuMjM2NTQ2MiA0LjU3NzE4MDYgNy4yNjM0MDE1IDQuNTYyNSA3LjI4MTI1IEMgMy43Njc0ODk4IDguMjQzOTE4MSAzLjA0MjI3MjEgOS4yNzE4NzA1IDIuNDM3NSAxMC4zNzUgQyAyLjQyNjIyMzIgMTAuMzk1NjM1IDIuNDE3NDU2MSAxMC40MTY4MiAyLjQwNjI1IDEwLjQzNzUgQyAyLjEwODM5MDggMTAuOTg1MzQ4IDEuODQwMjIzMyAxMS41NDcyMTQgMS41OTM3NSAxMi4xMjUgQyAxLjU3NTU4NjUgMTIuMTY3NjY1IDEuNTQ5MTI1NSAxMi4yMDcxODIgMS41MzEyNSAxMi4yNSBDIDEuMjg3NzEzMSAxMi44MzI0MzMgMS4wOTQ2NzU0IDEzLjQyMTgyMiAwLjkwNjI1IDE0LjAzMTI1IEMgMC43Mjk2MzAxNCAxNC42MDI0OTUgMC41NjMwOTYzNCAxNS4xODg4MjggMC40Mzc1IDE1Ljc4MTI1IEMgMC4xNDY5MTQwNCAxNy4xNDI1NzggLTQuMzkwNjEzM2UtMTggMTguNTQ5NDY2IDAgMjAgTCAwIDIzMCBDIDAgMjQxLjA4IDguOTIgMjUwIDIwIDI1MCBMIDIzMCAyNTAgQyAyMzEuNDQwMDYgMjUwIDIzMi44MzUyNSAyNDkuODQ5MDEgMjM0LjE4NzUgMjQ5LjU2MjUgQyAyMzQuNzg5MDMgMjQ5LjQzNDk3IDIzNS4zODg2NiAyNDkuMjczODEgMjM1Ljk2ODc1IDI0OS4wOTM3NSBDIDIzNi40NDQ3NiAyNDguOTQ2IDIzNi45MTUwNSAyNDguNzc1MjYgMjM3LjM3NSAyNDguNTkzNzUgQyAyMzcuNjcxMjMgMjQ4LjQ3NjkzIDIzNy45NjA5NyAyNDguMzQ5MDggMjM4LjI1IDI0OC4yMTg3NSBDIDIzOC4yNzk4MSAyNDguMjA1MzEgMjM4LjMxNDAyIDI0OC4yMDEwOSAyMzguMzQzNzUgMjQ4LjE4NzUgQyAyMzguNzU4MzYgMjQ3Ljk5ODMgMjM5LjE2Mzc0IDI0Ny44MDk4MSAyMzkuNTYyNSAyNDcuNTkzNzUgQyAyMzkuNTgzMTggMjQ3LjU4MjU0IDIzOS42MDQzNiAyNDcuNTczNzggMjM5LjYyNSAyNDcuNTYyNSBDIDI0MC4xNjkyNSAyNDcuMjY1MTIgMjQwLjY3NTU4IDI0Ni45Mzg3MyAyNDEuMTg3NSAyNDYuNTkzNzUgQyAyNDEuNjY4NzggMjQ2LjI2OTQxIDI0Mi4xNDM1OSAyNDUuOTI2MzkgMjQyLjU5Mzc1IDI0NS41NjI1IEMgMjQyLjY0NDc0IDI0NS41MjEyOCAyNDIuNjk5NDMgMjQ1LjQ3OTIxIDI0Mi43NSAyNDUuNDM3NSBDIDI0Mi44NzY1MSAyNDUuMzMzMTggMjQzLjAwMTE1IDI0NS4yMzIzNSAyNDMuMTI1IDI0NS4xMjUgQyAyNDMuNDgyNjUgMjQ0LjgxNTM4IDI0My44MjE1NSAyNDQuNDkwMTkgMjQ0LjE1NjI1IDI0NC4xNTYyNSBDIDI0NC40OTIyOSAyNDMuODIwMjEgMjQ0LjgxMzU3IDI0My40ODQzIDI0NS4xMjUgMjQzLjEyNSBDIDI0NS4yMzE2NyAyNDMuMDAyMzQgMjQ1LjMzMzgxIDI0Mi44NzUyNyAyNDUuNDM3NSAyNDIuNzUgQyAyNDUuNDQyNzYgMjQyLjc0MzYyIDI0NS40MzIyNSAyNDIuNzI1MTMgMjQ1LjQzNzUgMjQyLjcxODc1IEMgMjQ1Ljg0MjQ5IDI0Mi4yMjgzIDI0Ni4yMzY0IDI0MS43MTU3NiAyNDYuNTkzNzUgMjQxLjE4NzUgQyAyNDYuOTM4MTIgMjQwLjY3ODQzIDI0Ny4yNjUzNiAyNDAuMTY2MjIgMjQ3LjU2MjUgMjM5LjYyNSBDIDI0Ny41NzM2MyAyMzkuNjA0NzIgMjQ3LjU4MjY4IDIzOS41ODI4MiAyNDcuNTkzNzUgMjM5LjU2MjUgQyAyNDcuODkxOTcgMjM5LjAxNDggMjQ4LjE1OTMxIDIzOC40NTIzOSAyNDguNDA2MjUgMjM3Ljg3NSBDIDI0OC40MTU1NCAyMzcuODUzMjggMjQ4LjQyODI5IDIzNy44MzQyNiAyNDguNDM3NSAyMzcuODEyNSBDIDI0OC40NDY0NCAyMzcuNzkxMjkgMjQ4LjQ1OTg4IDIzNy43NzEyNSAyNDguNDY4NzUgMjM3Ljc1IEMgMjQ4LjcwOTkyIDIzNy4xNzQ3NiAyNDguOTA2MjggMjM2LjU3MDA4IDI0OS4wOTM3NSAyMzUuOTY4NzUgQyAyNDkuMjczNzUgMjM1LjM5MTM3IDI0OS40MzQ2OCAyMzQuODE3NTQgMjQ5LjU2MjUgMjM0LjIxODc1IEMgMjQ5Ljg1MzA5IDIzMi44NTc0MiAyNTAgMjMxLjQ1MDUzIDI1MCAyMzAgTCAyNTAgMjAgQyAyNTAgOC45MiAyNDEuMDggLTMuMzUzNzk4N2UtMTcgMjMwIDAgTCAyMCAwIHogTSAzNC43ODEyNSAxOS40MDYyNSBMIDIyNS40Njg3NSAxOS40MDYyNSBDIDIyOC4zMDk0NiAxOS40MDYyNSAyMzAuNTkzNzUgMjEuNjkwNTQ0IDIzMC41OTM3NSAyNC41MzEyNSBMIDIzMC41OTM3NSAyMTUuMjUgTCAzNC43ODEyNSAxOS40MDYyNSB6IE0gMTkuNDA2MjUgMzQuNzUgTCAyMTUuMjE4NzUgMjMwLjU5Mzc1IEwgMjQuNTMxMjUgMjMwLjU5Mzc1IEMgMjEuNjkwNTQ0IDIzMC41OTM3NiAxOS40MDYyNSAyMjguMzA5NDYgMTkuNDA2MjUgMjI1LjQ2ODc1IEwgMTkuNDA2MjUgMzQuNzUgeiAiDQogICAgICAgaWQ9InBhdGgzMTk2IiAvPg0KICA8L2c+DQo8L3N2Zz4NCg==";
-                    		Shape.UNICODE_LINE_SEP = String.fromCharCode(8232);//[String.fromCharCode(226), String.fromCharCode(128), String.fromCharCode(168)].join('');
-                		}
-                		return Shape.UNICODE_LINE_SEP;
-            		};
+	if (Shape.UNICODE_LINE_SEP == null)
+		{
+		Shape.ERROR_IMAGE = "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+DQo8IS0tIENyZWF0ZWQgd2l0aCBJbmtzY2FwZSAoaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvKSAtLT4NCjxzdmcNCiAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyINCiAgIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiDQogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiDQogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIg0KICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIg0KICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIg0KICAgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiDQogICB3aWR0aD0iMjUwIg0KICAgaGVpZ2h0PSIyNTAiDQogICBpZD0ic3ZnMzMxOSINCiAgIHNvZGlwb2RpOnZlcnNpb249IjAuMzIiDQogICBpbmtzY2FwZTp2ZXJzaW9uPSIwLjQ2Ig0KICAgdmVyc2lvbj0iMS4wIg0KICAgc29kaXBvZGk6ZG9jbmFtZT0ibm9waG90b19pLnN2ZyINCiAgIGlua3NjYXBlOm91dHB1dF9leHRlbnNpb249Im9yZy5pbmtzY2FwZS5vdXRwdXQuc3ZnLmlua3NjYXBlIj4NCiAgPGRlZnMNCiAgICAgaWQ9ImRlZnMzMzIxIj4NCiAgICA8aW5rc2NhcGU6cGVyc3BlY3RpdmUNCiAgICAgICBzb2RpcG9kaTp0eXBlPSJpbmtzY2FwZTpwZXJzcDNkIg0KICAgICAgIGlua3NjYXBlOnZwX3g9IjAgOiA1MjYuMTgxMDkgOiAxIg0KICAgICAgIGlua3NjYXBlOnZwX3k9IjAgOiAxMDAwIDogMCINCiAgICAgICBpbmtzY2FwZTp2cF96PSI3NDQuMDk0NDggOiA1MjYuMTgxMDkgOiAxIg0KICAgICAgIGlua3NjYXBlOnBlcnNwM2Qtb3JpZ2luPSIzNzIuMDQ3MjQgOiAzNTAuNzg3MzkgOiAxIg0KICAgICAgIGlkPSJwZXJzcGVjdGl2ZTMzMjciIC8+DQogICAgPGlua3NjYXBlOnBlcnNwZWN0aXZlDQogICAgICAgaWQ9InBlcnNwZWN0aXZlMzM0MiINCiAgICAgICBpbmtzY2FwZTpwZXJzcDNkLW9yaWdpbj0iMzcyLjA0NzI0IDogMzUwLjc4NzM5IDogMSINCiAgICAgICBpbmtzY2FwZTp2cF96PSI3NDQuMDk0NDggOiA1MjYuMTgxMDkgOiAxIg0KICAgICAgIGlua3NjYXBlOnZwX3k9IjAgOiAxMDAwIDogMCINCiAgICAgICBpbmtzY2FwZTp2cF94PSIwIDogNTI2LjE4MTA5IDogMSINCiAgICAgICBzb2RpcG9kaTp0eXBlPSJpbmtzY2FwZTpwZXJzcDNkIiAvPg0KICA8L2RlZnM+DQogIDxzb2RpcG9kaTpuYW1lZHZpZXcNCiAgICAgaWQ9ImJhc2UiDQogICAgIHBhZ2Vjb2xvcj0iI2ZmZmZmZiINCiAgICAgYm9yZGVyY29sb3I9IiM2NjY2NjYiDQogICAgIGJvcmRlcm9wYWNpdHk9IjEuMCINCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCINCiAgICAgaW5rc2NhcGU6cGFnZXNoYWRvdz0iMiINCiAgICAgaW5rc2NhcGU6em9vbT0iMi4yNDI5NDI3Ig0KICAgICBpbmtzY2FwZTpjeD0iMTIxLjk3NjQ4Ig0KICAgICBpbmtzY2FwZTpjeT0iMTIyLjQ0MTk4Ig0KICAgICBpbmtzY2FwZTpkb2N1bWVudC11bml0cz0icHgiDQogICAgIGlua3NjYXBlOmN1cnJlbnQtbGF5ZXI9ImxheWVyMSINCiAgICAgc2hvd2dyaWQ9ImZhbHNlIg0KICAgICBpbmtzY2FwZTp3aW5kb3ctd2lkdGg9IjE2NjQiDQogICAgIGlua3NjYXBlOndpbmRvdy1oZWlnaHQ9Ijg0NCINCiAgICAgaW5rc2NhcGU6d2luZG93LXg9Ii0zIg0KICAgICBpbmtzY2FwZTp3aW5kb3cteT0iLTE4IiAvPg0KICA8bWV0YWRhdGENCiAgICAgaWQ9Im1ldGFkYXRhMzMyNCI+DQogICAgPHJkZjpSREY+DQogICAgICA8Y2M6V29yaw0KICAgICAgICAgcmRmOmFib3V0PSIiPg0KICAgICAgICA8ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD4NCiAgICAgICAgPGRjOnR5cGUNCiAgICAgICAgICAgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIgLz4NCiAgICAgICAgPGRjOnRpdGxlPkZvdG9ncmFmaWVydmVyYm90PC9kYzp0aXRsZT4NCiAgICAgICAgPGRjOmRhdGU+MjAwOC0wNi0yOTwvZGM6ZGF0ZT4NCiAgICAgICAgPGRjOmNyZWF0b3I+DQogICAgICAgICAgPGNjOkFnZW50Pg0KICAgICAgICAgICAgPGRjOnRpdGxlPlRvcnJzdGVuIFNrb21wPC9kYzp0aXRsZT4NCiAgICAgICAgICA8L2NjOkFnZW50Pg0KICAgICAgICA8L2RjOmNyZWF0b3I+DQogICAgICAgIDxkYzpyaWdodHM+DQogICAgICAgICAgPGNjOkFnZW50Pg0KICAgICAgICAgICAgPGRjOnRpdGxlPlRvcnN0ZW4gU2tvbXA8L2RjOnRpdGxlPg0KICAgICAgICAgIDwvY2M6QWdlbnQ+DQogICAgICAgIDwvZGM6cmlnaHRzPg0KICAgICAgICA8ZGM6cHVibGlzaGVyPg0KICAgICAgICAgIDxjYzpBZ2VudD4NCiAgICAgICAgICAgIDxkYzp0aXRsZT5Ub3JzdGVuIFNrb21wPC9kYzp0aXRsZT4NCiAgICAgICAgICA8L2NjOkFnZW50Pg0KICAgICAgICA8L2RjOnB1Ymxpc2hlcj4NCiAgICAgICAgPGRjOmxhbmd1YWdlPmRlX0RFPC9kYzpsYW5ndWFnZT4NCiAgICAgICAgPGRjOnN1YmplY3Q+DQogICAgICAgICAgPHJkZjpCYWc+DQogICAgICAgICAgICA8cmRmOmxpPlBpa3RvZ3JhbW07IEZvdG9ncmFmaWVydmVyYm90PC9yZGY6bGk+DQogICAgICAgICAgPC9yZGY6QmFnPg0KICAgICAgICA8L2RjOnN1YmplY3Q+DQogICAgICAgIDxkYzpkZXNjcmlwdGlvbj5Gb3RvZ3JhZmllcnZlcmJvdCBhbHMgUGlrdG9ncmFtbSA8L2RjOmRlc2NyaXB0aW9uPg0KICAgICAgICA8Y2M6bGljZW5zZQ0KICAgICAgICAgICByZGY6cmVzb3VyY2U9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL3B1YmxpY2RvbWFpbi8iIC8+DQogICAgICA8L2NjOldvcms+DQogICAgICA8Y2M6TGljZW5zZQ0KICAgICAgICAgcmRmOmFib3V0PSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9saWNlbnNlcy9wdWJsaWNkb21haW4vIj4NCiAgICAgICAgPGNjOnBlcm1pdHMNCiAgICAgICAgICAgcmRmOnJlc291cmNlPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyNSZXByb2R1Y3Rpb24iIC8+DQogICAgICAgIDxjYzpwZXJtaXRzDQogICAgICAgICAgIHJkZjpyZXNvdXJjZT0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjRGlzdHJpYnV0aW9uIiAvPg0KICAgICAgICA8Y2M6cGVybWl0cw0KICAgICAgICAgICByZGY6cmVzb3VyY2U9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL25zI0Rlcml2YXRpdmVXb3JrcyIgLz4NCiAgICAgIDwvY2M6TGljZW5zZT4NCiAgICA8L3JkZjpSREY+DQogIDwvbWV0YWRhdGE+DQogIDxnDQogICAgIGlua3NjYXBlOmxhYmVsPSJFYmVuZSAxIg0KICAgICBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIg0KICAgICBpZD0ibGF5ZXIxIj4NCiAgICA8cGF0aA0KICAgICAgIHN0eWxlPSJmaWxsOiMwMDAwMDA7ZmlsbC1vcGFjaXR5OjEiDQogICAgICAgZD0iTSAxNjQuNTMxMjUgNjIuNjg3NSBDIDE2Mi43OTExNSA2Mi42ODc1MDEgMTYxLjM3NSA2NC4wNzI0MTYgMTYxLjM3NSA2NS44MTI1IEwgMTYxLjM3NSA2OC43NSBMIDM4LjM3NSA2OC43NSBDIDM1LjA5MjI5OCA2OC43NDk5OTkgMzIuNDY4NzUgNzEuMzczNTQ4IDMyLjQ2ODc1IDc0LjY1NjI1IEwgMzIuNDY4NzUgMTgxLjM3NSBDIDMyLjQ2ODc1IDE4NC42NTc3IDM1LjA5MjMwNyAxODcuMzEyNTEgMzguMzc1IDE4Ny4zMTI1IEwgMjExLjYyNSAxODcuMzEyNSBDIDIxNC45MDc2OSAxODcuMzEyNSAyMTcuNTMxMjcgMTg0LjY1NzcgMjE3LjUzMTI1IDE4MS4zNzUgTCAyMTcuNTMxMjUgNzQuNjU2MjUgQyAyMTcuNTMxMjUgNzEuMzczNTUxIDIxNC45MDc2OCA2OC43NSAyMTEuNjI1IDY4Ljc1IEwgMjAyLjA2MjUgNjguNzUgTCAyMDIuMDYyNSA2NS44MTI1IEMgMjAyLjA2MjUgNjQuMDcyNDEgMjAwLjY0NjM1IDYyLjY4NzUgMTk4LjkwNjI1IDYyLjY4NzUgTCAxNjQuNTMxMjUgNjIuNjg3NSB6IE0gNDYuODEyNSA3OCBMIDg4LjY1NjI1IDc4IEMgOTAuMzk2MzQyIDc4IDkxLjgxMjUgNzkuMzg0OTA3IDkxLjgxMjUgODEuMTI1IEwgOTEuODEyNSA5Ni4zMTI1IEMgOTEuODEyNSA5OC4wNTI1OTIgOTAuMzk2MzQzIDk5LjQzNzUgODguNjU2MjUgOTkuNDM3NSBMIDQ2LjgxMjUgOTkuNDM3NSBDIDQ1LjA3MjQwOCA5OS40Mzc1IDQzLjY4NzUgOTguMDUyNTkzIDQzLjY4NzUgOTYuMzEyNSBMIDQzLjY4NzUgODEuMTI1IEMgNDMuNjg3NSA3OS4zODQ5MDggNDUuMDcyNDA3IDc4IDQ2LjgxMjUgNzggeiBNIDE0NiA4OC4yMTg3NSBDIDE2Ny43MzQ3NSA4OC4yMTg3NTMgMTg1LjM3NSAxMDYuMTUwNzEgMTg1LjM3NSAxMjguMjUgQyAxODUuMzc0OTkgMTUwLjM0OTI4IDE2Ny43MzQ3NCAxNjguMjgxMjUgMTQ2IDE2OC4yODEyNSBDIDEyNC4yNjUyNyAxNjguMjgxMjYgMTA2LjYyNSAxNTAuMzQ5MjkgMTA2LjYyNSAxMjguMjUgQyAxMDYuNjI1IDEwNi4xNTA3MSAxMjQuMjY1MjYgODguMjE4NzUgMTQ2IDg4LjIxODc1IHogTSAxNDYgOTEuNzE4NzUgQyAxMjYuMTY1NTcgOTEuNzE4NzUgMTEwLjA2MjUgMTA4LjA4Mjg5IDExMC4wNjI1IDEyOC4yNSBDIDExMC4wNjI1IDE0OC40MTcxMSAxMjYuMTY1NTcgMTY0Ljc4MTI2IDE0NiAxNjQuNzgxMjUgQyAxNjUuODM0NDMgMTY0Ljc4MTI1IDE4MS45Mzc1IDE0OC40MTcxIDE4MS45Mzc1IDEyOC4yNSBDIDE4MS45Mzc1IDEwOC4wODI4OSAxNjUuODM0NDMgOTEuNzE4NzUgMTQ2IDkxLjcxODc1IHogTSAxNDYgOTYuNTkzNzUgQyAxNjMuMTc3NjggOTYuNTkzNzUyIDE3Ny4xMjUgMTEwLjc4NDIgMTc3LjEyNSAxMjguMjUgQyAxNzcuMTI0OTkgMTQ1LjcxNTggMTYzLjE3NzY5IDE1OS44NzUgMTQ2IDE1OS44NzUgQyAxMjguODIyMzEgMTU5Ljg3NSAxMTQuODc1IDE0NS43MTU4IDExNC44NzUgMTI4LjI1IEMgMTE0Ljg3NSAxMTAuNzg0MTkgMTI4LjgyMjMxIDk2LjU5Mzc1IDE0NiA5Ni41OTM3NSB6IE0gMTc2LjUgMTcyLjcxODc1IEwgMjA2LjE4NzUgMTcyLjcxODc1IEMgMjA3LjQyMTM4IDE3Mi43MTg3NSAyMDguNDA2MjUgMTczLjEyNzgzIDIwOC40MDYyNSAxNzMuNjI1IEwgMjA4LjQwNjI1IDE3Ny45Njg3NSBDIDIwOC40MDYyNSAxNzguNDY1OTIgMjA3LjQyMTM4IDE3OC44NDM3NSAyMDYuMTg3NSAxNzguODQzNzUgTCAxNzYuNSAxNzguODQzNzUgQyAxNzUuMjY2MTEgMTc4Ljg0Mzc1IDE3NC4yODEyNSAxNzguNDY1OTIgMTc0LjI4MTI1IDE3Ny45Njg3NSBMIDE3NC4yODEyNSAxNzMuNjI1IEMgMTc0LjI4MTI1IDE3My4xMjc4MyAxNzUuMjY2MTIgMTcyLjcxODc1IDE3Ni41IDE3Mi43MTg3NSB6ICINCiAgICAgICBpZD0icmVjdDMyMDkiIC8+DQogICAgPHBhdGgNCiAgICAgICBzdHlsZT0iZmlsbDojYzQyNjFkO2ZpbGwtb3BhY2l0eToxIg0KICAgICAgIGQ9Ik0gMjAgMCBDIDE4LjU1OTkzOCAwIDE3LjE2NDc0NyAwLjE1MDk4NjY2IDE1LjgxMjUgMC40Mzc1IEMgMTUuMjEwMjkxIDAuNTY1MTk1NzggMTQuNjExOTEzIDAuNzI2MjExMjYgMTQuMDMxMjUgMC45MDYyNSBDIDEzLjU1NDc3MyAxLjA1Mzk4NTIgMTMuMDg1MzQ5IDEuMjI0ODUzNiAxMi42MjUgMS40MDYyNSBDIDEyLjMyODc2NiAxLjUyMzA3MzkgMTIuMDM5MDMzIDEuNjUwOTE4MiAxMS43NSAxLjc4MTI1IEMgMTEuMzQ3Mjc4IDEuOTYyMzU5OCAxMC45NTA0MDYgMi4xMzc0MTY1IDEwLjU2MjUgMi4zNDM3NSBDIDEwLjUyMTU1NSAyLjM2NTU2ODggMTAuNDc4MjczIDIuMzg0MTU1NSAxMC40Mzc1IDIuNDA2MjUgQyAxMC40MTY5MzQgMi40MTczNzU0IDEwLjM5NTUyMiAyLjQyNjMwNDkgMTAuMzc1IDIuNDM3NSBDIDkuODMyNjg2MSAyLjczMzM0NDYgOS4zMjI2NDQ4IDMuMDYzMjQ1MiA4LjgxMjUgMy40MDYyNSBDIDguMjgzMTIyMSAzLjc2MjE4NjUgNy43NzI3NzI4IDQuMTU4OTIwOSA3LjI4MTI1IDQuNTYyNSBDIDcuMjc1MDU1IDQuNTY3NTg2NiA3LjI1NjE4ODggNC41NTc0MDYxIDcuMjUgNC41NjI1IEMgNy4yMzg1NDc5IDQuNTcxOTQzNCA3LjIzMDE4MDYgNC41ODQyODE2IDcuMjE4NzUgNC41OTM3NSBDIDcuMTA0NzM1MiA0LjY4ODAxNTkgNi45ODY4NTA3IDQuNzc4MjY4NyA2Ljg3NSA0Ljg3NSBDIDYuNTE1NzAyMSA1LjE4NjQyNjQgNi4xNzk3OTA5IDUuNTA3NzA5MSA1Ljg0Mzc1IDUuODQzNzUgQyA1LjQwNDQwMjUgNi4yODE4MDc4IDQuOTkwNzQ0OSA2Ljc0MTM1NTQgNC41OTM3NSA3LjIxODc1IEMgNC41NzkwMDg2IDcuMjM2NTQ2MiA0LjU3NzE4MDYgNy4yNjM0MDE1IDQuNTYyNSA3LjI4MTI1IEMgMy43Njc0ODk4IDguMjQzOTE4MSAzLjA0MjI3MjEgOS4yNzE4NzA1IDIuNDM3NSAxMC4zNzUgQyAyLjQyNjIyMzIgMTAuMzk1NjM1IDIuNDE3NDU2MSAxMC40MTY4MiAyLjQwNjI1IDEwLjQzNzUgQyAyLjEwODM5MDggMTAuOTg1MzQ4IDEuODQwMjIzMyAxMS41NDcyMTQgMS41OTM3NSAxMi4xMjUgQyAxLjU3NTU4NjUgMTIuMTY3NjY1IDEuNTQ5MTI1NSAxMi4yMDcxODIgMS41MzEyNSAxMi4yNSBDIDEuMjg3NzEzMSAxMi44MzI0MzMgMS4wOTQ2NzU0IDEzLjQyMTgyMiAwLjkwNjI1IDE0LjAzMTI1IEMgMC43Mjk2MzAxNCAxNC42MDI0OTUgMC41NjMwOTYzNCAxNS4xODg4MjggMC40Mzc1IDE1Ljc4MTI1IEMgMC4xNDY5MTQwNCAxNy4xNDI1NzggLTQuMzkwNjEzM2UtMTggMTguNTQ5NDY2IDAgMjAgTCAwIDIzMCBDIDAgMjQxLjA4IDguOTIgMjUwIDIwIDI1MCBMIDIzMCAyNTAgQyAyMzEuNDQwMDYgMjUwIDIzMi44MzUyNSAyNDkuODQ5MDEgMjM0LjE4NzUgMjQ5LjU2MjUgQyAyMzQuNzg5MDMgMjQ5LjQzNDk3IDIzNS4zODg2NiAyNDkuMjczODEgMjM1Ljk2ODc1IDI0OS4wOTM3NSBDIDIzNi40NDQ3NiAyNDguOTQ2IDIzNi45MTUwNSAyNDguNzc1MjYgMjM3LjM3NSAyNDguNTkzNzUgQyAyMzcuNjcxMjMgMjQ4LjQ3NjkzIDIzNy45NjA5NyAyNDguMzQ5MDggMjM4LjI1IDI0OC4yMTg3NSBDIDIzOC4yNzk4MSAyNDguMjA1MzEgMjM4LjMxNDAyIDI0OC4yMDEwOSAyMzguMzQzNzUgMjQ4LjE4NzUgQyAyMzguNzU4MzYgMjQ3Ljk5ODMgMjM5LjE2Mzc0IDI0Ny44MDk4MSAyMzkuNTYyNSAyNDcuNTkzNzUgQyAyMzkuNTgzMTggMjQ3LjU4MjU0IDIzOS42MDQzNiAyNDcuNTczNzggMjM5LjYyNSAyNDcuNTYyNSBDIDI0MC4xNjkyNSAyNDcuMjY1MTIgMjQwLjY3NTU4IDI0Ni45Mzg3MyAyNDEuMTg3NSAyNDYuNTkzNzUgQyAyNDEuNjY4NzggMjQ2LjI2OTQxIDI0Mi4xNDM1OSAyNDUuOTI2MzkgMjQyLjU5Mzc1IDI0NS41NjI1IEMgMjQyLjY0NDc0IDI0NS41MjEyOCAyNDIuNjk5NDMgMjQ1LjQ3OTIxIDI0Mi43NSAyNDUuNDM3NSBDIDI0Mi44NzY1MSAyNDUuMzMzMTggMjQzLjAwMTE1IDI0NS4yMzIzNSAyNDMuMTI1IDI0NS4xMjUgQyAyNDMuNDgyNjUgMjQ0LjgxNTM4IDI0My44MjE1NSAyNDQuNDkwMTkgMjQ0LjE1NjI1IDI0NC4xNTYyNSBDIDI0NC40OTIyOSAyNDMuODIwMjEgMjQ0LjgxMzU3IDI0My40ODQzIDI0NS4xMjUgMjQzLjEyNSBDIDI0NS4yMzE2NyAyNDMuMDAyMzQgMjQ1LjMzMzgxIDI0Mi44NzUyNyAyNDUuNDM3NSAyNDIuNzUgQyAyNDUuNDQyNzYgMjQyLjc0MzYyIDI0NS40MzIyNSAyNDIuNzI1MTMgMjQ1LjQzNzUgMjQyLjcxODc1IEMgMjQ1Ljg0MjQ5IDI0Mi4yMjgzIDI0Ni4yMzY0IDI0MS43MTU3NiAyNDYuNTkzNzUgMjQxLjE4NzUgQyAyNDYuOTM4MTIgMjQwLjY3ODQzIDI0Ny4yNjUzNiAyNDAuMTY2MjIgMjQ3LjU2MjUgMjM5LjYyNSBDIDI0Ny41NzM2MyAyMzkuNjA0NzIgMjQ3LjU4MjY4IDIzOS41ODI4MiAyNDcuNTkzNzUgMjM5LjU2MjUgQyAyNDcuODkxOTcgMjM5LjAxNDggMjQ4LjE1OTMxIDIzOC40NTIzOSAyNDguNDA2MjUgMjM3Ljg3NSBDIDI0OC40MTU1NCAyMzcuODUzMjggMjQ4LjQyODI5IDIzNy44MzQyNiAyNDguNDM3NSAyMzcuODEyNSBDIDI0OC40NDY0NCAyMzcuNzkxMjkgMjQ4LjQ1OTg4IDIzNy43NzEyNSAyNDguNDY4NzUgMjM3Ljc1IEMgMjQ4LjcwOTkyIDIzNy4xNzQ3NiAyNDguOTA2MjggMjM2LjU3MDA4IDI0OS4wOTM3NSAyMzUuOTY4NzUgQyAyNDkuMjczNzUgMjM1LjM5MTM3IDI0OS40MzQ2OCAyMzQuODE3NTQgMjQ5LjU2MjUgMjM0LjIxODc1IEMgMjQ5Ljg1MzA5IDIzMi44NTc0MiAyNTAgMjMxLjQ1MDUzIDI1MCAyMzAgTCAyNTAgMjAgQyAyNTAgOC45MiAyNDEuMDggLTMuMzUzNzk4N2UtMTcgMjMwIDAgTCAyMCAwIHogTSAzNC43ODEyNSAxOS40MDYyNSBMIDIyNS40Njg3NSAxOS40MDYyNSBDIDIyOC4zMDk0NiAxOS40MDYyNSAyMzAuNTkzNzUgMjEuNjkwNTQ0IDIzMC41OTM3NSAyNC41MzEyNSBMIDIzMC41OTM3NSAyMTUuMjUgTCAzNC43ODEyNSAxOS40MDYyNSB6IE0gMTkuNDA2MjUgMzQuNzUgTCAyMTUuMjE4NzUgMjMwLjU5Mzc1IEwgMjQuNTMxMjUgMjMwLjU5Mzc1IEMgMjEuNjkwNTQ0IDIzMC41OTM3NiAxOS40MDYyNSAyMjguMzA5NDYgMTkuNDA2MjUgMjI1LjQ2ODc1IEwgMTkuNDA2MjUgMzQuNzUgeiAiDQogICAgICAgaWQ9InBhdGgzMTk2IiAvPg0KICA8L2c+DQo8L3N2Zz4NCg==";
+		Shape.UNICODE_LINE_SEP = String.fromCharCode(8232);//[String.fromCharCode(226), String.fromCharCode(128), String.fromCharCode(168)].join('');
+		}
+		return Shape.UNICODE_LINE_SEP;
+		};
                     ;
                     Shape.prototype.setThemeAndVariant = function (theme, themeVariantClr, themeVariantStl) {
                         this.theme = theme;
@@ -9226,59 +9226,59 @@ var com;
                         }
                         else {
                             return o1 === o2;
-                        } })(childName, "ForeignData")) 
+                        } })(childName, "ForeignData"))
                         {
-                        	function getForeignRel(elem, filename)
-                        	{
-                        		var fdChild = elem.firstChild;
-                                
-                                while (fdChild != null) 
+	function getForeignRel(elem, filename)
+	{
+		var fdChild = elem.firstChild;
+
+                                while (fdChild != null)
                                 {
-                                    if (fdChild.nodeType == 1) 
+                                    if (fdChild.nodeType == 1)
                                     {
                                         var fdElem = fdChild;
                                         var grandchildName = fdElem.nodeName;
-                                        
-                                        if (grandchildName.toLowerCase() == "rel") 
+
+                                        if (grandchildName.toLowerCase() == "rel")
                                         {
                                             var rid = fdElem.getAttribute("r:id");
-                                            
-                                            if (rid != null && !(rid.length === 0)) 
+
+                                            if (rid != null && !(rid.length === 0))
                                             {
                                                 var index = filename.lastIndexOf('/');
                                                 var pre = "";
                                                 var post = "";
-                                                
-                                                try 
+
+                                                try
                                                 {
                                                     pre = filename.substring(0, index);
                                                     post = filename.substring(index, filename.length);
                                                 }
-                                                catch (e) 
+                                                catch (e)
                                                 {
                                                     return;
                                                 }
-                                                
+
                                                 var relElem = model.getRelationship(rid, pre + "/_rels" + post + ".rels");
-                                                
-                                                if (relElem != null) 
+
+                                                if (relElem != null)
                                                 {
                                                     var target = relElem.getAttribute("Target") || "";
                                                     var type = relElem.getAttribute("Type");
                                                     index = target.lastIndexOf('/');
-                                                    
-                                                    try 
+
+                                                    try
                                                     {
                                                         target = target.substring(index + 1, target.length);
                                                     }
-                                                    catch (e) 
+                                                    catch (e)
                                                     {
                                                         return;
                                                     }
-                                                    
+
                                                     return {type: type, target: target};
                                                 }
-                                                
+
                                                 return;
                                             }
                                         }
@@ -9286,7 +9286,7 @@ var com;
                                     fdChild = fdChild.nextSibling;
                                 }
                             }
-                            
+
                             var filename = elem.ownerDocument.vsdxFileName; //was getDocumentURI()
                             var iType = elem.getAttribute("ForeignType");
                             var compression = elem.getAttribute("CompressionType") || "";
@@ -9328,22 +9328,22 @@ var com;
                                 //if (typeTarget.type.indexOf('/oleObject') > 0) // Allow this hack for all
                                 {
                                     var relElem = model.getRelationship("rId1", "visio/embeddings/_rels/" + typeTarget.target + ".rels");
-                                    
-                                    if (relElem != null) 
+
+                                    if (relElem != null)
                                     {
                                         var target = relElem.getAttribute("Target");
                                         var type = relElem.getAttribute("Type");
-                                        
-                                        try 
+
+                                        try
                                         {
                                             var index = target.lastIndexOf('/');
                                             target = target.substring(index + 1, target.length);
                                         }
-                                        catch (e) 
+                                        catch (e)
                                         {
                                             return;
                                         }
-                                        
+
                                         compression = "png";
                                         typeTarget = {type: type, target: target};
                                     }
@@ -9364,7 +9364,7 @@ var com;
 
                             var type = typeTarget.type, target = typeTarget.target;
 
-                            if (type != null && (function (str, searchString) { var pos = str.length - searchString.length; var lastIndex = str.indexOf(searchString, pos); return lastIndex !== -1 && lastIndex === pos; })(type, "image")) 
+                            if (type != null && (function (str, searchString) { var pos = str.length - searchString.length; var lastIndex = str.indexOf(searchString, pos); return lastIndex !== -1 && lastIndex === pos; })(type, "image"))
                             {
                                 this.imageData = ({});
                                 var iData = model.getMedia(com.mxgraph.io.mxVsdxCodec.vsdxPlaceholder + "/media/" + target);
@@ -9466,8 +9466,8 @@ var com;
                                         }
                                         else if (!(value.length === 0)) {
                                             try {
-                                            	//Date can be in string date format or a number
-                                            	var date = isNaN(value)? new Date(value) : new Date(Shape.VSDX_START_TIME + Math.floor((parseFloat(value) * 24 * 60 * 60 * 1000)));
+	//Date can be in string date format or a number
+	var date = isNaN(value)? new Date(value) : new Date(Shape.VSDX_START_TIME + Math.floor((parseFloat(value) * 24 * 60 * 60 * 1000)));
 
 												if (format == 'c')
 												{
@@ -9477,7 +9477,7 @@ var com;
 													}
 													else
 													{
-														format = 'm/d/yyyy h:MM:ss tt';															
+														format = 'm/d/yyyy h:MM:ss tt';
 													}
 												}
 												else if (format == 'ddddd')
@@ -9498,11 +9498,11 @@ var com;
 												}
 												else
 												{
-                                                	//Our date format function swaps M/m meaning
-                                                	format = format.replace(/am\/pm/g, 'tt').replace(/m/g, '@').replace(/M/g, 'm').replace(/@/g, 'M');
+	//Our date format function swaps M/m meaning
+	format = format.replace(/am\/pm/g, 'tt').replace(/m/g, '@').replace(/M/g, 'm').replace(/@/g, 'M');
                                                 }
 
-                                               	value = Graph.prototype.formatDate(date, /* replaceAll */ 'UTC:' + format.replace(new RegExp("\\{|\\}", 'g'), ""));
+	value = Graph.prototype.formatDate(date, /* replaceAll */ 'UTC:' + format.replace(new RegExp("\\{|\\}", 'g'), ""));
                                             }
                                             catch (e) {
                                             }
@@ -9610,29 +9610,29 @@ var com;
                     Shape.prototype.hasGeomList = function () {
                         return this.geomList != null && this.geomList.hasGeom();
                     };
-                    
+
                     /**
                      * Check if the paragraph is a list and return the list with its style
                      * @param {string} pp Reference to a Para element
                      * @return {string} the opening tag of the list with style or null if no list is found
                      */
-                    Shape.prototype.getPPList = function (pp) 
+                    Shape.prototype.getPPList = function (pp)
                     {
-                    	var ul = null;
-                    	
-                        if (pp != '') 
+	var ul = null;
+
+                        if (pp != '')
                         {
                             var bullet = this.getBullet(pp);
-                            
-                            if (bullet != '0') 
+
+                            if (bullet != '0')
                             {
-                            	ul = '<ul style="margin: 0;list-style-type: ' + (bullet == '4'? 'square' : 'disc') + '">';
+	ul = '<ul style="margin: 0;list-style-type: ' + (bullet == '4'? 'square' : 'disc') + '">';
                             }
                         }
-                        
+
                         return ul;
                     };
-                    
+
                     /**
                      * Returns the paragraph formated according the properties in the last
                      * Para element referenced.
@@ -10018,42 +10018,42 @@ var com;
                         this.lastKnot = lastKnot;
                     };
 
-                    Shape.prototype.getConnections = function () 
+                    Shape.prototype.getConnections = function ()
                     {
 						var connections = [];
 
-                    	if (this.sections && this.sections['Connection'])
-                    	{
+	if (this.sections && this.sections['Connection'])
+	{
                             var h = this.getHeight(), w = this.getWidth();
-	                    	var rows = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(this.sections['Connection'].elem, "Row");
+		var rows = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(this.sections['Connection'].elem, "Row");
 
-	                    	for (var i = 0; i < rows.length; i++)
-	                    	{
+		for (var i = 0; i < rows.length; i++)
+		{
 								var cells = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildElements(rows[i]);
                                 var x, y;
 
-                        		for (var j = 0; j < cells.length; j++)
-                    			{
-                            		var cell = cells[j];
+		for (var j = 0; j < cells.length; j++)
+			{
+		var cell = cells[j];
 									var cn = cell.getAttribute("N");
                                     var val = this.getScreenNumericalValue$org_w3c_dom_Element$double(cell, 0);
-                        			
-                        			if (cn == 'X')
-                        			{
-                            			x = mxUtils.format(val / w);
-                        			}
+
+			if (cn == 'X')
+			{
+			x = mxUtils.format(val / w);
+			}
                                     else if (cn == 'Y')
                                     {
                                         y = mxUtils.format(1 - val / h);
                                     }
-                        		}
+		}
 
                                 if (x != null && y != null)
                                 {
                                     connections.push({x: x, y: y});
                                 }
 		                    }
-                    	}
+	}
 
                         if (connections.length == 0 && this.master && this.master.masterShape)
                         {
@@ -10095,15 +10095,15 @@ var com;
                 var VsdxShape = (function (_super) {
                     __extends(VsdxShape, _super);
                     function VsdxShape(page, shape, vertex, masters, master, model) {
-                    	//BUG in JSweet, fields default values and explicit assignments are not the same (defaults are before super() and assignments are after)!
-                    	var _this = this;
+	//BUG in JSweet, fields default values and explicit assignments are not the same (defaults are before super() and assignments are after)!
+	var _this = this;
 
                         _this.masterShape = null;
                         _this.master = null;
                         _this.parentHeight = 0;
 
                         _this = _super.call(this, shape, model) || this;
-                        
+
                         /**
                          * Whether or not to assume HTML labels
                          */
@@ -10125,8 +10125,8 @@ var com;
                          */
                         _this.vertex = true;
                         _this.childShapes = ({});
-                        
-                        
+
+
                         var masterId = _this.getMasterId();
                         var masterShapeLocal = _this.getShapeMasterId();
                         if (masterId != null) {
@@ -10174,7 +10174,7 @@ var com;
                             // Using a default theme doesn't work well with all cases. Maybe give users an option to choose a default theme?
                             // theme = model.getDefaultTheme();
                         }
-                        
+
                         var variantClr = parseInt(_this.getValue(_this.getCellElement$java_lang_String("VariationColorIndex"), "-1"));
                         var variantStl = parseInt(_this.getValue(_this.getCellElement$java_lang_String("VariationStyleIndex"), "-1"));
 
@@ -10182,7 +10182,7 @@ var com;
                         {
                             variantClr = page.getCellIntValue("VariationColorIndex", 0);
                         }
-                        
+
                         if (variantStl == -1)
                         {
                             variantStl = page.getCellIntValue("VariationStyleIndex", 0);
@@ -10220,7 +10220,7 @@ var com;
                         {
                             var hasChildren = page.connectsMap[_this.Id] != 2 && (_this.childShapes != null && !(function (m) { if (m.entries == null)
                                                     m.entries = []; return m.entries.length == 0; })(_this.childShapes));
-                            
+
                             try
                             {
                                 // Handle a special case where an edge have multiple labels
@@ -10248,12 +10248,12 @@ var com;
                         // TODO Check this again if more complains are received or if we can have an edge group
                         _this.vertex = vertex || (isGroup() || (_this.geomList != null && (!_this.geomList.isNoFill() || _this.geomList.getGeoCount() > 1)));
                         _this.layerMember = _this.getValue(_this.getCellElement$java_lang_String("LayerMember"));
-                        
+
                         if (_this.layerMember)
-                    	{
-                        	 _this.layerMember =  _this.layerMember.split(';');
-                    	}
-                        
+	{
+	 _this.layerMember =  _this.layerMember.split(';');
+	}
+
                         return _this;
                     }
                     VsdxShape.__static_initialize = function () { if (!VsdxShape.__static_initialized) {
@@ -10717,38 +10717,38 @@ var com;
                      * @param {*} txtChildren
                      */
                     VsdxShape.prototype.getHtmlTextContent = function (txtChildren) {
-                    	var ret = "";
+	var ret = "";
                         var first = true;
                         var ulMode = false;
-                        var ulModeFirst = false; 
-                        
-                    	function processLblTxt(text) 
+                        var ulModeFirst = false;
+
+	function processLblTxt(text)
                         {
                             text = com.mxgraph.io.vsdx.mxVsdxUtils.htmlEntities(text);
-                            
+
                             if (ulModeFirst)
-                        	{
-                            	text = '<li>' + text;
-                            	ulModeFirst = false;
-                        	}
-                            
+	{
+	text = '<li>' + text;
+	ulModeFirst = false;
+	}
+
                             if (ulMode)
-                        	{
-                        		var entries = text.split('\n');
-                                
-                                if (!entries[entries.length - 1]) 
+	{
+		var entries = text.split('\n');
+
+                                if (!entries[entries.length - 1])
                                 {
-                                	entries.pop();
-                                	ulModeFirst = true; 
+	entries.pop();
+	ulModeFirst = true;
                                 }
-                                
+
                                 text = entries.join('</li><li>');
-                        	}
+	}
                             else
-                        	{
-                            	text = text.replace(new RegExp('\n', 'g'), '<br/>').replace(new RegExp(com.mxgraph.io.vsdx.Shape.UNICODE_LINE_SEP, 'g'), '<br/>');
-                        	}
-                            
+	{
+	text = text.replace(new RegExp('\n', 'g'), '<br/>').replace(new RegExp(com.mxgraph.io.vsdx.Shape.UNICODE_LINE_SEP, 'g'), '<br/>');
+	}
+
                             return this.getTextCharFormated(text);
                         };
 
@@ -10778,33 +10778,33 @@ var com;
                                 }
                                 else {
                                     return o1 === o2;
-                                } })(node.nodeName, "pp")) 
+                                } })(node.nodeName, "pp"))
                                 {
                                     var elem = node;
                                     this.pp = this.getIndex(elem);
 
                                     if (ulMode)
-                                	{
-                                    	//TODO closing li is wrongly placed after font (and other tags (e.g, b, i))
-                                    	ret += '</li></ul>';
-                                	}
-                                    
-                                    if (first) 
+	{
+	//TODO closing li is wrongly placed after font (and other tags (e.g, b, i))
+	ret += '</li></ul>';
+	}
+
+                                    if (first)
                                     {
                                         first = false;
                                     }
-                                    else 
+                                    else
                                     {
                                         ret += "</p>";
                                     }
-                                    
+
                                     var para = "<p>";
                                     ret += this.getTextParagraphFormated(para);
-                                    
+
                                     var ul = this.getPPList(this.pp);
-                                    
+
                                     ulMode = ul != null;
-                                    ulModeFirst = ulMode; 
+                                    ulModeFirst = ulMode;
                                     ret += ulMode? ul : '';
                                 }
                                 else if ((function (o1, o2) { if (o1 && o1.equals) {
@@ -10836,18 +10836,18 @@ var com;
                                 }
                             }
                         }
-                        
+
                         if (ulMode)
-                    	{
-                        	//TODO closing li is wrongly placed after font (and other tags (e.g, b, i))
-                        	ret += '</li></ul>';
-                    	}
-                        
+	{
+	//TODO closing li is wrongly placed after font (and other tags (e.g, b, i))
+	ret += '</li></ul>';
+	}
+
                         var end = first ? "" : "</p>";
                         ret += end;
                         return com.mxgraph.io.vsdx.mxVsdxUtils.surroundByTags(ret, "div", "font-size: 1px");
                     };
-                    
+
                     /**
                      * Checks if a nameU is for big connectors.
                      * @param {string} nameU NameU attribute.
@@ -11007,7 +11007,7 @@ var com;
                                 if (color != null && !(color.length === 0))
                                     return color;
                             }
-                            
+
                             // TODO Now only check for theme gradient color if fillGradientEnabled is set
                             var gradient = "";
                             var fillPattern = this.getValue(this.getCellElement$java_lang_String(com.mxgraph.io.vsdx.mxVsdxConstants.FILL_PATTERN), "0");
@@ -11145,57 +11145,57 @@ var com;
                         }
                         return hor;
                     };
-                    
+
                     /**
                      * Get hyperlink address or subaddress
                      */
-                    VsdxShape.prototype.getHyperlink = function () 
+                    VsdxShape.prototype.getHyperlink = function ()
                     {
-                    	var addressElem = this.getCellElement$java_lang_String$java_lang_String$java_lang_String('Address', null, 'Hyperlink');
-                    	var extLink = this.getValue(addressElem, '');
-                    	
-                    	var subAddressElem = this.getCellElement$java_lang_String$java_lang_String$java_lang_String('SubAddress', null, 'Hyperlink');
-                    	var pageLink = this.getValue(subAddressElem, '');
+	var addressElem = this.getCellElement$java_lang_String$java_lang_String$java_lang_String('Address', null, 'Hyperlink');
+	var extLink = this.getValue(addressElem, '');
 
-                    	return {extLink: extLink, pageLink: pageLink};
+	var subAddressElem = this.getCellElement$java_lang_String$java_lang_String$java_lang_String('SubAddress', null, 'Hyperlink');
+	var pageLink = this.getValue(subAddressElem, '');
+
+	return {extLink: extLink, pageLink: pageLink};
                     };
 
-                    VsdxShape.prototype.getProperties = function () 
+                    VsdxShape.prototype.getProperties = function ()
                     {
 						var props = [];
 
-                    	if (this.sections && this.sections['Property'])
-                    	{
-	                    	var rows = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(this.sections['Property'].elem, "Row");
+	if (this.sections && this.sections['Property'])
+	{
+		var rows = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildNamedElements(this.sections['Property'].elem, "Row");
 
-	                    	for (var i = 0; i < rows.length; i++)
-	                    	{
+		for (var i = 0; i < rows.length; i++)
+		{
 			                    var row = rows[i];
-                            	var n = row.getAttribute("N"), v = null;
-                            	
+	var n = row.getAttribute("N"), v = null;
+
 								var cells = com.mxgraph.io.vsdx.mxVsdxUtils.getDirectChildElements(row);
 
-                        		for (var j = 0; j < cells.length; j++)
-                    			{
-                            		var cell = cells[j];
+		for (var j = 0; j < cells.length; j++)
+			{
+		var cell = cells[j];
 									var cn = cell.getAttribute("N");
-                        			 
-                        			if (cn == 'Value')
-                        			{
-                            			v = cell.getAttribute("V");
-                        			}
+
+			if (cn == 'Value')
+			{
+			v = cell.getAttribute("V");
+			}
                                     else if (cn == 'Label')
                                     {
                                         n = cell.getAttribute("V");
                                     }
-                        		}
+		}
 
                                 if (v != null)
                                 {
                                     props.push({key: n, val: v});
                                 }
 		                    }
-                    	}
+	}
 
 						return props;
                     };
@@ -11265,13 +11265,13 @@ var com;
                         })(/* get */ (function (m, k) { return m[k] ? m[k] : null; })(form, mxConstants.STYLE_SHAPE), "image;"))) {
                             /* put */ (this.styleMap[mxConstants.STYLE_WHITE_SPACE] = "wrap");
                         }
-                        
+
                         //this.styleMap.putAll(form);
                         for (var key in form)
-                    	{
-                        	this.styleMap[key] = form[key];
-                    	}
-                        
+	{
+	this.styleMap[key] = form[key];
+	}
+
                         if (this.isDashed()) {
                             /* put */ (this.styleMap[mxConstants.STYLE_DASHED] = "1");
                             var dashPattern = this.getDashPattern();
@@ -11871,31 +11871,31 @@ var com;
                                     /* put */ (result["aspect"] = "fixed");
                                     var iType = (function (m, k) { return m[k] ? m[k] : null; })(imageData, "iType");
                                     var iData = (function (m, k) { return m[k] ? m[k] : null; })(imageData, "iData");
-                                    
+
                                     var imgOffsetX = parseFloat(this.getValue(this.getCellElement$java_lang_String('ImgOffsetX'), "0"));
                                     var imgOffsetY = parseFloat(this.getValue(this.getCellElement$java_lang_String('ImgOffsetY'), "0"));
                                     var imgWidth = parseFloat(this.getValue(this.getCellElement$java_lang_String('ImgWidth'), "0"));
                                     var imgHeight = parseFloat(this.getValue(this.getCellElement$java_lang_String('ImgHeight'), "0"));
                                     var width = parseFloat(this.getValue(this.getCellElement$java_lang_String('Width'), "0"));
                                     var height = parseFloat(this.getValue(this.getCellElement$java_lang_String('Height'), "0"));
-                                    
+
                                     if (imgOffsetX != 0 || imgOffsetY != 0 ||
                                         imgWidth != width || imgHeight != height)
-                                	{
-                                    	this.toBeCroppedImg = {
-                                			imgOffsetX: imgOffsetX, 
-                                			imgOffsetY: imgOffsetY, 
-                                			imgWidth: imgWidth, 
-                                			imgHeight: imgHeight,
-                                			width: width,
-                                			height: height,
-                                			iType: iType,
-                            				iData: iData
-                                    	};
-                                	}
+	{
+	this.toBeCroppedImg = {
+			imgOffsetX: imgOffsetX,
+			imgOffsetY: imgOffsetY,
+			imgWidth: imgWidth,
+			imgHeight: imgHeight,
+			width: width,
+			height: height,
+			iType: iType,
+				iData: iData
+	};
+	}
                                     else
                                     {
-                                    	/* put */ (result["image"] = "data:image/" + iType + "," + iData);
+	/* put */ (result["image"] = "data:image/" + iType + "," + iData);
                                     }
 
                                     return result;
@@ -11910,7 +11910,7 @@ var com;
                                     this.styleDebug("No geom found");
                                     return result;
                                 }
-                                
+
                                 var enc = Graph.compress(parsedGeom);
                                 /* put */ (result[mxConstants.STYLE_SHAPE] = "stencil(" + enc + ")");
                             }
@@ -12116,26 +12116,26 @@ var com;
                         }
                         return false;
                     };
-                    
+
                     VsdxShape.prototype.isVerticalLabel = function ()
                     {
-                    	var txtDir = this.getAttribute('TextDirection', 'V', '');
-                    	
-                    	if (!txtDir && this.masterShape != null)
-                		{
-                    		txtDir = this.masterShape.getAttribute('TextDirection', 'V', '');
-                		}
-                    	
-                    	return txtDir == '1';
+	var txtDir = this.getAttribute('TextDirection', 'V', '');
+
+	if (!txtDir && this.masterShape != null)
+		{
+		txtDir = this.masterShape.getAttribute('TextDirection', 'V', '');
+		}
+
+	return txtDir == '1';
                     };
-                    
-                    VsdxShape.prototype.isRotatedLabel = function () 
+
+                    VsdxShape.prototype.isRotatedLabel = function ()
                     {
-                    	if (this.isVerticalLabel()) 
-                    	{
-                    		return true;
-                    	}
-                    		
+	if (this.isVerticalLabel())
+	{
+		return true;
+	}
+
                         var txtAngleValue = this.getAttribute(com.mxgraph.io.vsdx.mxVsdxConstants.TXT_ANGLE, "V", "");
                         if (this.masterShape != null) {
                             if ((function (o1, o2) { if (o1 && o1.equals) {
@@ -12212,108 +12212,108 @@ var com;
                      * @return {Object} Object with {points: mxPoint[], isBezier: boolean}
                      */
                     VsdxShape.prototype.getControlPoints = function (parentHeight) {
-                        if (this.geomList == null || this.geomList.geomList == null || 
+                        if (this.geomList == null || this.geomList.geomList == null ||
                             this.geomList.geomList.length === 0)
                         {
                             return null;
                         }
-                        
+
                         var rows = this.geomList.geomList[0].rows;
-                        
+
                         for (var i = 0; i < rows.length; i++)
                         {
                             var row = rows[i];
-                            
+
                             if (row instanceof com.mxgraph.io.vsdx.geometry.NURBSTo)
                             {
                                 var formulaE = row.formulaE;
-                                
+
                                 if (formulaE == null)
                                 {
                                     return null;
                                 }
-                                
+
                                 // Get edge endpoints in screen coordinates
                                 var startXY = this.getStartXY(parentHeight);
                                 var endXY = this.getEndXY(parentHeight);
-                                
+
                                 // Edge vector
                                 var edgeWidth = endXY.x - startXY.x;
                                 var edgeHeight = endXY.y - startXY.y;
-                                
+
                                 // Conversion factor (VSDX inches to pixels)
                                 var cf = com.mxgraph.io.vsdx.mxVsdxUtils.conversionFactor_$LI$();
-                                
+
                                 // Get knot values from NURBSTo cells
                                 var knotFirst = row.c || 0;      // C = first knot
                                 var knotSecondLast = row.a || 0; // A = second to last knot
                                 var weightFirst = row.d || 1;    // D = first weight
                                 var weightLast = row.b || 1;     // B = last weight
-                                
+
                                 // Parse NURBS formula
                                 var eValue = formulaE.replace(/NURBS\s*\(/i, '').replace(/\)$/, '');
                                 var values = eValue.split(/\s*,\s*/);
-                                
+
                                 if (values.length < 8)
                                 {
                                     return null;
                                 }
-                                
+
                                 var knotLast = parseFloat(values[0]);
                                 var degree = Math.round(parseFloat(values[1]));
                                 var xType = parseFloat(values[2]);
                                 var yType = parseFloat(values[3]);
-                                
-                                
+
+
                                 // Function to convert raw VSDX coords to screen coords
                                 function toScreen(rawX, rawY) {
                                     var screenX, screenY;
-                                    
+
                                     if (xType === 0) { // Relative (0-1 of edge width)
                                         screenX = startXY.x + rawX * edgeWidth;
                                     } else { // Absolute (inches from start)
                                         screenX = startXY.x + rawX * cf;
                                     }
-                                    
+
                                     if (yType === 0) { // Relative (0-1 of edge height)
                                         screenY = startXY.y + rawY * edgeHeight;
                                     } else { // Absolute (inches, VSDX Y-up so negate)
                                         screenY = startXY.y - rawY * cf;
                                     }
-                                    
+
                                     return {x: screenX, y: screenY};
                                 }
-                                
+
                                 // Build control points array with weights
                                 var ctrlPts = [];
                                 ctrlPts.push({x: startXY.x, y: startXY.y, w: weightFirst});
-                                
+
                                 // Extract interior control points from formula
                                 for (var j = 4; j + 3 < values.length; j += 4) {
                                     var rawX = parseFloat(values[j]);
                                     var rawY = parseFloat(values[j + 1]);
                                     var weight = parseFloat(values[j + 3]) || 1;
-                                    
+
                                     var pt = toScreen(rawX, rawY);
                                     ctrlPts.push({x: pt.x, y: pt.y, w: weight});
                                 }
-                                
+
                                 ctrlPts.push({x: endXY.x, y: endXY.y, w: weightLast});
-                                
+
                                 var n = ctrlPts.length - 1; // n = number of ctrl pts - 1
                                 var p = Math.min(degree, n); // degree
-                                
+
                                 // Build clamped knot vector
                                 // For n+1 control points, degree p: need n+p+2 knots
                                 // Clamped: first p+1 knots = knotFirst, last p+1 knots = knotLast
                                 // Interior knots: n+p+2 - 2*(p+1) = n-p knots
                                 var knots = [];
-                                
+
                                 // First p+1 knots = knotFirst (for clamped start)
                                 for (var k = 0; k <= p; k++) {
                                     knots.push(knotFirst);
                                 }
-                                
+
                                 // Interior knots
                                 // For 5 ctrl pts (n=4), p=3: need 1 interior knot = knotSecondLast
                                 // For more ctrl pts, we'd need more interior knots from the formula
@@ -12327,17 +12327,17 @@ var com;
                                         knots.push(knotFirst + t * (knotLast - knotFirst));
                                     }
                                 }
-                                
+
                                 // Last p+1 knots = knotLast (for clamped end)
                                 for (var k = 0; k <= p; k++) {
                                     knots.push(knotLast);
                                 }
-                                
+
                                 // De Boor's algorithm for B-spline evaluation
                                 function findSpan(u) {
                                     if (u >= knots[n + 1]) return n;
                                     if (u <= knots[p]) return p;
-                                    
+
                                     var low = p, high = n + 1;
                                     while (high - low > 1) {
                                         var mid = Math.floor((low + high) / 2);
@@ -12346,10 +12346,10 @@ var com;
                                     }
                                     return low;
                                 }
-                                
+
                                 function evaluateNURBS(u) {
                                     var span = findSpan(u);
-                                    
+
                                     // Initialize with weighted control points
                                     var d = [];
                                     for (var j = 0; j <= p; j++) {
@@ -12358,14 +12358,14 @@ var com;
                                         var pt = ctrlPts[idx];
                                         d.push({x: pt.x * pt.w, y: pt.y * pt.w, w: pt.w});
                                     }
-                                    
+
                                     // De Boor recursion
                                     for (var r = 1; r <= p; r++) {
                                         for (var j = p; j >= r; j--) {
                                             var ii = span - p + j;
                                             var denom = knots[ii + p + 1 - r] - knots[ii];
                                             var alpha = (denom > 1e-10) ? (u - knots[ii]) / denom : 0;
-                                            
+
                                             d[j] = {
                                                 x: (1 - alpha) * d[j-1].x + alpha * d[j].x,
                                                 y: (1 - alpha) * d[j-1].y + alpha * d[j].y,
@@ -12373,46 +12373,46 @@ var com;
                                             };
                                         }
                                     }
-                                    
+
                                     var w = Math.abs(d[p].w) > 1e-10 ? d[p].w : 1;
                                     return {x: d[p].x / w, y: d[p].y / w};
                                 }
-                                
+
                                 // Sample the NURBS curve
                                 var numSamples = Math.max(30, ctrlPts.length * 8);
                                 var samples = [];
-                                
+
                                 for (var s = 0; s <= numSamples; s++) {
                                     var u = knotFirst + (knotLast - knotFirst) * s / numSamples;
                                     var pt = evaluateNURBS(u);
                                     samples.push(pt);
                                 }
-                                
+
                                 // Fit cubic Bezier segments to samples
                                 // For draw.io bezier=1 edges:
                                 // - Source terminal is set separately (NOT in geo.points)
                                 // - Target terminal is set separately (NOT in geo.points)
                                 // - geo.points = [cp1, cp2, anchor, cp1, cp2, anchor, ..., cp1, cp2]
                                 //   where anchors are intermediate points, and last segment has no anchor (target is the anchor)
-                                
+
                                 var numSegments = Math.max(1, Math.ceil((ctrlPts.length - 1) / 2));
                                 var pointsPerSegment = Math.floor(numSamples / numSegments);
-                                
+
                                 var pointList = [];
-                                
+
                                 for (var seg = 0; seg < numSegments; seg++) {
                                     var startIdx = seg * pointsPerSegment;
                                     var endIdx = (seg === numSegments - 1) ? numSamples : (seg + 1) * pointsPerSegment;
-                                    
+
                                     var s0 = samples[startIdx];
                                     var s3 = samples[endIdx];
-                                    
+
                                     // Get points at 1/3 and 2/3 for fitting
                                     var idx1 = startIdx + Math.floor((endIdx - startIdx) / 3);
                                     var idx2 = startIdx + Math.floor(2 * (endIdx - startIdx) / 3);
                                     var s1 = samples[idx1];
                                     var s2 = samples[idx2];
-                                    
+
                                     // Fit Bezier control points using cubic Bezier interpolation
                                     // Given points on curve at t=0 (s0), t=1/3 (s1), t=2/3 (s2), t=1 (s3)
                                     // Solve for control points CP1, CP2
@@ -12420,21 +12420,21 @@ var com;
                                     var cp1y = s0.y + (s1.y - s0.y) * 3 / 2 - (s3.y - s0.y) / 6;
                                     var cp2x = s3.x + (s2.x - s3.x) * 3 / 2 - (s0.x - s3.x) / 6;
                                     var cp2y = s3.y + (s2.y - s3.y) * 3 / 2 - (s0.y - s3.y) / 6;
-                                    
+
                                     pointList.push(new mxPoint(Math.round(cp1x * 100) / 100, Math.round(cp1y * 100) / 100));
                                     pointList.push(new mxPoint(Math.round(cp2x * 100) / 100, Math.round(cp2y * 100) / 100));
-                                    
+
                                     // Add anchor point for all segments except the last
                                     // (last segment's anchor is the target terminal)
                                     if (seg < numSegments - 1) {
                                         pointList.push(new mxPoint(Math.round(s3.x * 100) / 100, Math.round(s3.y * 100) / 100));
                                     }
                                 }
-                                
+
                                 return {points: pointList, isBezier: true};
                             }
                         }
-                        
+
                         return null;
                     };
                     /**
@@ -12451,11 +12451,11 @@ var com;
                         else {
                             return o1 === o2;
                         } })(edgeShape, "")) {
-                        	//this.styleMap.putAll(edgeShape);
+	//this.styleMap.putAll(edgeShape);
                             for (var key in edgeShape)
-                        	{
-                            	this.styleMap[key] = edgeShape[key];
-                        	}
+	{
+	this.styleMap[key] = edgeShape[key];
+	}
                         }
                         if (this.isDashed()) {
                             /* put */ (this.styleMap[mxConstants.STYLE_DASHED] = "1");
@@ -12548,12 +12548,12 @@ var com;
                         else {
                             return o1 === o2;
                         } })(lbkgnd, "")) {
-                        	var isFullyTransparent = this.getValue(this.getCellElement$java_lang_String('TextBkgndTrans'), '0') == '1';
-                        	
-                        	if (!isFullyTransparent)
-                        	{
-                        		/* put */ (this.styleMap[mxConstants.STYLE_LABEL_BACKGROUNDCOLOR] = lbkgnd);
-                        	}
+	var isFullyTransparent = this.getValue(this.getCellElement$java_lang_String('TextBkgndTrans'), '0') == '1';
+
+	if (!isFullyTransparent)
+	{
+		/* put */ (this.styleMap[mxConstants.STYLE_LABEL_BACKGROUNDCOLOR] = lbkgnd);
+	}
                         }
                         /* put */ (this.styleMap[mxConstants.STYLE_ROUNDED] = this.getRounding() > 0 ? com.mxgraph.io.vsdx.mxVsdxConstants.TRUE : com.mxgraph.io.vsdx.mxVsdxConstants.FALSE);
                         return this.styleMap;
@@ -12641,7 +12641,7 @@ var com;
                         var txtAngleV = this.getValueAsDouble(this.getShapeNode(com.mxgraph.io.vsdx.mxVsdxConstants.TXT_ANGLE), 0);
                         var textLabel = this.getTextLabel(txtWV < 1 || txtHV < 1);
                         if (textLabel != null && !(textLabel.length === 0)) {
-                        	var styleMap = mxUtils.clone(this.getStyleMap()) || {};
+	var styleMap = mxUtils.clone(this.getStyleMap()) || {};
                             /* put */ (styleMap[mxConstants.STYLE_FILLCOLOR] = mxConstants.NONE);
                             /* put */ (styleMap[mxConstants.STYLE_STROKECOLOR] = mxConstants.NONE);
                             /* put */ (styleMap[mxConstants.STYLE_GRADIENTCOLOR] = mxConstants.NONE);
@@ -12654,13 +12654,13 @@ var com;
                             /* remove */ delete styleMap["shape"];
                             /* remove */ delete styleMap["image"];
                             /* remove */ delete styleMap["points"];
-                            
+
                             if (this.isVerticalLabel())
-                        	{
-                            	txtAngleV += Math.PI + 0.01; //TODO Added 0.01 since we don't override the parent rotation if labRot is zero. Why?
-                            	styleMap['horizontal'] = '0';
-                        	}
-                            
+	{
+	txtAngleV += Math.PI + 0.01; //TODO Added 0.01 since we don't override the parent rotation if labRot is zero. Why?
+	styleMap['horizontal'] = '0';
+	}
+
                             var rotation = this.getRotation();
                             if (txtAngleV !== 0) {
                                 var labRot = 360 - (function (x) { return x * 180 / Math.PI; })(txtAngleV);
@@ -12682,20 +12682,20 @@ var com;
                                 y = tmpGeo.y;
                             }
                             var v1 = graph.insertVertex(parent, null, textLabel,
-                    				Math.round(x * 100) / 100, Math.round(y * 100) / 100,
-                    				Math.round(txtWV * 100) / 100, Math.round(txtHV * 100) / 100,
-                    				style + ";html=1;");
+				Math.round(x * 100) / 100, Math.round(y * 100) / 100,
+				Math.round(txtWV * 100) / 100, Math.round(txtHV * 100) / 100,
+				style + ";html=1;");
                             return v1;
                         }
                         return null;
                     };
                     VsdxShape.prototype.getLblEdgeOffset = function (view, points) {
                         if (points != null && points.length > 1) {
-                			//find mxGraph label offset
-                			var state = new mxCellState();
-                			state.absolutePoints = (points);
-                			view.updateEdgeBounds(state);
-                			var mxOffset = view.getPoint(state);
+			//find mxGraph label offset
+			var state = new mxCellState();
+			state.absolutePoints = (points);
+			view.updateEdgeBounds(state);
+			var mxOffset = view.getPoint(state);
                             var p0 = points[0];
                             var pe = points[points.length - 1];
                             var txtWV = this.getScreenNumericalValue$org_w3c_dom_Element$double(this.getShapeNode(com.mxgraph.io.vsdx.mxVsdxConstants.TXT_WIDTH), this.getWidth());
@@ -12706,9 +12706,9 @@ var com;
                             var txtPinYV = this.getScreenNumericalValue$org_w3c_dom_Element$double(this.getShapeNode(com.mxgraph.io.vsdx.mxVsdxConstants.TXT_PIN_Y), 0);
                             var y = (this.getHeight() - (p0.y - pe.y)) / 2 + p0.y - mxOffset.y - (txtPinYV - txtLocPinYV + txtHV / 2);
                             var x = txtPinXV - txtLocPinXV + txtWV / 2 + (p0.x - mxOffset.x);
-                			//FIXME one file has txtPinX/Y values extremely high which cause draw.io to hang
-                			//			<Cell N='TxtPinX' V='-1.651384506429589E199' F='SETATREF(Controls.TextPosition)'/>
-                			//			<Cell N='TxtPinY' V='1.183491078740126E185' F='SETATREF(Controls.TextPosition.Y)'/>
+			//FIXME one file has txtPinX/Y values extremely high which cause draw.io to hang
+			//			<Cell N='TxtPinX' V='-1.651384506429589E199' F='SETATREF(Controls.TextPosition)'/>
+			//			<Cell N='TxtPinY' V='1.183491078740126E185' F='SETATREF(Controls.TextPosition.Y)'/>
                             if (Math.abs(x) > 1.0E11)
                                 return null;
                             return new mxPoint(Math.floor(Math.round(x * 100) / 100), Math.floor(Math.round(y * 100) / 100));
@@ -12731,7 +12731,7 @@ var com;
                  * Number of d.p. to round non-integers to
                  */
                 VsdxShape.maxDp = 2;
-                //TODO FIXME In online, matching fails which gives better results! 
+                //TODO FIXME In online, matching fails which gives better results!
                 VsdxShape.USE_SHAPE_MATCH = false;
                 VsdxShape.stencilTemplate = "<shape h=\"htemplate\" w=\"wtemplate\" aspect=\"variable\" strokewidth=\"inherit\"><connections></connections><background></background><foreground></foreground></shape>";
                 vsdx.VsdxShape = VsdxShape;
@@ -13231,7 +13231,7 @@ com.mxgraph.io.mxVsdxCodec.parsererrorNS_$LI$();
 EditorUi.prototype.doImportVisio = function(file, done, onerror, filename)
 {
 	filename = filename || file.name;
-	
+
 	if (filename != null && /(\.vs(x|sx?))($|\?)/i.test(filename))
 	{
 		new com.mxgraph.io.mxVssxCodec(this).decodeVssx(file, done, null, onerror);

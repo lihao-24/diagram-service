@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2006-2024, draw.io AG
  * Copyright (c) 2006-2024, JGraph Holdings Ltd
- * 
+ *
  * Class for polling files for changes.
  */
 DrawioFilePolling = function(file, sync)
@@ -117,13 +117,13 @@ DrawioFilePolling.prototype.poll = function(retry, nextFn)
         {
             nextFn();
         }
-        
+
     }), handleError);
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -131,7 +131,7 @@ DrawioFilePolling.prototype.retryPoll = function(fn)
 {
 	var delay = 300 + Math.random() * 300;
 	window.setTimeout(fn, delay);
-	
+
 	EditorUi.debug('StorageFile.retryPoll', [this], 'delay', delay);
 };
 
@@ -142,7 +142,7 @@ DrawioFilePolling.prototype.stop = function()
 {
     EditorUi.debug('DrawioFilePolling.stop',
         [this], 'thread', this.thread);
-    
+
     clearTimeout(this.thread);
     this.thread = null;
 };

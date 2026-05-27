@@ -25,7 +25,7 @@ mxShapeC4Person.prototype.cst = {PERSONSHAPE : 'mxgraph.c4.person'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeC4Person.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -33,10 +33,10 @@ mxShapeC4Person.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.translate(x, y);
 	var headSize = Math.min(w / 2, h / 3);
 	var r = headSize / 2;
-	
+
 	c.ellipse(w * 0.5 - headSize * 0.5, 0, headSize, headSize);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, headSize * 0.8 + r);
 	c.arcTo(r, r, 0, 0, 1, r, headSize * 0.8);
@@ -50,7 +50,7 @@ mxShapeC4Person.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.fillAndStroke();
 
 	c.setShadow(false);
-	
+
 	c.ellipse(w * 0.5 - headSize * 0.5, 0, headSize, headSize);
 	c.fillAndStroke();
 
@@ -59,7 +59,7 @@ mxShapeC4Person.prototype.paintVertexShape = function(c, x, y, w, h)
 mxShapeC4Person.prototype.getLabelMargins = function(rect)
 {
 	var headSize = Math.min(rect.width / 2, rect.height / 3);
-		
+
 	return new mxRectangle(0, headSize * 0.8, 0, 0);
 };
 
@@ -89,7 +89,7 @@ mxShapeC4Person2.prototype.cst = {PERSONSHAPE : 'mxgraph.c4.person2'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeC4Person2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -97,10 +97,10 @@ mxShapeC4Person2.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.translate(x, y);
 	var headSize = Math.min(w * 0.45, h * 0.45);
 	var r = headSize / 2;
-	
+
 	c.ellipse(w * 0.5 - headSize * 0.5, 0, headSize, headSize);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, headSize * 0.8 + r);
 	c.arcTo(r, r, 0, 0, 1, r, headSize * 0.8);
@@ -114,7 +114,7 @@ mxShapeC4Person2.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.fillAndStroke();
 
 	c.setShadow(false);
-	
+
 	c.ellipse(w * 0.5 - headSize * 0.5, 0, headSize, headSize);
 	c.fillAndStroke();
 
@@ -123,7 +123,7 @@ mxShapeC4Person2.prototype.paintVertexShape = function(c, x, y, w, h)
 mxShapeC4Person2.prototype.getLabelMargins = function(rect)
 {
 	var headSize = Math.min(rect.width * 0.45, rect.height * 0.45);
-		
+
 	return new mxRectangle(0, headSize * 0.8, 0, 0);
 };
 
@@ -153,14 +153,14 @@ mxShapeC4WebBrowserContainer.prototype.cst = {WEB_BROWSER_CONTAINER_SHAPE : 'mxg
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeC4WebBrowserContainer.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var r = 8;
-	
+
 	c.begin();
 	c.moveTo(0, r);
 	c.arcTo(r, r, 0, 0, 1, r, 0);
@@ -174,15 +174,15 @@ mxShapeC4WebBrowserContainer.prototype.paintVertexShape = function(c, x, y, w, h
 	c.fillAndStroke();
 
 	c.setShadow(false);
-	
+
 	var ins = 5;
 	var r2 = 3;
 	var h2 = 12;
-	
+
 	if (w > (ins * 5 + h2 * 3) && h > (2 * h2 + 3 * ins))
 	{
 		c.setFillColor('#23A2D9');
-		
+
 		c.begin();
 		c.moveTo(ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, ins + r2, ins);
@@ -193,7 +193,7 @@ mxShapeC4WebBrowserContainer.prototype.paintVertexShape = function(c, x, y, w, h
 		c.lineTo(ins + r2, ins + h2);
 		c.arcTo(r2, r2, 0, 0, 1, ins, ins + h2 - r2);
 		c.close();
-	
+
 		c.moveTo(w - 3 * h2 - 3 * ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 3 * h2 - 3 * ins + r2, ins);
 		c.lineTo(w - 2 * h2 - 3 * ins - r2, ins);
@@ -203,7 +203,7 @@ mxShapeC4WebBrowserContainer.prototype.paintVertexShape = function(c, x, y, w, h
 		c.lineTo(w - 3 * h2 - 3 * ins + r2, ins + h2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 3 * h2 - 3 * ins, ins + h2 - r2);
 		c.close();
-	
+
 		c.moveTo(w - 2 * h2 - 2 * ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 2 * h2 - 2 * ins + r2, ins);
 		c.lineTo(w - h2 - 2 * ins - r2, ins);
@@ -213,7 +213,7 @@ mxShapeC4WebBrowserContainer.prototype.paintVertexShape = function(c, x, y, w, h
 		c.lineTo(w - 2 * h2 - 2 * ins + r2, ins + h2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 2 * h2 - 2 * ins, ins + h2 - r2);
 		c.close();
-	
+
 		c.moveTo(w - h2 - ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, w - h2 - ins + r2, ins);
 		c.lineTo(w - ins - r2, ins);
@@ -234,7 +234,7 @@ mxShapeC4WebBrowserContainer.prototype.paintVertexShape = function(c, x, y, w, h
 		c.arcTo(r, r, 0, 0, 1, ins, h - r - ins);
 		c.close();
 		c.fill();
-		
+
 		c.fill();
 	}
 };
@@ -269,7 +269,7 @@ mxShapeC4WebBrowserContainer2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeC4WebBrowserContainer2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -282,7 +282,7 @@ mxShapeC4WebBrowserContainer2.prototype.paintVertexShape = function(c, x, y, w, 
 
 	c.setStrokeColor(strokeColor2);
 	c.setFillColor(strokeColor);
-	
+
 	c.begin();
 	c.moveTo(0, r);
 	c.arcTo(r, r, 0, 0, 1, r, 0);
@@ -296,16 +296,16 @@ mxShapeC4WebBrowserContainer2.prototype.paintVertexShape = function(c, x, y, w, 
 	c.fillAndStroke();
 
 	c.setShadow(false);
-	
+
 	var ins = 5;
 	var r2 = 3;
 	var h2 = 12;
-	
+
 	if (w > (ins * 5 + h2 * 3) && h > (2 * h2 + 3 * ins))
 	{
 		//set fill color to fill color
 		c.setFillColor(fillColor);
-		
+
 		c.begin();
 		c.moveTo(ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, ins + r2, ins);
@@ -316,7 +316,7 @@ mxShapeC4WebBrowserContainer2.prototype.paintVertexShape = function(c, x, y, w, 
 		c.lineTo(ins + r2, ins + h2);
 		c.arcTo(r2, r2, 0, 0, 1, ins, ins + h2 - r2);
 		c.close();
-	
+
 		c.moveTo(w - 3 * h2 - 3 * ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 3 * h2 - 3 * ins + r2, ins);
 		c.lineTo(w - 2 * h2 - 3 * ins - r2, ins);
@@ -326,7 +326,7 @@ mxShapeC4WebBrowserContainer2.prototype.paintVertexShape = function(c, x, y, w, 
 		c.lineTo(w - 3 * h2 - 3 * ins + r2, ins + h2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 3 * h2 - 3 * ins, ins + h2 - r2);
 		c.close();
-	
+
 		c.moveTo(w - 2 * h2 - 2 * ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 2 * h2 - 2 * ins + r2, ins);
 		c.lineTo(w - h2 - 2 * ins - r2, ins);
@@ -336,7 +336,7 @@ mxShapeC4WebBrowserContainer2.prototype.paintVertexShape = function(c, x, y, w, 
 		c.lineTo(w - 2 * h2 - 2 * ins + r2, ins + h2);
 		c.arcTo(r2, r2, 0, 0, 1, w - 2 * h2 - 2 * ins, ins + h2 - r2);
 		c.close();
-	
+
 		c.moveTo(w - h2 - ins, ins + r2);
 		c.arcTo(r2, r2, 0, 0, 1, w - h2 - ins + r2, ins);
 		c.lineTo(w - ins - r2, ins);
@@ -357,7 +357,7 @@ mxShapeC4WebBrowserContainer2.prototype.paintVertexShape = function(c, x, y, w, 
 		c.arcTo(r, r, 0, 0, 1, ins, h - r - ins);
 		c.close();
 		c.fill();
-		
+
 		c.fill();
 	}
 };

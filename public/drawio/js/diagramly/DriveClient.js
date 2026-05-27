@@ -16,9 +16,9 @@ window.DriveClient = function(editorUi, isExtAuth)
 	{
 		isExtAuth = true;
 	}
-	
+
 	mxEventSource.call(this);
-	
+
 	DrawioClient.call(this, editorUi, 'gDriveAuthInfo');
 
 	this.isExtAuth = isExtAuth;
@@ -26,11 +26,11 @@ window.DriveClient = function(editorUi, isExtAuth)
 	 * Holds a reference to the UI. Needed for the sharing client.
 	 */
 	this.ui = editorUi;
-	
+
 	// New mime type for XML files
 	this.xmlMimeType = 'application/vnd.jgraph.mxfile';
 	this.mimeType = 'application/vnd.jgraph.mxfile.realtime';
-	
+
 	// Reading files now possible with no initial click in drive
 	//TODO In teams we do auth using editor app, we need to support viewer only app also
 	if (this.ui.editor.chromeless && !this.ui.editor.editable && urlParams['rt'] != '1' && urlParams['extAuth'] != '1')
@@ -42,12 +42,12 @@ window.DriveClient = function(editorUi, isExtAuth)
 
 	this.appId = window.DRAWIO_GOOGLE_APP_ID || '671128082532';
 	this.clientId = window.DRAWIO_GOOGLE_CLIENT_ID || '671128082532-jhphbq6d0e1gnsus9mn7vf8a6fjn10mp.apps.googleusercontent.com';
-	
+
 	this.mimeTypes = this.xmlMimeType + ',application/mxe,application/mxr,' +
 		'application/vnd.jgraph.mxfile.realtime,application/vnd.jgraph.mxfile.rtlegacy';
-	
+
 	var authInfo = JSON.parse(this.token);
-	
+
 	if (authInfo != null && authInfo.current != null)
 	{
 		this.userId = authInfo.current.userId;
@@ -79,7 +79,7 @@ DriveClient.prototype.allFields = 'kind,id,parents,headRevisionId,etag,title,mim
 
 /**
  * Fields required for catchin up.
- * 
+ *
  * TODO: Limit to etag and ekey property only
  */
 DriveClient.prototype.catchupFields = 'etag,headRevisionId,modifiedDate,properties(key,value)';
@@ -180,11 +180,11 @@ DriveClient.prototype.sameWinRedirectUrl = null;
 DriveClient.prototype.setUser = function(user)
 {
 	this.user = user;
-	
+
 	if (this.user == null)
 	{
 		this.userId = null;
-		
+
 		if (this.tokenRefreshThread != null)
 		{
 			window.clearTimeout(this.tokenRefreshThread);
@@ -195,14 +195,14 @@ DriveClient.prototype.setUser = function(user)
 	{
 		this.userId = user.id;
 	}
-	
+
 	this.fireEvent(new mxEventObject('userChanged'));
 };
 
 DriveClient.prototype.setUserId = function(userId)
 {
 	this.userId = userId;
-	
+
 	if (this.user != null && this.user.id != this.userId)
 	{
 		this.user = null;
@@ -221,7 +221,7 @@ DriveClient.prototype.getUsersList = function()
 	var users = [];
 	var authInfo = JSON.parse(this.getPersistentToken(true));
 	var curUserId = null;
-	
+
 	if (authInfo != null)
 	{
 		if (authInfo.current != null)
@@ -229,13 +229,13 @@ DriveClient.prototype.getUsersList = function()
 			curUserId = authInfo.current.userId;
 			users.push(authInfo[curUserId].user);
 			users[0].isCurrent = true;
-			
+
 		}
-		
+
 		for (var id in authInfo)
 		{
 			if (id == 'current' || id == curUserId) continue;
-			
+
 			users.push(authInfo[id].user);
 		}
 	}
@@ -271,12 +271,12 @@ DriveClient.prototype.execute = function(fn)
 				{
 					success();
 				}
-				
+
 				fn();
 			}), mxUtils.bind(this, function(resp)
 			{
 				var msg = (resp.message != null) ? resp.message : mxResources.get('cannotLogin');
-				
+
 				// Handles special domain policy errors
 				if (resp != null && resp.error != null)
 				{
@@ -287,9 +287,9 @@ DriveClient.prototype.execute = function(fn)
 						msg = resp.error.message;
 					}
 				}
-				
+
 				this.logout();
-				
+
 				this.ui.showError(mxResources.get('error'), msg, mxResources.get('help'), mxUtils.bind(this, function()
 				{
 					this.ui.openLink('https://www.drawio.com/doc/faq/gsuite-authorisation-troubleshoot');
@@ -297,7 +297,7 @@ DriveClient.prototype.execute = function(fn)
 			}), remember);
 		}));
 	});
-	
+
 	// First immediate authorize attempt
 	this.authorize(true, fn, fallback);
 };
@@ -312,57 +312,57 @@ DriveClient.prototype.executeRequest = function(reqObj, success, error)
 		var acceptResponse = true;
 		var timeoutThread = null;
 		var retryCount = 0;
-		
+
 		// Cancels any pending requests
 		if (this.requestThread != null)
 		{
 			window.clearTimeout(this.requestThread);
 		}
-		
+
 		var fn = mxUtils.bind(this, function()
 		{
 			try
 			{
 				this.requestThread = null;
 				this.currentRequest = reqObj;
-		
+
 				if (timeoutThread != null)
 				{
 					window.clearTimeout(timeoutThread);
 				}
-				
+
 				timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 				{
 					acceptResponse = false;
-					
+
 					if (error != null)
 					{
 						error({code: App.ERROR_TIMEOUT, message: mxResources.get('timeout'), retry: fn});
 					}
 				}), this.ui.timeout);
-				
+
 				var params = null;
 				var isJSON = false;
-				
+
 				if (typeof reqObj.params === 'string')
-				{ 
-					params = reqObj.params; 
+				{
+					params = reqObj.params;
 				}
 				else if (reqObj.params != null)
 				{
 					params = JSON.stringify(reqObj.params);
 					isJSON = true;
 				}
-				
+
 				var url = reqObj.fullUrl || (this.GDriveBaseUrl + reqObj.url);
-				
+
 				if (isJSON)
 				{
-					url += (url.indexOf('?') > 0 ? '&' : '?') + 'alt=json';					
+					url += (url.indexOf('?') > 0 ? '&' : '?') + 'alt=json';
 				}
-						
+
 				var req = new mxXmlRequest(url, params, reqObj.method || 'GET');
-				
+
 				req.setRequestHeaders = mxUtils.bind(this, function(request, params)
 				{
 					if (reqObj.headers != null)
@@ -380,29 +380,29 @@ DriveClient.prototype.executeRequest = function(reqObj, success, error)
 					{
 						request.setRequestHeader('Content-Type', 'application/json');
 					}
-					
+
 					request.setRequestHeader('Authorization', 'Bearer ' + _token);
 				});
-				
+
 				req.send(mxUtils.bind(this, function(req)
 				{
 					try
 					{
 						window.clearTimeout(timeoutThread);
-						
+
 						if (acceptResponse)
 						{
 							var resp;
-							
+
 							try
 							{
 								resp = JSON.parse(req.getText());
 							}
-							catch(e) 
+							catch(e)
 							{
 								resp = null;
 							}
-							
+
 							if (req.getStatus() >= 200 && req.getStatus() <= 299)
 							{
 								if (success != null)
@@ -415,8 +415,8 @@ DriveClient.prototype.executeRequest = function(reqObj, success, error)
 								// Errors for put request are in data instead of errors
 								var data = (resp != null && resp.error != null) ? ((resp.error.data != null) ?
 									resp.error.data : resp.error.errors) : null;
-								var reason = (data != null && data.length > 0) ? data[0].reason : null; 
-								
+								var reason = (data != null && data.length > 0) ? data[0].reason : null;
+
 								// Handles special error for saving old file where mime was changed to new
 								// LATER: Check if 403 is never auth error, for now we check the message for a specific
 								// case where the old app mime type was overridden by the new app
@@ -438,7 +438,7 @@ DriveClient.prototype.executeRequest = function(reqObj, success, error)
 										{
 											error(resp);
 										}
-										
+
 										this.retryAuth = false;
 									}
 									else
@@ -489,7 +489,7 @@ DriveClient.prototype.executeRequest = function(reqObj, success, error)
 				}
 			}
 		});
-		
+
 		// Must get token before first request in this case
 		if (_token == null || !this.authCalled)
 		{
@@ -527,13 +527,13 @@ DriveClient.prototype.createAuthWin = function(url)
 
 	var left = screenX + Math.max(outerWidth - width, 0) / 2;
 	var top = screenY + Math.max(outerHeight - height, 0) / 2;
-	
+
 	var features = ['width=' + width, 'height=' + height,
 	                'top=' + top, 'left=' + left,
 	                'status=no', 'resizable=yes',
 	                'toolbar=no', 'menubar=no',
 	                'scrollbars=yes'];
-	return window.open(url? url : 'about:blank', 'gdauth', features.join(','));	
+	return window.open(url? url : 'about:blank', 'gdauth', features.join(','));
 };
 
 /**
@@ -551,7 +551,7 @@ DriveClient.prototype.authorize = function(immediate, success, error, remember, 
 	}
 
 	var req = new mxXmlRequest(this.redirectUri + '?getState=1', null, 'GET');
-	
+
 	req.send(mxUtils.bind(this, function(req)
 	{
 		if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -574,10 +574,10 @@ DriveClient.prototype.updateAuthInfo = function (newAuthInfo, remember, forceUse
 	delete newAuthInfo.access_token; //Don't store access token
 	newAuthInfo.expires = Date.now() + parseInt(newAuthInfo.expires_in) * 1000;
 	newAuthInfo.remember = remember;
-	
+
 	this.resetTokenRefresh(newAuthInfo);
 	this.authCalled = true;
-	
+
 	if (forceUserUpdate || this.user == null)
 	{
 		//IE/Edge security doesn't allow access to newAuthInfo in a callback function (outside this function scope)
@@ -590,11 +590,11 @@ DriveClient.prototype.updateAuthInfo = function (newAuthInfo, remember, forceUse
 			var resAuthInfo = JSON.parse(strAuthInfo);
 			//Save user and new token
 			this.setPersistentToken(resAuthInfo, !remember);
-			
+
 			if (success != null)
 			{
 				success();
-			}											
+			}
 		}), error);
 	}
 	else if (success != null)
@@ -615,23 +615,23 @@ DriveClient.prototype.authorizeStep2 = function(state, immediate, success, error
 		if (this.ui.stateArg != null && this.ui.stateArg.userId != null)
 		{
 			this.userId = this.ui.stateArg.userId;
-			
+
 			if (this.user != null && this.user.id != this.userId)
 			{
 				this.user = null;
 			}
 		}
-		
+
 		if (this.userId == null)
 		{
 			var authInfo = JSON.parse(this.getPersistentToken(true));
-			
+
 			if (authInfo && authInfo.current != null)
 			{
 				this.userId = authInfo.current.userId;
 			}
 		}
-		
+
 		// Immediate only possible with a refresh token (there is a userId)
 		if (immediate && this.userId == null)
 		{
@@ -648,7 +648,7 @@ DriveClient.prototype.authorizeStep2 = function(state, immediate, success, error
 				//state is used to identify which app/domain is used
 				var req = new mxXmlRequest(this.redirectUri + '?state=' + encodeURIComponent('cId=' + this.clientId +
 					'&domain=' + window.location.host + '&token=' + state) + '&userId=' + this.userId, null, 'GET');
-				
+
 				req.send(mxUtils.bind(this, function(req)
 				{
 					try
@@ -658,7 +658,7 @@ DriveClient.prototype.authorizeStep2 = function(state, immediate, success, error
 							var newAuthInfo = JSON.parse(req.getText());
 							this.updateAuthInfo(newAuthInfo, true, false, success, error); //We set remember to true since we can only have a refresh token if user initially selected remember
 						}
-						else 
+						else
 						{
 							//When the request fails (e.g, Hibernate on Windows), the status is 0, this doesn't mean the token is invalid
 							if (req.getStatus() != 0)
@@ -693,13 +693,13 @@ DriveClient.prototype.authorizeStep2 = function(state, immediate, success, error
 			else
 			{
 				var url = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=' + this.clientId +
-						'&redirect_uri=' + encodeURIComponent(this.redirectUri) + 
+						'&redirect_uri=' + encodeURIComponent(this.redirectUri) +
 						'&response_type=code&include_granted_scopes=true' +
 						(remember? '&access_type=offline&prompt=consent%20select_account' : '') + //Ask for consent again to get a new refresh token
 						'&scope=' + encodeURIComponent(this.scopes.join(' ')) +
 						'&state=' + encodeURIComponent('cId=' + this.clientId + '&domain=' + window.location.host + '&token=' + state + //To identify which app/domain is used
-						(this.sameWinRedirectUrl? '&redirect=' + this.sameWinRedirectUrl : '')); 
-				
+						(this.sameWinRedirectUrl? '&redirect=' + this.sameWinRedirectUrl : ''));
+
 				if (this.sameWinAuthMode)
 				{
 					window.location.assign(url);
@@ -713,13 +713,13 @@ DriveClient.prototype.authorizeStep2 = function(state, immediate, success, error
 				{
 					popup.location = url;
 				}
-				
+
 				if (popup != null)
 				{
 					window.onGoogleDriveCallback = mxUtils.bind(this, function(newAuthInfo, authWindow)
 					{
 						window.onGoogleDriveCallback = null;
-						
+
 						try
 						{
 							if (newAuthInfo == null)
@@ -749,7 +749,7 @@ DriveClient.prototype.authorizeStep2 = function(state, immediate, success, error
 							}
 						}
 					});
-				
+
 					popup.focus();
 				}
 				else if (error != null)
@@ -788,7 +788,7 @@ DriveClient.prototype.resetTokenRefresh = function(resp)
 	{
 		this.tokenRefreshInterval = parseInt(resp.expires_in) * 1000;
 		this.lastTokenRefresh = Date.now();
-		
+
 		this.tokenRefreshThread = window.setTimeout(mxUtils.bind(this, function()
 		{
 			this.authorize(true, mxUtils.bind(this, function()
@@ -816,7 +816,7 @@ DriveClient.prototype.checkToken = function(fn)
 		this.execute(mxUtils.bind(this, function()
 		{
 			fn();
-			
+
 			if (connected)
 			{
 				this.fireEvent(new mxEventObject('disconnected'));
@@ -838,30 +838,30 @@ DriveClient.prototype.updateUser = function(success, error)
 	{
 		var url = 'https://www.googleapis.com/oauth2/v2/userinfo?alt=json';
 		var headers = {'Authorization': 'Bearer ' + _token};
-		
+
 		this.ui.editor.loadUrl(url, mxUtils.bind(this, function(data)
 		{
 			try
 			{
 				var info = JSON.parse(data);
-				
+
 				// Requests more information about the user (email address is sometimes not in info)
 				this.executeRequest({url: '/about'}, mxUtils.bind(this, function(resp)
 				{
 					var email = mxResources.get('notAvailable');
 					var name = email;
 					var pic = null;
-					
+
 					if (resp != null && resp.user != null)
 					{
 						email = resp.user.emailAddress;
 						name = resp.user.displayName;
 						pic = (resp.user.picture != null) ? resp.user.picture.url : null;
 					}
-					
+
 					this.setUser(new DrawioUser(info.id, email, name, pic, info.locale));
 					this.userId = info.id;
-		
+
 					if (success != null)
 					{
 						success();
@@ -892,7 +892,7 @@ DriveClient.prototype.updateUser = function(success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -911,7 +911,7 @@ DriveClient.prototype.copyFile = function(id, title, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -926,7 +926,7 @@ DriveClient.prototype.renameFile = function(id, title, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -941,7 +941,7 @@ DriveClient.prototype.moveFile = function(id, folderId, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -991,7 +991,7 @@ DriveClient.prototype.getCustomProperty = function(desc, key)
 {
 	var props = desc.properties;
 	var result = null;
-	
+
 	if (props != null)
 	{
 		for (var i = 0; i < props.length; i++)
@@ -1004,7 +1004,7 @@ DriveClient.prototype.getCustomProperty = function(desc, key)
 			}
 		}
 	}
-	
+
 	return result;
 };
 
@@ -1017,7 +1017,7 @@ DriveClient.prototype.getFile = function(id, success, error, readXml, readLibrar
 {
 	readXml = (readXml != null) ? readXml : false;
 	readLibrary = (readLibrary != null) ? readLibrary : false;
-	
+
 	if (urlParams['rev'] != null)
 	{
 		this.executeRequest({
@@ -1028,13 +1028,13 @@ DriveClient.prototype.getFile = function(id, success, error, readXml, readLibrar
 				// Redirects title to originalFilename to
 				// match expected descriptor interface
 				resp.title = resp.originalFilename;
-				
+
 				// Uses ID of file instead of revision ID in descriptor
 				// to avoid a change of the document hash property
 				resp.headRevisionId = resp.id;
 				resp.id = id;
 
-   				this.getXmlFile(resp, success, error);
+				this.getXmlFile(resp, success, error);
 			}), error);
 	}
 	else
@@ -1046,14 +1046,14 @@ DriveClient.prototype.getFile = function(id, success, error, readXml, readLibrar
 				if (this.user != null)
 				{
 					var binary = /\.png$/i.test(resp.title);
-					
+
 					// Handles .vsdx, .vsd, .vdx, Gliffy and PNG+XML files by creating a temporary file
 					if (/\.v(dx|sdx?)$/i.test(resp.title) || /\.gliffy$/i.test(resp.title) ||
 						(!Editor.useCanvasForExport && binary))
 					{
 						var url = resp.downloadUrl;
 						var headers = {'Authorization': 'Bearer ' + _token};
-						
+
 						this.ui.convertFile(url, resp.title, resp.mimeType, this.extension, success, error, null, headers);
 					}
 					else
@@ -1109,7 +1109,7 @@ DriveClient.prototype.getXmlFile = function(resp, success, error, ignoreMime, re
 	{
 		var headers = {'Authorization': 'Bearer ' + _token};
 		var url = resp.downloadUrl;
-		
+
 		// Download URL is null if no option to download for viewers
 		if (url == null)
 		{
@@ -1148,15 +1148,15 @@ DriveClient.prototype.getXmlFile = function(resp, success, error, ignoreMime, re
 						else
 						{
 							var importFile = false;
-							
+
 							if (/\.png$/i.test(resp.title))
 							{
 								var index = data.lastIndexOf(',');
-								
+
 								if (index > 0)
 								{
 									var xml = this.ui.extractGraphModelFromPng(data);
-									
+
 									if (xml != null && xml.length > 0)
 									{
 										data = xml;
@@ -1173,7 +1173,7 @@ DriveClient.prototype.getXmlFile = function(resp, success, error, ignoreMime, re
 												atob(xml) : Base64.decode(xml);
 											var node = this.ui.editor.extractGraphModel(
 												mxUtils.parseXml(temp).documentElement, true);
-											
+
 											if (node == null || node.getElementsByTagName('parsererror').length > 0)
 											{
 												importFile = true;
@@ -1193,7 +1193,7 @@ DriveClient.prototype.getXmlFile = function(resp, success, error, ignoreMime, re
 							else if (/\.pdf$/i.test(resp.title))
 							{
 								var xml = Editor.extractGraphModelFromPdf(data);
-								
+
 								if (xml != null && xml.length > 0)
 								{
 									importFile = true;
@@ -1206,7 +1206,7 @@ DriveClient.prototype.getXmlFile = function(resp, success, error, ignoreMime, re
 								var temp = data.substring(22);
 								data = (window.atob && !mxClient.IS_SF) ? atob(temp) : Base64.decode(temp);
 							}
-							
+
 							if (Graph.fileSupport && new XMLHttpRequest().upload && this.ui.isRemoteFileFormat(data, url))
 							{
 								this.ui.parseFileData(data, mxUtils.bind(this, function(xhr)
@@ -1300,7 +1300,7 @@ DriveClient.prototype.getXmlFile = function(resp, success, error, ignoreMime, re
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -1310,7 +1310,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 	{
 		var retryCount = 0;
 		file.saveLevel = 1;
-		
+
 		var error = mxUtils.bind(this, function(e)
 		{
 			if (errFn != null)
@@ -1321,7 +1321,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 			{
 				throw e;
 			}
-			
+
 			// Logs failed save
 			// try
 			// {
@@ -1329,12 +1329,12 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 			// 	{
 			// 		var err = 'sl_' + file.saveLevel + '-error_' +
 			// 			(file.getErrorMessage(e) || 'unknown');
-	
+
 			// 		if (e != null && e.error != null && e.error.code != null)
 			// 		{
 			// 			err += '-code_' + e.error.code;
 			// 		}
-					
+
 			// 		EditorUi.logEvent({category: 'ERROR-SAVE-FILE-' + file.getHash() + '-rev_' +
 			// 			file.desc.headRevisionId + '-mod_' + file.desc.modifiedDate +
 			// 				'-size_' + file.getSize() + '-mime_' + file.desc.mimeType +
@@ -1352,15 +1352,15 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 			// 	// ignore
 			// }
 		});
-		
+
 		var criticalError = mxUtils.bind(this, function(e)
 		{
 			error(e);
-	
+
 			try
 			{
 				EditorUi.logError(e.message, null, null, null, e);
-				
+
 //				EditorUi.sendReport('Critical error in DriveClient.saveFile ' +
 //					new Date().toISOString() + ':' +
 //					'\n\nUserAgent=' + navigator.userAgent +
@@ -1393,7 +1393,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 			var head0 = file.desc.headRevisionId;
 			var saveAsPng = Editor.useCanvasForExport && /(\.png)$/i.test(file.getTitle());
 			noCheck = (noCheck != null) ? noCheck : urlParams['ignoremime'] == '1';
-			
+
 			// NOTE: Unloading arg is currently ignored, saving during unload/beforeUnload is not possible using
 			// asynchronous code, which is needed to create the thumbnail, or asynchronous requests which is the only
 			// way to execute the gapi request below.
@@ -1411,7 +1411,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 				'mimeType': file.desc.mimeType,
 				'title': file.getTitle()
 			};
-			
+
 			// Overrides old mime type and creates a revision
 			if (this.isGoogleRealtimeMimeType(meta.mimeType))
 			{
@@ -1427,7 +1427,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 			{
 				meta.mimeType = this.xmlMimeType;
 			}
-					
+
 			// Adds optional thumbnail to upload request
 			var doSave = mxUtils.bind(this, function(thumb, thumbMime, keepExisting)
 			{
@@ -1438,26 +1438,26 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 					var savedData = file.getData();
 					var checksum = null;
 					var pages = null;
-					
+
 					if (file.constructor == DriveFile)
 					{
 						if (properties == null)
 						{
 							properties = [];
 						}
-		
+
 						// Channel ID appended to file ID for comms
 						if (file.getChannelId() == null)
 						{
 							properties.push({'key': 'channel', 'value': Editor.guid(32)});
 						}
-		
+
 						// Key for encryption of comms
 						if (file.getChannelKey() == null)
 						{
 							properties.push({'key': 'key', 'value': Editor.guid(32)});
 						}
-						
+
 						// Pass to access cache for each etag
 						secret = (secret != null) ? secret : Editor.guid(32);
 						properties.push({'key': 'secret', 'value': secret});
@@ -1470,7 +1470,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 						// with the last write as old clients keep existing entries
 						properties.push({'key': 'checksum', 'value': secret + ':' + checksum});
 					}
-					
+
 					// Specifies that no thumbnail should be uploaded in which case the existing thumbnail is used
 					if (!keepExisting)
 					{
@@ -1482,7 +1482,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 							thumb = this.placeholderThumbnail;
 							thumbMime = this.placeholderMimeType;
 						}
-						
+
 						// Adds metadata for thumbnail
 						if (thumb != null && thumbMime != null)
 						{
@@ -1493,7 +1493,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 							};
 						}
 					}
-					
+
 					// Updates saveDelay on drive file
 					var wrapper = mxUtils.bind(this, function(resp)
 					{
@@ -1502,7 +1502,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 							file.saveDelay = Date.now() - t0;
 							file.saveLevel = null;
 							success(resp, savedData, pages, checksum);
-	
+
 							if (prevDesc != null)
 							{
 								// Pins previous revision
@@ -1511,14 +1511,14 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 								}, mxUtils.bind(this, mxUtils.bind(this, function(resp)
 								{
 									resp.pinned = true;
-									
+
 									this.executeRequest({
 										url: '/files/' + prevDesc.id + '/revisions/' + prevDesc.headRevisionId,
 										method: 'PUT',
 										params: resp
 									});
 								})));
-								
+
 								// Logs conversion
 								try
 								{
@@ -1533,7 +1533,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 									// ignore
 								}
 							}
-							
+
 							// Logs successful save
 							// try
 							// {
@@ -1564,30 +1564,30 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 					var doExecuteRequest = mxUtils.bind(this, function(data, binary)
 					{
 						file.saveLevel = 4;
-						
+
 						try
 						{
 							if (properties != null)
 							{
 								meta.properties = properties;
 							}
-			
+
 							// Used to check if file was changed externally
 							var etag = (!overwrite && file.constructor == DriveFile &&
 								(DrawioFile.SYNC == 'manual' || DrawioFile.SYNC == 'auto')) ?
 								file.getCurrentEtag() : null;
-							
+
 							var doExecuteSave = mxUtils.bind(this, function(realOverwrite)
 							{
 								file.saveLevel = 5;
-								
+
 								try
 								{
 									var unknown = file.desc.mimeType != this.xmlMimeType && file.desc.mimeType != this.mimeType &&
 										file.desc.mimeType != this.libraryMimeType;
 									var acceptResponse = true;
 									var timeoutThread = null;
-									
+
 									// Allow for re-auth flow with 5x timeout
 									try
 									{
@@ -1601,18 +1601,18 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 									{
 										// Ignore window closed
 									}
-									
+
 									this.executeRequest(this.createUploadRequest(file.getId(), meta,
 										data, revision || realOverwrite || unknown, binary,
 										(realOverwrite) ? null : etag, pinned), mxUtils.bind(this, function(resp)
 									{
 										window.clearTimeout(timeoutThread);
-										
+
 										if (acceptResponse)
 										{
 											// Checks if modified time is in the future and etag and head revision have changed
 											var delta = (resp != null) ? new Date(resp.modifiedDate).getTime() - new Date(mod0).getTime() : 0;
-											
+
 											if (delta <= 0 || etag0 == resp.etag || (revision && head0 == resp.headRevisionId))
 											{
 												var reasons = [];
@@ -1627,12 +1627,12 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 													{
 														reasons.push('Invalid modified time');
 													}
-													
+
 													if (etag0 == resp.etag)
 													{
 														reasons.push('Stale etag');
 													}
-													
+
 													if (revision && head0 == resp.headRevisionId)
 													{
 														reasons.push('Stale revision');
@@ -1695,11 +1695,11 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 									}), mxUtils.bind(this, function(err)
 									{
 										window.clearTimeout(timeoutThread);
-										
+
 										if (acceptResponse)
 										{
 											file.saveLevel = 6;
-											
+
 											try
 											{
 												if (!file.isConflict(err))
@@ -1711,11 +1711,11 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 													// Workaround for correct etag and Google always returns 412 conflict error (stale etag)
 													this.executeRequest({
 														url: '/files/' + file.getId() + '?supportsAllDrives=true&fields=' + this.catchupFields
-													}, 
+													},
 													mxUtils.bind(this, function(resp)
 													{
 														file.saveLevel = 7;
-														
+
 														try
 														{
 															// Stale etag detected, retry with delay
@@ -1727,7 +1727,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 																	var jitter = 1 + 0.1 * (Math.random() - 0.5);
 																	var delay = Math.round(retryCount * 2 * this.coolOff * jitter);
 																	window.setTimeout(executeSave, delay);
-																	
+
 																	if (urlParams['test'] == '1')
 																	{
 																		EditorUi.debug('DriveClient: Stale Etag Detected',
@@ -1737,7 +1737,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 																else
 																{
 																	executeSave(true);
-																	
+
 																	// Logs overwrite
 																	try
 																	{
@@ -1768,7 +1768,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 																		'rev', file.desc.headRevisionId,
 																		'response', [resp], 'file', [file]);
 																}
-																
+
 																error(err, resp);
 															}
 														}
@@ -1800,7 +1800,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 							var executeSave = mxUtils.bind(this, function(realOverwrite)
 							{
 								file.saveLevel = 9;
-								
+
 								if (realOverwrite || etag == null)
 								{
 									doExecuteSave(realOverwrite);
@@ -1809,7 +1809,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 								{
 									var acceptResponse = true;
 									var timeoutThread = null;
-									
+
 									// Allow for re-auth flow with 3x timeout
 									try
 									{
@@ -1823,18 +1823,18 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 									{
 										// Ignore window closed
 									}
-									
+
 									this.executeRequest({
 										url: '/files/' + file.getId() + '?supportsAllDrives=true&fields=' + this.catchupFields
 									},
 									mxUtils.bind(this, function(desc2)
 									{
 										window.clearTimeout(timeoutThread);
-										
+
 										if (acceptResponse)
 										{
 											file.saveLevel = 10;
-											
+
 											try
 											{
 												// Checks head revision ID and updates etag or returns conflict
@@ -1847,7 +1847,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 															'rev', file.desc.headRevisionId,
 															'response', [desc2], 'file', [file]);
 													}
-													
+
 													etag = desc2.etag;
 													doExecuteSave(realOverwrite);
 												}
@@ -1863,9 +1863,9 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 										}
 									}), mxUtils.bind(this, function(err)
 									{
-										// Simulated 
+										// Simulated
 										window.clearTimeout(timeoutThread);
-										
+
 										if (acceptResponse)
 										{
 											file.saveLevel = 11;
@@ -1874,50 +1874,50 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 									}));
 								}
 							});
-							
+
 							// Uses saved PNG data for thumbnail
 							if (saveAsPng && thumb == null)
 							{
 								file.saveLevel = 8;
 								var img = new Image();
-								
+
 								img.onload = mxUtils.bind(this, function()
 								{
-							    	try
-							    	{
+								try
+								{
 										var s = this.thumbnailWidth / img.width;
-										
+
 										var canvas = document.createElement('canvas');
 									    canvas.width = this.thumbnailWidth;
 									    canvas.height = Math.floor(img.height * s);
-						
+
 									    var ctx = canvas.getContext('2d');
 									    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-									    
+
 									    var temp = canvas.toDataURL();
 									    temp = temp.substring(temp.indexOf(',') + 1).replace(/\+/g, '-').replace(/\//g, '_');
-									    
+
 									    meta.thumbnail =
 										{
 											'image': temp,
 											'mimeType': 'image/png'
 										};
-									    
+
 									    executeSave(false);
-							    	}
-							    	catch (e)
-							    	{
-							    		try
-							    		{
-							    			executeSave(false)
-							    		}
+								}
+								catch (e)
+								{
+									try
+									{
+										executeSave(false)
+									}
 										catch (e2)
 										{
 											criticalError(e2);
 										}
-							    	}
+								}
 								});
-								
+
 								img.src = 'data:image/png;base64,' + data;
 							}
 							else
@@ -1930,11 +1930,11 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 							criticalError(e);
 						}
 					});
-		
+
 					if (saveAsPng)
 					{
 						var p = this.ui.getPngFileProperties(this.ui.fileNode);
-						
+
 						this.ui.getEmbeddedPng(mxUtils.bind(this, function(data)
 						{
 							doExecuteRequest(data, true);
@@ -1951,7 +1951,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 					criticalError(e);
 				}
 			});
-			
+
 			// Indirection to generate thumbnails if enabled and supported
 			// (required because generation of thumbnails is asynchronous)
 			try
@@ -1975,7 +1975,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 									// Security errors are possible
 									thumb = canvas.toDataURL('image/png');
 								}
-								
+
 								// Maximum thumbnail size is 2MB
 								if (thumb != null)
 								{
@@ -1994,7 +1994,7 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 							{
 								thumb = null;
 							}
-							
+
 							doSave(thumb, 'image/png');
 						}
 						catch (e)
@@ -2026,25 +2026,25 @@ DriveClient.prototype.saveFile = function(file, revision, success, errFn, noChec
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 DriveClient.prototype.insertFile = function(title, data, folderId, success, error, mimeType, binary)
 {
 	mimeType = (mimeType != null) ? mimeType : this.xmlMimeType;
-	
+
 	var metadata =
 	{
 		'mimeType': mimeType,
 		'title': title
 	};
-	
+
 	if (folderId != null)
 	{
 		metadata.parents = [{'kind': 'drive#fileLink', 'id': folderId}];
 	}
-	
+
 	// NOTE: Cannot create thumbnail on insert since no ui has no current file
 	this.executeRequest(this.createUploadRequest(null, metadata, data, false, binary), mxUtils.bind(this, function(resp)
 	{
@@ -2068,7 +2068,7 @@ DriveClient.prototype.insertFile = function(title, data, folderId, success, erro
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -2079,15 +2079,15 @@ DriveClient.prototype.createUploadRequest = function(id, metadata, data, revisio
 	var delim = '\r\n--' + bd + '\r\n';
 	var close = '\r\n--' + bd + '--';
 	var ctype = 'application/octect-stream';
-	
+
 	var headers = {'Content-Type' : 'multipart/mixed; boundary="' + bd + '"'};
-	
+
 	if (etag != null)
 	{
 		headers['If-Match'] = etag;
 	}
 
-	var reqObj = 
+	var reqObj =
 	{
 		'fullUrl': 'https://content.googleapis.com/upload/drive/v2/files' + (id != null ? '/' + id : '') +
 			'?uploadType=multipart&supportsAllDrives=true&enforceSingleParent=true&fields=' + this.allFields,
@@ -2103,18 +2103,18 @@ DriveClient.prototype.createUploadRequest = function(id, metadata, data, revisio
 	{
 		reqObj.fullUrl += '&newRevision=false';
 	}
-	
+
 	if (pinned)
 	{
 		reqObj.fullUrl += '&pinned=true';
 	}
-	
+
 	return reqObj;
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -2122,7 +2122,7 @@ DriveClient.prototype.createLinkPicker = function()
 {
 	var name = 'linkPicker';
 	var picker = pickers[name];
-	
+
 	if (picker == null || pickers[name + 'Token'] != _token)
 	{
 		pickers[name + 'Token'] = _token;
@@ -2139,7 +2139,7 @@ DriveClient.prototype.createLinkPicker = function()
 			.setEnableDrives(true)
 			.setSelectFolderEnabled(true);
 		picker = new google.picker.PickerBuilder()
-			.setAppId(this.appId)	
+			.setAppId(this.appId)
 			.setLocale(mxLanguage)
 			.setOAuthToken(pickers[name + 'Token'])
 			.enableFeature(google.picker.Feature.SUPPORT_DRIVES)
@@ -2148,13 +2148,13 @@ DriveClient.prototype.createLinkPicker = function()
 			.addView(view21)
 			.addView(google.picker.ViewId.RECENTLY_PICKED);
 	}
-	
+
 	return picker;
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -2164,15 +2164,15 @@ DriveClient.prototype.pickFile = function(fn, acceptAllFiles, cancelFn)
 	{
 		this.ui.loadFile('G' + id);
 	});
-	
+
 	this.filePicked = mxUtils.bind(this, function(data)
 	{
 		if (data.action == google.picker.Action.PICKED)
 		{
-    		this.filePickerCallback(data.docs[0].id, data.docs[0]);
+		this.filePickerCallback(data.docs[0].id, data.docs[0]);
 		}
 	});
-	
+
 	if (this.ui.spinner.spin(document.body, mxResources.get('authorizing')))
 	{
 		this.execute(mxUtils.bind(this, function()
@@ -2183,7 +2183,7 @@ DriveClient.prototype.pickFile = function(fn, acceptAllFiles, cancelFn)
 
 				// Reuses picker as long as token doesn't change.
 				var name = (acceptAllFiles) ? 'genericPicker' : 'filePicker';
-				
+
 				// Click on background closes dialog as workaround for blocking dialog
 				// states such as 401 where the dialog cannot be closed and blocks UI
 				var exit = mxUtils.bind(this, function(evt)
@@ -2193,14 +2193,14 @@ DriveClient.prototype.pickFile = function(fn, acceptAllFiles, cancelFn)
 					{
 						mxEvent.removeListener(document, 'click', exit);
 						this[name].setVisible(false);
-						
+
 						if (cancelFn)
 						{
 							cancelFn();
 						}
 					}
 				});
-				
+
 				if (pickers[name] == null || pickers[name + 'Token'] != _token)
 				{
 					// FIXME: Dispose not working
@@ -2209,25 +2209,25 @@ DriveClient.prototype.pickFile = function(fn, acceptAllFiles, cancelFn)
 	//					console.log(name, pickers[name]);
 	//					pickers[name].dispose();
 	//				}
-					
+
 					pickers[name + 'Token'] = _token;
-	
+
 					// Pseudo-hierarchical directory view, see
 					// https://groups.google.com/forum/#!topic/google-picker-api/FSFcuJe7icQ
 					var view = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
-				        	.setParent('root')
-				        	.setIncludeFolders(true);
-					
+					.setParent('root')
+					.setIncludeFolders(true);
+
 					var view2 = new google.picker.DocsView()
 						.setIncludeFolders(true);
-					
+
 					var view3 = new google.picker.DocsView()
 						.setEnableDrives(true)
 						.setIncludeFolders(true);
-					
+
 					var view4 = new google.picker.DocsUploadView()
 						.setIncludeFolders(true);
-	
+
 					if (!acceptAllFiles)
 					{
 						view.setMimeTypes(this.mimeTypes);
@@ -2240,7 +2240,7 @@ DriveClient.prototype.pickFile = function(fn, acceptAllFiles, cancelFn)
 						view2.setMimeTypes('*/*');
 						view3.setMimeTypes('*/*');
 					}
-					
+
 					pickers[name] = new google.picker.PickerBuilder()
 				        .setOAuthToken(pickers[name + 'Token'])
 				        .setLocale(mxLanguage)
@@ -2251,38 +2251,38 @@ DriveClient.prototype.pickFile = function(fn, acceptAllFiles, cancelFn)
 				        .addView(view3)
 				        .addView(google.picker.ViewId.RECENTLY_PICKED)
 				        .addView(view4);
-					
+
 					if (urlParams['gPickerSize'])
 					{
 						var cSize = urlParams['gPickerSize'].split(',');
 						pickers[name] = pickers[name].setSize(cSize[0], cSize[1]);
 					}
-					
+
 					if (urlParams['topBaseUrl'])
-				    {   
+				    {
 						pickers[name] = pickers[name].setOrigin(decodeURIComponent(urlParams['topBaseUrl']));
-					} 
-				    
+					}
+
 					pickers[name] = pickers[name].setCallback(mxUtils.bind(this, function(data)
 				        {
-				        	if (data.action == google.picker.Action.PICKED ||
-				        		data.action == google.picker.Action.CANCEL)
-				        	{
-				        		mxEvent.removeListener(document, 'click', exit);
+					if (data.action == google.picker.Action.PICKED ||
+						data.action == google.picker.Action.CANCEL)
+					{
+						mxEvent.removeListener(document, 'click', exit);
 
 								if (cancelFn && data.action == google.picker.Action.CANCEL)
 								{
 									cancelFn();
 								}
-				        	}
-			        	
-				        	if (data.action == google.picker.Action.PICKED)
-				    		{
-				        		this.filePicked(data);
-				    		}
+					}
+
+					if (data.action == google.picker.Action.PICKED)
+						{
+						this.filePicked(data);
+						}
 				        })).build();
 				}
-	
+
 				mxEvent.addListener(document, 'click', exit);
 				pickers[name].setVisible(true);
 			}
@@ -2297,7 +2297,7 @@ DriveClient.prototype.pickFile = function(fn, acceptAllFiles, cancelFn)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -2318,10 +2318,10 @@ DriveClient.prototype.pickFolder = function(fn, force)
 					try
 					{
 						this.ui.spinner.stop();
-		
+
 						// Reuses picker as long as token doesn't change.
 						var name = 'folderPicker';
-						
+
 						// Click on background closes dialog as workaround for blocking dialog
 						// states such as 401 where the dialog cannot be closed and blocks UI
 						var exit = mxUtils.bind(this, function(evt)
@@ -2333,7 +2333,7 @@ DriveClient.prototype.pickFolder = function(fn, force)
 								pickers[name].setVisible(false);
 							}
 						});
-						
+
 						if (pickers[name] == null || pickers[name + 'Token'] != _token)
 						{
 							// FIXME: Dispose not working
@@ -2342,28 +2342,28 @@ DriveClient.prototype.pickFolder = function(fn, force)
 			//					console.log(name, pickers[name]);
 			//					pickers[name].dispose();
 			//				}
-							
+
 							pickers[name + 'Token'] = _token;
-			
+
 							// Pseudo-hierarchical directory view, see
 							// https://groups.google.com/forum/#!topic/google-picker-api/FSFcuJe7icQ
 							var view = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
 								.setParent('root')
 								.setIncludeFolders(true)
 								.setSelectFolderEnabled(true)
-					        		.setMimeTypes('application/vnd.google-apps.folder');
-							
+							.setMimeTypes('application/vnd.google-apps.folder');
+
 							var view2 = new google.picker.DocsView()
 								.setIncludeFolders(true)
 								.setSelectFolderEnabled(true)
 								.setMimeTypes('application/vnd.google-apps.folder');
-							
+
 							var view3 = new google.picker.DocsView()
 								.setIncludeFolders(true)
 								.setEnableDrives(true)
 								.setSelectFolderEnabled(true)
 								.setMimeTypes('application/vnd.google-apps.folder');
-							
+
 							pickers[name] = new google.picker.PickerBuilder()
 								.setSelectableMimeTypes('application/vnd.google-apps.folder')
 						        .setOAuthToken(pickers[name + 'Token'])
@@ -2383,22 +2383,22 @@ DriveClient.prototype.pickFolder = function(fn, force)
 							}
 
 							if (urlParams['topBaseUrl'])
-						    {   
+						    {
 								pickers[name] = pickers[name].setOrigin(decodeURIComponent(urlParams['topBaseUrl']));
-							} 
+							}
 
 					        pickers[name] = pickers[name].setCallback(mxUtils.bind(this, function(data)
 						        {
-						        	if (data.action == google.picker.Action.PICKED ||
-						        		data.action == google.picker.Action.CANCEL)
-						        	{
-						        		mxEvent.removeListener(document, 'click', exit);
-						        	}
-						        	
-					        		this.folderPickerCallback(data);
+							if (data.action == google.picker.Action.PICKED ||
+								data.action == google.picker.Action.CANCEL)
+							{
+								mxEvent.removeListener(document, 'click', exit);
+							}
+
+							this.folderPickerCallback(data);
 						        })).build();
 						}
-			
+
 						mxEvent.addListener(document, 'click', exit);
 						pickers[name].setVisible(true);
 					}
@@ -2415,7 +2415,7 @@ DriveClient.prototype.pickFolder = function(fn, force)
 			this.ui.handleError(e);
 		}
 	});
-	
+
 	if (force)
 	{
 		showPicker();
@@ -2447,26 +2447,26 @@ DriveClient.prototype.pickFolder = function(fn, force)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 DriveClient.prototype.pickLibrary = function(fn)
 {
 	this.filePickerCallback = fn;
-	
+
 	this.filePicked = mxUtils.bind(this, function(data)
 	{
 		if (data.action == google.picker.Action.PICKED)
 		{
-    		this.filePickerCallback(data.docs[0].id);
+		this.filePickerCallback(data.docs[0].id);
 		}
-    	else if (data.action == google.picker.Action.CANCEL && this.ui.getCurrentFile() == null)
+	else if (data.action == google.picker.Action.CANCEL && this.ui.getCurrentFile() == null)
 		{
-    		this.ui.showSplash();
+		this.ui.showSplash();
 		}
 	});
-	
+
 	if (this.ui.spinner.spin(document.body, mxResources.get('authorizing')))
 	{
 		this.execute(mxUtils.bind(this, function()
@@ -2474,7 +2474,7 @@ DriveClient.prototype.pickLibrary = function(fn)
 			try
 			{
 				this.ui.spinner.stop();
-				
+
 				// Click on background closes dialog as workaround for blocking dialog
 				// states such as 401 where the dialog cannot be closed and blocks UI
 				var exit = mxUtils.bind(this, function(evt)
@@ -2486,9 +2486,9 @@ DriveClient.prototype.pickLibrary = function(fn)
 						pickers.libraryPicker.setVisible(false);
 					}
 				});
-				
+
 				// Reuses picker as long as token doesn't change
-				
+
 				if (pickers.libraryPicker == null || pickers.libraryPickerToken != _token)
 				{
 					// FIXME: Dispose not working
@@ -2497,28 +2497,28 @@ DriveClient.prototype.pickLibrary = function(fn)
 	//					console.log(name, pickers[name]);
 	//					pickers[name].dispose();
 	//				}
-					
+
 					pickers.libraryPickerToken = _token;
-	
+
 					// Pseudo-hierarchical directory view, see
 					// https://groups.google.com/forum/#!topic/google-picker-api/FSFcuJe7icQ
 					var view = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
-				        	.setParent('root')
-				        	.setIncludeFolders(true)
+					.setParent('root')
+					.setIncludeFolders(true)
 						.setMimeTypes(this.libraryMimeType + ',application/xml,text/plain,application/octet-stream');
-					
+
 					var view2 = new google.picker.DocsView()
-			        		.setIncludeFolders(true)
+					.setIncludeFolders(true)
 						.setMimeTypes(this.libraryMimeType + ',application/xml,text/plain,application/octet-stream');
-				
+
 					var view3 = new google.picker.DocsView()
 						.setEnableDrives(true)
 						.setIncludeFolders(true)
 						.setMimeTypes(this.libraryMimeType + ',application/xml,text/plain,application/octet-stream');
-					
+
 					var view4 = new google.picker.DocsUploadView()
 						.setIncludeFolders(true);
-					
+
 				    pickers.libraryPicker = new google.picker.PickerBuilder()
 				        .setOAuthToken(pickers.libraryPickerToken)
 				        .setLocale(mxLanguage)
@@ -2529,7 +2529,7 @@ DriveClient.prototype.pickLibrary = function(fn)
 				        .addView(view3)
 				        .addView(google.picker.ViewId.RECENTLY_PICKED)
 				        .addView(view4);
-					
+
 					if (urlParams['gPickerSize'])
 					{
 						var cSize = urlParams['gPickerSize'].split(',');
@@ -2537,25 +2537,25 @@ DriveClient.prototype.pickLibrary = function(fn)
 					}
 
 					if (urlParams['topBaseUrl'])
-				    {   
+				    {
 						pickers.libraryPicker = pickers.libraryPicker.setOrigin(decodeURIComponent(urlParams['topBaseUrl']));
 					}
-					 
+
 				    pickers.libraryPicker = pickers.libraryPicker.setCallback(mxUtils.bind(this, function(data)
 				        {
-					        	if (data.action == google.picker.Action.PICKED ||
-					        		data.action == google.picker.Action.CANCEL)
-					        	{
-					        		mxEvent.removeListener(document, 'click', exit);
-					        	}
-					        	
-					        	if (data.action == google.picker.Action.PICKED)
-					    		{
-					        		this.filePicked(data);
-					    		}
+						if (data.action == google.picker.Action.PICKED ||
+							data.action == google.picker.Action.CANCEL)
+						{
+							mxEvent.removeListener(document, 'click', exit);
+						}
+
+						if (data.action == google.picker.Action.PICKED)
+							{
+							this.filePicked(data);
+							}
 				        })).build();
 				}
-				
+
 				mxEvent.addListener(document, 'click', exit);
 				pickers.libraryPicker.setVisible(true);
 			}
@@ -2570,7 +2570,7 @@ DriveClient.prototype.pickLibrary = function(fn)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -2586,7 +2586,7 @@ DriveClient.prototype.showPermissions = function(id, file)
 		this.ui.showDialog(dlg.container, 400, 150, true, true);
 		dlg.init();
 	});
-	
+
 	if (this.sharingFailed)
 	{
 		fallback();
@@ -2601,7 +2601,7 @@ DriveClient.prototype.showPermissions = function(id, file)
 				shareClient.setOAuthToken(_token);
 				shareClient.setItemIds([id]);
 				shareClient.showSettingsDialog();
-				
+
 				// Workaround for https://stackoverflow.com/questions/54753169 is to check
 				// if "sharing is unavailable" is showing and invoke a fallback dialog
 				if ('MutationObserver' in window)
@@ -2611,44 +2611,44 @@ DriveClient.prototype.showPermissions = function(id, file)
 						this.sharingObserver.disconnect();
 						this.sharingObserver = null;
 					}
-	
+
 					// Tries again even if observer was still around as the user may have
 					// closed the dialog while waiting. TODO: Find condition to disconnect
 					// observer when dialog is closed (use removedNodes?).
 					this.sharingObserver = new MutationObserver(mxUtils.bind(this, function(mutations)
 					{
 						var done = false;
-						
+
 						for (var i = 0; i < mutations.length; i++)
 						{
 							for (var j = 0; j < mutations[i].addedNodes.length; j++)
 							{
 								var child = mutations[i].addedNodes[j];
-	
+
 								if (child.nodeName == 'BUTTON' && child.getAttribute('name') == 'ok' &&
-					        		child.parentNode != null && child.parentNode.parentNode != null &&
-					        		child.parentNode.parentNode.getAttribute('role') == 'dialog')
-					        	{
-				        			this.sharingFailed = true;
-					        		child.click();
-				        			fallback();
-				        			done = true;
-					        	}
-					        	else if (child.nodeName == 'DIV' && child.className == 'shr-q-shr-r-shr-xb')
-					        	{
-					        		done = true;
-					        	}
+							child.parentNode != null && child.parentNode.parentNode != null &&
+							child.parentNode.parentNode.getAttribute('role') == 'dialog')
+						{
+							this.sharingFailed = true;
+							child.click();
+							fallback();
+							done = true;
+						}
+						else if (child.nodeName == 'DIV' && child.className == 'shr-q-shr-r-shr-xb')
+						{
+							done = true;
+						}
 					        }
 					    }
-						
+
 						if (done)
 						{
-			        		this.sharingObserver.disconnect();
-		        			this.sharingObserver = null;
+					this.sharingObserver.disconnect();
+					this.sharingObserver = null;
 						}
-						
+
 					}));
-					
+
 					this.sharingObserver.observe(document, {childList: true, subtree: true});
 				}
 			}
@@ -2664,31 +2664,31 @@ DriveClient.prototype.clearPersistentToken = function()
 {
 	//Since we have multiple accounts now, full deletion is not possible
 	var authInfo = JSON.parse(this.getPersistentToken(true)) || {};
-	
+
 	//Delete current user info
 	delete authInfo.current;
 	delete authInfo[this.userId];
-	
+
 	//Set the next user as current
 	for (var id in authInfo)
 	{
 		authInfo.current = {userId: id, expires: 0}; //An expired token
 		break;
 	}
-	
+
 	DrawioClient.prototype.setPersistentToken.call(this, JSON.stringify(authInfo));
 };
 
 DriveClient.prototype.setPersistentToken = function(userAuthInfo, sessionOnly)
 {
 	var authInfo = JSON.parse(this.getPersistentToken(true)) || {};
-	
+
 	userAuthInfo.userId = this.userId;
 	authInfo.current = userAuthInfo;
 	authInfo[this.userId] = {
 		user: this.user
 	};
-	
+
 	DrawioClient.prototype.setPersistentToken.call(this, JSON.stringify(authInfo), sessionOnly);
 };
 

@@ -8,13 +8,13 @@
  * Extends <mxShape> to implement a rectangle shape.
  * This shape is registered under <mxConstants.SHAPE_RECTANGLE>
  * in <mxCellRenderer>.
- * 
+ *
  * Constructor: mxRectangleShape
  *
  * Constructs a new rectangle shape.
- * 
+ *
  * Parameters:
- * 
+ *
  * bounds - <mxRectangle> that defines the bounds. This is stored in
  * <mxShape.bounds>.
  * fill - String that defines the fill color. This is stored in <fill>.
@@ -44,19 +44,19 @@ mxUtils.extend(mxRectangleShape, mxShape);
 mxRectangleShape.prototype.isHtmlAllowed = function()
 {
 	var events = true;
-	
+
 	if (this.style != null)
 	{
-		events = mxUtils.getValue(this.style, mxConstants.STYLE_POINTER_EVENTS, '1') == '1';		
+		events = mxUtils.getValue(this.style, mxConstants.STYLE_POINTER_EVENTS, '1') == '1';
 	}
-	
+
 	return !this.isRounded && !this.glass && this.rotation == 0 && (events ||
 		(this.fill != null && this.fill != mxConstants.NONE));
 };
 
 /**
  * Function: paintBackground
- * 
+ *
  * Generic background painting implementation.
  */
 mxRectangleShape.prototype.paintBackground = function(c, x, y, w, h)
@@ -64,7 +64,7 @@ mxRectangleShape.prototype.paintBackground = function(c, x, y, w, h)
 	if (this.isRounded)
 	{
 		var r = 0;
-		
+
 		if (mxUtils.getValue(this.style, mxConstants.STYLE_ABSOLUTE_ARCSIZE, 0) == '1')
 		{
 			r = Math.min(w / 2, Math.min(h / 2, mxUtils.getValue(this.style,
@@ -76,20 +76,20 @@ mxRectangleShape.prototype.paintBackground = function(c, x, y, w, h)
 				mxConstants.RECTANGLE_ROUNDING_FACTOR * 100) / 100;
 			r = Math.min(w * f, h * f);
 		}
-		
+
 		c.roundrect(x, y, w, h, r, r);
 	}
 	else
 	{
 		c.rect(x, y, w, h);
 	}
-		
+
 	c.fillAndStroke();
 };
 
 /**
  * Function: isRoundable
- * 
+ *
  * Adds roundable support.
  */
 mxRectangleShape.prototype.isRoundable = function()
@@ -99,7 +99,7 @@ mxRectangleShape.prototype.isRoundable = function()
 
 /**
  * Function: paintForeground
- * 
+ *
  * Generic background painting implementation.
  */
 mxRectangleShape.prototype.paintForeground = function(c, x, y, w, h)

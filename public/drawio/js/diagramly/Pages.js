@@ -49,7 +49,7 @@ DiagramPage.prototype.viewState = null;
 DiagramPage.prototype.diagramModified = false;
 
 /**
- * 
+ *
  */
 DiagramPage.prototype.getId = function()
 {
@@ -57,7 +57,7 @@ DiagramPage.prototype.getId = function()
 };
 
 /**
- * 
+ *
  */
 DiagramPage.prototype.getName = function()
 {
@@ -65,7 +65,7 @@ DiagramPage.prototype.getName = function()
 };
 
 /**
- * 
+ *
  */
 DiagramPage.prototype.setName = function(value)
 {
@@ -115,7 +115,7 @@ RenamePage.prototype.execute = function()
 	this.page.setName(this.previous);
 	this.name = this.previous;
 	this.previous = tmp;
-	
+
 	// Required to update page name in placeholders
 	this.ui.editor.graph.updatePlaceholders();
 	this.ui.editor.fireEvent(new mxEventObject('pageRenamed'));
@@ -140,7 +140,7 @@ MovePage.prototype.execute = function()
 	var tmp = this.oldIndex;
 	this.oldIndex = this.newIndex;
 	this.newIndex = tmp;
-	
+
 	// Required to update page numbers in placeholders
 	this.ui.editor.graph.updatePlaceholders();
 	this.ui.editor.fireEvent(new mxEventObject('pageMoved'));
@@ -160,11 +160,11 @@ function SelectPage(ui, page, viewState)
 	this.ui = ui;
 	this.page = page;
 	this.previousPage = page;
-	
+
 	if (page != null)
 	{
 		this.ui.updatePageRoot(page);
-		
+
 		if (viewState != null)
 		{
 			page.viewState = viewState;
@@ -178,13 +178,13 @@ function SelectPage(ui, page, viewState)
 SelectPage.prototype.execute = function()
 {
 	var prevIndex = mxUtils.indexOf(this.ui.pages, this.previousPage);
-	
+
 	if (this.page != null && prevIndex >= 0)
 	{
 		var page = this.ui.currentPage;
 		var editor = this.ui.editor;
 		var graph = editor.graph;
-		
+
 		if (page.isDiagramModified())
 		{
 			page.setDiagramModified(false);
@@ -196,22 +196,22 @@ SelectPage.prototype.execute = function()
 
 		page.viewState = graph.getViewState();
 		page.root = graph.model.root;
-		
+
 		if (page.model != null)
 		{
 			// Updates internal structures of offpage model
 			page.model.rootChanged(page.root);
 		}
-		
+
 		// Removes the previous cells and clears selection
 		graph.view.clear(page.root, true);
 		graph.clearSelection();
-			
+
 		// Switches the current page
 		this.ui.currentPage = this.previousPage;
 		this.previousPage = page;
 		page = this.ui.currentPage;
-	
+
 		// Switches the root cell and sets the view state
 		graph.model.prefix = Editor.guid() + '-';
 		graph.model.rootChanged(page.root);
@@ -220,7 +220,7 @@ SelectPage.prototype.execute = function()
 		// Handles grid state in chromeless mode which is stored in Editor instance
 		graph.gridEnabled = graph.gridEnabled && (!this.ui.editor.isChromelessView() ||
 			urlParams['grid'] == '1');
-		
+
 		// Fires events
 		editor.graph.fireEvent(new mxEventObject(mxEvent.ROOT));
 		editor.fireEvent(new mxEventObject('pageSelected', 'change', this));
@@ -228,7 +228,7 @@ SelectPage.prototype.execute = function()
 };
 
 /**
- * 
+ *
  */
 function ChangePage(ui, page, select, index, noSelect)
 {
@@ -251,7 +251,7 @@ ChangePage.prototype.execute = function()
 	// Fires event to setting view state from realtime
 	this.ui.editor.fireEvent(new mxEventObject('beforePageChange', 'change', this));
 	this.previousIndex = this.index;
-	
+
 	if (this.index == null)
 	{
 		var tmp = mxUtils.indexOf(this.ui.pages, this.relatedPage);
@@ -263,7 +263,7 @@ ChangePage.prototype.execute = function()
 		this.ui.pages.splice(this.index, 0, this.relatedPage);
 		this.index = null;
 	}
-	
+
 	if (!this.noSelect)
 	{
 		SelectPage.prototype.execute.apply(this, arguments);
@@ -271,7 +271,7 @@ ChangePage.prototype.execute = function()
 };
 
 /**
- * 
+ *
  */
 function ReplaceDiagram(ui, data)
 {
@@ -291,11 +291,11 @@ ReplaceDiagram.prototype.execute = function()
 
 	this.ui.editor.readGraphState(this.data);
 	this.ui.editor.updateGraphComponents();
-	
+
 	var dec = new mxCodec(this.data.ownerDocument);
 	var model = new mxGraphModel();
 	dec.decode(this.data, model);
-	
+
 	this.data = data;
 
 	if (this.ui.currentPage)
@@ -330,7 +330,7 @@ EditorUi.prototype.setTabContainerVisible = function(visible, remember)
 		mxSettings.settings.pages = visible;
 		mxSettings.save();
 	}
-	
+
 	this.tabContainerVisible = visible;
 	this.updateTabContainer();
 };
@@ -357,7 +357,7 @@ EditorUi.prototype.getSelectedPageIndex = function()
  EditorUi.prototype.getPageIndex = function(page)
  {
 	 var result = null;
-	 
+
 	 if (this.pages != null && page != null)
 	 {
 		 for (var i = 0; i < this.pages.length; i++)
@@ -365,15 +365,15 @@ EditorUi.prototype.getSelectedPageIndex = function()
 			 if (this.pages[i] == page)
 			 {
 				 result = i;
-				 
+
 				 break;
 			 }
 		 }
 	 }
-	 
+
 	 return result;
  };
- 
+
 /**
  * Returns the page with the given ID from the optional array of pages.
  */
@@ -402,7 +402,7 @@ EditorUi.prototype.createImageForPageLink = function(src, sourcePage, sourceGrap
 {
 	var comma = src.indexOf(',');
 	var result = null;
-		
+
 	if (comma > 0)
 	{
 		var page = this.getPageById(src.substring(comma + 1));
@@ -464,7 +464,7 @@ EditorUi.prototype.pageSelected = function()
 			graph.setScrollbarPositions(page.viewState,
 				graph.view.translate.x, graph.view.translate.y);
 		}
-		
+
 		this.updateTabContainer();
 	}
 };
@@ -497,7 +497,7 @@ EditorUi.prototype.getImageForPage = function(page, sourcePage, sourceGraph, add
 	};
 
 	document.body.appendChild(graph.container);
-	
+
 	this.updatePageRoot(page);
 	graph.setAdaptiveColors(page.viewState.adaptiveColors);
 	graph.model.setRoot(page.root);
@@ -506,7 +506,7 @@ EditorUi.prototype.getImageForPage = function(page, sourcePage, sourceGraph, add
 	Graph.foreignObjectWarningText = '';
 	var svgRoot = graph.getSvg(null, null, null, null, null, null, null,
 		null, null, null, addFonts, null, null, null, true, true);
-	
+
 	var bounds = graph.getGraphBounds();
 	document.body.removeChild(graph.container);
 	Graph.foreignObjectWarningText = temp;
@@ -526,7 +526,7 @@ EditorUi.prototype.initPages = function()
 		{
 			this.selectNextPage(false);
 		}));
-		
+
 		this.actions.addAction('nextPage', mxUtils.bind(this, function()
 		{
 			this.selectNextPage(true);
@@ -537,15 +537,15 @@ EditorUi.prototype.initPages = function()
 			this.keyHandler.bindAction(33, true, 'previousPage', true); // Ctrl+Shift+PageUp
 			this.keyHandler.bindAction(34, true, 'nextPage', true); // Ctrl+Shift+PageDown
 		}
-			
+
 		// Updates the tabs after loading the diagram
 		var graph = this.editor.graph;
-		var graphViewValidateBackground = graph.view.validateBackground; 
-		
+		var graphViewValidateBackground = graph.view.validateBackground;
+
 		graph.view.validateBackground = mxUtils.bind(this, function()
 		{
 			graphViewValidateBackground.apply(graph.view, arguments);
-			
+
 			// Uses SVG subtree to support custom fonts and images
 			if (graph.view.backgroundImage != null)
 			{
@@ -558,7 +558,7 @@ EditorUi.prototype.initPages = function()
 		{
 			var edit = evt.getProperty('edit');
 			var changes = edit.changes;
-			
+
 			for (var i = 0; i < changes.length; i++)
 			{
 				if (changes[i] instanceof RenamePage ||
@@ -576,7 +576,7 @@ EditorUi.prototype.initPages = function()
 				this.currentPage.setDiagramModified(true);
 			}
 		}));
-		
+
 		// Invokes pageSelected to reset/restore view state
 		var graphSizeDidChange = graph.sizeDidChange;
 		var lastPage = null;
@@ -601,7 +601,7 @@ EditorUi.prototype.initPages = function()
 		{
 			graph.checkDefaultParent();
 		}));
-		
+
 		var pagesChanged = mxUtils.bind(this, function()
 		{
 			this.updateDocumentTitle();
@@ -704,7 +704,7 @@ Graph.prototype.createViewState = function(node)
 	var bg = node.getAttribute('background');
 	var bgImg = this.parseBackgroundImage(node.getAttribute('backgroundImage'));
 	var extFonts = node.getAttribute('extFonts');
-	
+
 	if (extFonts)
 	{
 		try
@@ -769,18 +769,18 @@ Graph.prototype.saveViewState = function(vs, node, ignoreTransient, resolveRefer
 		node.setAttribute('tooltips', (vs == null || vs.tooltips) ? '1' : '0');
 		node.setAttribute('connect', (vs == null || vs.connect) ? '1' : '0');
 		node.setAttribute('arrows', (vs == null || vs.arrows) ? '1' : '0');
-		
+
 		// Ignores fold to avoid checksum errors for lightbox mode
 		node.setAttribute('fold', (vs == null || vs.foldingEnabled) ? '1' : '0');
 	}
 
 	node.setAttribute('pageScale', (vs != null && vs.pageScale != null) ?
 		vs.pageScale : mxGraph.prototype.pageScale);
-	
+
 	var pf = (vs != null) ? vs.pageFormat : (typeof mxSettings === 'undefined' ||
 		this.defaultPageFormat != null) ? mxGraph.prototype.pageFormat :
 			mxSettings.getPageFormat();
-	
+
 	if (pf != null)
 	{
 		node.setAttribute('pageWidth', pf.width);
@@ -814,7 +814,7 @@ Graph.prototype.saveViewState = function(vs, node, ignoreTransient, resolveRefer
 	{
 		node.setAttribute('adaptiveColors', vs.adaptiveColors);
 	}
-	
+
 	if (vs != null && vs.extFonts != null && vs.extFonts.length > 0)
 	{
 		node.setAttribute('extFonts', vs.extFonts.map(function(ef)
@@ -898,19 +898,19 @@ Graph.prototype.setViewState = function(state, removeOldExtFonts)
 			for (var i = 0; i < oldExtFonts.length; i++)
 			{
 				var fontElem = document.getElementById('extFont_' + oldExtFonts[i].name);
-				
+
 				if (fontElem != null)
 				{
 					fontElem.parentNode.removeChild(fontElem);
 				}
 			}
 		}
-		
+
 		for (var i = 0; i < this.extFonts.length; i++)
 		{
 			this.addExtFont(this.extFonts[i].name, this.extFonts[i].url, true);
 		}
-		
+
 		if (state.scale != null)
 		{
 			this.view.scale = state.scale;
@@ -919,21 +919,21 @@ Graph.prototype.setViewState = function(state, removeOldExtFonts)
 		{
 			this.view.scale = 1;
 		}
-		
+
 		// Checks if current root or default parent have been removed
 		if (this.view.currentRoot != null &&
 			!this.model.contains(this.view.currentRoot))
 		{
 			this.view.currentRoot = null;
 		}
-		
+
 		if (this.defaultParent != null &&
 			!this.model.contains(this.defaultParent))
 		{
 			this.setDefaultParent(null);
 			this.selectUnlockedLayer();
 		}
-		
+
 		if (state.translate != null)
 		{
 			this.view.translate = state.translate;
@@ -969,9 +969,9 @@ Graph.prototype.setViewState = function(state, removeOldExtFonts)
 
 	// Handles adaptive colors
 	this.setAdaptiveColors(this.adaptiveColors);
-	
+
 	// Implicit settings
-	this.pageBreaksVisible = this.pageVisible; 
+	this.pageBreaksVisible = this.pageVisible;
 	this.preferPageSize = this.pageVisible;
 	this.fireEvent(new mxEventObject('viewStateChanged', 'state', state));
 };
@@ -1011,29 +1011,29 @@ Graph.prototype.addExtFont = function(fontName, fontUrl, dontRemember)
 			else
 			{
 				var head = document.getElementsByTagName('head')[0];
-				
+
 				// KNOWN: Should load fonts synchronously
 				var style = document.createElement('style');
-				
+
 				style.appendChild(document.createTextNode('@font-face {\n' +
-					'\tfont-family: "'+ fontName +'";\n' + 
+					'\tfont-family: "'+ fontName +'";\n' +
 					'\tsrc: url("'+ fontUrl +'");\n}'));
-				
+
 				style.setAttribute('id', fontId);
 				var head = document.getElementsByTagName('head')[0];
-		   		head.appendChild(style);
+				head.appendChild(style);
 			}
 		}
-		
+
 		if (!dontRemember)
 		{
-			if (this.extFonts == null) 
+			if (this.extFonts == null)
 			{
 				this.extFonts = [];
 			}
-			
+
 			var extFonts = this.extFonts, notFound = true;
-			
+
 			for (var i = 0; i < extFonts.length; i++)
 			{
 				if (extFonts[i].name == fontName)
@@ -1042,7 +1042,7 @@ Graph.prototype.addExtFont = function(fontName, fontUrl, dontRemember)
 					break;
 				}
 			}
-			
+
 			if (notFound)
 			{
 				this.extFonts.push({name: fontName, url: fontUrl});
@@ -1060,7 +1060,7 @@ EditorUi.prototype.updatePageRoot = function(page, checked)
 	{
 		var node = this.editor.extractGraphModel(page.node, null, checked);
 		var cause = Editor.extractParserError(node);
-		
+
 		if (cause)
 		{
 			throw new Error(cause);
@@ -1068,7 +1068,7 @@ EditorUi.prototype.updatePageRoot = function(page, checked)
 		else if (node != null)
 		{
 			page.graphModelNode = node;
-			
+
 			// Converts model XML into page object with root cell
 			page.viewState = this.editor.graph.createViewState(node);
 			var codec = new mxCodec(node.ownerDocument);
@@ -1093,7 +1093,7 @@ EditorUi.prototype.updatePageRoot = function(page, checked)
 		{
 			var node = this.editor.extractGraphModel(page.node);
 			var cause = Editor.extractParserError(node);
-			
+
 			if (cause)
 			{
 				throw new Error(cause);
@@ -1103,10 +1103,10 @@ EditorUi.prototype.updatePageRoot = function(page, checked)
 				page.graphModelNode = node;
 			}
 		}
-		
+
 		if (page.graphModelNode != null)
 		{
-			page.viewState = this.editor.graph.createViewState(page.graphModelNode);	
+			page.viewState = this.editor.graph.createViewState(page.graphModelNode);
 		}
 	}
 
@@ -1120,7 +1120,7 @@ EditorUi.prototype.updatePageRoot = function(page, checked)
 		// Marks the page as needing an update
 		page.needsUpdate = true;
 	}
-	
+
 	return page;
 };
 
@@ -1133,7 +1133,7 @@ EditorUi.prototype.getDiagramSnapshot = function()
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.updateDiagramData = function(snapshot, node)
 {
@@ -1181,13 +1181,13 @@ EditorUi.prototype.selectPage = function(page, quiet, viewState)
 			{
 				graph.stopEditing(false);
 			}
-			
+
 			quiet = (quiet != null) ? quiet : false;
 			graph.isMouseDown = false;
 			graph.reset();
-			
+
 			var edit = graph.model.createUndoableEdit();
-			
+
 			// Special flag to bypass autosave for this edit
 			edit.ignoreEdit = true;
 
@@ -1195,7 +1195,7 @@ EditorUi.prototype.selectPage = function(page, quiet, viewState)
 			change.execute();
 			edit.add(change);
 			edit.notify();
-			
+
 			if (!quiet)
 			{
 				graph.model.fireEvent(new mxEventObject(
@@ -1210,16 +1210,16 @@ EditorUi.prototype.selectPage = function(page, quiet, viewState)
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.selectNextPage = function(forward)
 {
 	var next = this.currentPage;
-	
+
 	if (next != null && this.pages != null)
 	{
 		var tmp = mxUtils.indexOf(this.pages, next);
-		
+
 		if (forward)
 		{
 			this.selectPage(this.pages[mxUtils.mod(tmp + 1, this.pages.length)]);
@@ -1242,16 +1242,16 @@ EditorUi.prototype.insertPage = function(page, index, node)
 		{
 			this.editor.graph.stopEditing(false);
 		}
-		
+
 		page = (page != null) ? page : this.createPage(
 			null, this.createPageId(), node);
 		index = (index != null) ? index : this.pages.length;
-		
+
 		// Uses model to fire event and trigger autosave
 		var change = new ChangePage(this, page, page, index);
 		this.editor.graph.model.execute(change);
 	}
-	
+
 	return page;
 };
 
@@ -1261,12 +1261,12 @@ EditorUi.prototype.insertPage = function(page, index, node)
 EditorUi.prototype.createPageId = function()
 {
 	var id = null;
-	
+
 	do
 	{
 		id = Editor.guid();
 	} while (this.getPageById(id) != null)
-	
+
 	return id;
 };
 
@@ -1279,7 +1279,7 @@ EditorUi.prototype.createPage = function(name, id, node)
 	var page = new DiagramPage(doc.createElement('diagram'), id);
 	page.setName((name != null) ? name : this.createPageName());
 	this.initDiagramNode(page, node);
-	
+
 	return page;
 };
 
@@ -1290,11 +1290,11 @@ EditorUi.prototype.createPageName = function()
 {
 	// Creates a lookup with names
 	var existing = {};
-	
+
 	for (var i = 0; i < this.pages.length; i++)
 	{
 		var tmp = this.pages[i].getName();
-		
+
 		if (tmp != null && tmp.length > 0)
 		{
 			existing[tmp] = tmp;
@@ -1304,13 +1304,13 @@ EditorUi.prototype.createPageName = function()
 	// Avoids existing names
 	var nr = this.pages.length;
 	var name = null;
-	
+
 	do
 	{
 		name = mxResources.get('pageWithNumber', [++nr]);
 	}
 	while (existing[name] != null);
-	
+
 	return name;
 };
 
@@ -1323,19 +1323,19 @@ EditorUi.prototype.removePage = function(page)
 	{
 		var graph = this.editor.graph;
 		var tmp = mxUtils.indexOf(this.pages, page);
-		
+
 		if (graph.isEnabled() && tmp >= 0)
 		{
 			if (this.editor.graph.isEditing())
 			{
 				this.editor.graph.stopEditing(false);
 			}
-			
+
 			graph.model.beginUpdate();
 			try
 			{
 				var next = this.currentPage;
-				
+
 				if (next == page && this.pages.length > 1)
 				{
 					if (tmp == this.pages.length - 1)
@@ -1346,7 +1346,7 @@ EditorUi.prototype.removePage = function(page)
 					{
 						tmp++;
 					}
-					
+
 					next = this.pages[tmp];
 				}
 				else if (this.pages.length <= 1)
@@ -1357,7 +1357,7 @@ EditorUi.prototype.removePage = function(page)
 					graph.model.execute(new RenamePage(this, next,
 						mxResources.get('pageWithNumber', [1])));
 				}
-				
+
 				// Uses model to fire event to trigger autosave
 				graph.model.execute(new ChangePage(this, page, next));
 			}
@@ -1371,7 +1371,7 @@ EditorUi.prototype.removePage = function(page)
 	{
 		this.handleError(e);
 	}
-	
+
 	return page;
 };
 
@@ -1381,18 +1381,18 @@ EditorUi.prototype.removePage = function(page)
 EditorUi.prototype.duplicatePage = function(page, name)
 {
 	var newPage = null;
-	
+
 	try
 	{
 		var graph = this.editor.graph;
-		
+
 		if (graph.isEnabled())
 		{
 			if (graph.isEditing())
 			{
 				graph.stopEditing();
 			}
-			
+
 			// Clones the current page and takes a snapshot of the graph model and view state
 			var node = page.node.cloneNode(false);
 			node.removeAttribute('id');
@@ -1403,7 +1403,7 @@ EditorUi.prototype.duplicatePage = function(page, name)
 			var newPage = new DiagramPage(node);
 			newPage.root = graph.cloneCell(graph.model.root,
 				null, cloneMap);
-			
+
 			// Updates cell IDs
 			var model = new mxGraphModel();
 			model.prefix = Editor.guid() + '-';
@@ -1412,12 +1412,12 @@ EditorUi.prototype.duplicatePage = function(page, name)
 			// Updates custom links
 			graph.updateCustomLinks(graph.createCellMapping(
 				cloneMap, lookup), [newPage.root]);
-			
+
 			// Initializes diagram node
 			newPage.viewState = (page == this.currentPage) ?
 				graph.getViewState() : page.viewState;
 			this.initDiagramNode(newPage);
-			
+
 			// Resets zoom and scrollbar positions
 			newPage.viewState.scale = 1;
 			delete newPage.viewState.scrollLeft;
@@ -1425,7 +1425,7 @@ EditorUi.prototype.duplicatePage = function(page, name)
 			delete newPage.viewState.currentRoot
 			delete newPage.viewState.defaultParent;
 			newPage.setName(name);
-			
+
 			// Inserts new page after duplicated page
 			newPage = this.insertPage(newPage,
 				mxUtils.indexOf(this.pages,
@@ -1436,7 +1436,7 @@ EditorUi.prototype.duplicatePage = function(page, name)
 	{
 		this.handleError(e);
 	}
-	
+
 	return newPage;
 };
 
@@ -1463,7 +1463,7 @@ EditorUi.prototype.clonePages = function(pages)
 {
 	var errors = [];
 	var result = [];
-	
+
 	for (var i = 0; i < pages.length; i++)
 	{
 		try
@@ -1496,7 +1496,7 @@ EditorUi.prototype.clonePages = function(pages)
 
 		throw error;
 	}
-	
+
 	return result;
 };
 
@@ -1516,7 +1516,7 @@ EditorUi.prototype.clonePage = function(page)
 	result.root = this.editor.graph.model.cloneCell(
 		page.root, null, true);
 	result.diagramModified = page.diagramModified;
-	
+
 	return result;
 };
 
@@ -1540,7 +1540,7 @@ EditorUi.prototype.renamePage = function(page)
 		this.showDialog(dlg.container, 300, 80, true, true);
 		dlg.init();
 	}
-	
+
 	return page;
 }
 
@@ -1766,15 +1766,15 @@ EditorUi.prototype.updateTabContainer = function()
 		{
 			this.tabContainer.appendChild(this.createPageInsertTab());
 		}
-	
+
 		if (Editor.currentTheme != 'simple')
 		{
 			this.pageMenuTab = this.createPageMenuTab();
 			this.tabContainer.appendChild(this.pageMenuTab);
 		}
-		
+
 		this.tabContainer.appendChild(wrapper);
-		
+
 		this.leftScrollTab = this.createLeftScrollTab();
 		this.tabContainer.appendChild(this.leftScrollTab);
 
@@ -2006,7 +2006,7 @@ EditorUi.prototype.createTab = function()
 EditorUi.prototype.getShortPageName = function(page)
 {
 	var short = null;
-	
+
 	if (page != null)
 	{
 		short = page.getName();
@@ -2027,7 +2027,7 @@ EditorUi.prototype.createControlTab = function(title, image, fn)
 {
 	var tab = this.createTab();
 	tab.className = 'geTab geControlTab';
-	
+
 	if (title != null)
 	{
 		tab.setAttribute('title', title);
@@ -2114,22 +2114,22 @@ EditorUi.prototype.createPageMenuTab = function()
 		{
 			this.menus.get('pages').funct(menu, parent);
 		}));
-		
+
 		menu.smartSeparators = true;
 		menu.showDisabled = true;
 		menu.autoExpand = true;
-		
+
 		// Disables autoexpand and destroys menu when hidden
 		menu.hideMenu = mxUtils.bind(this, function()
 		{
 			mxPopupMenu.prototype.hideMenu.apply(menu, arguments);
 			menu.destroy();
 		});
-	
+
 		var x = mxEvent.getClientX(evt);
 		var y = mxEvent.getClientY(evt);
 		menu.popup(x, y, null, evt);
-		
+
 		// Allows hiding by clicking on document
 		this.setCurrentMenu(menu);
 
@@ -2147,7 +2147,7 @@ EditorUi.prototype.createTabForPage = function(page, pageNumber)
 	var id = page.getId();
 	tab.setAttribute('title', name + ((id != null) ?
 		' (' + id + ')' : '') + ' [' + pageNumber + ']');
-	
+
 	var label = document.createElement('span');
 	label.style.maxWidth = '160px';
 	label.style.textOverflow = 'ellipsis';
@@ -2161,7 +2161,7 @@ EditorUi.prototype.createTabForPage = function(page, pageNumber)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -2175,7 +2175,7 @@ EditorUi.prototype.addTabListeners = function(page, tab)
 		this.renamePage(page)
 		mxEvent.consume(evt);
 	}));
-	
+
 	var elt = document.createElement('div');
 	elt.style.backgroundImage = 'url(' + Editor.thinExpandImage + ')';
 	elt.className = 'geButton';
@@ -2190,7 +2190,7 @@ EditorUi.prototype.addTabListeners = function(page, tab)
 		menuWasVisible = this.currentMenu != null;
 		pageWasActive = page == this.currentPage;
 		this.scrollToPage(page);
-		
+
 		if (!graph.isMouseDown && !pageWasActive)
 		{
 			this.selectPage(page);
@@ -2213,7 +2213,7 @@ EditorUi.prototype.addTabListeners = function(page, tab)
 				menu.smartSeparators = true;
 				menu.showDisabled = true;
 				menu.autoExpand = true;
-				
+
 				// Disables autoexpand and destroys menu when hidden
 				menu.hideMenu = mxUtils.bind(this, function()
 				{
@@ -2221,7 +2221,7 @@ EditorUi.prototype.addTabListeners = function(page, tab)
 					this.resetCurrentMenu();
 					menu.destroy();
 				});
-		
+
 				var x = mxEvent.getClientX(evt);
 				var y = mxEvent.getClientY(evt);
 				menu.popup(x, y, null, evt);

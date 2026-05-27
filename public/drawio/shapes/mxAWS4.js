@@ -28,7 +28,7 @@ mxShapeAws4ProductIcon.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeAws4ProductIcon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -38,12 +38,12 @@ mxShapeAws4ProductIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 	var opacity = parseFloat(mxUtils.getValue(this.style, 'opacity', '100'));
 	var op1 = opacity;
 	var op2 = opacity;
-	
+
 	if (fillColor == 'none')
 	{
 		op1 = 0;
 	}
-	
+
 	if (gradientColor == 'none')
 	{
 		op2 = 0;
@@ -65,9 +65,9 @@ mxShapeAws4ProductIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 	var fillColor = mxUtils.getValue(this.state.style, 'fillColor', '#ffffff');
 	var gradientColor = mxUtils.getValue(this.state.style, 'gradientColor', fillColor);
 	var gradientDir = mxUtils.getValue(this.state.style, 'gradientDirection', 'south');
-	
+
 	c.setFillColor(fillColor);
-	c.setGradient(fillColor, gradientColor, 0, 0, w, h, gradientDir, op1, op2);	
+	c.setGradient(fillColor, gradientColor, 0, 0, w, h, gradientDir, op1, op2);
 
 	c.begin();
 	c.moveTo(ind, ind);
@@ -76,7 +76,7 @@ mxShapeAws4ProductIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(ind, w - ind);
 	c.close();
 	c.fill();
-	
+
 
 	var prIcon = mxUtils.getValue(this.state.style, 'prIcon', '');
 	var stencil = mxStencilRegistry.getStencil(prIcon);
@@ -119,7 +119,7 @@ mxShapeAws4ResourceIcon.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeAws4ResourceIcon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -135,7 +135,7 @@ mxShapeAws4ResourceIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.fill();
 
 	c.setShadow(false);
-	
+
 	var prIcon = mxUtils.getValue(this.state.style, 'resIcon', '');
 	var stencil = mxStencilRegistry.getStencil(prIcon);
 
@@ -177,14 +177,14 @@ mxShapeAws4Group.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeAws4Group.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var grStroke = mxUtils.getValue(this.state.style, 'grStroke', '1');
-	
+
 	var size = 25;
 
 	if (this.style != null && mxUtils.getValue(this.style, mxConstants.STYLE_POINTER_EVENTS, '1') == '0')
@@ -207,7 +207,7 @@ mxShapeAws4Group.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		c.fill();
 	}
-	
+
 	c.pointerEvents = true;
 	c.setShadow(false);
 
@@ -254,7 +254,7 @@ mxShapeAws4GroupCenter.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeAws4GroupCenter.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -270,7 +270,7 @@ mxShapeAws4GroupCenter.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(w, h);
 	c.lineTo(0, h);
 	c.close();
-	
+
 	if (grStroke == '1' || this.outline)
 	{
 		c.fillAndStroke();
@@ -279,7 +279,7 @@ mxShapeAws4GroupCenter.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		c.fill();
 	}
-	
+
 	c.setShadow(false);
 	var grIcon = mxUtils.getValue(this.state.style, 'grIcon', '');
 	var stencil = mxStencilRegistry.getStencil(grIcon);
@@ -324,7 +324,7 @@ mxCellRenderer.registerShape(mxShapeAws4GroupCenter.prototype.cst.GROUP_CENTER, 
 //
 ///**
 //* Function: paintVertexShape
-//* 
+//*
 //* Paints the vertex shape.
 //*/
 //mxShapeAws4ResourceIcon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -378,7 +378,7 @@ mxShapeAws4Group2.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeAws4Group2.prototype.paintVertexShape = function(c, x, y, w, h)

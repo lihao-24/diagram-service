@@ -39,7 +39,7 @@
 
 		this.setCurrentSearchEntryLibrary();
 	};
-	
+
 	Sidebar.prototype.addCiscoBuildingsPalette = function()
 	{
 		var s = 'sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.';
@@ -47,7 +47,7 @@
 		var dt = 'cisco building ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoBuildings', 'Cisco / Buildings', false,
 		[
 			this.createVertexTemplateEntry(s + 'branch_office;', w * 0.51, h * 0.75, '', 'Branch Office', null, null, this.getTagsForStencil(gn, 'branch office', dt).join(' ')),
@@ -69,7 +69,7 @@
 		var dt = 'cisco computer peripheral ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoComputers and Peripherals', 'Cisco / Computers and Peripherals', false,
 		[
 			this.createVertexTemplateEntry(s + 'ibm_mainframe;', w * 0.5, h * 0.7, '', 'IBM Mainframe', null, null, this.getTagsForStencil(gn, 'ibm mainframe', dt).join(' ')),
@@ -102,7 +102,7 @@
 		var dt = 'cisco controller module ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoControllers and Modules', 'Cisco / Controllers and Modules', false,
 		[
 			this.createVertexTemplateEntry(s + '10ge_fcoe;', w * 0.64, h * 0.88, '', '10GE FCoE', null, null, this.getTagsForStencil(gn, '10ge fcoe', dt).join(' ')),
@@ -123,7 +123,7 @@
 		var dt = 'cisco director ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoDirectors', 'Cisco / Directors', false,
 		[
 			this.createVertexTemplateEntry(s + 'content_engine_(cache_director);', w * 0.9, h * 0.64, '', 'Content Engine (Cache Director)', null, null, this.getTagsForStencil(gn, 'content engine cache director', dt).join(' ')),
@@ -141,7 +141,7 @@
 		var dt = 'cisco hubs and gateways ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoHubs and Gateways', 'Cisco / Hubs and Gateways', false,
 		[
 			this.createVertexTemplateEntry(s + '100baset_hub;', w * 0.9, h * 0.45, '', '100BaseT Hub', null, null, this.getTagsForStencil(gn, '100baset_hub', dt).join(' ')),
@@ -162,7 +162,7 @@
 		var dt = 'cisco misc miscellaneous ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoMisc', 'Cisco / Misc', false,
 		[
 			this.createVertexTemplateEntry(s + '15200;', w * 0.96, h * 0.58, '', '15200', null, null, this.getTagsForStencil(gn, '15200', dt).join(' ')),
@@ -303,7 +303,7 @@
 		var dt = 'cisco modems and phones ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoModems and Phones', 'Cisco / Modems and Phones', false,
 		[
 			this.createVertexTemplateEntry(s + 'cable_modem;', w * 0.74, h * 0.35, '', 'Cable Modem', null, null, this.getTagsForStencil(gn, 'cable modem', dt).join(' ')),
@@ -329,7 +329,7 @@
 		var dt = 'cisco people ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoPeople', 'Cisco / People', false,
 		[
 			this.createVertexTemplateEntry(s + 'androgenous_person;', w * 0.69, h * 0.82, '', 'Androgenous Person', null, null, this.getTagsForStencil(gn, 'androgenous person', dt).join(' ')),
@@ -350,7 +350,7 @@
 		var dt = 'cisco router ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoRouters', 'Cisco / Routers', false,
 		[
 			this.createVertexTemplateEntry(s + '10700;', w * 0.78, h * 0.53, '', '10700', null, null, this.getTagsForStencil(gn, '10700', dt).join(' ')),
@@ -387,7 +387,7 @@
 		var dt = 'cisco security ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoSecurity', 'Cisco / Security', false,
 		[
 			this.createVertexTemplateEntry(s + 'centri_firewall;', w * 0.43, h * 0.62, '', 'Centri Firewall', null, null, this.getTagsForStencil(gn, 'centri firewall', dt).join(' ')),
@@ -410,7 +410,7 @@
 		var dt = 'cisco server ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoServers', 'Cisco / Servers', false,
 		[
 			this.createVertexTemplateEntry(s + 'cisco_unified_presence_server;', w * 0.54, h * 0.67, '', 'Cisco Unified Presence Server', null, null, this.getTagsForStencil(gn, 'cisco unified presence server', dt).join(' ')),
@@ -440,7 +440,7 @@
 		var dt = 'cisco storage ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoStorage', 'Cisco / Storage', false,
 		[
 			this.createVertexTemplateEntry(s + 'cisco_file_engine;', w * 0.9, h * 0.64, '', 'Cisco File Engine', null, null, this.getTagsForStencil(gn, 'cisco file engine', dt).join(' ')),
@@ -462,7 +462,7 @@
 		var dt = 'cisco switch ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoSwitches', 'Cisco / Switches', false,
 		[
 			this.createVertexTemplateEntry(s + 'atm_fast_gigabit_etherswitch;', w * 0.64, h * 0.64, '', 'ATM Fast GigaBit EtherSwitch', null, null, this.getTagsForStencil(gn, 'atm fast gigabit etherswitch', dt).join(' ')),
@@ -500,7 +500,7 @@
 		var dt = 'cisco wireless ';
 		var w = 100;
 		var h = 100;
-		
+
 		this.addPaletteFunctions('ciscoWireless', 'Cisco / Wireless', false,
 		[
 			this.createVertexTemplateEntry('sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=none;strokeColor=none;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.wireless.antenna;', w * 0.88, h * 1.04, '', 'Antenna', null, null, this.getTagsForStencil(gn, 'antenna', dt).join(' ')),

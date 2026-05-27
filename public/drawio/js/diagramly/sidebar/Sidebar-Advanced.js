@@ -6,13 +6,13 @@
 {
 	// Adds containers
 	var sidebarCreateAdvancedShapes = Sidebar.prototype.createAdvancedShapes;
-	
+
 	Sidebar.prototype.createAdvancedShapes = function()
 	{
 		this.setCurrentSearchEntryLibrary('general', 'advanced');
-		
+
 		var fns = sidebarCreateAdvancedShapes.apply(this, arguments);
-		
+
 		// Avoids having to bind all functions to "this"
 		var sb = this;
 
@@ -21,15 +21,15 @@
 				'swimlane;startSize=20;horizontal=1;childLayout=flowLayout;flowOrientation=north;' +
 				'resizable=0;interRankCellSpacing=50;containerType=tree;fontSize=12;');
 		flow.vertex = true;
-		
+
 		var flow1 = new mxCell('Start', new mxGeometry(20, 20, 100, 40), 'whiteSpace=wrap;html=1;');
 		flow1.vertex = true;
 		flow.insert(flow1);
-		
+
 		var flow2 = new mxCell('Task', new mxGeometry(20, 20, 100, 40), 'whiteSpace=wrap;html=1;');
 		flow2.vertex = true;
 		flow.insert(flow2);
-		
+
 		var edge = new mxCell('', new mxGeometry(0, 0, 0, 0),
 			'html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;' +
 			'targetPerimeterSpacing=0;startSize=6;endSize=6;');
@@ -38,25 +38,25 @@
 		flow1.insertEdge(edge, true);
 		flow2.insertEdge(edge, false);
 		flow.insert(edge);
-		
+
 		var flow3 = new mxCell('Task', new mxGeometry(20, 20, 100, 40), 'whiteSpace=wrap;html=1;');
 		flow3.vertex = true;
 		flow.insert(flow3);
-		
+
 		edge = edge.clone();
 		flow1.insertEdge(edge, true);
 		flow3.insertEdge(edge, false);
 		flow.insert(edge);
-		
+
 		var flow4 = new mxCell('End', new mxGeometry(20, 20, 100, 40), 'whiteSpace=wrap;html=1;');
 		flow4.vertex = true;
 		flow.insert(flow4);
-		
+
 		edge = edge.clone();
 		flow2.insertEdge(edge, true);
 		flow4.insertEdge(edge, false);
 		flow.insert(edge);
-		
+
 		edge = edge.clone();
 		flow3.insertEdge(edge, true);
 		flow4.insertEdge(edge, false);
@@ -79,20 +79,20 @@
 
 			this.addEntry('vertical flow layout', function()
 			{
-		 		return sb.createVertexTemplateFromCells([flow], flow.geometry.width, flow.geometry.height, 'Vertical Flow Layout', true);
-		 	}),
-		 	this.addEntry('horizontal flow layout', function()
+				return sb.createVertexTemplateFromCells([flow], flow.geometry.width, flow.geometry.height, 'Vertical Flow Layout', true);
+			}),
+			this.addEntry('horizontal flow layout', function()
 			{
 				var cell = sb.graph.cloneCell(flow);
 				cell.geometry = new mxGeometry(0, 0, 460, 150);
 				cell.style = 'swimlane;html=1;startSize=20;horizontal=0;childLayout=flowLayout;flowOrientation=west;' +
 					'resizable=0;interRankCellSpacing=50;containerType=tree;fontSize=12;';
 				cell.value = 'Horizontal Flow Layout';
-				
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Horizontal Flow Layout', true);
 			})
 		]);
-		
+
 		this.setCurrentSearchEntryLibrary();
 
 		return fns;

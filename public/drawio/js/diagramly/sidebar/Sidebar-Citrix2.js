@@ -32,11 +32,11 @@
 		this.addCitrix2AuthenticationPalette(s, w, h, gn, sb);
 		this.setCurrentSearchEntryLibrary();
 	};
-	
+
 	Sidebar.prototype.addCitrix2LocationsPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix locations ';
-		
+
 		this.addPaletteFunctions('citrix2Locations', 'Citrix / Locations', false,
 		[
 			this.createVertexTemplateEntry(s + 'office;', w, h * 0.9846, '', 'Office', null, null, this.getTagsForStencil(gn, 'office', dt).join(' ')),
@@ -55,7 +55,7 @@
 	Sidebar.prototype.addCitrix2UsersAndDevicesPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix users devices ';
-		
+
 		this.addPaletteFunctions('citrix2Users and Devices', 'Citrix / Users and Devices', false,
 		[
 			this.createVertexTemplateEntry(s + 'user;', w * 0.9768, h, '', 'User', null, null, this.getTagsForStencil(gn, 'user', dt).join(' ')),
@@ -76,7 +76,7 @@
 	Sidebar.prototype.addCitrix2CloudServicesPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix cloud services ';
-		
+
 		this.addPaletteFunctions('citrix2Cloud Services', 'Citrix / Cloud Services', false,
 		[
 			this.createVertexTemplateEntry(s + 'daas;', w, h * 0.7547, '', 'DaaS', null, null, this.getTagsForStencil(gn, 'daas', dt).join(' ')),
@@ -106,7 +106,7 @@
 	Sidebar.prototype.addCitrix2ComponentsPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix components ';
-		
+
 		this.addPaletteFunctions('citrix2Components', 'Citrix / Components', false,
 		[
 			this.createVertexTemplateEntry(s + 'netscaler_gateway;', w, h * 0.8943, '', 'NetScaler Gateway', null, null, this.getTagsForStencil(gn, 'netscaler gateway', dt).join(' ')),
@@ -144,7 +144,7 @@
 	Sidebar.prototype.addCitrix2ResourcesPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix resources ';
-		
+
 		this.addPaletteFunctions('citrix2Resources', 'Citrix / Resources', false,
 		[
 			this.createVertexTemplateEntry(s + 'linux_app;', w, h * 0.9869, '', 'Linux App', null, null, this.getTagsForStencil(gn, 'linux app', dt).join(' ')),
@@ -170,7 +170,7 @@
 	Sidebar.prototype.addCitrix2NetScalerPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix netscaler ';
-		
+
 		this.addPaletteFunctions('citrix2NetScaler', 'Citrix / NetScaler', false,
 		[
 			this.createVertexTemplateEntry(s + 'netscaler_blx;', w, h * 0.8853, '', 'NetScaler BLX', null, null, this.getTagsForStencil(gn, 'netscaler blx', dt).join(' ')),
@@ -192,7 +192,7 @@
 	Sidebar.prototype.addCitrix2NetworkingPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix networking ';
-		
+
 		this.addPaletteFunctions('citrix2Networking', 'Citrix / Networking', false,
 		[
 			this.createVertexTemplateEntry(s + 'tunnel;', w, h * 0.215, '', 'Tunnel', null, null, this.getTagsForStencil(gn, 'tunnel', dt).join(' ')),
@@ -211,7 +211,7 @@
 	Sidebar.prototype.addCitrix2AuthenticationPalette = function(s, w, h, gn, sb)
 	{
 		var dt = 'citrix authentication ';
-		
+
 		this.addPaletteFunctions('citrix2Authentication', 'Citrix / Authentication', false,
 		[
 			this.createVertexTemplateEntry(s + 'authentication_adaptive;', w, h, '', 'Authentication: Adaptive', null, null, this.getTagsForStencil(gn, 'authentication adaptive', dt).join(' ')),

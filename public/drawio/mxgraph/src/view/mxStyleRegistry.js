@@ -9,7 +9,7 @@ var mxStyleRegistry =
 	 *
 	 * Singleton class that acts as a global converter from string to object values
 	 * in a style. This is currently only used to perimeters and edge styles.
-	 * 
+	 *
 	 * Variable: values
 	 *
 	 * Maps from strings to objects.
@@ -35,10 +35,10 @@ var mxStyleRegistry =
 	{
 		return mxStyleRegistry.values[name];
 	},
-	
+
 	/**
 	 * Function: getName
-	 * 
+	 *
 	 * Returns the name for the given value.
 	 */
 	getName: function(value)
@@ -50,7 +50,7 @@ var mxStyleRegistry =
 				return key;
 			}
 		}
-		
+
 		return null;
 	}
 

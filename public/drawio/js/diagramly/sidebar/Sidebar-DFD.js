@@ -15,7 +15,7 @@
 		var gn = 'mxgraph.flowchart';
 		var dt = 'dfd data flow diagram ';
 		this.setCurrentSearchEntryLibrary('dfd');
-		
+
 		this.addPaletteFunctions('dfd', 'Data Flow Diagram', false,
 		[
 			this.createVertexTemplateEntry(s + 'start', w * 0.8, h * 0.3, '', 'Start / End', null, null, this.getTagsForStencil(gn, 'start end', dt).join(' ')),
@@ -42,23 +42,23 @@
 			this.createVertexTemplateEntry('shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;', w * 0.6, h * 0.8, '', 'Data Store', null, null, this.getTagsForStencil(gn, 'data store', dt).join(' ')),
 
 			this.addEntry(dt + 'external entity', function()
-	   		{
-			   	var bg = new mxCell('', new mxGeometry(0, 0, w, h), s + 'externalEntity');
-			   	bg.vertex = true;
-			   	var item1 = new mxCell('Id', new mxGeometry(0, 0, 20, 20), 'autosize=1;part=1;resizable=0;strokeColor=inherit;fillColor=inherit;gradientColor=inherit;');
-			   	item1.geometry.relative = true;
-			   	item1.geometry.offset = new mxPoint(15, 15);
-			   	item1.vertex = true;
-			   	bg.insert(item1);
-				
-		   		return sb.createVertexTemplateFromCells([bg], bg.geometry.width, bg.geometry.height, 'External Entity');
+			{
+				var bg = new mxCell('', new mxGeometry(0, 0, w, h), s + 'externalEntity');
+				bg.vertex = true;
+				var item1 = new mxCell('Id', new mxGeometry(0, 0, 20, 20), 'autosize=1;part=1;resizable=0;strokeColor=inherit;fillColor=inherit;gradientColor=inherit;');
+				item1.geometry.relative = true;
+				item1.geometry.offset = new mxPoint(15, 15);
+				item1.vertex = true;
+				bg.insert(item1);
+
+				return sb.createVertexTemplateFromCells([bg], bg.geometry.width, bg.geometry.height, 'External Entity');
 			}),
-		    
+
 			this.createVertexTemplateEntry(s + 'loop', w * 0.8, h * 0.3, '', 'Loop', null, null, this.getTagsForStencil(gn, 'loop', dt).join(' ')),
 
-		 	this.createEdgeTemplateEntry('endArrow=classic;html=1;', w * 0.5, h * 0.5, '', 'Directional Connector', null, dt + 'directional directed')
+			this.createEdgeTemplateEntry('endArrow=classic;html=1;', w * 0.5, h * 0.5, '', 'Directional Connector', null, dt + 'directional directed')
 		]);
-		
+
 		this.setCurrentSearchEntryLibrary();
 	};
 })();

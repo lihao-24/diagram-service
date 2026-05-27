@@ -47,11 +47,11 @@
 	var s = document.createElement('script');
 	s.setAttribute('type', 'text/javascript');
 	s.setAttribute('src', window.opener.DRAW_MATH_URL + '/startup.js');
-	
+
 	var t = document.getElementsByTagName('script')[0];
-			  	
-  	if (t != null)
-  	{
-  		t.parentNode.appendChild(s);
-  	}
+
+	if (t != null)
+	{
+		t.parentNode.appendChild(s);
+	}
 })();

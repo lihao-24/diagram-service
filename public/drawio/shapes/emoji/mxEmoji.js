@@ -1908,7 +1908,7 @@ mxShapeEmoji.prototype.emojiComponents = {
 
 // TODO Add custom properties (enum of emojis)
 //mxShapeEmoji.prototype.customProperties = [
-//	{name: '', dispName: 'Emoji', type: 'enum', defVal: '', 
+//	{name: '', dispName: 'Emoji', type: 'enum', defVal: '',
 //		enumList: [{val: '', dispName: ''}]
 //}];
 
@@ -1953,7 +1953,7 @@ mxShapeEmoji.prototype.getUnicodeText = function(emoji)
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeEmoji.prototype.paintVertexShape = function(c, x, y, w, h)

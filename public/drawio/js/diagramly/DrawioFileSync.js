@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2006-2024, draw.io AG
  * Copyright (c) 2006-2024, JGraph Holdings Ltd
- * 
+ *
  * Realtime collaboration for any file.
  */
 DrawioFileSync = function(file)
@@ -27,7 +27,7 @@ DrawioFileSync = function(file)
 			this.updateStatus();
 		}
 	});
-    
+
 	mxEvent.addListener(window, 'offline', this.onlineListener);
 	mxEvent.addListener(window, 'online', this.onlineListener);
 
@@ -54,9 +54,9 @@ DrawioFileSync = function(file)
 			this.start();
 		}
 	});
-    
+
 	mxEvent.addListener(document, 'visibilitychange', this.visibleListener);
-	
+
     // Listens to visible state changes
 	this.activityListener = mxUtils.bind(this, function(evt)
 	{
@@ -67,11 +67,11 @@ DrawioFileSync = function(file)
 	mxEvent.addListener(document, (mxClient.IS_POINTER) ? 'pointermove' : 'mousemove', this.activityListener);
 	mxEvent.addListener(document, 'keypress', this.activityListener);
 	mxEvent.addListener(window, 'focus', this.activityListener);
-	
+
 	if (!mxClient.IS_POINTER && mxClient.IS_TOUCH)
 	{
 		mxEvent.addListener(document, 'touchstart', this.activityListener);
-		mxEvent.addListener(document, 'touchmove', this.activityListener);	
+		mxEvent.addListener(document, 'touchmove', this.activityListener);
 	}
 
 	// Listens to fast sync activitiy
@@ -92,7 +92,7 @@ DrawioFileSync = function(file)
 	{
 		this.updateOnlineState();
 		this.updateStatus();
-		
+
 		if (this.isConnected())
 		{
 			if (!this.announced && Editor.enableRealtimeCache &&
@@ -107,7 +107,7 @@ DrawioFileSync = function(file)
 			}
 		}
 	});
-	
+
 	// Listens to messages
 	this.changeListener = mxUtils.bind(this, function(data)
 	{
@@ -120,7 +120,7 @@ DrawioFileSync = function(file)
 			try
 			{
 				var msg = this.stringToObject(data);
-				
+
 				if (msg != null)
 				{
 					EditorUi.debug('DrawioFileSync.message', [this], msg, data.length, 'bytes');
@@ -146,14 +146,14 @@ DrawioFileSync = function(file)
 				{
 					this.fileChangedNotify();
 				}
-				
+
 				// NOTE: Probably UTF16 in username for join/leave message causing this
 //				var len = (data != null) ? data.length : 'null';
-//				
+//
 //				EditorUi.logError('Protocol Error ' + e.message,
 //					null, 'data_' + len + '_file_' + this.file.getHash() +
 //					'_client_' + this.clientId);
-//				
+//
 //				if (window.console != null)
 //				{
 //					console.log(e);
@@ -276,12 +276,12 @@ DrawioFileSync.prototype.start = function()
 	{
 		this.channelId = this.file.getChannelId();
 	}
-	
+
 	if (this.key == null)
 	{
 		this.key = this.file.getChannelKey();
 	}
-	
+
 	var updateStatus = false;
 
 	if (this.file.isPolling())
@@ -298,10 +298,10 @@ DrawioFileSync.prototype.start = function()
 		}
 	}
 	else if (this.pusher == null && this.channelId != null &&
-		document.visibilityState != 'hidden') 
+		document.visibilityState != 'hidden')
 	{
 		this.pusher = this.ui.getPusher();
-		
+
 		if (this.pusher != null)
 		{
 			try
@@ -316,12 +316,12 @@ DrawioFileSync.prototype.start = function()
 			{
 				// ignore
 			}
-			
+
 			try
 			{
 				this.pusher.connect();
 				this.channel = this.pusher.subscribe(this.channelId);
-				
+
 				EditorUi.debug('DrawioFileSync.start', [this],
 					'version', DrawioFileSync.PROTOCOL,
 					'rev', this.file.getCurrentRevisionId());
@@ -414,7 +414,7 @@ DrawioFileSync.prototype.resetRealtime = function()
 			shadow, this.file.ownPages);
 		this.file.patch([patch]);
 	}
-	
+
 	this.sendLocalChanges();
 	this.cleanup();
 
@@ -479,16 +479,16 @@ DrawioFileSync.prototype.updateStatus = function()
 			this.ui.updateStatus(mxUtils.bind(this, function()
 			{
 				var str = this.ui.timeSince(new Date(this.lastModified));
-				
+
 				if (str == null)
 				{
 					str = mxResources.get('lessThanAMinute');
 				}
-				
+
 				// Consumes and displays last message
 				var msg = this.lastMessage;
 				this.lastMessage = null;
-				
+
 				if (msg != null && msg.length > 40)
 				{
 					msg = msg.substring(0, 40) + '...';
@@ -534,7 +534,7 @@ DrawioFileSync.prototype.resetUpdateStatusThread = function()
 	{
 		window.clearInterval(this.updateStatusThread);
 	}
-	
+
 	if (this.channel != null)
 	{
 		this.updateStatusThread = window.setInterval(mxUtils.bind(this, function()
@@ -553,10 +553,10 @@ DrawioFileSync.prototype.installListeners = function()
 	{
 		this.pusher.connection.bind('state_change', this.connectionListener);
 	}
-    
+
 	if (this.channel != null)
     {
-    	this.channel.bind('changed', this.changeListener);
+	this.channel.bind('changed', this.changeListener);
     }
 };
 
@@ -588,7 +588,7 @@ DrawioFileSync.prototype.notify = function(msg)
 };
 
 /**
- * 
+ *
  */
 DrawioFileSync.prototype.sendJoinMessage = function()
 {
@@ -596,7 +596,7 @@ DrawioFileSync.prototype.sendJoinMessage = function()
 	{
 		var user = this.file.getCurrentUser();
 		var join = {a: 'join'};
-		
+
 		if (user != null)
 		{
 			join.name = encodeURIComponent(user.displayName);
@@ -626,7 +626,7 @@ DrawioFileSync.prototype.handleMessageData = function(data)
 		{
 			this.file.stats.joined++;
 		}
-		
+
 		if (data.name != null)
 		{
 			this.lastMessage = mxResources.get((data.a == 'join') ?
@@ -642,7 +642,7 @@ DrawioFileSync.prototype.handleMessageData = function(data)
 	else if (data.m != null)
 	{
 		var mod = new Date(data.m);
-		
+
 		// Ignores obsolete messages
 		if (this.lastMessageModified == null ||
 			this.lastMessageModified < mod)
@@ -671,7 +671,7 @@ DrawioFileSync.prototype.optimisticSync = function(count)
 	if (this.reloadThread == null)
 	{
 		count = (count != null) ? count : 0;
-		
+
 		if (count < this.maxOptimisticRetries)
 		{
 			this.reloadThread = window.setTimeout(mxUtils.bind(this, function()
@@ -685,12 +685,12 @@ DrawioFileSync.prototype.optimisticSync = function(count)
 				this.file.getLatestVersion(mxUtils.bind(this, function(latestFile)
 				{
 					this.reloadThread = null;
-				
+
 					if (latestFile != null)
 					{
 						var source = this.file.getCurrentRevisionId();
 						var target = latestFile.getCurrentRevisionId();
-						
+
 						// Retries if the file has not changed
 						if (source == target)
 						{
@@ -784,7 +784,7 @@ DrawioFileSync.prototype.doSendLocalChanges = function(changes)
 		var msg = this.createMessage({a: 'change', c: changes,
 			id: changeId, t: Date.now()});
 		var skipped = false;
-		
+
 		if (this.p2pCollab != null)
 		{
 			this.p2pCollab.sendDiff(msg);
@@ -892,7 +892,7 @@ DrawioFileSync.prototype.scheduleCleanup = function(lazy)
 	var sizeDelaySec = Math.min(15, Math.floor(this.file.getSize() / 5000000));
 	var delay = (lazy == false) ? 0 : this.cleanupDelay + sizeDelaySec * 1000;
 	var prev = this.cleanupThread;
-	
+
 	if (lazy != true || this.cleanupThread != null)
 	{
 		window.clearTimeout(this.cleanupThread);
@@ -928,7 +928,7 @@ DrawioFileSync.prototype.cleanup = function(success, error, checkFile)
 			this.file.ownPages)];
 		this.file.theirPages = this.ui.clonePages(
 			this.file.ownPages);
-		
+
 		if (urlParams['test'] == '1')
 		{
 			EditorUi.debug('DrawioFileSync.cleanup',
@@ -936,12 +936,12 @@ DrawioFileSync.prototype.cleanup = function(success, error, checkFile)
 				'checkFile', checkFile, 'checksum',
 				this.ui.getHashValueForPages(this.ui.pages));
 		}
-		
+
 		if (!this.file.ignorePatches(patches))
 		{
 			this.file.patch(patches);
 		}
-		
+
 		if (!checkFile)
 		{
 			if (!document.hidden && urlParams['test'] == '1' &&
@@ -967,7 +967,7 @@ DrawioFileSync.prototype.cleanup = function(success, error, checkFile)
 						var pages = newFile.getShadowPages();
 						patches = [this.ui.diffPages(this.ui.pages, pages),
 							this.ui.diffPages(pages, this.file.ownPages)];
-						
+
 						if (!this.file.ignorePatches(patches))
 						{
 							this.file.patch(patches);
@@ -1020,7 +1020,7 @@ DrawioFileSync.prototype.testChecksum = function()
 			var descChecksum = latestFile.getDescriptorChecksum(
 				latestFile.getDescriptor());
 			var remoteRev = latestFile.getCurrentRevisionId();
-			
+
 			EditorUi.debug('DrawioFileSync.testChecksum',
 				'local', [this.file], 'modified', this.file.isModified(),
 				'inConflictState', this.file.inConflictState,
@@ -1030,7 +1030,7 @@ DrawioFileSync.prototype.testChecksum = function()
 				'remoteFileChanged', this.remoteFileChanged,
 				'cleanup', this.cleanupThread,
 				'checksum', localChecksum);
-			
+
 			EditorUi.debug('DrawioFileSync.testChecksum',
 				'remote', [latestFile],
 				'rev', remoteRev == localRev,
@@ -1072,7 +1072,7 @@ DrawioFileSync.prototype.extractLocal = function(patch)
 DrawioFileSync.prototype.extractRemove = function(patch)
 {
 	var result = {};
-	
+
 	if (patch[EditorUi.DIFF_REMOVE] != null)
 	{
 		result[EditorUi.DIFF_REMOVE] =
@@ -1123,14 +1123,14 @@ DrawioFileSync.prototype.patchRealtime = function(patches, backup, own, immediat
 		all = this.extractRemove(this.ui.diffPages(
 			this.file.getShadowPages(), this.ui.pages));
 		var local = this.extractRemove(this.extractLocal(all));
-		
+
 		// Applies incoming, own and local changes to own pages
 		var applied = ((own == null) ? patches :
 			patches.concat(own)).concat([local]);
 		this.file.ownPages = this.ui.applyPatches(
 			this.file.ownPages, applied, true,
 				backup);
-		
+
 		// Triggers a file change to save pending local
 		// changes or updates the UI and schedules a
 		// cleanup with no pending local changes.
@@ -1143,7 +1143,7 @@ DrawioFileSync.prototype.patchRealtime = function(patches, backup, own, immediat
 			this.scheduleCleanup((immediate != null) ?
 				false : null);
 		}
-		
+
 		EditorUi.debug('DrawioFileSync.patchRealtime', [this],
 			'patches', patches, 'backup', backup, 'own', own,
 			'all', all, 'local', local, 'applied', applied,
@@ -1186,16 +1186,16 @@ DrawioFileSync.prototype.sendLocalChanges = function()
 			this.file.ownPages = this.ui.patchPages(
 				this.file.ownPages, patch, true);
 			this.snapshot = snapshot;
-			
+
 			// Creates patch for cross references
 			var resolve = this.ui.resolveCrossReferences(
 				patch, this.ui.diffPages(this.file.ownPages,
 					this.ui.pages));
-			
+
 			// Patches own pages to resolve cross references
 			this.file.ownPages = this.ui.patchPages(
 				this.file.ownPages, resolve, true);
-			
+
 			if (this.isRealtimeActive())
 			{
 				this.doSendLocalChanges([resolve, patch]);
@@ -1227,7 +1227,7 @@ DrawioFileSync.prototype.doReceiveRemoteChanges = function(changes)
 		this.file.theirPages = this.ui.applyPatches(
 			this.file.theirPages, changes);
 		this.scheduleCleanup();
-		
+
 		EditorUi.debug('DrawioFileSync.doReceiveRemoteChanges',
 			[this], 'changes', changes);
 	}
@@ -1245,11 +1245,11 @@ DrawioFileSync.prototype.merge = function(patches, checksum, desc, success, erro
 		this.lastModified = new Date();
 		var target = this.file.getDescriptorRevisionId(desc);
 		var ignored = this.file.ignorePatches(patches);
-		
+
 		if (!ignored)
 		{
 			this.sendLocalChanges();
-			
+
 			// Computes local changes
 			var shadow = this.ui.clonePages(this.file.getShadowPages());
 			var changes = (this.file.isModified() &&
@@ -1260,7 +1260,7 @@ DrawioFileSync.prototype.merge = function(patches, checksum, desc, success, erro
 			shadow = this.ui.applyPatches(shadow, patches);
 			var current = (checksum == null) ? null :
 				this.ui.getHashValueForPages(shadow);
-			
+
 			EditorUi.debug('DrawioFileSync.merge', [this], 'patches', patches,
 				'changes', changes, 'pending', pending, 'checksum',
 				checksum, 'current', current, 'valid', checksum == current,
@@ -1268,7 +1268,7 @@ DrawioFileSync.prototype.merge = function(patches, checksum, desc, success, erro
 				'from', this.file.getCurrentRevisionId(), 'to', target,
 				'etag', this.file.getDescriptorEtag(desc),
 				'immediate', immediate);
-		
+
 			// Compares the checksum
 			if (checksum != null && checksum != current)
 			{
@@ -1329,7 +1329,7 @@ DrawioFileSync.prototype.merge = function(patches, checksum, desc, success, erro
 						this.snapshotVars = newVars;
 					}
 				}
-				
+
 				// Logs successull patch
 //				try
 //				{
@@ -1351,7 +1351,7 @@ DrawioFileSync.prototype.merge = function(patches, checksum, desc, success, erro
 		this.file.invalidChecksum = false;
 		this.file.inConflictState = false;
 		this.file.patchDescriptor(this.file.getDescriptor(), desc);
-		
+
 		if (success != null)
 		{
 			success(true);
@@ -1362,17 +1362,17 @@ DrawioFileSync.prototype.merge = function(patches, checksum, desc, success, erro
 		this.file.inConflictState = true;
 		this.file.invalidChecksum = true;
 		this.file.descriptorChanged();
-		
+
 		if (error != null)
 		{
 			error(e);
 		}
-		
+
 		try
 		{
 			var user = this.file.getCurrentUser();
 			var uid = (user != null) ? user.id : 'unknown';
-			
+
 			EditorUi.logError('Error in merge', null,
 				this.file.getMode() + '.' +
 				this.file.getId(), uid, e);
@@ -1430,9 +1430,9 @@ DrawioFileSync.prototype.fileChanged = function(success, error, abort, lazy, imm
 			}
 		}
 	}), (lazy) ? this.cacheReadyDelay : 0);
-	
+
 	this.notifyThread = thread;
-	
+
 	return thread;
 };
 
@@ -1473,7 +1473,7 @@ DrawioFileSync.prototype.fastForward = function(desc)
 			[this], 'desc', [desc], 'cleanup', thread, 'checksum',
 			this.ui.getHashValueForPages(this.ui.pages));
 	}
-	
+
 	if (!document.hidden && urlParams['test'] == '1' &&
 		urlParams['checksum'] == '1' &&
 		this.cleanupThread == null)
@@ -1529,7 +1529,7 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 	{
 		var source = this.file.getCurrentRevisionId();
 		var target = this.file.getDescriptorRevisionId(desc);
-		
+
 		EditorUi.debug('DrawioFileSync.catchup', [this],
 			'desc', [desc], 'from', source, 'to', target,
 			'immediate', immediate, 'valid',
@@ -1552,7 +1552,7 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 			{
 				this.testChecksum();
 			}
-			
+
 			if (success != null)
 			{
 				success(true);
@@ -1569,7 +1569,7 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 		{
 			var checksum = this.file.getDescriptorChecksum(desc)
 			var secret = this.file.getDescriptorSecret(desc);
-			
+
 			if (checksum != null &&
 				checksum == this.ui.getHashValueForPages(this.ui.pages))
 			{
@@ -1592,7 +1592,7 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 				// file is visible to client so retry once after cache miss
 				var cacheReadyRetryCount = 0;
 				var failed = false;
-				
+
 				var doCatchup = mxUtils.bind(this, function()
 				{
 					if (abort == null || !abort())
@@ -1616,21 +1616,21 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 						{
 							this.scheduleCleanup(true);
 							var acceptResponse = true;
-							
+
 							var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 							{
 								acceptResponse = false;
 								this.reload(success, error, abort, null, immediate);
 							}), this.ui.timeout);
-	
+
 							mxUtils.get(EditorUi.cacheUrl + '?id=' + encodeURIComponent(this.channelId) +
 								'&from=' + encodeURIComponent(source) + '&to=' + encodeURIComponent(target) +
 								((secret != null) ? '&secret=' + encodeURIComponent(secret) : ''),
 								mxUtils.bind(this, function(req)
 							{
-								this.file.stats.bytesReceived += req.getText().length;	
+								this.file.stats.bytesReceived += req.getText().length;
 								window.clearTimeout(timeoutThread);
-								
+
 								if (acceptResponse && (abort == null || !abort()))
 								{
 									// Ignores patch if shadow has changed
@@ -1657,20 +1657,20 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 											[this], 'request', [req], 'status', req.getStatus(),
 											'cacheReadyRetryCount', cacheReadyRetryCount,
 											'maxCacheReadyRetries', this.maxCacheReadyRetries);
-										
+
 										if (req.getStatus() >= 200 && req.getStatus() <= 299 &&
 											req.getText().length > 0)
 										{
 											try
 											{
 												var result = JSON.parse(req.getText());
-												
+
 												if (result != null && result.length > 0)
 												{
 													for (var i = 0; i < result.length; i++)
 													{
 														var value = this.stringToObject(result[i]);
-														
+
 														if (value.v > DrawioFileSync.PROTOCOL)
 														{
 															failed = true;
@@ -1692,7 +1692,7 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 													}
 												}
 
-												EditorUi.debug('DrawioFileSync.doCatchup', [this], 
+												EditorUi.debug('DrawioFileSync.doCatchup', [this],
 													'response', [result], 'status',
 													(failed ? 'failed' : 'ok'),
 													'temp', temp, 'checksum', checksum);
@@ -1700,14 +1700,14 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 											catch (e)
 											{
 												temp = [];
-												
+
 												if (window.console != null && urlParams['test'] == '1')
 												{
 													console.log(e);
 												}
 											}
 										}
-										
+
 										try
 										{
 											if (temp.length > 0)
@@ -1745,7 +1745,7 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 						}
 					}
 				});
-				
+
 				window.setTimeout(doCatchup, this.cacheReadyDelay);
 			}
 		}
@@ -1759,13 +1759,13 @@ DrawioFileSync.prototype.catchup = function(desc, success, error, abort, immedia
 DrawioFileSync.prototype.reload = function(success, error, abort, shadow, immediate)
 {
 	EditorUi.debug('DrawioFileSync.reload', [this], 'immediate', immediate);
-		
+
 	this.file.updateFile(mxUtils.bind(this, function()
 	{
 		this.lastModified = this.file.getLastModifiedDate();
 		this.updateStatus();
 		this.start();
-		
+
 		if (success != null)
 		{
 			success();
@@ -1785,7 +1785,7 @@ DrawioFileSync.prototype.reload = function(success, error, abort, shadow, immedi
 DrawioFileSync.prototype.descriptorChanged = function(source)
 {
 	this.lastModified = this.file.getLastModifiedDate();
-	
+
 	if (this.channelId != null)
 	{
 		var msg = this.objectToString(this.createMessage({a: 'desc',
@@ -1802,7 +1802,7 @@ DrawioFileSync.prototype.descriptorChanged = function(source)
 		EditorUi.debug('DrawioFileSync.descriptorChanged',
 			[this], 'from', source, 'to', target);
 	}
-	
+
 	this.updateStatus();
 };
 
@@ -1812,12 +1812,12 @@ DrawioFileSync.prototype.descriptorChanged = function(source)
 DrawioFileSync.prototype.objectToString = function(obj)
 {
 	var data = Graph.compress(JSON.stringify(obj));
-	
+
 	if (this.key != null && typeof CryptoJS !== 'undefined')
 	{
 		data = CryptoJS.AES.encrypt(data, this.key).toString();
 	}
-	
+
 	return data;
 };
 
@@ -1830,7 +1830,7 @@ DrawioFileSync.prototype.stringToObject = function(data)
 	{
 		data = CryptoJS.AES.decrypt(data, this.key).toString(CryptoJS.enc.Utf8);
 	}
-	
+
 	return JSON.parse(Graph.decompress(data));
 };
 
@@ -1840,18 +1840,18 @@ DrawioFileSync.prototype.stringToObject = function(data)
 DrawioFileSync.prototype.createToken = function(secret, success, error)
 {
 	var acceptResponse = true;
-				
+
 	var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 	{
 		acceptResponse = false;
 		error({code: App.ERROR_TIMEOUT, message: mxResources.get('timeout')});
 	}), this.ui.timeout);
-	
+
 	mxUtils.get(EditorUi.cacheUrl + '?id=' + encodeURIComponent(this.channelId) +
 		'&secret=' + encodeURIComponent(secret), mxUtils.bind(this, function(req)
 	{
 		window.clearTimeout(timeoutThread);
-		
+
 		if (acceptResponse)
 		{
 			if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -1899,7 +1899,7 @@ DrawioFileSync.prototype.fileSaved = function(pages, lastDesc, success, error, t
 	this.lastModified = this.file.getLastModifiedDate();
 	this.resetUpdateStatusThread();
 	this.catchupRetryCount = 0;
-	
+
 	if (!this.ui.isOffline(true) && !this.file.inConflictState &&
 		!this.file.redirectDialogShowing)
 	{
@@ -1912,18 +1912,18 @@ DrawioFileSync.prototype.fileSaved = function(pages, lastDesc, success, error, t
 			var msg = this.createMessage({m: this.lastModified.getTime()});
 			var source = this.file.getDescriptorRevisionId(lastDesc);
 			var target = this.file.getCurrentRevisionId();
-			
+
 			if (secret == null || token == null ||
 				urlParams['lockdown'] == '1' ||
 				!Editor.enableRealtimeCache)
 			{
 				this.notify(msg);
-				
+
 				if (success != null)
 				{
 					success();
 				}
-				
+
 				EditorUi.debug('DrawioFileSync.fileSaved', [this],
 					'from', source, 'to', target, 'etag',
 					this.file.getCurrentEtag());
@@ -1943,15 +1943,15 @@ DrawioFileSync.prototype.fileSaved = function(pages, lastDesc, success, error, t
 
 				var lastSecret = this.file.getDescriptorSecret(lastDesc);
 				checksum = (checksum != null) ? checksum : this.ui.getHashValueForPages(pages);
-				
+
 				// Data is stored in cache and message is sent to all listeners
 				var data = this.objectToString(this.createMessage(
 					{patch: diff, checksum: checksum}));
 				this.file.stats.bytesSent += data.length;
 				this.file.stats.msgSent++;
-				
+
 				var acceptResponse = true;
-							
+
 				var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 				{
 					acceptResponse = false;
@@ -1968,7 +1968,7 @@ DrawioFileSync.prototype.fileSaved = function(pages, lastDesc, success, error, t
 					mxUtils.bind(this, function(req)
 				{
 					window.clearTimeout(timeoutThread);
-					
+
 					if (acceptResponse)
 					{
 						if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -1990,20 +1990,20 @@ DrawioFileSync.prototype.fileSaved = function(pages, lastDesc, success, error, t
 						}
 					}
 				}));
-				
+
 				EditorUi.debug('DrawioFileSync.fileSaved', [this],
 					'from', source, 'to', target, 'etag',
 					this.file.getCurrentEtag(), 'diff', diff,
 					data.length, 'bytes', 'msg', msg,
 					'checksum', checksum);
 			}
-			
+
 			// Logs successull diff
 //			try
 //			{
 //				var user = this.file.getCurrentUser();
 //				var uid = (user != null) ? user.id : 'unknown';
-//				
+//
 //				EditorUi.logEvent({category: 'DIFF-SYNC-FILE-' + this.file.getHash(),
 //					action: uid + '-diff-' + data.length + '-sent-' +
 //					this.file.stats.bytesSent + '-msgs-' +
@@ -2015,7 +2015,7 @@ DrawioFileSync.prototype.fileSaved = function(pages, lastDesc, success, error, t
 //			}
 		}
 	}
-	
+
 	// Ignores cache response as clients
 	// load file if cache entry failed
 	this.file.setShadowPages(pages);
@@ -2030,13 +2030,13 @@ DrawioFileSync.prototype.fileSaved = function(pages, lastDesc, success, error, t
 DrawioFileSync.prototype.getIdParameters = function()
 {
 	var result = 'id=' + this.channelId;
-	
+
 	if (this.pusher != null && this.pusher.connection != null &&
 		this.pusher.connection.socket_id != null)
 	{
 		result += '&sid=' + this.pusher.connection.socket_id;
 	}
-	
+
 	return result;
 };
 
@@ -2058,11 +2058,11 @@ DrawioFileSync.prototype.fileConflict = function(desc, success, error)
 	EditorUi.debug('DrawioFileSync.fileConflict', [this], 'desc', [desc],
 		'catchupRetryCount', this.catchupRetryCount,
 		'maxCatchupRetries', this.maxCatchupRetries);
-	
+
 	if (this.catchupRetryCount < this.maxCatchupRetries)
 	{
 		this.file.stats.conflicts++;
-		
+
 		if (desc != null)
 		{
 			this.catchup(desc, success, error);
@@ -2076,7 +2076,7 @@ DrawioFileSync.prototype.fileConflict = function(desc, success, error)
 	{
 		this.file.stats.timeouts++;
 		this.catchupRetryCount = 0;
-		
+
 		if (error != null)
 		{
 			error({code: App.ERROR_TIMEOUT, message: mxResources.get('timeout')});
@@ -2096,16 +2096,16 @@ DrawioFileSync.prototype.stop = function()
 			this.pusher.connection.unbind('state_change', this.connectionListener);
 			this.pusher.connection.unbind('error', this.pusherErrorListener);
 		}
-	
-		if (this.channel != null) 
+
+		if (this.channel != null)
 		{
 			this.channel.unbind('changed', this.changeListener);
-			
+
 			// See https://github.com/pusher/pusher-js/issues/75
 			// this.pusher.unsubscribe(this.channelId);
 			this.channel = null;
 		}
-		
+
 		this.pusher.disconnect();
 		this.pusher = null;
 
@@ -2114,7 +2114,7 @@ DrawioFileSync.prototype.stop = function()
 			this.p2pCollab.destroy();
 			this.p2pCollab = null;
 		}
-		
+
 		EditorUi.debug('DrawioFileSync.stop', [this]);
 	}
 	else if (this.polling != null)
@@ -2122,7 +2122,7 @@ DrawioFileSync.prototype.stop = function()
 		this.polling.stop();
 		this.polling = null;
 	}
-	
+
 	this.updateOnlineState();
 	this.updateStatus();
 };
@@ -2136,7 +2136,7 @@ DrawioFileSync.prototype.destroy = function()
 	{
 		var user = this.file.getCurrentUser();
 		var leave = {a: 'leave'};
-		
+
 		if (user != null)
 		{
 			leave.name = encodeURIComponent(user.displayName);
@@ -2145,7 +2145,7 @@ DrawioFileSync.prototype.destroy = function()
 
 		this.notify(this.createMessage(leave));
 	}
-	
+
 	this.stop();
 
 	if (this.onlineListener != null)
@@ -2166,22 +2166,22 @@ DrawioFileSync.prototype.destroy = function()
 		mxEvent.removeListener(document, 'visibilitychange', this.visibleListener);
 		this.visibleListener = null;
 	}
-	
+
 	if (this.activityListener != null)
 	{
 		mxEvent.removeListener(document, (mxClient.IS_POINTER) ? 'pointermove' : 'mousemove', this.activityListener);
 		mxEvent.removeListener(document, 'keypress', this.activityListener);
 		mxEvent.removeListener(window, 'focus', this.activityListener);
-		
+
 		if (!mxClient.IS_POINTER && mxClient.IS_TOUCH)
 		{
 			mxEvent.removeListener(document, 'touchstart', this.activityListener);
-			mxEvent.removeListener(document, 'touchmove', this.activityListener);	
+			mxEvent.removeListener(document, 'touchmove', this.activityListener);
 		}
-		
+
 		this.activityListener = null;
 	}
-	
+
 	// This is not needed now as stop already destroyed it
 	if (this.p2pCollab != null)
 	{

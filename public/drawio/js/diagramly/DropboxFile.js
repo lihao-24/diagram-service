@@ -5,7 +5,7 @@
 DropboxFile = function(ui, data, stat)
 {
 	DrawioFile.call(this, ui, data);
-	
+
 	this.stat = stat;
 };
 
@@ -14,7 +14,7 @@ mxUtils.extend(DropboxFile, DrawioFile);
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -25,7 +25,7 @@ DropboxFile.prototype.getId = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -36,7 +36,7 @@ DropboxFile.prototype.getHash = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -55,7 +55,7 @@ DropboxFile.prototype.isAutosaveOptional = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -66,7 +66,7 @@ DropboxFile.prototype.getTitle = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -105,7 +105,7 @@ DropboxFile.prototype.getFileUrl = function()
 DropboxFile.prototype.getFolderUrl = function()
 {
 	var url = this.getFileUrl();
-				
+
 	return url.substring(0, url.lastIndexOf('/'));
 };
 
@@ -115,13 +115,13 @@ DropboxFile.prototype.getFolderUrl = function()
 DropboxFile.prototype.getRevisions = function(success, error)
 {
 	var promise = this.ui.dropbox.client.filesListRevisions({path: this.stat.path_lower, limit: 100});
-	
+
 	promise.then(mxUtils.bind(this, function(resp)
 	{
 		try
 		{
 			var revs = [];
-			
+
 			for (var i = resp.entries.length - 1; i >= 0; i--)
 			{
 				(mxUtils.bind(this, function(stat)
@@ -139,7 +139,7 @@ DropboxFile.prototype.getRevisions = function(success, error)
 					})});
 				}))(resp.entries[i]);
 			}
-			
+
 			success(revs);
 		}
 		catch (e)
@@ -147,7 +147,7 @@ DropboxFile.prototype.getRevisions = function(success, error)
 			error(e);
 		}
 	}));
-	
+
 	// Workaround for IE8/9 support with catch function
 	promise['catch'](function(err)
 	{
@@ -173,7 +173,7 @@ DropboxFile.prototype.updateDescriptor = function(newFile)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -184,7 +184,7 @@ DropboxFile.prototype.save = function(revision, success, error, unloading, overw
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -195,7 +195,7 @@ DropboxFile.prototype.saveAs = function(title, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -204,7 +204,7 @@ DropboxFile.prototype.doSave = function(title, revision, success, error, unloadi
 	// Forces update of data for new extensions
 	var prev = this.stat.name;
 	this.stat.name = title;
-	
+
 	DrawioFile.prototype.save.apply(this, [null, mxUtils.bind(this, function()
 	{
 		this.stat.name = prev;
@@ -214,7 +214,7 @@ DropboxFile.prototype.doSave = function(title, revision, success, error, unloadi
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -239,12 +239,12 @@ DropboxFile.prototype.saveFile = function(title, revision, success, error)
 					this.savingFileTime = new Date();
 					this.setShadowModified(false);
 					this.savingFile = true;
-					
+
 					var doSave = mxUtils.bind(this, function(data)
 					{
 						var index = this.stat.path_display.lastIndexOf('/');
 						var folder = (index > 1) ? this.stat.path_display.substring(1, index + 1) : null;
-						
+
 						this.ui.dropbox.saveFile(title, data, mxUtils.bind(this, function(stat)
 						{
 							// Checks for changes during save
@@ -252,7 +252,7 @@ DropboxFile.prototype.saveFile = function(title, revision, success, error)
 							this.savingFile = false;
 							this.stat = stat;
 							this.contentChanged();
-							
+
 							if (success != null)
 							{
 								success();
@@ -267,11 +267,11 @@ DropboxFile.prototype.saveFile = function(title, revision, success, error)
 							}
 						}), folder);
 					});
-					
+
 					if (Editor.useCanvasForExport && /(\.png)$/i.test(this.getTitle()))
 					{
 						var p = this.ui.getPngFileProperties(this.ui.fileNode);
-						
+
 						this.ui.getEmbeddedPng(mxUtils.bind(this, function(data)
 						{
 							doSave(this.ui.base64ToBlob(data, 'image/png'));
@@ -302,7 +302,7 @@ DropboxFile.prototype.saveFile = function(title, revision, success, error)
 				error();
 			}
 		});
-		
+
 		if (this.getTitle() == title)
 		{
 			fn(true);
@@ -320,7 +320,7 @@ DropboxFile.prototype.saveFile = function(title, revision, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -340,7 +340,7 @@ DropboxFile.prototype.rename = function(title, success, error)
 		{
 			this.stat = stat;
 			this.descriptorChanged();
-			
+
 			if (success != null)
 			{
 				success();

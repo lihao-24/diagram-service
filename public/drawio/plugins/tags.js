@@ -4,13 +4,13 @@
  */
 /**
  * Tags plugin.
- * 
+ *
  * - Set tags via dialog
  * - Toggle hidden tags
  * - Stateless filter
- * 
+ *
  * TODO:
- * 
+ *
  * - Add hiddenTags to viewState of page
  * - Export to PDF ignores current tags
  * - Sync hiddenTags with removed tags
@@ -18,7 +18,7 @@
 Draw.loadPlugin(function(editorUi)
 {
 	var div = document.createElement('div');
-	
+
 	// Adds resource for action
 	mxResources.parse('hiddenTags=Hidden Tags');
 
@@ -44,14 +44,14 @@ Draw.loadPlugin(function(editorUi)
 			editorUi.hiddenTagsWindow.window.setVisible(!editorUi.hiddenTagsWindow.window.isVisible());
 		}
 	});
-	
+
 	var menu = editorUi.menus.get('extras');
 	var oldFunct = menu.funct;
-	
+
 	menu.funct = function(menu, parent)
 	{
 		oldFunct.apply(this, arguments);
-		
+
 		editorUi.menus.addMenuItems(menu, ['-', 'hiddenTags'], parent);
 	};
 
@@ -63,7 +63,7 @@ Draw.loadPlugin(function(editorUi)
 		div.style.overflow = 'hidden';
 		div.style.padding = '12px 8px 12px 8px';
 		div.style.height = 'auto';
-		
+
 		var searchInput = document.createElement('input');
 		searchInput.setAttribute('placeholder', 'Type in the tags and press Enter to add them');
 		searchInput.setAttribute('type', 'text');
@@ -87,19 +87,19 @@ Draw.loadPlugin(function(editorUi)
 
 		var graph = editorUi.editor.graph;
 		var lastValue = null;
-		
+
 		function getLookup(tagList)
 		{
 			var lookup = {};
-			
+
 			for (var i = 0; i < tagList.length; i++)
 			{
 				lookup[tagList[i].toLowerCase()] = true;
 			}
-			
+
 			return lookup;
 		};
-		
+
 		function getAllTags()
 		{
 			return graph.getTagsForCells(graph.model.getDescendants(
@@ -114,7 +114,7 @@ Draw.loadPlugin(function(editorUi)
 			if (tags.length > 0)
 			{
 				var tmp = tags.toLowerCase().split(' ');
-				
+
 				if (tmp.length > tagCount)
 				{
 					return false;
@@ -128,7 +128,7 @@ Draw.loadPlugin(function(editorUi)
 							return false;
 						}
 					}
-					
+
 					return true;
 				}
 			}
@@ -137,7 +137,7 @@ Draw.loadPlugin(function(editorUi)
 				return false;
 			}
 		};
-		
+
 		var hiddenTags = {};
 		var hiddenTagCount = 0;
 		var graphIsCellVisible = graph.isCellVisible;
@@ -148,14 +148,14 @@ Draw.loadPlugin(function(editorUi)
 				(hiddenTagCount == 0 ||
 				!matchTags(graph.getTagsForCell(cell), hiddenTags, hiddenTagCount));
 		};
-		
+
 		function setCellsVisibleForTag(tag, visible)
 		{
 			var cells = graph.getCellsForTags([tag], null, true);
-			
+
 			// Ignores layers for selection
 			var temp = [];
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				if (graph.model.isVertex(cells[i]) || graph.model.isEdge(cells[i]))
@@ -163,21 +163,21 @@ Draw.loadPlugin(function(editorUi)
 					temp.push(cells[i]);
 				}
 			}
-			
+
 			graph.setCellsVisible(cells, visible);
 		};
 
 		function updateSelectedTags(tags, selected, selectedColor, filter)
 		{
 			tagCloud.innerText = '';
-			
+
 			var title = document.createElement('div');
 			title.style.marginBottom = '8px';
 			mxUtils.write(title, (filter != null) ? 'Select hidden tags:' : 'Or add/remove existing tags for cell(s):');
 			tagCloud.appendChild(title);
-			
+
 			var found = 0;
-			
+
 			for (var i = 0; i < tags.length; i++)
 			{
 				if (filter == null || tags[i].substring(0, filter.length) == filter)
@@ -194,7 +194,7 @@ Draw.loadPlugin(function(editorUi)
 					span.setAttribute('title', tags[i]);
 					span.style.border = '1px solid #808080';
 					mxUtils.write(span, tags[i]);
-					
+
 					if (selected[tags[i]])
 					{
 						span.style.background = selectedColor;
@@ -204,7 +204,7 @@ Draw.loadPlugin(function(editorUi)
 					{
 						span.style.background = (Editor.isDarkMode()) ? 'transparent' : '#ffffff';
 					}
-					
+
 					mxEvent.addListener(span, 'click', (function(tag)
 					{
 						return function()
@@ -220,7 +220,7 @@ Draw.loadPlugin(function(editorUi)
 									hiddenTags[tag] = true;
 									hiddenTagCount++;
 									refreshUi();
-									
+
 									window.setTimeout(function()
 									{
 										graph.refresh();
@@ -238,7 +238,7 @@ Draw.loadPlugin(function(editorUi)
 									delete hiddenTags[tag];
 									hiddenTagCount--;
 									refreshUi();
-									
+
 									window.setTimeout(function()
 									{
 										graph.refresh();
@@ -247,7 +247,7 @@ Draw.loadPlugin(function(editorUi)
 							}
 						};
 					})(tags[i]));
-					
+
 					tagCloud.appendChild(span);
 					mxUtils.write(tagCloud, ' ');
 					found++;
@@ -259,12 +259,12 @@ Draw.loadPlugin(function(editorUi)
 				mxUtils.write(tagCloud, 'No tags found');
 			}
 		};
-		
+
 		function updateTagCloud(tags)
 		{
 			updateSelectedTags(tags, hiddenTags, '#bb0000', filterInput.value);
 		};
-		
+
 		function refreshUi()
 		{
 			if (graph.isSelectionEmpty())
@@ -280,14 +280,14 @@ Draw.loadPlugin(function(editorUi)
 				filterInput.style.display = 'none';
 			}
 		}
-		
+
 		refreshUi();
 
 		graph.selectionModel.addListener(mxEvent.CHANGE, function(sender, evt)
 		{
 			refreshUi();
 		});
-		
+
 		graph.model.addListener(mxEvent.CHANGE, function(sender, evt)
 		{
 			refreshUi();
@@ -297,7 +297,7 @@ Draw.loadPlugin(function(editorUi)
 		{
 			updateTagCloud(getAllTags());
 		});
-		
+
 		mxEvent.addListener(searchInput, 'keyup', function(evt)
 		{
 			// Ctrl or Cmd keys
@@ -315,15 +315,15 @@ Draw.loadPlugin(function(editorUi)
 		this.window.setScrollable(true);
 		this.window.setClosable(true);
 		this.window.contentWrapper.style.overflowY = 'scroll';
-		
+
 		this.window.addListener('show', mxUtils.bind(this, function()
 		{
 			this.window.fit();
-			
+
 			if (this.window.isVisible())
 			{
 				searchInput.focus();
-				
+
 				if (mxClient.IS_GC || mxClient.IS_FF || document.documentMode >= 5)
 				{
 					searchInput.select();
@@ -338,12 +338,12 @@ Draw.loadPlugin(function(editorUi)
 				graph.container.focus();
 			}
 		}));
-		
+
 		this.window.setLocation = function(x, y)
 		{
 			var iw = window.innerWidth || document.body.clientWidth || document.documentElement.clientWidth;
 			var ih = window.innerHeight || document.body.clientHeight || document.documentElement.clientHeight;
-			
+
 			x = Math.max(0, Math.min(x, iw - this.table.clientWidth));
 			y = Math.max(0, Math.min(y, ih - this.table.clientHeight - 48));
 
@@ -352,15 +352,15 @@ Draw.loadPlugin(function(editorUi)
 				mxWindow.prototype.setLocation.apply(this, arguments);
 			}
 		};
-		
+
 		var resizeListener = mxUtils.bind(this, function()
 		{
 			var x = this.window.getX();
 			var y = this.window.getY();
-			
+
 			this.window.setLocation(x, y);
 		});
-		
+
 		mxEvent.addListener(window, 'resize', resizeListener);
 
 		this.destroy = function()

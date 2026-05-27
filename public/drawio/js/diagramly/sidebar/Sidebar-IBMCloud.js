@@ -89,7 +89,7 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudActorsPalette = function(d, d2, dt)
 		{
 			dt += 'actors ';
@@ -110,12 +110,12 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudAIPalette = function(d, d2, dt)
 		{
 			dt += 'ai ';
 			var fns = [];
-					   
+
 			this.addIBMCloudPrescribedNode('watsonx', 'watsonx', dt + 'watsonx', fns, d, d2, '#A56EFF', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('watsonx.ai', 'watsonx-ai', dt + 'watsonx ai artificial intelligence', fns, d, d2, '#A56EFF', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('watsonx.data', 'watsonx-data', dt + 'watsonx data', fns, d, d2, '#A56EFF', 'none', '#ffffff', 'none');
@@ -137,7 +137,7 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudComputePalette = function(d, d2, dt)
 		{
 			dt += 'compute ';
@@ -160,7 +160,7 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudContainersPalette = function(d, d2, dt)
 		{
 			dt += 'containers ';
@@ -179,7 +179,7 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudDataPalette = function(d, d2, dt)
 		{
 			dt += 'data ';
@@ -209,7 +209,7 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudDevOpsPalette = function(d, d2, dt)
 		{
 			dt += 'devops ';
@@ -232,7 +232,7 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudNetworkPalette = function(d, d2, dt)
 		{
 			dt += 'network ';
@@ -260,7 +260,7 @@
 			this.addIBMCloudPrescribedNode('Proxy Server', 'server--proxy', dt + 'proxy server', fns, d, d2, '#1192E8', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('L2 Switch', 'switch-layer-2', dt + 'l2 layer two switch', fns, d, d2, '#1192E8', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('L3 Switch', 'switch-layer-3', dt + 'l3 layer three switch', fns, d, d2, '#1192E8', 'none', '#ffffff', 'none');
-					   
+
 			this.addPalette('ibm_cloudNetwork', 'IBM / Network', false, mxUtils.bind(this, function(content)
 			{
 				for (var i = 0; i < fns.length; i++)
@@ -269,12 +269,12 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudObservabilityPalette = function(d, d2, dt)
 		{
 			dt += 'observability ';
 			var fns = [];
-			
+
 			this.addIBMCloudPrescribedNode('Cloud Logs', 'ibm-cloud--logging', dt + 'logs', fns, d, d2, '#009D9A', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('Flow Logs', 'flow-logs-vpc', dt + 'flow logs', fns, d, d2, '#009D9A', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('Monitoring', 'cloud--monitoring', dt + 'monitoring', fns, d, d2, '#009D9A', 'none', '#ffffff', 'none');
@@ -287,12 +287,12 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudSecurityPalette = function(d, d2, dt)
 		{
 			dt += 'security ';
 			var fns = [];
-			
+
 			this.addIBMCloudPrescribedNode('App ID', 'ibm-cloud--app-id', dt + 'app id', fns, d, d2, '#FA4D56', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('Key Protect', 'ibm-cloud--key-protect', dt + 'key protect', fns, d, d2, '#FA4D56', 'none', '#ffffff', 'none');
 			this.addIBMCloudPrescribedNode('Secrets Manager', 'ibm-cloud--secrets-manager', dt + 'secrets manager', fns, d, d2, '#FA4D56', 'none', '#ffffff', 'none');
@@ -312,7 +312,7 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudStoragePalette = function(d, d2, dt)
 		{
 			dt += 'storage ';
@@ -329,60 +329,60 @@
 				}
 			}));
 		};
-		
+
 		Sidebar.prototype.addIBMCloudConnectorsPalette = function(d, d2, dt)
 		{
 			var s = 'html=1;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;fontSize=14;rounded=0;jumpStyle=gap;edgeStyle=orthogonalEdgeStyle;';
 			dt += 'connectors ';
-			
+
 			var fns = [
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=none;strokeWidth=2;endFill=0;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=none;strokeWidth=2;endFill=0;',
 					d, d, '', 'Connector', null, dt + 'connector'),
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;strokeWidth=2;endFill=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;strokeWidth=2;endFill=1;',
 					d, d, '', 'Connector (Arrow)', null, dt + 'connector arrow'),
-				this.createEdgeTemplateEntry(s + 'startArrow=block;endArrow=block;strokeWidth=2;startFill=1;endFill=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=block;endArrow=block;strokeWidth=2;startFill=1;endFill=1;',
 					d, d, '', 'Connector (Arrow, Arrow)', null, dt + 'connector arrow'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;',
 					d, d, '', 'Connector (Circle, Circle)', null, dt + 'connector circle'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;',
 					d, d, '', 'Connector (Circle, Arrow)', null, dt + 'connector circle arrow'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;strokeColor=#198038;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;strokeColor=#198038;',
 					d, d, '', 'Private Connector (Circle, Circle)', null, dt + 'connector circle'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;strokeWidth=2;startFill=1;endFill=1;strokeColor=#198038;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;strokeWidth=2;startFill=1;endFill=1;strokeColor=#198038;',
 					d, d, '', 'Private Connector (Circle, Arrow)', null, dt + 'connector circle arrow'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;strokeColor=#0F62F3;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;strokeWidth=2;startFill=1;endFill=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;strokeColor=#0F62F3;',
 					d, d, '', 'Public Connector (Circle, Circle)', null, dt + 'connector circle'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;strokeWidth=2;startFill=1;endFill=1;strokeColor=#0F62F3;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;strokeWidth=2;startFill=1;endFill=1;strokeColor=#0F62F3;',
 					d, d, '', 'Public Connector (Circle, Arrow)', null, dt + 'connector circle arrow'),
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=none;strokeWidth=2;dashed=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=none;strokeWidth=2;dashed=1;',
 					d, d, '', 'Logical Connector', null, dt + ' logical connector'),
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;endFill=1;strokeWidth=2;dashed=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;endFill=1;strokeWidth=2;dashed=1;',
 					d, d, '', 'Logical Connector (Arrow)', null, dt + ' logical connector arrow'),
-				this.createEdgeTemplateEntry(s + 'startArrow=block;endArrow=block;startFill=1;endFill=1;strokeWidth=2;dashed=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=block;endArrow=block;startFill=1;endFill=1;strokeWidth=2;dashed=1;',
 					d, d, '', 'Logical Connector (Arrow, Arrow)', null, dt + ' logical connector arrow'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;startFill=1;endFill=1;strokeWidth=2;dashed=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=oval;startFill=1;endFill=1;strokeWidth=2;dashed=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;',
 					d, d, '', 'Logical Connector (Circle, Circle)', null, dt + ' logical connector circle'),
-				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;startFill=1;endFill=1;strokeWidth=2;dashed=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=oval;endArrow=block;startFill=1;endFill=1;strokeWidth=2;dashed=1;sourcePerimeterSpacing=3;targetPerimeterSpacing=3;',
 					d, d, '', 'Logical Connector (Circle, Arrow)', null, dt + ' logical connector circle arrow'),
-				this.createEdgeTemplateEntry(s + 'shape=link;startArrow=none;endArrow=none;strokeWidth=2;', 
+				this.createEdgeTemplateEntry(s + 'shape=link;startArrow=none;endArrow=none;strokeWidth=2;',
 					d, d, '', 'Physical Connector', null, dt + 'physical connector'),
-				this.createEdgeTemplateEntry(s + 'shape=flexArrow;startArrow=none;endArrow=none;fillColor=#FFCCCC;strokeColor=none;', 
+				this.createEdgeTemplateEntry(s + 'shape=flexArrow;startArrow=none;endArrow=none;fillColor=#FFCCCC;strokeColor=none;',
 					d, d, '', 'Tunnel Connector', null, dt + 'tunnel connector'),
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=open;strokeWidth=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=open;strokeWidth=1;',
 					d, d, '', 'Association', null, dt + 'association'),
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;endFill=0;strokeWidth=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;endFill=0;strokeWidth=1;',
 					d, d, '', 'Extends', null, dt + 'extends'),
-				this.createEdgeTemplateEntry(s + 'startArrow=diamond;startFill=1;endArrow=open;strokeWidth=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=diamond;startFill=1;endArrow=open;strokeWidth=1;',
 					d, d, '', 'Composition', null, dt + 'composition'),
-				this.createEdgeTemplateEntry(s + 'startArrow=diamond;startFill=0;endArrow=open;strokeWidth=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=diamond;startFill=0;endArrow=open;strokeWidth=1;',
 					d, d, '', 'Aggregation', null, dt + 'aggregation'),
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=open;dashed=1;strokeWidth=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=open;dashed=1;strokeWidth=1;',
 					d, d, '', 'Dependency', null, dt + 'dependency'),
-				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;endFill=0;dashed=1;strokeWidth=1;', 
+				this.createEdgeTemplateEntry(s + 'startArrow=none;endArrow=block;endFill=0;dashed=1;strokeWidth=1;',
 					d, d, '', 'Implementation', null, dt + 'implementation')
 			];
 
-		   	this.addPalette('ibm_cloudConnectors', 'IBM / Connectors', false, mxUtils.bind(this, function(content)
+			this.addPalette('ibm_cloudConnectors', 'IBM / Connectors', false, mxUtils.bind(this, function(content)
 			{
 				for (var i = 0; i < fns.length; i++)
 				{
@@ -400,12 +400,12 @@
 		fns.push(
 			this.addEntry(dt, function()
 			{
-				var bg = new mxCell(label1, new mxGeometry(0, 0, d, d), 
+				var bg = new mxCell(label1, new mxGeometry(0, 0, d, d),
 						'shape=ellipse;fillColor=' + bgFillColor + ';aspect=fixed;resizable=0;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=' + bgStrokeColor + ';fontSize=14;');
 				bg.vertex = true;
-				
-				var icon1 = new mxCell('', 
-						new mxGeometry(0, 0, d2, d2), 
+
+				var icon1 = new mxCell('',
+						new mxGeometry(0, 0, d2, d2),
 						'fillColor=' + iconFillColor + ';strokeColor=' + iconStrokeColor + ';dashed=0;outlineConnect=0;html=1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;part=1;movable=0;resizable=0;rotatable=0;shape=mxgraph.ibm_cloud.' + icon);
 				icon1.geometry.relative = true;
 				icon1.geometry.offset = new mxPoint((d - d2) * 0.5, (d - d2) * 0.5);
@@ -426,12 +426,12 @@
 		fns.push(
 			this.addEntry(dt, function()
 			{
-				var bg = new mxCell(label1, new mxGeometry(0, 0, d, d), 
+				var bg = new mxCell(label1, new mxGeometry(0, 0, d, d),
 						'shape=rect;fillColor=' + bgFillColor + ';aspect=fixed;resizable=0;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=' + bgStrokeColor + ';fontSize=14;');
 				bg.vertex = true;
-				
-				var icon1 = new mxCell('', 
-						new mxGeometry(0, 0, d2, d2), 
+
+				var icon1 = new mxCell('',
+						new mxGeometry(0, 0, d2, d2),
 						'fillColor=' + iconFillColor + ';strokeColor=' + iconStrokeColor + ';dashed=0;outlineConnect=0;html=1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;part=1;movable=0;resizable=0;rotatable=0;shape=mxgraph.ibm_cloud.' + icon);
 				icon1.geometry.relative = true;
 				icon1.geometry.offset = new mxPoint((d - d2) * 0.5, (d - d2) * 0.5);
@@ -452,18 +452,18 @@
 		fns.push(
 			this.addEntry(dt, function()
 			{
-				var bg = new mxCell('', new mxGeometry(0, 0, 220, 140), 
+				var bg = new mxCell('', new mxGeometry(0, 0, 220, 140),
 						'container=1;collapsible=0;expand=0;recursiveResize=0;html=1;whiteSpace=wrap;strokeColor=' + containerStrokeColor + ';fillColor=' + containerFillColor + ';');
 				bg.vertex = true;
 
-				var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d), 
+				var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d),
 						'shape=rect;fillColor=' + bgFillColor + ';aspect=fixed;resizable=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;strokeColor=' + bgStrokeColor + ';part=1;spacingLeft=5;fontSize=14;');
 				iconBg.vertex = true;
 				iconBg.geometry.relative = true;
 				bg.insert(iconBg);
-				
-				var icon1 = new mxCell('', 
-						new mxGeometry(0, 0, d2, d2), 
+
+				var icon1 = new mxCell('',
+						new mxGeometry(0, 0, d2, d2),
 						'fillColor=' + iconFillColor + ';shape=mxgraph.ibm_cloud.' + icon + ';strokeColor=' + iconStrokeColor + ';dashed=0;outlineConnect=0;html=1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;part=1;movable=0;resizable=0;rotatable=0;');
 				icon1.geometry.relative = true;
 				icon1.geometry.offset = new mxPoint((d - d2) * 0.5, (d - d2) * 0.5);
@@ -484,20 +484,20 @@
 		fns.push(
 			this.addEntry(dt + 'prescribed location', function()
 			{
-				var bg = new mxCell('', new mxGeometry(0, 0, 220, 140), 
+				var bg = new mxCell('', new mxGeometry(0, 0, 220, 140),
 						'container=1;collapsible=0;expand=0;recursiveResize=0;html=1;whiteSpace=wrap;strokeColor=' + containerStrokeColor + ';fillColor=' + containerFillColor + ';strokeWidth=' + sw);
 				bg.vertex = true;
 
 				if (!isGeneric)
 				{
-					var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d), 
+					var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d),
 						'shape=rect;fillColor=none;aspect=fixed;resizable=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;strokeColor=none;part=1;spacingLeft=5;fontSize=14;');
 					iconBg.vertex = true;
 					iconBg.geometry.relative = true;
 					bg.insert(iconBg);
 				}
 
-				var iconSidebar = new mxCell(isGeneric ? label : '', new mxGeometry(0, 0, 4, d), 
+				var iconSidebar = new mxCell(isGeneric ? label : '', new mxGeometry(0, 0, 4, d),
 						'shape=rect;fillColor=' + bgFillColor + ';aspect=fixed;resizable=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;strokeColor=' + bgStrokeColor + ';part=1;spacingLeft=5;fontSize=14;');
 				iconSidebar.vertex = true;
 				iconSidebar.geometry.relative = true;
@@ -505,8 +505,8 @@
 
 				if (!isGeneric)
 				{
-					var icon1 = new mxCell('', 
-						new mxGeometry(0, 0, d2, d2), 
+					var icon1 = new mxCell('',
+						new mxGeometry(0, 0, d2, d2),
 						'fillColor=' + iconFillColor + ';shape=mxgraph.ibm_cloud.' + icon + ';strokeColor=' + iconStrokeColor + ';dashed=0;outlineConnect=0;html=1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;part=1;movable=0;resizable=0;rotatable=0;');
 					icon1.geometry.relative = true;
 					icon1.geometry.offset = new mxPoint((d - d2) * 0.5, (d - d2) * 0.5);
@@ -528,13 +528,13 @@
 		fns.push(
 			this.addEntry(dt + 'zone', function()
 			{
-					var bg = new mxCell('', new mxGeometry(0, 0, 220, 140), 
+					var bg = new mxCell('', new mxGeometry(0, 0, 220, 140),
 						'container=1;collapsible=0;expand=0;recursiveResize=0;html=1;whiteSpace=wrap;strokeColor=' + containerStrokeColor + ';fillColor=' + containerFillColor + ';dashed=1;dashPattern=1 3;strokeWidth=' + sw);
 					bg.vertex = true;
 
 				if (isGeneric)
 				{
-					var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d), 
+					var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d),
 						'shape=rect;fillColor=none;aspect=fixed;resizable=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;strokeColor=none;part=1;spacingLeft=-42;fontSize=14;');
 					iconBg.vertex = true;
 					iconBg.geometry.relative = true;
@@ -542,21 +542,21 @@
 				}
 				else
 				{
-					var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d), 
+					var iconBg = new mxCell(label, new mxGeometry(0, 0, d, d),
 						'shape=rect;fillColor=none;aspect=fixed;resizable=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;strokeColor=none;part=1;spacingLeft=5;fontSize=14;');
 					iconBg.vertex = true;
 					iconBg.geometry.relative = true;
 					bg.insert(iconBg);
-	
-					var icon1 = new mxCell('', 
-						new mxGeometry(0, 0, d2, d2), 
+
+					var icon1 = new mxCell('',
+						new mxGeometry(0, 0, d2, d2),
 						'fillColor=' + iconFillColor + ';shape=mxgraph.ibm_cloud.' + icon + ';strokeColor=' + iconStrokeColor + ';dashed=0;outlineConnect=0;html=1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;part=1;movable=0;resizable=0;rotatable=0;');
 					icon1.geometry.relative = true;
 					icon1.geometry.offset = new mxPoint((d - d2) * 0.5, (d - d2) * 0.5);
 					icon1.vertex = true;
 					iconBg.insert(icon1);
 				}
-				
+
 				return sb.createVertexTemplateFromCells([bg], bg.geometry.width, bg.geometry.height, label);
 			})
 		);

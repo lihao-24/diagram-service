@@ -33,9 +33,9 @@ mxShapeUMLInputPin.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, h);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
-	
+
 	c.begin();
 	c.moveTo(w * 0.75, h * 0.5);
 	c.lineTo(w * 0.25, h * 0.5);
@@ -68,7 +68,7 @@ mxShapeUMLBehaviorAction.prototype.cst = {BEHAVIOR_ACTION : 'mxgraph.uml25.behav
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeUMLBehaviorAction.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -78,21 +78,21 @@ mxShapeUMLBehaviorAction.prototype.paintVertexShape = function(c, x, y, w, h)
 	var rounded = mxUtils.getValue(this.style, 'rounded', false);
 	var absArcSize = mxUtils.getValue(this.style, 'absoluteArcSize', false);
 	var arcSize = parseFloat(mxUtils.getValue(this.style, 'arcSize', this.arcSize));
-	
+
 	if (!absArcSize)
 	{
 		arcSize = Math.min(w, h) * arcSize;
 	}
-	
+
 	arcSize = Math.min(arcSize, w * 0.5, h * 0.5);
-	
+
 	if (!rounded)
 	{
 		arcSize = 0;
 	}
-	
+
 	c.begin();
-	
+
 	if (rounded)
 	{
 		c.moveTo(0, arcSize);
@@ -111,10 +111,10 @@ mxShapeUMLBehaviorAction.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.lineTo(w, h);
 		c.lineTo(0, h);
 	}
-	
+
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
 
 	if (w >= 60 && h >= 40)
@@ -159,7 +159,7 @@ mxShapeUMLAction.prototype.cst = {ACTION : 'mxgraph.uml25.action'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeUMLAction.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -168,14 +168,14 @@ mxShapeUMLAction.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	var absArcSize = mxUtils.getValue(this.style, 'absoluteArcSize', false);
 	var arcSize = parseFloat(mxUtils.getValue(this.style, 'arcSize', this.arcSize));
-	
+
 	if (!absArcSize)
 	{
 		arcSize = Math.min(w, h) * arcSize;
 	}
-	
+
 	arcSize = Math.min(arcSize, w * 0.5, h * 0.5);
-	
+
 	c.begin();
 	c.moveTo(0, arcSize);
 	c.arcTo(arcSize, arcSize, 0, 0, 1, arcSize, 0);
@@ -187,7 +187,7 @@ mxShapeUMLAction.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.arcTo(arcSize, arcSize, 0, 0, 1, 0, h - arcSize);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.rect(w - 10, h * 0.5 - 10, 10, 20);
 	c.fillAndStroke();
 };
@@ -221,7 +221,7 @@ mxShapeUMLActionParams.prototype.cst = {ACTION_PARAMS : 'mxgraph.uml25.actionPar
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeUMLActionParams.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -230,14 +230,14 @@ mxShapeUMLActionParams.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	var absArcSize = mxUtils.getValue(this.style, 'absoluteArcSize', false);
 	var arcSize = parseFloat(mxUtils.getValue(this.style, 'arcSize', this.arcSize));
-	
+
 	if (!absArcSize)
 	{
 		arcSize = Math.min(w, h) * arcSize;
 	}
-	
+
 	arcSize = Math.min(arcSize, w * 0.5, h * 0.5);
-	
+
 	c.begin();
 	c.moveTo(20, arcSize);
 	c.arcTo(arcSize, arcSize, 0, 0, 1, 20 + arcSize, 0);
@@ -249,13 +249,13 @@ mxShapeUMLActionParams.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.arcTo(arcSize, arcSize, 0, 0, 1, 20, h - arcSize);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.rect(5, h * 0.5 - 17, 20, 34);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.5 - 13, 10, 10);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.5 + 3, 10, 10);
 	c.fillAndStroke();
 };

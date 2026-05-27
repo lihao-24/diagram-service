@@ -11,7 +11,7 @@
 		var r = 100;
 		var sb = this;
 		var s = 'image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/';
-		
+
 		this.setCurrentSearchEntryLibrary('mscae', 'mscaeCompanies');
 		this.addMSCAECompaniesPalette(gn, r, sb, s);
 		this.setCurrentSearchEntryLibrary('mscae', 'mscaeEnterpriseFlat');
@@ -72,7 +72,7 @@
 	Sidebar.prototype.addMSCAECompaniesPalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise company companies';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Cache_Redis_Product.svg;',
@@ -83,26 +83,26 @@
 					r * 0.5, r * 0.48, '', 'HDInsight', null, null, this.getTagsForStencil(gn, 'azure hdinsight', dt).join(' ')),
 			this.createVertexTemplateEntry('sketch=0;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;shape=mxgraph.mscae.cloud.hockeyapp;fillColor=#0079D6;pointerEvents=1;',
 					r * 0.5, r * 0.38, '', 'HockeyApp', null, null, this.getTagsForStencil(gn, 'azure hockey app hockeyapp', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'OpenShift.svg;',	
+			this.createVertexTemplateEntry(s + 'OpenShift.svg;',
 					r * 0.5, r * 0.46, '', 'OpenShift', null, null, this.getTagsForStencil(gn, 'azure open shift openshift', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'Cloud_Cycle.svg;',	
+			this.createVertexTemplateEntry(s + 'Cloud_Cycle.svg;',
 					r * 0.5, r * 0.46, '', 'Cloud Cycle', null, null, this.getTagsForStencil(gn, 'cloud cycle', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'Kubernetes.svg;',	
+			this.createVertexTemplateEntry(s + 'Kubernetes.svg;',
 					r * 0.5, r * 0.48, '', 'Kubernetes', null, null, this.getTagsForStencil(gn, 'kubernetes', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'PluralSight_mono.svg;',	
+			this.createVertexTemplateEntry(s + 'PluralSight_mono.svg;',
 					r * 0.5, r * 0.5, '', 'PluralSight Mono', null, null, this.getTagsForStencil(gn, 'pluralsight mono', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'DC_OS.svg;',	
+			this.createVertexTemplateEntry(s + 'DC_OS.svg;',
 					r * 0.4, r * 0.5, '', 'DC OS', null, null, this.getTagsForStencil(gn, 'dc os', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'Docker.svg;',	
+			this.createVertexTemplateEntry(s + 'Docker.svg;',
 					r * 0.5, r * 0.41, '', 'Docker', null, null, this.getTagsForStencil(gn, 'docker', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'StackOverflow.svg;',	
+			this.createVertexTemplateEntry(s + 'StackOverflow.svg;',
 					r * 0.4, r * 0.5, '', 'StackOverflow', null, null, this.getTagsForStencil(gn, 'stack overflow stackoverflow so', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'WebAppUmbraco.svg;',	
+			this.createVertexTemplateEntry(s + 'WebAppUmbraco.svg;',
 					r * 0.49, r * 0.5, '', 'WebAppUmbraco', null, null, this.getTagsForStencil(gn, 'webappumbraco webapp umbraco', dt).join(' ')),
-			this.createVertexTemplateEntry(s + 'WebAppWordPress.svg;',	
+			this.createVertexTemplateEntry(s + 'WebAppWordPress.svg;',
 					r * 0.49, r * 0.5, '', 'WebAppWordPress', null, null, this.getTagsForStencil(gn, 'webappwordpress webapp wordpress', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeCompanies', 'CAE / Companies', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -117,7 +117,7 @@
 		var s = 'sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.';
 		var s2 = 'sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;shape=mxgraph.';
 		var dt = 'ms microsoft cloud enterprise flat';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(
@@ -412,7 +412,7 @@
 					s + 'mscae.enterprise.xml_web_service',
 					r * 0.5, r * 0.5, '', 'XML Web Service', null, null, this.getTagsForStencil(gn, 'xml web service', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeEnterpriseFlat', 'CAE / Enterprise (flat)', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -427,7 +427,7 @@
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#505050;shape=mxgraph.mscae.intune.';
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#505050;shape=mxgraph.mscae.';
 		var dt = 'ms microsoft cloud enterprise intune';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'account_portal',
@@ -521,7 +521,7 @@
 			this.createVertexTemplateEntry(s + 'user_management',
 					r * 0.5, r * 0.46, '', 'User Management', null, null, this.getTagsForStencil(gn, 'user management', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeIntuneFlat', 'CAE / Intune (flat)', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -530,12 +530,12 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEOMSFlatPalette = function(gn, r, sb)
 	{
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#505050;shape=mxgraph.mscae.oms.';
 		var dt = 'ms microsoft cloud enterprise oms';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'alerts',
@@ -579,7 +579,7 @@
 			this.createVertexTemplateEntry(s + 'wire_data',
 					r * 0.5, r * 0.5, '', 'Wire Data', null, null, this.getTagsForStencil(gn, 'wire data', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeOMSFlat', 'CAE / OMS (flat)', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -588,13 +588,13 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAESystemCenterFlatPalette = function(gn, r, sb)
 	{
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#515151;shape=mxgraph.mscae.system_center.';
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#515151;shape=mxgraph.mscae.';
 		var dt = 'ms microsoft cloud enterprise system center';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'admin_console',
@@ -618,7 +618,7 @@
 			this.createVertexTemplateEntry(s + 'software_update_point',
 					r * 0.5, r * 0.43, '', 'Software Update Point', null, null, this.getTagsForStencil(gn, 'software update point', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeSystem CenterFlat', 'CAE / System Center (flat)', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -627,11 +627,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEAIandMLServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise ai ml service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Batch_AI.svg;',
@@ -651,7 +651,7 @@
 			this.createVertexTemplateEntry(s + 'Machine_Learning_Studio_Workspaces.svg;',
 					r * 0.5, r * 0.5, '', 'Machine Learning Studio Workspaces', null, null, this.getTagsForStencil(gn, 'machine learning studio workspaces', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeAI and ML Service', 'CAE / AI and ML Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -660,11 +660,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEAnalyticsServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise analytics service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Analysis_Services.svg;',
@@ -690,7 +690,7 @@
 			this.createVertexTemplateEntry(s + 'Stream_Analytics.svg;',
 					r * 0.5, r * 0.39, '', 'Stream Analytics', null, null, this.getTagsForStencil(gn, 'stream analytics', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeAnalytics Service', 'CAE / Analytics Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -699,11 +699,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEComputeServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise compute service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Batch_Accounts.svg;',
@@ -729,7 +729,7 @@
 			this.createVertexTemplateEntry(s + 'VM_Images.svg;',
 					r * 0.5, r * 0.46, '', 'VM Images', null, null, this.getTagsForStencil(gn, 'vm virtual machine images', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeCompute Service', 'CAE / Compute Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -738,11 +738,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEComputeServiceVMPalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise compute service vm virtual machine';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Virtual_Machines_Availability_Set.svg;',
@@ -766,7 +766,7 @@
 			this.createVertexTemplateEntry(s + 'VM_Windows_Non_Azure.svg;',
 					r * 0.5, r * 0.46, '', 'VM (Windows, Non-Azure)', null, null, this.getTagsForStencil(gn, 'windows non azure', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeCompute Service VM', 'CAE / Compute Service VM', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -775,11 +775,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEContainerServiceVMPalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise container service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Container_Instances.svg;',
@@ -789,7 +789,7 @@
 			this.createVertexTemplateEntry(s + 'Kubernetes_Services.svg;',
 					r * 0.5, r * 0.37, '', 'Kubernetes Services', null, null, this.getTagsForStencil(gn, 'kubernetes services', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeContainer Service', 'CAE / Container Service', false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -798,11 +798,11 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEDatabasesServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise database databases db service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_Cache_for_Redis.svg;',
@@ -844,7 +844,7 @@
 			this.createVertexTemplateEntry(s + 'Virtual_Datacenter.svg;',
 					r * 0.5, r * 0.5, '', 'Virtual Datacenter', null, null, this.getTagsForStencil(gn, 'virtual datacenter', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeDatabases Service', 'CAE / Databases Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -853,11 +853,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEDevOpsServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise devops service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Application_Insights.svg;',
@@ -877,7 +877,7 @@
 			this.createVertexTemplateEntry(s + 'Azure_Test_Plans.svg;',
 					r * 0.45, r * 0.5, '', 'Azure Test Plans', null, null, this.getTagsForStencil(gn, 'azure test plans', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeDevOps Service', 'CAE / DevOps Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -886,11 +886,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEGeneralServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise general service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Grid3x3.svg;',
@@ -944,7 +944,7 @@
 			this.createVertexTemplateEntry(s + 'Info.svg;',
 					r * 0.5, r * 0.5, '', 'What\'s New', null, null, this.getTagsForStencil(gn, 'info whats new', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeGeneral Service', 'CAE / General Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -953,11 +953,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEIdentityServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise identity service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Access_Review.svg;',
@@ -987,7 +987,7 @@
 			this.createVertexTemplateEntry(s + 'Managed_Identities.svg;',
 					r * 0.38, r * 0.5, '', 'Managed Identities', null, null, this.getTagsForStencil(gn, 'managed identities', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeIdentity Service', 'CAE / Identity Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -996,11 +996,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEIntegrationServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise integration service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'API_Management.svg;',
@@ -1040,7 +1040,7 @@
 			this.createVertexTemplateEntry(s + 'Software_as_a_Service.svg;',
 					r * 0.5, r * 0.5, '', 'Software as a Service (SaaS)', null, null, this.getTagsForStencil(gn, 'software service saas', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeIntegration Service', 'CAE / Integration Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1049,11 +1049,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEInternetOfThingsServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise iot internet of things';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_Digital_Twins.svg;',
@@ -1077,7 +1077,7 @@
 			this.createVertexTemplateEntry(s + 'Windows_10_IoT_Core_Services.svg;',
 					r * 0.5, r * 0.5, '', 'Windows 10 IoT Core Services', null, null, this.getTagsForStencil(gn, 'windows 10 core services', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeInternet of Things Service', 'CAE / Internet of Things Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1086,11 +1086,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEIntuneServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise intune service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Client_Apps.svg;',
@@ -1120,7 +1120,7 @@
 			this.createVertexTemplateEntry(s + 'Tools.svg;',
 					r * 0.47, r * 0.5, '', 'Tools', null, null, this.getTagsForStencil(gn, 'tools', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeIntune Service', 'CAE / Intune Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1129,11 +1129,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEManagementGovernanceServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise management and governance service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Log.svg;',
@@ -1173,7 +1173,7 @@
 			this.createVertexTemplateEntry(s + 'Solutions.svg;',
 					r * 0.5, r * 0.5, '', 'Solutions', null, null, this.getTagsForStencil(gn, 'solutions', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeManagement and Governance Service', 'CAE / Management and Governance Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1182,11 +1182,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEManagementGovernanceMediaServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise management and governance service media';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_Media_Player.svg;',
@@ -1198,7 +1198,7 @@
 			this.createVertexTemplateEntry(s + 'Media_On_Demand.svg;',
 					r * 0.5, r * 0.5, '', 'Media On Demand', null, null, this.getTagsForStencil(gn, 'media_on_demand', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeManagement and Governance Service Media', 'CAE / Management and Governance Service - Media', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1207,11 +1207,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEMigrateServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise migrate service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_Database_Migration_Services.svg;',
@@ -1221,7 +1221,7 @@
 			this.createVertexTemplateEntry(s + 'Backup.svg;',
 					r * 0.5, r * 0.42, '', 'Recovery Services Vaults', null, null, this.getTagsForStencil(gn, 'recovery services vaults vault', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeMigrate Service', 'CAE / Migrate Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1230,17 +1230,17 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEMixedRealityServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise mixed reality service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Spatial_Anchor.svg;',
 					r * 0.48, r * 0.5, '', 'Spatial Anchor', null, null, this.getTagsForStencil(gn, 'spatial anchor', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeMixed Reality Service', 'CAE / Mixed Reality Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1249,11 +1249,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEMobileServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise mobile service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'App_Service_Mobile_App.svg;',
@@ -1263,7 +1263,7 @@
 			this.createVertexTemplateEntry(s + 'Notification_Hubs.svg;',
 					r * 0.5, r * 0.5, '', 'Notification_Hubs', null, null, this.getTagsForStencil(gn, 'notification hubs', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeMobile Service', 'CAE / Mobile Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1272,11 +1272,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAENetworkingServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise networking service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Application_Gateway.svg;',
@@ -1334,7 +1334,7 @@
 			this.createVertexTemplateEntry(s + 'Virtual_WANs.svg;',
 					r * 0.5, r * 0.5, '', 'Virtual WANs', null, null, this.getTagsForStencil(gn, 'virtual wans wan wide area network networks', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeNetworking Service', 'CAE / Networking Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1343,11 +1343,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEOtherCategoryServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise other category service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'CloudSimple_Nodes.svg;',
@@ -1375,7 +1375,7 @@
 			this.createVertexTemplateEntry(s + 'Web_App_Firewall.svg;',
 					r * 0.5, r * 0.5, '', 'Web App Firewall', null, null, this.getTagsForStencil(gn, 'web app firewall', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeOther Category Service', 'CAE / Other Category Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1384,11 +1384,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAESecurityServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise security service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_Sentinel.svg;',
@@ -1398,7 +1398,7 @@
 			this.createVertexTemplateEntry(s + 'Security_Center.svg;',
 					r * 0.36, r * 0.5, '', 'Security Center', null, null, this.getTagsForStencil(gn, 'security center', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeSecurity Service', 'CAE / Security Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1407,11 +1407,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEStorageServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise storage service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Archive_Storage.svg;',
@@ -1451,7 +1451,7 @@
 			this.createVertexTemplateEntry(s + 'Table_Storage.svg;',
 					r * 0.5, r * 0.48, '', 'Table Storage', null, null, this.getTagsForStencil(gn, 'table storage', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeStorage Service', 'CAE / Storage Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1460,11 +1460,11 @@
 					}
 		}));
 	};
-	
+
 	Sidebar.prototype.addMSCAEWebServicePalette = function(gn, r, sb, s)
 	{
 		var dt = 'ms microsoft cloud enterprise web service';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Connection.svg;',
@@ -1488,7 +1488,7 @@
 			this.createVertexTemplateEntry(s + 'SignalR.svg;',
 					r * 0.5, r * 0.5, '', 'SignalR', null, null, this.getTagsForStencil(gn, 'signalr', dt).join(' '))
 		];
-			
+
 		this.addPalette('mscaeWeb Service', 'CAE / Web Service', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)

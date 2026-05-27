@@ -79,55 +79,55 @@ mxArchiMate3Application.prototype.cst = {
 };
 
 mxArchiMate3Application.prototype.customProperties = [
-	{name: 'archiType', dispName: 'Type', type: 'enum', 
-		enumList: [{val: 'square', dispName: 'Square'}, 
-			       {val: 'rounded', dispName: 'Rounded'}, 
+	{name: 'archiType', dispName: 'Type', type: 'enum',
+		enumList: [{val: 'square', dispName: 'Square'},
+			       {val: 'rounded', dispName: 'Rounded'},
 			       {val: 'oct', dispName: 'Octagonal'}]
 	},
-	{name: 'appType', dispName: 'App Type', type: 'enum', 
+	{name: 'appType', dispName: 'App Type', type: 'enum',
 		enumList: [{val: 'generic', dispName: 'Generic'},
-				   {val: 'comp', dispName: 'Component'}, 
-				   {val: 'collab', dispName: 'Collaboration'}, 
-				   {val: 'contract', dispName: 'Contract'}, 
-				   {val: 'interface', dispName: 'Interface'}, 
-				   {val: 'interface2', dispName: 'Interface2'}, 
-				   {val: 'facility', dispName: 'Facility'}, 
-				   {val: 'func', dispName: 'Function'}, 
-				   {val: 'gap', dispName: 'Gap'}, 
-				   {val: 'interaction', dispName: 'Interaction'}, 
-				   {val: 'location', dispName: 'Location'}, 
-				   {val: 'serv', dispName: 'Service'}, 
-				   {val: 'equipment', dispName: 'Equipment'}, 
-				   {val: 'event', dispName: 'Event'}, 
-				   {val: 'event2', dispName: 'Event2'}, 
-				   {val: 'node', dispName: 'Node'}, 
-				   {val: 'netw', dispName: 'Network'}, 
-				   {val: 'commPath', dispName: 'Comm Path'}, 
-				   {val: 'actor', dispName: 'Actor'}, 
-				   {val: 'assess', dispName: 'Assessment'}, 
-				   {val: 'goal', dispName: 'Goal'}, 
-				   {val: 'grouping', dispName: 'Grouping'}, 
-				   {val: 'outcome', dispName: 'Outcome'}, 
-				   {val: 'role', dispName: 'Stakeholder'}, 
-				   {val: 'passive', dispName: 'Passive'}, 
-				   {val: 'plateau', dispName: 'Plateau'}, 
-				   {val: 'proc', dispName: 'Process'}, 
-				   {val: 'product', dispName: 'Product'}, 
-				   {val: 'deliverable', dispName: 'Deliverable'}, 
-				   {val: 'device', dispName: 'Device'}, 
-				   {val: 'driver', dispName: 'Driver'}, 
-				   {val: 'principle', dispName: 'Principle'}, 
-				   {val: 'requirement', dispName: 'Requirement'}, 
-				   {val: 'representation', dispName: 'Representation'}, 
-				   {val: 'constraint', dispName: 'Constraint'}, 
-				   {val: 'resource', dispName: 'Resource'}, 
-				   {val: 'capability', dispName: 'Capability'}, 
-				   {val: 'course', dispName: 'Course'}, 
-				   {val: 'material', dispName: 'Material'}, 
-				   {val: 'meaning', dispName: 'Meaning'}, 
-				   {val: 'distribution', dispName: 'Distribution'}, 
-				   {val: 'sysSw', dispName: 'System Sw'}, 
-				   {val: 'artifact', dispName: 'Artifact'}, 
+				   {val: 'comp', dispName: 'Component'},
+				   {val: 'collab', dispName: 'Collaboration'},
+				   {val: 'contract', dispName: 'Contract'},
+				   {val: 'interface', dispName: 'Interface'},
+				   {val: 'interface2', dispName: 'Interface2'},
+				   {val: 'facility', dispName: 'Facility'},
+				   {val: 'func', dispName: 'Function'},
+				   {val: 'gap', dispName: 'Gap'},
+				   {val: 'interaction', dispName: 'Interaction'},
+				   {val: 'location', dispName: 'Location'},
+				   {val: 'serv', dispName: 'Service'},
+				   {val: 'equipment', dispName: 'Equipment'},
+				   {val: 'event', dispName: 'Event'},
+				   {val: 'event2', dispName: 'Event2'},
+				   {val: 'node', dispName: 'Node'},
+				   {val: 'netw', dispName: 'Network'},
+				   {val: 'commPath', dispName: 'Comm Path'},
+				   {val: 'actor', dispName: 'Actor'},
+				   {val: 'assess', dispName: 'Assessment'},
+				   {val: 'goal', dispName: 'Goal'},
+				   {val: 'grouping', dispName: 'Grouping'},
+				   {val: 'outcome', dispName: 'Outcome'},
+				   {val: 'role', dispName: 'Stakeholder'},
+				   {val: 'passive', dispName: 'Passive'},
+				   {val: 'plateau', dispName: 'Plateau'},
+				   {val: 'proc', dispName: 'Process'},
+				   {val: 'product', dispName: 'Product'},
+				   {val: 'deliverable', dispName: 'Deliverable'},
+				   {val: 'device', dispName: 'Device'},
+				   {val: 'driver', dispName: 'Driver'},
+				   {val: 'principle', dispName: 'Principle'},
+				   {val: 'requirement', dispName: 'Requirement'},
+				   {val: 'representation', dispName: 'Representation'},
+				   {val: 'constraint', dispName: 'Constraint'},
+				   {val: 'resource', dispName: 'Resource'},
+				   {val: 'capability', dispName: 'Capability'},
+				   {val: 'course', dispName: 'Course'},
+				   {val: 'material', dispName: 'Material'},
+				   {val: 'meaning', dispName: 'Meaning'},
+				   {val: 'distribution', dispName: 'Distribution'},
+				   {val: 'sysSw', dispName: 'System Sw'},
+				   {val: 'artifact', dispName: 'Artifact'},
 				   {val: 'path', dispName: 'Path'},
 				   {val: 'amValue', dispName: 'Value'},
 				   {val: 'valueStream', dispName: 'Value Stream'},
@@ -136,7 +136,7 @@ mxArchiMate3Application.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Application.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -181,9 +181,9 @@ mxArchiMate3Application.prototype.background = function(c, x, y, w, h)
 mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 {
 	var type = mxUtils.getValue(this.style, mxArchiMate3Application.prototype.cst.TYPE, '');
-	
+
 	c.setDashed(false);
-	
+
 	if (type === mxArchiMate3Application.prototype.cst.COMPONENT)
 	{
 		c.translate(1, 0);
@@ -195,21 +195,21 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 	{
 		c.translate(0, 3);
 		h = h - 6;
-		
+
 		mxArchiMate3Collaboration.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.INTERFACE)
 	{
 		c.translate(0, 4);
 		h = h - 8;
-		
+
 		mxArchiMate3Interface.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.INTERFACE2)
 	{
 		c.translate(0, 1);
 		h = h - 2;
-		
+
 		c.begin();
 		c.moveTo(0, h * 0.5);
 		c.lineTo(w * 0.6, h * 0.5);
@@ -241,7 +241,7 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 	{
 		c.translate(0, 3);
 		h = h - 6;
-		
+
 		mxArchiMate3Service.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.EQUIPMENT)
@@ -252,14 +252,14 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 	{
 		c.translate(0, 3);
 		h = h - 6;
-		
+
 		mxArchiMate3Event.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.EVENT2)
 	{
 		c.translate(0, 3);
 		h = h - 6;
-		
+
 		mxArchiMate3Event2.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.NODE)
@@ -277,7 +277,7 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 	{
 		c.translate(0, 5);
 		h = h - 10;
-		
+
 		c.begin();
 		c.moveTo(w * 0.1, 0);
 		c.lineTo(0, h * 0.5);
@@ -286,7 +286,7 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 		c.lineTo(w, h * 0.5);
 		c.lineTo(w * 0.9, h);
 		c.stroke();
-		
+
 		c.setDashed(true);
 		c.begin();
 		c.moveTo(0, h * 0.5);
@@ -314,7 +314,7 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 	{
 		c.translate(3, 0);
 		w = w - 6;
-		
+
 		mxArchiMate3Actor.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.ROLE)
@@ -423,7 +423,7 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 	{
 		c.translate(0, 1);
 		h = h - 2;
-		
+
 		mxArchiMate3Material.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.MEANING)
@@ -432,21 +432,21 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 		h = h - 4;
 
 		var frame = mxStencilRegistry.getStencil('mxgraph.basic.cloud_callout');
-	
+
 		frame.drawShape(c, this, 0, 0, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.DISTRIBUTION)
 	{
 		c.translate(0, 4);
 		h = h - 8;
-		
+
 		mxArchiMate3Distribution.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.RESOURCE)
 	{
 		c.translate(0, 1);
 		h = h - 2;
-		
+
 		mxArchiMate3Resource.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.CAPABILITY)
@@ -465,14 +465,14 @@ mxArchiMate3Application.prototype.foreground = function(c, x, y, w, h)
 	{
 		c.translate(2, 0);
 		w = w - 4;
-		
+
 		mxArchiMate3Artifact.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.PATH)
 	{
 		c.translate(0, 5);
 		h = h - 10;
-		
+
 		mxArchiMate3Path.prototype.background(c, x, y, w, h);
 	}
 	else if (type === mxArchiMate3Application.prototype.cst.AMVALUE)
@@ -569,7 +569,7 @@ mxArchiMate3Component.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Component.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -583,10 +583,10 @@ mxArchiMate3Component.prototype.background = function(c, x, y, w, h)
 {
 	c.rect(w * 0.25, 0, w * 0.75, h);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.25, w * 0.5, h * 0.15);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.6, w * 0.5, h * 0.15);
 	c.fillAndStroke();
 };
@@ -636,7 +636,7 @@ mxArchiMate3Collaboration.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Collaboration.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -702,7 +702,7 @@ mxArchiMate3Interface.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Interface.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -716,7 +716,7 @@ mxArchiMate3Interface.prototype.background = function(c, x, y, w, h)
 {
 	c.ellipse(w * 0.5, 0, w * 0.5, h);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.lineTo(w * 0.5, h * 0.5);
@@ -763,7 +763,7 @@ mxArchiMate3ContractSmall.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3ContractSmall.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -793,7 +793,7 @@ mxCellRenderer.registerShape(mxArchiMate3ContractSmall.prototype.cst.CONTRACT_SM
 mxArchiMate3ContractSmall.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -834,7 +834,7 @@ mxArchiMate3RepresentationSmall.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3RepresentationSmall.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -863,7 +863,7 @@ mxCellRenderer.registerShape(mxArchiMate3RepresentationSmall.prototype.cst.REPRE
 mxArchiMate3RepresentationSmall.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -904,7 +904,7 @@ mxArchiMate3Passive.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Passive.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -932,7 +932,7 @@ mxCellRenderer.registerShape(mxArchiMate3Passive.prototype.cst.PASSIVE, mxArchiM
 mxArchiMate3Passive.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -973,7 +973,7 @@ mxArchiMate3Plateau.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Plateau.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -987,13 +987,13 @@ mxArchiMate3Plateau.prototype.background = function(c, x, y, w, h)
 {
 		var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 		c.setFillColor(strokeColor);
-		
+
 		c.rect(w * 0.4, 0, w * 0.6, h * 0.2);
 		c.fill();
-		
+
 		c.rect(w * 0.2, h * 0.4, w * 0.6, h * 0.2);
 		c.fill();
-		
+
 		c.rect(0, h * 0.8, w * 0.6, h * 0.2);
 		c.fill();
 };
@@ -1003,7 +1003,7 @@ mxCellRenderer.registerShape(mxArchiMate3Plateau.prototype.cst.PLATEAU, mxArchiM
 mxArchiMate3Plateau.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1044,7 +1044,7 @@ mxArchiMate3ProductSmall.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3ProductSmall.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1073,7 +1073,7 @@ mxCellRenderer.registerShape(mxArchiMate3ProductSmall.prototype.cst.PRODUCT_SMAL
 mxArchiMate3ProductSmall.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1114,7 +1114,7 @@ mxArchiMate3Process.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Process.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1143,7 +1143,7 @@ mxCellRenderer.registerShape(mxArchiMate3Process.prototype.cst.PROCESS, mxArchiM
 mxArchiMate3Process.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1184,7 +1184,7 @@ mxArchiMate3Driver.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Driver.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1206,10 +1206,10 @@ mxArchiMate3Driver.prototype.background = function(c, x, y, w, h)
 		c.moveTo(w * 0.145, h * 0.855);
 		c.lineTo(w * 0.855, h * 0.145);
 		c.stroke();
-		
+
 		var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 		c.setFillColor(strokeColor);
-		
+
 		c.ellipse(w * 0.35, h * 0.35, w * 0.3, h * 0.3);
 		c.fillAndStroke();
 
@@ -1223,7 +1223,7 @@ mxCellRenderer.registerShape(mxArchiMate3Driver.prototype.cst.DRIVER, mxArchiMat
 mxArchiMate3Driver.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1264,7 +1264,7 @@ mxArchiMate3Assessment.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Assessment.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1278,7 +1278,7 @@ mxArchiMate3Assessment.prototype.background = function(c, x, y, w, h)
 {
 		c.ellipse(w * 0.2, 0, w * 0.8, h * 0.8);
 		c.fillAndStroke();
-		
+
 		c.begin();
 		c.moveTo(0, h);
 		c.lineTo(w * 0.32, h * 0.68);
@@ -1290,7 +1290,7 @@ mxCellRenderer.registerShape(mxArchiMate3Assessment.prototype.cst.ASSESSMENT, mx
 mxArchiMate3Assessment.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1331,7 +1331,7 @@ mxArchiMate3Goal.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Goal.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1358,7 +1358,7 @@ mxCellRenderer.registerShape(mxArchiMate3Goal.prototype.cst.GOAL, mxArchiMate3Go
 mxArchiMate3Goal.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1399,7 +1399,7 @@ mxArchiMate3Outcome.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Outcome.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1421,7 +1421,7 @@ mxArchiMate3Outcome.prototype.background = function(c, x, y, w, h)
 		c.stroke();
 
 		c.setStrokeWidth(3 * sw);
-		c.setLineCap('round');		
+		c.setLineCap('round');
 		c.begin();
 		c.moveTo(w * 0.4, h * 0.6);
 		c.lineTo(w * 0.9, h * 0.1);
@@ -1439,7 +1439,7 @@ mxCellRenderer.registerShape(mxArchiMate3Outcome.prototype.cst.OUTCOME, mxArchiM
 mxArchiMate3Outcome.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1480,7 +1480,7 @@ mxArchiMate3Principle.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Principle.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1500,10 +1500,10 @@ mxArchiMate3Principle.prototype.background = function(c, x, y, w, h)
 		c.arcTo(w * 2.3, h * 2.3, 0, 0, 1, w * 0.05, h * 0.05);
 		c.close();
 		c.fillAndStroke();
-		
+
 		var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 		c.setFillColor(strokeColor);
-		
+
 		c.begin();
 		c.moveTo(w * 0.45, h * 0.7);
 		c.lineTo(w * 0.42, h * 0.15);
@@ -1511,7 +1511,7 @@ mxArchiMate3Principle.prototype.background = function(c, x, y, w, h)
 		c.lineTo(w * 0.55, h * 0.7);
 		c.close();
 		c.fill();
-		
+
 		c.rect(w * 0.45, h * 0.75, w * 0.1, h * 0.1);
 		c.fill();
 };
@@ -1521,7 +1521,7 @@ mxCellRenderer.registerShape(mxArchiMate3Principle.prototype.cst.PRINCIPLE, mxAr
 mxArchiMate3Principle.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.3, 0.3), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.6, 0.3), false));
@@ -1562,7 +1562,7 @@ mxArchiMate3Facility.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Facility.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1594,7 +1594,7 @@ mxCellRenderer.registerShape(mxArchiMate3Facility.prototype.cst.FACILITY, mxArch
 mxArchiMate3Facility.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.2), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.6), false));
@@ -1633,7 +1633,7 @@ mxArchiMate3Function.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Function.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1661,7 +1661,7 @@ mxCellRenderer.registerShape(mxArchiMate3Function.prototype.cst.FUNCTION, mxArch
 mxArchiMate3Function.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.2), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.6), false));
@@ -1700,7 +1700,7 @@ mxArchiMate3Grouping.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Grouping.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1730,7 +1730,7 @@ mxCellRenderer.registerShape(mxArchiMate3Grouping.prototype.cst.GROUPING, mxArch
 mxArchiMate3Grouping.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.86, 0.14), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.5), false));
@@ -1769,7 +1769,7 @@ mxArchiMate3Interaction.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Interaction.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1796,7 +1796,7 @@ mxCellRenderer.registerShape(mxArchiMate3Interaction.prototype.cst.INTERACTION, 
 mxArchiMate3Interaction.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.86, 0.14), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.5), false));
@@ -1835,7 +1835,7 @@ mxArchiMate3Material.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Material.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1869,7 +1869,7 @@ mxCellRenderer.registerShape(mxArchiMate3Material.prototype.cst.MATERIAL, mxArch
 mxArchiMate3Material.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.86, 0.14), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.5), false));
@@ -1908,7 +1908,7 @@ mxArchiMate3LocationIcon.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3LocationIcon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1940,7 +1940,7 @@ mxCellRenderer.registerShape(mxArchiMate3LocationIcon.prototype.cst.LOCATION_ICO
 mxArchiMate3LocationIcon.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.86, 0.14), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.5), false));
@@ -1979,7 +1979,7 @@ mxArchiMate3Service.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Service.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1993,7 +1993,7 @@ mxArchiMate3Service.prototype.background = function(c, x, y, w, h)
 {
 	var w1 = Math.max(w - h * 0.5, w * 0.5);
 	var w2 = Math.min(h * 0.5, w * 0.5);
-	
+
 	c.begin();
 	c.moveTo(w1, 0);
 	c.arcTo(h * 0.5, h * 0.5, 0, 0, 1, w1, h);
@@ -2010,7 +2010,7 @@ mxArchiMate3Service.prototype.getConstraints = function(style, w, h)
 	var constr = [];
 	var w1 = Math.max(w - h * 0.5, w * 0.5);
 	var w2 = Math.min(h * 0.5, w * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 1), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w1, 0));
@@ -2053,7 +2053,7 @@ mxArchiMate3Requirement.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Requirement.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2124,7 +2124,7 @@ mxArchiMate3Constraint.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Constraint.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2197,7 +2197,7 @@ mxArchiMate3Equipment.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Equipment.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2302,7 +2302,7 @@ mxArchiMate3Equipment.prototype.getConstraints = function(style, w, h)
 	var constr = [];
 	var w1 = Math.max(w - h * 0.5, w * 0.5);
 	var w2 = Math.min(h * 0.5, w * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - h * 0.5, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - h * 0.5, h));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, 0, h));
@@ -2341,7 +2341,7 @@ mxArchiMate3Event.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Event.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2370,7 +2370,7 @@ mxArchiMate3Event.prototype.getConstraints = function(style, w, h)
 	var constr = [];
 	var w1 = Math.max(w - h * 0.5, w * 0.5);
 	var w2 = Math.min(h * 0.5, w * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - h * 0.5, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - h * 0.5, h));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, 0, h));
@@ -2409,7 +2409,7 @@ mxArchiMate3Event2.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Event2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2458,7 +2458,7 @@ mxArchiMate3Actor.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Actor.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2472,7 +2472,7 @@ mxArchiMate3Actor.prototype.background = function(c, x, y, w, h)
 {
 	c.ellipse(w * 0.2, 0, w * 0.6, h * 0.3);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(w * 0.5, h * 0.3);
 	c.lineTo(w * 0.5, h * 0.75);
@@ -2489,7 +2489,7 @@ mxCellRenderer.registerShape(mxArchiMate3Actor.prototype.cst.ACTOR, mxArchiMate3
 mxArchiMate3Actor.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.2, 0.15), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.8, 0.15), false));
@@ -2527,7 +2527,7 @@ mxArchiMate3Role.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Role.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2555,7 +2555,7 @@ mxCellRenderer.registerShape(mxArchiMate3Role.prototype.cst.ROLE, mxArchiMate3Ro
 mxArchiMate3Role.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.2, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.8, 0), false));
@@ -2594,7 +2594,7 @@ mxArchiMate3BusinessObject.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3BusinessObject.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2627,7 +2627,7 @@ mxCellRenderer.registerShape(mxArchiMate3BusinessObject.prototype.cst.BUSINESS_O
 mxArchiMate3BusinessObject.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -2674,7 +2674,7 @@ mxArchiMate3Contract.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Contract.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2700,7 +2700,7 @@ mxArchiMate3Contract.prototype.foreground = function(c, x, y, w, h)
 		c.lineTo(w, 15);
 		c.stroke();
 	}
-	
+
 	if (h >= 30)
 	{
 		c.begin();
@@ -2716,7 +2716,7 @@ mxCellRenderer.registerShape(mxArchiMate3Contract.prototype.cst.CONTRACT, mxArch
 mxArchiMate3Contract.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -2763,7 +2763,7 @@ mxArchiMate3Product.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Product.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2797,7 +2797,7 @@ mxCellRenderer.registerShape(mxArchiMate3Product.prototype.cst.PRODUCT, mxArchiM
 mxArchiMate3Product.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -2844,7 +2844,7 @@ mxArchiMate3Representation.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Representation.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2863,7 +2863,7 @@ mxArchiMate3Representation.prototype.background = function(c, x, y, w, h)
 	c.arcTo(w * 0.35, h * 0.35, 0, 0, 1, 0, h * 0.85);
 	c.close();
 	c.fillAndStroke();
-	
+
 	if (h >= 20)
 	c.begin();
 	c.moveTo(0, 15);
@@ -2876,7 +2876,7 @@ mxCellRenderer.registerShape(mxArchiMate3Representation.prototype.cst.REPRESENTA
 mxArchiMate3Representation.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -2923,7 +2923,7 @@ mxArchiMate3Deliverable.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Deliverable.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2949,7 +2949,7 @@ mxCellRenderer.registerShape(mxArchiMate3Deliverable.prototype.cst.DELIVERABLE, 
 mxArchiMate3Deliverable.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -2996,7 +2996,7 @@ mxArchiMate3Location.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Location.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3017,7 +3017,7 @@ mxArchiMate3Location.prototype.background = function(c, x, y, w, h)
 mxArchiMate3Location.prototype.foreground = function(c, x, y, w, h)
 {
 	c.setDashed(false);
-	
+
 	c.translate(3 ,0);
 	w = w - 6;
 	c.begin();
@@ -3057,7 +3057,7 @@ mxArchiMate3Gap.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Gap.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3084,13 +3084,13 @@ mxArchiMate3Gap.prototype.background = function(c, x, y, w, h)
 mxArchiMate3Gap.prototype.foreground = function(c, x, y, w, h)
 {
 	c.setDashed(false);
-	
+
 	c.translate(0, 2);
 	h = h - 4;
 
 	c.ellipse(w * 0.15, 0, w * 0.7, h);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.35);
 	c.lineTo(w, h * 0.35);
@@ -3104,7 +3104,7 @@ mxCellRenderer.registerShape(mxArchiMate3Gap.prototype.cst.GAP, mxArchiMate3Gap)
 mxArchiMate3Gap.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -3151,7 +3151,7 @@ mxArchiMate3GapIcon.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3GapIcon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3163,13 +3163,13 @@ mxArchiMate3GapIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 mxArchiMate3GapIcon.prototype.background = function(c, x, y, w, h)
 {
 	c.setDashed(false);
-	
+
 	c.translate(0, 2);
 	h = h - 4;
 
 	c.ellipse(w * 0.15, 0, w * 0.7, h);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.35);
 	c.lineTo(w, h * 0.35);
@@ -3183,7 +3183,7 @@ mxCellRenderer.registerShape(mxArchiMate3GapIcon.prototype.cst.GAP_ICON, mxArchi
 mxArchiMate3GapIcon.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -3236,7 +3236,7 @@ mxArchiMate3Tech.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Tech.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3269,20 +3269,20 @@ mxArchiMate3Tech.prototype.background = function(c, x, y, w, h)
 mxArchiMate3Tech.prototype.foreground = function(c, x, y, w, h)
 {
 	var type = mxUtils.getValue(this.style, mxArchiMate3Tech.prototype.cst.TYPE, mxArchiMate3Tech.prototype.cst.DEVICE);
-	
+
 	c.setDashed(false);
-	
+
 	if (type === mxArchiMate3Tech.prototype.cst.PLATEAU)
 	{
 		var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 		c.setFillColor(strokeColor);
-		
+
 		c.rect(w * 0.4, 0, w * 0.6, h * 0.2);
 		c.fill();
-		
+
 		c.rect(w * 0.2, h * 0.4, w * 0.6, h * 0.2);
 		c.fill();
-		
+
 		c.rect(0, h * 0.8, w * 0.6, h * 0.2);
 		c.fill();
 	}
@@ -3404,7 +3404,7 @@ mxCellRenderer.registerShape(mxArchiMate3Tech.prototype.cst.TECH, mxArchiMate3Te
 mxArchiMate3Tech.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, 10, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -3453,7 +3453,7 @@ mxArchiMate3Distribution.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Distribution.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3528,7 +3528,7 @@ mxArchiMate3Resource.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Resource.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3594,7 +3594,7 @@ mxArchiMate3Capability.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Capability.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3655,7 +3655,7 @@ mxArchiMate3Course.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Course.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3673,9 +3673,9 @@ mxArchiMate3Course.prototype.background = function(c, x, y, w, h)
 	c.fillAndStroke();
 	c.ellipse(w * 0.5, h * 0.1, w * 0.4, h * 0.4);
 	c.stroke();
-	
+
 	c.setStrokeWidth(3 * sw);
-	c.setLineCap('round');		
+	c.setLineCap('round');
 
 	c.begin();
 	c.moveTo(0, h);
@@ -3684,7 +3684,7 @@ mxArchiMate3Course.prototype.background = function(c, x, y, w, h)
 	c.lineTo(w * 0.41, h * 0.56);
 	c.lineTo(w * 0.3, h * 0.78);
 	c.stroke();
-	
+
 	var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 	c.setFillColor(strokeColor);
 	c.ellipse(w * 0.6, h * 0.2, w * 0.2, h * 0.2);
@@ -3741,7 +3741,7 @@ mxArchiMate3Node.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Node.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3823,7 +3823,7 @@ mxArchiMate3Network.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Network.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3837,7 +3837,7 @@ mxArchiMate3Network.prototype.background = function(c, x, y, w, h)
 {
 		c.translate(0, 2);
 		h = h - 4;
-		
+
 		c.begin();
 		c.moveTo(w * 0.4, h * 0.2);
 		c.lineTo(w * 0.85, h * 0.2);
@@ -3845,19 +3845,19 @@ mxArchiMate3Network.prototype.background = function(c, x, y, w, h)
 		c.lineTo(w * 0.15, h * 0.8);
 		c.close();
 		c.stroke();
-		
+
 		var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 		c.setFillColor(strokeColor);
-		
+
 		c.ellipse(w * 0.25, 0, w * 0.3, h * 0.4);
 		c.fill();
-		
+
 		c.ellipse(w * 0.7, 0, w * 0.3, h * 0.4);
 		c.fill();
-		
+
 		c.ellipse(0, h * 0.6, w * 0.3, h * 0.4);
 		c.fill();
-		
+
 		c.ellipse(w * 0.45, h * 0.6, w * 0.3, h * 0.4);
 		c.fill();
 };
@@ -3916,7 +3916,7 @@ mxArchiMate3Device.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Device.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3930,7 +3930,7 @@ mxArchiMate3Device.prototype.background = function(c, x, y, w, h)
 {
 	c.roundrect(0, 0, w, h * 0.88, w * 0.1, h * 0.1);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(w * 0.1, h * 0.88);
 	c.lineTo(0, h);
@@ -3991,7 +3991,7 @@ mxArchiMate3SysSw.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3SysSw.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4005,7 +4005,7 @@ mxArchiMate3SysSw.prototype.background = function(c, x, y, w, h)
 {
 	c.ellipse(w * 0.3, 0, w * 0.7, h * 0.7);
 	c.fillAndStroke();
-	
+
 	c.ellipse(0, h * 0.02, w * 0.98, h * 0.98);
 	c.fillAndStroke();
 };
@@ -4038,7 +4038,7 @@ mxArchiMate3Artifact.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Artifact.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4058,7 +4058,7 @@ mxArchiMate3Artifact.prototype.background = function(c, x, y, w, h)
 	c.lineTo(0, h);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(w * 0.7, 0);
 	c.lineTo(w * 0.7, h * 0.22);
@@ -4118,7 +4118,7 @@ mxArchiMate3CommNetw.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3CommNetw.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4180,7 +4180,7 @@ mxArchiMate3Path.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3Path.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4200,7 +4200,7 @@ mxArchiMate3Path.prototype.background = function(c, x, y, w, h)
 	c.lineTo(w, h * 0.5);
 	c.lineTo(w * 0.8, 0);
 	c.stroke();
-	
+
 	c.setDashed(true);
 	c.begin();
 	c.moveTo(0, h * 0.5);
@@ -4246,7 +4246,7 @@ mxArchiMate3ValueStream.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3ValueStream.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4267,7 +4267,7 @@ mxArchiMate3ValueStream.prototype.background = function(c, x, y, w, h)
 	c.lineTo(w * 0.25, h * 0.5);
 	c.close();
 	c.fillAndStroke();
-	
+
 };
 
 mxCellRenderer.registerShape(mxArchiMate3ValueStream.prototype.cst.VALUE_STREAM, mxArchiMate3ValueStream);
@@ -4308,7 +4308,7 @@ mxArchiMate3WorkPackage.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxArchiMate3WorkPackage.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4328,7 +4328,7 @@ mxArchiMate3WorkPackage.prototype.background = function(c, x, y, w, h)
 	c.curveTo(w * 0.5106, h * 0.0381, w * 0.6267, h * 0.2026, w * 0.6267, h * 0.3939);
 	c.curveTo(w * 0.6267, h * 0.4924, w * 0.5785, h * 0.603, w * 0.4776, h * 0.6743);
 	c.stroke();
-	
+
 	var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 	c.setFillColor(strokeColor);
 

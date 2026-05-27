@@ -14,17 +14,17 @@ var OpenDialog = function()
 	iframe.style.overflow = 'hidden';
 	iframe.style.maxWidth = '100%';
 	iframe.frameBorder = '0';
-	
+
 	var dx = 0;
 	iframe.setAttribute('width', (((Editor.useLocalStorage) ? 640 : 320) + dx) + 'px');
 	iframe.setAttribute('height', (((Editor.useLocalStorage) ? 480 : 220) + dx) + 'px');
 	iframe.setAttribute('src', OPEN_FORM);
-	
+
 	this.container = iframe;
 };
 
 /**
- * 
+ *
  */
 var ColorPicker = function()
 {
@@ -65,7 +65,7 @@ var ColorPicker = function()
 
 	var currentHsv = [0, 0, 1];
 	var currentAlpha = 1;
-	
+
 	function hsv2rgb(h, s, v)
 	{
 		if (h == null)
@@ -104,7 +104,7 @@ var ColorPicker = function()
 		var h = r === n ? 3 + (b - g) / m :
 			(g === n ? 5 + (r - b) / m :
 				1 + (g - r) / m);
-		
+
 		return [h === 6 ? 0 : h, m / v, v];
 	};
 
@@ -155,7 +155,7 @@ var ColorPicker = function()
 
 		var seg = sliderPanel.childNodes;
 		var arr = hsv2rgb(currentHsv[0], currentHsv[1], 1);
-		
+
 		if (arr != null)
 		{
 			for (var i = 0; i < seg.length; i++)
@@ -191,7 +191,7 @@ var ColorPicker = function()
 		{
 			currentHsv[2] = 1;
 		}
-		
+
 		panelActive = true;
 		mouseMove(e);
 	});
@@ -284,7 +284,7 @@ var ColorPicker = function()
 			color = '#ffffff';
 			quiet = true;
 		}
-		
+
 		var rgb = mxUtils.parseColor(color);
 		var hsv = rgb2hsv(rgb.r / 255, rgb.g / 255, rgb.b / 255);
 
@@ -292,7 +292,7 @@ var ColorPicker = function()
 		{
 			currentHsv[0] = hsv[0];
 		}
-		
+
 		if (hsv[2] != 0)
 		{
 			currentHsv[1] = hsv[1];
@@ -365,7 +365,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 	inputDiv.style.display = 'flex';
 	inputDiv.style.alignItems = 'center';
 	wrapper.appendChild(inputDiv);
-	
+
 	var darkInput = document.createElement('input');
 	darkInput.style.textOverflow = 'ellipsis';
 	darkInput.style.margin = '0 6px';
@@ -414,7 +414,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 	advancedDiv.style.userSelect = 'none';
 	advancedDiv.style.cursor = 'pointer';
 	advancedDiv.style.marginTop = '4px';
-	
+
 	var collapse = document.createElement('img');
 	collapse.setAttribute('title', mxResources.get('dark'));
 	collapse.className = 'geAdaptiveAsset';
@@ -492,19 +492,19 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 				newValue >= 0 && newValue <= 100)
 			{
 				setDefaultSelected(false);
-				
+
 				input.value = mxUtils.rgba2hex(mxUtils.addAlphaToColor(
 					'#' + input.value, newValue / 100, true)).
 						substring(1).toUpperCase();
 				darkInput.value = mxUtils.rgba2hex(mxUtils.addAlphaToColor(
 					'#' + darkInput.value, newValue / 100, true)).
 						substring(1).toUpperCase();
-				
+
 				updateInputColors();
 				currentInput.focus();
 			}
 		});
-		
+
 		mxEvent.consume(evt);
 	});
 
@@ -547,7 +547,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 			self.resizeFn();
 		}
 	};
-	
+
 	mxEvent.addListener(advancedDiv, 'click', function()
 	{
 		toggleDarkColor();
@@ -631,7 +631,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 			else
 			{
 				if (input.value == '' && cssDefaultColor != null)
-				{	
+				{
 					input.value = cssDefaultColor.light.substring(1).toUpperCase();
 				}
 
@@ -752,7 +752,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 		inputChanged(darkInput);
 		doLiveApply();
 	});
-	
+
 	var applyFunction = (apply != null) ? apply :
 		this.createApplyFunction();
 
@@ -943,7 +943,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 			window.setTimeout(function()
 			{
 				currentInput.focus();
-				
+
 				if (mxClient.IS_GC || mxClient.IS_FF || document.documentMode >= 5)
 				{
 					currentInput.select();
@@ -955,7 +955,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 			}, 0);
 		}
 	};
-	
+
 	this.init = function()
 	{
 		selectInput();
@@ -967,7 +967,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 		(graph.getAdaptiveColors() == 'simple' &&
 		darkSelect.value == 'custom')) &&
 		!singleColorMode) ? darkInput : input;
-	
+
 	function updatePickerFromCurrentInput()
 	{
 		if (currentInput.value != mxConstants.NONE &&
@@ -1023,7 +1023,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 	center.style.flexFlow = 'row wrap';
 	center.style.justifyContent = 'center';
 	center.style.marginTop = '10px';
-	
+
 	function createRecentColorTable()
 	{
 		var table = addPresets((ColorDialog.recentColors.length == 0) ?
@@ -1032,7 +1032,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 
 		return table;
 	};
-	
+
 	var addPresets = mxUtils.bind(this, function(presets, rowLength, defaultColor, addResetOption)
 	{
 		rowLength = (rowLength != null) ? rowLength : 12;
@@ -1045,11 +1045,11 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 		table.appendChild(tbody);
 
 		var rows = presets.length / rowLength;
-		
+
 		for (var row = 0; row < rows; row++)
 		{
 			var tr = document.createElement('tr');
-			
+
 			for (var i = 0; i < rowLength; i++)
 			{
 				(mxUtils.bind(this, function(clr)
@@ -1059,7 +1059,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 					td.style.padding = '0px';
 					td.style.width = '16px';
 					td.style.height = '16px';
-					
+
 					if (clr == null)
 					{
 						clr = defaultColor;
@@ -1095,13 +1095,13 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 							td.setAttribute('title', name);
 						}
 					}
-					
+
 					tr.appendChild(td);
 
 					if (clr != null)
 					{
 						td.style.cursor = 'pointer';
-						
+
 						mxEvent.addListener(td, 'click', function()
 						{
 							if (clr == mxConstants.NONE)
@@ -1115,7 +1115,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 								{
 									currentInput.value = mxConstants.NONE;
 								}
-								
+
 								if (currentInput == input ||
 									(currentInput == darkInput &&
 									input.value == mxConstants.NONE))
@@ -1171,7 +1171,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 								}
 							}
 						});
-						
+
 						mxEvent.addListener(td, 'dblclick', function()
 							{
 								doApply();
@@ -1184,10 +1184,10 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 					}
 				}))(presets[row * rowLength + i]);
 			}
-			
+
 			tbody.appendChild(tr);
 		}
-		
+
 		if (addResetOption)
 		{
 			var td = document.createElement('td');
@@ -1202,7 +1202,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 			td.style.backgroundSize = '14px 14px';
 			td.style.backgroundRepeat = 'no-repeat';
 			td.style.cursor = 'pointer';
-			
+
 			tr.appendChild(td);
 
 			mxEvent.addListener(td, 'click', function()
@@ -1218,9 +1218,9 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 				recentTable = newTable;
 			});
 		}
-		
+
 		center.appendChild(table);
-		
+
 		return table;
 	});
 
@@ -1310,7 +1310,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 	clrInput.style.width = '0px';
 	clrInput.style.height = '0px';
 	clrInput.style.border = 'none';
-	
+
 	div.style.whiteSpace = 'nowrap';
 	inputDiv.appendChild(clrInput);
 
@@ -1420,7 +1420,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 			buttons.appendChild(cancelBtn);
 		}
 	}
-	
+
 	if (color != null)
 	{
 		if (color == 'default')
@@ -1478,7 +1478,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 					{
 						cssColor.dark = '#' + validateColor(cssColor.dark);
 					}
-					
+
 					darkInput.value = cssColor.dark.substring(1).toUpperCase();
 				}
 			}
@@ -1487,7 +1487,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 			updateInputColors();
 		}
 	}
-	
+
 	if (!singleColorMode && ColorDialog.collapsed &&
 		darkSelect.value == 'automatic' &&
 		!Editor.isDarkMode())
@@ -1495,7 +1495,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 		darkColorDiv.style.display = 'none';
 		updateCollapseIcon();
 	}
-	
+
 	if (buttons != null)
 	{
 		div.appendChild(buttons);
@@ -1755,7 +1755,7 @@ var ColorDialog = function(editorUi, color, apply, cancelFn, defaultColor, defau
 /**
  * Creates function to apply value
  */
-ColorDialog.prototype.presetColors = ['E6D0DE', 'CDA2BE', 'B5739D', 'E1D5E7', 'C3ABD0', 'A680B8', 'D4E1F5', 'A9C4EB', '7EA6E0', 'D5E8D4', '9AC7BF', '67AB9F', 'D5E8D4', 'B9E0A5', '97D077', 'FFF2CC', 'FFE599', 'FFD966', 'FFF4C3', 'FFCE9F', 'FFB570', 'F8CECC', 'F19C99', 'EA6B66']; 
+ColorDialog.prototype.presetColors = ['E6D0DE', 'CDA2BE', 'B5739D', 'E1D5E7', 'C3ABD0', 'A680B8', 'D4E1F5', 'A9C4EB', '7EA6E0', 'D5E8D4', '9AC7BF', '67AB9F', 'D5E8D4', 'B9E0A5', '97D077', 'FFF2CC', 'FFE599', 'FFD966', 'FFF4C3', 'FFCE9F', 'FFB570', 'F8CECC', 'F19C99', 'EA6B66'];
 
 /**
  * Creates function to apply value
@@ -1787,7 +1787,7 @@ ColorDialog.createApplyFunction = function(editorUi, colorKey)
 	return function(color)
 	{
 		var graph = editorUi.editor.graph;
-		
+
 		graph.getModel().beginUpdate();
 		try
 		{
@@ -1803,7 +1803,7 @@ ColorDialog.createApplyFunction = function(editorUi, colorKey)
 };
 
 /**
- * 
+ *
  */
 ColorDialog.recentColors = [];
 
@@ -1816,7 +1816,7 @@ ColorDialog.addRecentColor = function(color, max)
 	{
 		mxUtils.remove(color, ColorDialog.recentColors);
 		ColorDialog.recentColors.splice(0, 0, color);
-		
+
 		if (ColorDialog.recentColors.length >= max)
 		{
 			ColorDialog.recentColors.pop();
@@ -1966,7 +1966,7 @@ var AboutDialog = function(editorUi)
 	});
 	closeBtn.className = 'geBtn gePrimaryBtn';
 	div.appendChild(closeBtn);
-	
+
 	this.container = div;
 };
 
@@ -2429,7 +2429,7 @@ var EditDiagramDialog = function(editorUi)
 };
 
 /**
- * 
+ *
  */
 EditDiagramDialog.showNewWindowOption = true;
 
@@ -2441,7 +2441,7 @@ var ExportDialog = function(editorUi)
 	var graph = editorUi.editor.graph;
 	var bounds = graph.getGraphBounds();
 	var scale = graph.view.scale;
-	
+
 	var width = Math.ceil(bounds.width / scale);
 	var height = Math.ceil(bounds.height / scale);
 
@@ -2598,9 +2598,9 @@ var ExportDialog = function(editorUi)
 	// Options section (populated after DPI handlers below)
 	var optSection = document.createElement('div');
 	optSection.className = 'geDialogSection';
-	
+
 	var zoomUserChanged = false;
-	
+
 	mxEvent.addListener(dpiSelect, 'change', function()
 	{
 		if (this.value == 'custom')
@@ -2612,18 +2612,18 @@ var ExportDialog = function(editorUi)
 		else
 		{
 			customDpi.value = this.value;
-			
-			if (!zoomUserChanged) 
+
+			if (!zoomUserChanged)
 			{
 				zoomInput.value = this.value;
 			}
 		}
 	});
-	
+
 	mxEvent.addListener(customDpi, 'change', function()
 	{
 		var dpi = parseInt(customDpi.value);
-		
+
 		if (isNaN(dpi) || dpi <= 0)
 		{
 			customDpi.style.backgroundColor = 'red';
@@ -2632,13 +2632,13 @@ var ExportDialog = function(editorUi)
 		{
 			customDpi.style.backgroundColor = '';
 
-			if (!zoomUserChanged) 
+			if (!zoomUserChanged)
 			{
 				zoomInput.value = dpi;
 			}
-		}	
+		}
 	});
-	
+
 	var checkRow = document.createElement('div');
 	checkRow.className = 'geDialogCheckRow';
 	var transparentCheckbox = document.createElement('input');
@@ -2673,13 +2673,13 @@ var ExportDialog = function(editorUi)
 	formRow.appendChild(borderInput);
 	optSection.appendChild(formRow);
 	container.appendChild(optSection);
-	
+
 	// Handles changes in the export format
 	function formatChanged()
 	{
 		var name = nameInput.value;
 		var dot = name.lastIndexOf('.');
-		
+
 		if (dot > 0)
 		{
 			nameInput.value = name.substring(0, dot + 1) + imageFormatSelect.value;
@@ -2688,7 +2688,7 @@ var ExportDialog = function(editorUi)
 		{
 			nameInput.value = name + '.' + imageFormatSelect.value;
 		}
-		
+
 		if (imageFormatSelect.value === 'xml')
 		{
 			zoomInput.setAttribute('disabled', 'true');
@@ -2703,7 +2703,7 @@ var ExportDialog = function(editorUi)
 			heightInput.removeAttribute('disabled');
 			borderInput.removeAttribute('disabled');
 		}
-		
+
 		if (imageFormatSelect.value === 'png' || imageFormatSelect.value === 'svg' || imageFormatSelect.value === 'pdf')
 		{
 			transparentCheckbox.removeAttribute('disabled');
@@ -2712,7 +2712,7 @@ var ExportDialog = function(editorUi)
 		{
 			transparentCheckbox.setAttribute('disabled', 'disabled');
 		}
-		
+
 		if (imageFormatSelect.value === 'png' || imageFormatSelect.value === 'jpg' || imageFormatSelect.value === 'pdf')
 		{
 			gridCheckbox.removeAttribute('disabled');
@@ -2721,7 +2721,7 @@ var ExportDialog = function(editorUi)
 		{
 			gridCheckbox.setAttribute('disabled', 'disabled');
 		}
-		
+
 		if (imageFormatSelect.value === 'png')
 		{
 			dpiSelect.removeAttribute('disabled');
@@ -2733,7 +2733,7 @@ var ExportDialog = function(editorUi)
 			customDpi.setAttribute('disabled', 'disabled');
 		}
 	};
-	
+
 	mxEvent.addListener(imageFormatSelect, 'change', formatChanged);
 	formatChanged();
 
@@ -2747,7 +2747,7 @@ var ExportDialog = function(editorUi)
 		{
 			widthInput.style.backgroundColor = '';
 		}
-		
+
 		if (widthInput.value * heightInput.value > MAX_AREA || heightInput.value <= 0)
 		{
 			heightInput.style.backgroundColor = 'red';
@@ -2763,7 +2763,7 @@ var ExportDialog = function(editorUi)
 		zoomUserChanged = true;
 		var s = Math.max(0, parseFloat(zoomInput.value) || 100) / 100;
 		zoomInput.value = parseFloat((s * 100).toFixed(2));
-		
+
 		if (width > 0)
 		{
 			widthInput.value = Math.floor(width * s);
@@ -2775,14 +2775,14 @@ var ExportDialog = function(editorUi)
 			widthInput.value = width;
 			heightInput.value = height;
 		}
-		
+
 		checkValues();
 	});
 
 	mxEvent.addListener(widthInput, 'change', function()
 	{
 		var s = parseInt(widthInput.value) / width;
-		
+
 		if (s > 0)
 		{
 			zoomInput.value = parseFloat((s * 100).toFixed(2));
@@ -2794,14 +2794,14 @@ var ExportDialog = function(editorUi)
 			widthInput.value = width;
 			heightInput.value = height;
 		}
-		
+
 		checkValues();
 	});
 
 	mxEvent.addListener(heightInput, 'change', function()
 	{
 		var s = parseInt(heightInput.value) / height;
-		
+
 		if (s > 0)
 		{
 			zoomInput.value = parseFloat((s * 100).toFixed(2));
@@ -2813,10 +2813,10 @@ var ExportDialog = function(editorUi)
 			widthInput.value = width;
 			heightInput.value = height;
 		}
-		
+
 		checkValues();
 	});
-	
+
 	var btnRow = document.createElement('div');
 	btnRow.style.textAlign = 'right';
 	btnRow.style.paddingTop = '16px';
@@ -2829,9 +2829,9 @@ var ExportDialog = function(editorUi)
 		}
 		else
 		{
-	    	var name = nameInput.value;
+		var name = nameInput.value;
 			var format = imageFormatSelect.value;
-	    	var s = Math.max(0, parseFloat(zoomInput.value) || 100) / 100;
+		var s = Math.max(0, parseFloat(zoomInput.value) || 100) / 100;
 			var b = Math.max(0, parseInt(borderInput.value));
 			var bg = graph.background;
 			var dpi = Math.max(1, parseInt(customDpi.value));
@@ -2896,10 +2896,10 @@ ExportDialog.showXmlOption = true;
 ExportDialog.exportFile = function(editorUi, name, format, bg, s, b, dpi, grid)
 {
 	var graph = editorUi.editor.graph;
-	
+
 	if (format == 'xml')
 	{
-    	ExportDialog.saveLocalFile(editorUi, mxUtils.getXml(editorUi.editor.getGraphXml()), name, format);
+	ExportDialog.saveLocalFile(editorUi, mxUtils.getXml(editorUi.editor.getGraphXml()), name, format);
 	}
     else if (format == 'svg')
 	{
@@ -2907,27 +2907,27 @@ ExportDialog.exportFile = function(editorUi, name, format, bg, s, b, dpi, grid)
 	}
     else
     {
-    	var bounds = graph.getGraphBounds();
-    	
+	var bounds = graph.getGraphBounds();
+
 		// New image export
 		var xmlDoc = mxUtils.createXmlDocument();
 		var root = xmlDoc.createElement('output');
 		xmlDoc.appendChild(root);
-		
+
 	    // Renders graph. Offset will be multiplied with state's scale when painting state.
 		var xmlCanvas = new mxXmlCanvas2D(root);
 		xmlCanvas.translate(Math.floor((b / s - bounds.x) / graph.view.scale),
 			Math.floor((b / s - bounds.y) / graph.view.scale));
 		xmlCanvas.scale(s / graph.view.scale);
-		
+
 		var imgExport = new mxImageExport()
 	    imgExport.drawState(graph.getView().getState(graph.model.root), xmlCanvas);
-	    
+
 		// Puts request data together
 		var param = 'xml=' + encodeURIComponent(mxUtils.getXml(root));
 		var w = Math.ceil(bounds.width * s / graph.view.scale + 2 * b);
 		var h = Math.ceil(bounds.height * s / graph.view.scale + 2 * b);
-		
+
 		// Requests image if request is valid
 		if (param.length <= MAX_REQUEST_SIZE && w * h < MAX_AREA)
 		{
@@ -3113,15 +3113,15 @@ var EditDataDialog = function(ui, cell, optionalGraph)
 		}
 	    else if (a.name < b.name)
 	    {
-	    	return -1;
+		return -1;
 	    }
 	    else if (a.name > b.name)
 	    {
-	    	return 1;
+		return 1;
 	    }
 	    else
 	    {
-	    	return 0;
+		return 0;
 	    }
 	});
 
@@ -3478,12 +3478,12 @@ var EditDataDialog = function(ui, cell, optionalGraph)
 EditDataDialog.getDisplayIdForCell = function(ui, cell)
 {
 	var id = null;
-	
+
 	if (ui.editor.graph.getModel().getParent(cell) != null)
 	{
 		id = cell.getId();
 	}
-	
+
 	return id;
 };
 
@@ -3499,7 +3499,7 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 {
 	var div = document.createElement('div');
 	mxUtils.write(div, mxResources.get('editLink') + ':');
-	
+
 	var inner = document.createElement('div');
 	inner.className = 'geTitle';
 	inner.style.backgroundColor = 'transparent';
@@ -3508,7 +3508,7 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 	inner.style.textOverflow = 'clip';
 	inner.style.cursor = 'default';
 	inner.style.paddingRight = '20px';
-	
+
 	var linkInput = document.createElement('input');
 	linkInput.setAttribute('value', initialValue);
 	linkInput.setAttribute('placeholder', 'http://www.example.com/');
@@ -3519,7 +3519,7 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 	linkInput.style.backgroundRepeat = 'no-repeat';
 	linkInput.style.backgroundPosition = '100% 50%';
 	linkInput.style.paddingRight = '14px';
-	
+
 	var cross = document.createElement('div');
 	cross.setAttribute('title', mxResources.get('reset'));
 	cross.style.position = 'relative';
@@ -3531,7 +3531,7 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 	// Workaround for inline-block not supported in IE
 	cross.style.display = 'inline-block';
 	cross.style.top = '3px';
-	
+
 	// Needed to block event transparency in IE
 	cross.style.background = 'url(' + IMAGE_PATH + '/transparent.gif)';
 
@@ -3540,15 +3540,15 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 		linkInput.value = '';
 		linkInput.focus();
 	});
-	
+
 	inner.appendChild(linkInput);
 	inner.appendChild(cross);
 	div.appendChild(inner);
-	
+
 	this.init = function()
 	{
 		linkInput.focus();
-		
+
 		if (mxClient.IS_GC || mxClient.IS_FF || document.documentMode >= 5)
 		{
 			linkInput.select();
@@ -3558,7 +3558,7 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 			document.execCommand('selectAll', false, null);
 		}
 	};
-	
+
 	var btns = document.createElement('div');
 	btns.style.marginTop = '18px';
 	btns.style.textAlign = 'right';
@@ -3577,12 +3577,12 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 		editorUi.hideDialog();
 	});
 	cancelBtn.className = 'geBtn';
-	
+
 	if (editorUi.editor.cancelFirst)
 	{
 		btns.appendChild(cancelBtn);
 	}
-	
+
 	var mainBtn = mxUtils.button(btnLabel, function()
 	{
 		editorUi.hideDialog();
@@ -3590,7 +3590,7 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 	});
 	mainBtn.className = 'geBtn gePrimaryBtn';
 	btns.appendChild(mainBtn);
-	
+
 	if (!editorUi.editor.cancelFirst)
 	{
 		btns.appendChild(cancelBtn);
@@ -3602,7 +3602,7 @@ var LinkDialog = function(editorUi, initialValue, btnLabel, fn)
 };
 
 /**
- * 
+ *
  */
 var OutlineWindow = function(editorUi, x, y, w, h)
 {
@@ -3621,7 +3621,7 @@ var OutlineWindow = function(editorUi, x, y, w, h)
 	this.window.setResizable(true);
 	this.window.setClosable(true);
 	this.window.setVisible(true);
-	
+
 	var outline = editorUi.createOutline(this.window);
 
 	editorUi.installResizeHandler(this, true, function()
@@ -3634,24 +3634,24 @@ var OutlineWindow = function(editorUi, x, y, w, h)
 		this.window.fit();
 		outline.setSuspended(false);
 	}));
-	
+
 	this.window.addListener(mxEvent.HIDE, mxUtils.bind(this, function()
 	{
 		outline.setSuspended(true);
 	}));
-	
+
 	this.window.addListener(mxEvent.NORMALIZE, mxUtils.bind(this, function()
 	{
 		outline.setSuspended(false);
 	}));
-			
+
 	this.window.addListener(mxEvent.MINIMIZE, mxUtils.bind(this, function()
 	{
 		outline.setSuspended(true);
 	}));
 
 	outline.init(div);
-	
+
 	mxEvent.addMouseWheelListener(function(evt, up)
 	{
 		var outlineWheel = false;
@@ -3685,13 +3685,13 @@ var OutlineWindow = function(editorUi, x, y, w, h)
 };
 
 /**
- * 
+ *
  */
 var LayersWindow = function(editorUi, x, y, w, h)
 {
 	var graph = editorUi.editor.graph;
 	var model = graph.getModel();
-	
+
 	var div = document.createElement('div');
 	div.style.userSelect = 'none';
 	div.style.height = '100%';
@@ -3706,10 +3706,10 @@ var LayersWindow = function(editorUi, x, y, w, h)
 	listDiv.style.top = '0px';
 	listDiv.style.bottom = '32px';
 	div.appendChild(listDiv);
-	
+
 	var dragSource = null;
 	var dropIndex = null;
-	
+
 	mxEvent.addListener(div, 'dragover', function(evt)
 	{
 		evt.dataTransfer.dropEffect = 'move';
@@ -3717,7 +3717,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 		evt.stopPropagation();
 		evt.preventDefault();
 	});
-	
+
 	// Workaround for "no element found" error in FF
 	mxEvent.addListener(div, 'drop', function(evt)
 	{
@@ -3730,10 +3730,10 @@ var LayersWindow = function(editorUi, x, y, w, h)
 	var layerDivs = new mxDictionary();
 	var ldiv = document.createElement('div');
 	ldiv.className = 'geToolbarContainer geDialogToolbar';
-	
+
 	var link = document.createElement('a');
 	link.className = 'geButton';
-	
+
 	var addLink = link.cloneNode(false);
 	addLink.style.backgroundImage = 'url(' + Editor.plusImage + ')';
 	addLink.setAttribute('title', mxResources.get('addLayer'));
@@ -3745,7 +3745,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 			selectLayers(false);
 			model.beginUpdate();
 			var cell
-			
+
 			try
 			{
 				cell = graph.addCell(new mxCell(mxResources.get('untitledLayer')), model.root);
@@ -3758,17 +3758,17 @@ var LayersWindow = function(editorUi, x, y, w, h)
 
 			renameLayer(cell);
 		}
-		
+
 		mxEvent.consume(evt);
 	});
-	
+
 	if (!graph.isEnabled())
 	{
 		addLink.classList.add('mxDisabled');
 	}
-	
+
 	ldiv.appendChild(addLink);
-	
+
 	function renameLayer(layer)
 	{
 		if (graph.isEnabled() && layer != null)
@@ -3838,7 +3838,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 			}
 		}
 	};
-	
+
 	var menuLink = link.cloneNode(false);
 	menuLink.style.backgroundImage = 'url(' + Editor.menuImage + ')';
 	ldiv.appendChild(menuLink);
@@ -3862,11 +3862,11 @@ var LayersWindow = function(editorUi, x, y, w, h)
 	function selectLayers(selected)
 	{
 		var divs = layerDivs.getValues();
-		
+
 		for (var i = 0; i < divs.length; i++)
 		{
 			var cb = divs[i].getElementsByTagName('input')[0];
-			
+
 			if (cb != null)
 			{
 				cb.checked = (selected != null) ?
@@ -3878,13 +3878,13 @@ var LayersWindow = function(editorUi, x, y, w, h)
 	function isLayerSelected(layer)
 	{
 		var div = layerDivs.get(layer);
-		
+
 		if (div != null)
 		{
 			var cb = div.getElementsByTagName('input')[0];
 			return cb != null && cb.checked;
 		}
-		
+
 		return false;
 	};
 
@@ -3924,7 +3924,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 		if (graph.isEnabled())
 		{
 			editorUi.editor.graph.popupMenuHandler.hideMenu();
-			
+
 			var selectedLayers = getSelectedLayers();
 			var index = model.root.getIndex(selectionLayer);
 			var enabled = selectedLayers.length > 0 && graph.isEnabled();
@@ -3957,7 +3957,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 				}), layersSubmenu);
 
 				menu.addSeparator(layersSubmenu);
-				
+
 				menu.addItem(mxResources.get('show'), null, mxUtils.bind(this, function()
 				{
 					graph.setCellsVisible(selectedLayers, true);
@@ -3982,10 +3982,10 @@ var LayersWindow = function(editorUi, x, y, w, h)
 					setLayersLocked(getSelectedLayers(), false);
 				}), layersSubmenu, null, enabled).setAttribute('title', selectedLayers.length > 0 ?
 						mxResources.get('unlock') : nothingIsSelected);
-				
+
 				// Adds submenu for single layer operations
 				var layerSubmenu = menu.addItem(mxResources.get('currentLayer'), null, null, parent);
-				
+
 				menu.addItem(mxResources.get('duplicate'), null, mxUtils.bind(this, function()
 				{
 					selectLayers(false);
@@ -4017,7 +4017,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 						selectLayers(false);
 						model.beginUpdate();
 						var cell
-						
+
 						try
 						{
 							cell = graph.addCell(new mxCell(mxResources.get('untitledLayer')),
@@ -4031,10 +4031,10 @@ var LayersWindow = function(editorUi, x, y, w, h)
 
 						renameLayer(cell);
 					}
-					
+
 					mxEvent.consume(evt);
 				}), layerSubmenu);
-				
+
 				menu.addSeparator(layerSubmenu);
 
 				menu.addItem(mxResources.get('rename'), null, mxUtils.bind(this, function()
@@ -4087,7 +4087,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 				// Adds submenu for moving selection cells
 				var moveSubmenu = menu.addItem(mxResources.get('moveSelectionTo', ['']),
 					null, null, parent, null, !graph.isSelectionEmpty());
-				
+
 				if (graph.isSelectionEmpty())
 				{
 					moveSubmenu.setAttribute('title', mxResources.get('nothingIsSelected'));
@@ -4120,33 +4120,33 @@ var LayersWindow = function(editorUi, x, y, w, h)
 					}))(model.getChildAt(model.root, i));
 				}
 			}));
-			
+
 			menu.smartSeparators = true;
 			menu.showDisabled = true;
 			menu.autoExpand = true;
-			
+
 			// Disables autoexpand and destroys menu when hidden
 			menu.hideMenu = mxUtils.bind(this, function()
 			{
 				mxPopupMenu.prototype.hideMenu.apply(menu, arguments);
 				menu.destroy();
 			});
-		
+
 			var x = mxEvent.getClientX(evt);
 			var y = mxEvent.getClientY(evt);
 			menu.popup(x, y, null, evt);
-			
+
 			// Allows hiding by clicking on document
 			editorUi.setCurrentMenu(menu);
 			mxEvent.consume(evt);
 		}
 	});
-	
+
 	if (!graph.isEnabled())
 	{
 		menuLink.classList.add('mxDisabled');
 	}
-	
+
 	var removeLink = link.cloneNode(false);
 	removeLink.style.backgroundImage = 'url(' + Editor.trashImage + ')';
 	removeLink.setAttribute('title', mxResources.get('delete'));
@@ -4166,9 +4166,9 @@ var LayersWindow = function(editorUi, x, y, w, h)
 				{
 					layers.push(selectionLayer);
 				}
-				
+
 				graph.removeCells(layers, false);
-				
+
 				// Creates default layer if no layer exists
 				if (model.getChildCount(model.root) == 0)
 				{
@@ -4189,28 +4189,28 @@ var LayersWindow = function(editorUi, x, y, w, h)
 				model.endUpdate();
 			}
 		}
-		
+
 		mxEvent.consume(evt);
 	});
-	
+
 	if (!graph.isEnabled())
 	{
 		removeLink.classList.add('mxDisabled');
 	}
 
 	div.appendChild(ldiv);
-	
+
 	var dot = document.createElement('span');
 	dot.setAttribute('title', mxResources.get('allSelectedObjectsInThisLayer'));
 	dot.innerHTML = '&#8226;';
 	dot.style.padding = '0 2px';
 	dot.style.fontSize = '16pt';
 	dot.style.order = '1';
-	
+
 	function updateLayerDot()
 	{
 		var div = layerDivs.get(graph.getLayerForCells(graph.getSelectionCells()));
-		
+
 		if (div != null)
 		{
 			div.appendChild(dot);
@@ -4239,7 +4239,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 		layerCount = model.getChildCount(model.root)
 		listDiv.innerText = '';
 		var newLayerDivs = new mxDictionary();
-		
+
 		function addLayer(index, label, child, defaultParent, selected)
 		{
 			var ldiv = document.createElement('div');
@@ -4267,7 +4267,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 			cb.checked = selected;
 			cb.style.display = (graph.isEnabled()) ? '' : 'none';
 			ldiv.appendChild(cb);
-			
+
 			var div = document.createElement('div');
 			div.style.display = 'flex';
 			div.style.alignItems = 'center';
@@ -4298,13 +4298,13 @@ var LayersWindow = function(editorUi, x, y, w, h)
 				evt.stopPropagation();
 				evt.preventDefault();
 			});
-			
+
 			mxEvent.addListener(ldiv, 'dragstart', function(evt)
 			{
 				if (title.contentEditable != 'true')
 				{
 					dragSource = ldiv;
-					
+
 					// Workaround for no DnD on DIV in FF
 					if (mxClient.IS_FF)
 					{
@@ -4313,7 +4313,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 					}
 				}
 			});
-			
+
 			mxEvent.addListener(ldiv, 'dragend', function(evt)
 			{
 				var layers = getSelectedLayers();
@@ -4405,7 +4405,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 				btn.setAttribute('src', Editor.unlockedImage);
 				mxUtils.setOpacity(btn, 40);
 			}
-			
+
 			if (graph.isEnabled())
 			{
 				btn.style.cursor = 'pointer';
@@ -4414,7 +4414,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 			function toggleLock(allLayers)
 			{
 				var value = null;
-				
+
 				model.beginUpdate();
 				try
 				{
@@ -4445,7 +4445,7 @@ var LayersWindow = function(editorUi, x, y, w, h)
 					graph.removeSelectionCells(model.getDescendants(child));
 				}
 			};
-			
+
 			mxEvent.addListener(btn, 'click', function(evt)
 			{
 				if (graph.isEnabled())
@@ -4460,11 +4460,11 @@ var LayersWindow = function(editorUi, x, y, w, h)
 			div.appendChild(btn);
 			div.appendChild(title);
 			ldiv.appendChild(div);
-			
+
 			mxEvent.addListener(ldiv, 'dblclick', function(evt)
 			{
 				var nodeName = mxEvent.getSource(evt).nodeName;
-				
+
 				if (nodeName != 'INPUT' && nodeName != 'IMG' &&
 					title.contentEditable != 'true')
 				{
@@ -4497,10 +4497,10 @@ var LayersWindow = function(editorUi, x, y, w, h)
 					mxEvent.consume(evt);
 				}
 			});
-			
+
 			listDiv.appendChild(ldiv);
 		};
-		
+
 		for (var i = layerCount - 1; i >= 0; i--)
 		{
 			(mxUtils.bind(this, function(child)
@@ -4532,17 +4532,17 @@ var LayersWindow = function(editorUi, x, y, w, h)
 	this.window.setResizable(true);
 	this.window.setClosable(true);
 	this.window.setVisible(true);
-	
+
 	this.init = function()
 	{
-		listDiv.scrollTop = listDiv.scrollHeight - listDiv.clientHeight;	
+		listDiv.scrollTop = listDiv.scrollHeight - listDiv.clientHeight;
 	};
 
 	this.window.addListener(mxEvent.SHOW, mxUtils.bind(this, function()
 	{
 		this.window.fit();
 	}));
-	
+
 	// Make refresh available via instance
 	this.refreshLayers = refresh;
 	editorUi.installResizeHandler(this, true);

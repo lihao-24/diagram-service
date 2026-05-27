@@ -13,7 +13,7 @@
 		var gn = 'mxgraph.kubernetes';
 		var dt = 'kubernetes ';
 		this.setCurrentSearchEntryLibrary('kubernetes');
-		
+
 		this.addPaletteFunctions('kubernetes', 'Kubernetes', false,
 		[
 			this.createVertexTemplateEntry(s2 + 'icon2;prIcon=api', w * 0.5, h * 0.48, '', 'API', null, null, this.getTagsForStencil(gn, 'api application programming interface', dt).join(' ')),
@@ -96,8 +96,8 @@
 			this.createVertexTemplateEntry(s2 + 'icon2;kubernetesLabel=1;prIcon=user', w * 0.5, h * 0.48, '', 'User', null, null, this.getTagsForStencil(gn, 'user', dt).join(' ')),
 			this.createVertexTemplateEntry(s2 + 'icon2;kubernetesLabel=1;prIcon=vol', w * 0.5, h * 0.48, '', 'Vol', null, null, this.getTagsForStencil(gn, 'vol', dt).join(' '))
 		]);
-		
+
 		this.setCurrentSearchEntryLibrary();
 };
-		
+
 })();

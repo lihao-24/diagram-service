@@ -223,32 +223,32 @@ mxStylesheet.prototype.getCellStyle = function(name, defaultStyle, resolve)
 		}
 
 		// Parses each key, value pair into the existing style
-	 	for (var i = 0; i < pairs.length; i++)
-	 	{
-	 		var tmp = pairs[i];
-	 		var pos = tmp.indexOf('=');
+		for (var i = 0; i < pairs.length; i++)
+		{
+			var tmp = pairs[i];
+			var pos = tmp.indexOf('=');
 
-	 		if (pos >= 0)
-	 		{
-		 		var key = tmp.substring(0, pos);
-		 		var value = tmp.substring(pos + 1);
+			if (pos >= 0)
+			{
+				var key = tmp.substring(0, pos);
+				var value = tmp.substring(pos + 1);
 
-		 		if (value == mxConstants.NONE && resolve)
-		 		{
-	 				delete style[key];
-		 		}
-		 		else if (mxUtils.isNumeric(value))
-		 		{
-		 			style[key] = parseFloat(value);
-		 		}
-		 		else
-		 		{
-			 		style[key] = value;
-		 		}
+				if (value == mxConstants.NONE && resolve)
+				{
+					delete style[key];
+				}
+				else if (mxUtils.isNumeric(value))
+				{
+					style[key] = parseFloat(value);
+				}
+				else
+				{
+					style[key] = value;
+				}
 			}
-	 		else
-	 		{
-	 			// Merges the entries from a named style
+			else
+			{
+				// Merges the entries from a named style
 				var tmpStyle = this.styles[tmp];
 
 				if (tmpStyle != null)
@@ -258,7 +258,7 @@ mxStylesheet.prototype.getCellStyle = function(name, defaultStyle, resolve)
 						style[key] = tmpStyle[key];
 					}
 				}
-	 		}
+			}
 		}
 	}
 

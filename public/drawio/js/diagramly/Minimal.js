@@ -21,10 +21,10 @@ EditorUi.initMinimalTheme = function()
 	if (urlParams['lightbox'] == '1' || urlParams['chrome'] == '0' || typeof window.Format === 'undefined' || typeof window.Menus === 'undefined')
 	{
 		window.uiTheme = null;
-		
+
 		return;
 	}
-	
+
 	var iw = 0;
 
 	try
@@ -44,7 +44,7 @@ EditorUi.initMinimalTheme = function()
 		{
 			var graph = ui.editor.graph;
 			graph.popupMenuHandler.hideMenu();
-			
+
 			if (ui.formatWindow == null)
 			{
 				var x = Math.max(10, ui.diagramContainer.clientWidth - 248);
@@ -68,7 +68,7 @@ EditorUi.initMinimalTheme = function()
 				{
 					ui.formatWindow.window.fit();
 				}));
-				
+
 				ui.formatWindow.window.minimumSize = new mxRectangle(0, 0, 240, 80);
 			}
 			else
@@ -112,12 +112,12 @@ EditorUi.initMinimalTheme = function()
 		{
 			var graph = ui.editor.graph;
 			graph.popupMenuHandler.hideMenu();
-	
+
 			if (ui.sidebarWindow == null)
 			{
 				var w = Math.min(graph.container.clientWidth - 10, 218);
 				var h = Math.min(graph.container.clientHeight - 40, 650);
-				
+
 				ui.sidebarWindow = new WrapperWindow(ui, '', 10, 56, w - 6, h - 6,
 					function(container)
 				{
@@ -128,12 +128,12 @@ EditorUi.initMinimalTheme = function()
 				{
 					ui.sidebarWindow.window.setTitle(mxResources.get('shapes'));
 				}));
-				
+
 				ui.sidebarWindow.window.addListener(mxEvent.SHOW, mxUtils.bind(this, function()
 				{
 					ui.sidebarWindow.window.fit();
 				}));
-	
+
 				ui.sidebarWindow.window.minimumSize = new mxRectangle(0, 0, 90, 90);
 				ui.sidebarWindow.window.setVisible(true);
 
@@ -144,7 +144,7 @@ EditorUi.initMinimalTheme = function()
 						ui.sidebar.showEntries(value, null, true);
 					});
 				}
-				
+
 				ui.restoreLibraries();
 			}
 			else
@@ -178,14 +178,14 @@ EditorUi.initMinimalTheme = function()
 			}
 		}
 	};
-	
+
     // Changes colors for some UI elements
 	var fill = '#29b6f2';
 	mxConstraintHandler.prototype.pointImage = Graph.createSvgImage(5, 5,
 		'<path d="m 0 0 L 5 5 M 0 5 L 5 0" stroke-width="2" style="stroke-opacity:0.4" stroke="#ffffff"/>' +
 		'<path d="m 0 0 L 5 5 M 0 5 L 5 0" stroke="' + fill + '"/>');
 	mxOutline.prototype.sizerImage = null;
-	
+
 	mxConstants.VERTEX_SELECTION_COLOR = '#C0C0C0';
 	mxConstants.EDGE_SELECTION_COLOR = '#C0C0C0';
 	mxConstants.CONNECT_HANDLE_FILLCOLOR = '#cee7ff';
@@ -199,18 +199,18 @@ EditorUi.initMinimalTheme = function()
 	Graph.prototype.svgShadowOpacity = '0.4';
 	Graph.prototype.svgShadowSize = '0.6';
 	Graph.prototype.svgShadowBlur = '1.2';
-	
+
 	mxRubberband.prototype.defaultOpacity = 50;
 	HoverIcons.prototype.inactiveOpacity = 25;
 	EditorUi.prototype.closableScratchpad = false;
 	Graph.prototype.editAfterInsert = !mxClient.IS_IOS && !mxClient.IS_ANDROID;
-	
+
 	/**
      * Sets the XML node for the current diagram.
      */
     Editor.prototype.isChromelessView = function()
     {
-    	return false;
+	return false;
     };
 
     /**
@@ -218,15 +218,15 @@ EditorUi.initMinimalTheme = function()
      */
     Graph.prototype.isLightboxView = function()
     {
-    	return false;
+	return false;
     };
-	
+
     // Overridden to update save menu state
 	/**
 	 * Updates action states depending on the selection.
 	 */
 	var editorUiUpdateActionStates = EditorUi.prototype.updateActionStates;
-	
+
 	EditorUi.prototype.updateActionStates = function()
 	{
 		editorUiUpdateActionStates.apply(this, arguments);
@@ -235,8 +235,8 @@ EditorUi.initMinimalTheme = function()
 	};
 
     // Hides keyboard shortcuts in menus
-    var menusAddShortcut = Menus.prototype.addShortcut; 
-    
+    var menusAddShortcut = Menus.prototype.addShortcut;
+
     Menus.prototype.addShortcut = function(item, action)
     {
         if (action.shortcut != null && iw < 900 && !mxClient.IS_IOS)
@@ -246,30 +246,30 @@ EditorUi.initMinimalTheme = function()
         }
         else
         {
-        	menusAddShortcut.apply(this, arguments);
+	menusAddShortcut.apply(this, arguments);
         }
     };
-	
+
     // Overridden to toggle window instead
     EditorUi.prototype.toggleFormatPanel = function(visible)
     {
         if (this.formatWindow != null)
         {
-        	this.formatWindow.window.setVisible((visible != null) ?
-        		visible : !this.formatWindow.window.isVisible());
+	this.formatWindow.window.setVisible((visible != null) ?
+		visible : !this.formatWindow.window.isVisible());
         }
         else
         {
-        	toggleFormat(this);
+	toggleFormat(this);
         }
     };
-	
+
     EditorUi.prototype.isFormatPanelVisible = function()
     {
 		return (this.formatWindow != null && this.formatWindow.window.isVisible()) ||
 			(this.formatWindow == null && this.formatWidth > 0);
     };
-	
+
 	// Initializes the user interface
 	var editorUiDestroy = EditorUi.prototype.destroy;
 	EditorUi.prototype.destroy = function()
@@ -277,24 +277,24 @@ EditorUi.initMinimalTheme = function()
 		this.destroyWindows();
 		editorUiDestroy.apply(this, arguments);
 	};
-	
+
 	// Hides windows when a file is closed
 	var editorUiSetGraphEnabled = EditorUi.prototype.setGraphEnabled;
-	
+
 	EditorUi.prototype.setGraphEnabled = function(enabled)
 	{
 		editorUiSetGraphEnabled.apply(this, arguments);
-		
+
 		if (!enabled)
 		{
 			if (this.sidebarWindow != null)
             {
-            	this.sidebarWindow.window.setVisible(false);
+	this.sidebarWindow.window.setVisible(false);
             }
 
             if (this.formatWindow != null)
             {
-            	this.formatWindow.window.setVisible(false);
+	this.formatWindow.window.setVisible(false);
             }
 		}
 		else
@@ -305,27 +305,27 @@ EditorUi.initMinimalTheme = function()
             {
                 this.sidebarWindow.window.setVisible(true);
             }
-            
+
             if (this.formatWindow != null && iw >= 1000)
             {
-            	this.formatWindow.window.setVisible(true);
+	this.formatWindow.window.setVisible(true);
             }
 		}
 	};
-	
+
     // Disables centering of graph after iframe resize
 	EditorUi.prototype.chromelessWindowResize = function() {};
-	
+
 	// Installs the format toolbar
 	EditorUi.prototype.installFormatToolbar = function(container)
 	{
 		var graph = this.editor.graph;
 		var div = document.createElement('div');
-		
+
 		div.style.cssText = 'position:absolute;top:10px;z-index:1;border-radius:4px;' +
 			'box-shadow:0px 0px 3px 1px #d1d1d1;padding:6px;white-space:nowrap;background-color:#fff;' +
 			'transform:translate(-50%, 0);left:50%;';
-		
+
 		graph.getSelectionModel().addListener(mxEvent.CHANGE, mxUtils.bind(this, function(sender, evt)
 		{
 			if (graph.getSelectionCount() > 0)
@@ -350,11 +350,11 @@ EditorUi.initMinimalTheme = function()
 
 			var toggleMinimized = this.formatWindow.window.toggleMinimized;
 			var w = 240;
-			
+
 			this.formatWindow.window.toggleMinimized = function()
 			{
 				toggleMinimized.apply(this, arguments);
-				
+
 				if (this.minimized)
 				{
 					w = parseInt(this.div.style.width);
@@ -368,10 +368,10 @@ EditorUi.initMinimalTheme = function()
 					this.table.style.width = this.div.style.width;
 					this.div.style.left = (Math.max(0, parseInt(this.div.style.left) - w + 140)) + 'px';
 				}
-				
+
 				this.fit();
 			};
-			
+
 			mxEvent.addListener(this.formatWindow.window.title, 'dblclick', mxUtils.bind(this, function(evt)
 			{
 				if (mxEvent.getSource(evt) == this.formatWindow.window.title)
@@ -381,7 +381,7 @@ EditorUi.initMinimalTheme = function()
 			}));
 		}
 	};
-	
+
 	// Initializes the user interface
 	var editorUiInit = EditorUi.prototype.init;
 
@@ -391,34 +391,34 @@ EditorUi.initMinimalTheme = function()
 
 		var node = (mxUtils.isAncestorNode(document.body, this.container)) ?
 			this.container : this.editor.graph.container;
-		
+
 		if (node != null)
 		{
 			node.classList.add('geSimple');
 			node.classList.add('geMinimal');
 			node.classList.remove('geClassic');
 		}
-		
+
 		this.sidebar = this.createSidebar(this.sidebarContainer);
-		
+
 		if (urlParams['sidebar'] != '0' && (iw >= 1000 || urlParams['clibs'] != null || urlParams['libs'] != null ||
 			urlParams['search-shapes'] != null))
 		{
 			toggleShapes(this, true);
-			
+
 			if (this.sidebar != null && urlParams['search-shapes'] != null && this.sidebar.searchShapes != null)
 			{
 				this.sidebar.searchShapes(urlParams['search-shapes']);
 				this.sidebar.showEntries('search');
 			}
 		}
-		
+
 		if (this.formatEnabled && EditorUi.windowed && iw >= 1000)
 		{
 			toggleFormat(this, true);
 			this.formatWindow.window.setVisible(true);
 		}
-        
+
 		// Needed for creating elements in Format panel
 		var ui = this;
 		var graph = ui.editor.graph;
@@ -435,11 +435,11 @@ EditorUi.initMinimalTheme = function()
 			{
 				menu.funct.apply(this, arguments);
 			}));
-            
+
 			elt.className = 'geButton';
 			elt.setAttribute('title', mxResources.get(id));
 			ui.menus.menuCreated(menu, elt, 'geButton');
-            
+
 			if (img != null)
 			{
 				elt.style.backgroundImage = 'url(' + img + ')';
@@ -448,13 +448,13 @@ EditorUi.initMinimalTheme = function()
 
 			return elt;
 		};
-        
+
 		function addMenuItem(label, fn, small, tooltip, action, img)
 		{
 			var btn = document.createElement('a');
 			btn.className = 'geButton';
 			menubar.appendChild(btn);
-            
+
 			if (img != null)
 			{
 				btn.style.backgroundImage = 'url(' + img + ')';
@@ -463,19 +463,19 @@ EditorUi.initMinimalTheme = function()
 			{
 				mxUtils.write(btn, label);
 			}
-            
+
             mxEvent.addListener(btn, 'click', function(evt)
             {
-            	if (btn.getAttribute('disabled') != 'disabled')
-            	{
-            		fn(evt);
-            	}
-            	
+	if (btn.getAttribute('disabled') != 'disabled')
+	{
+		fn(evt);
+	}
+
                 mxEvent.consume(evt);
             });
 
 			mxEvent.preventDefault(btn);
-            
+
             if (tooltip != null)
             {
                 btn.setAttribute('title', tooltip);
@@ -494,15 +494,15 @@ EditorUi.initMinimalTheme = function()
                         btn.setAttribute('disabled', 'disabled');
                     }
                 };
-                
+
                 action.addListener('stateChanged', updateState);
 				graph.addListener('enabledChanged', updateState);
                 updateState();
             }
-           
+
             return btn;
         };
-        
+
         function createGroup(btns, op, container)
         {
             var btnGroup = document.createElement('div');
@@ -510,25 +510,25 @@ EditorUi.initMinimalTheme = function()
 
             for (var i = 0; i < btns.length; i++)
             {
-            	if (btns[i] != null)
-            	{
+	if (btns[i] != null)
+	{
 	                btnGroup.appendChild(btns[i]);
-            	}
+	}
             }
-            
+
 			menubar.appendChild(btnGroup);
-            
+
             return btnGroup;
         };
-		
+
 		function updateTitle()
 		{
 			var file = ui.getCurrentFile();
-			
+
 			if (file != null && file.getTitle() != null)
 			{
 				var mode = file.getMode();
-				
+
 				if (mode == 'google')
 				{
 					mode = 'googleDrive';
@@ -545,7 +545,7 @@ EditorUi.initMinimalTheme = function()
 				{
 					mode = 'oneDrive';
 				}
-				
+
 				mode = mxResources.get(mode);
 				menubar.setAttribute('title', file.getTitle() + ((mode != null) ? ' (' + mode + ')' : ''));
 			}
@@ -554,7 +554,7 @@ EditorUi.initMinimalTheme = function()
 				menubar.removeAttribute('title');
 			}
 		};
-		
+
 		// Hides popup menus
 		var uiHideCurrentMenu = ui.hideCurrentMenu;
 
@@ -570,19 +570,19 @@ EditorUi.initMinimalTheme = function()
 
 		// Connects the status bar to the editor status
 		var uiDescriptorChanged = ui.descriptorChanged;
-		
+
 		ui.descriptorChanged = function()
 		{
 			uiDescriptorChanged.apply(this, arguments);
 			updateTitle();
 		};
-		
+
 		ui.setStatusText(ui.editor.getStatus());
 		menubar.appendChild(ui.statusContainer);
 
 		ui.buttonContainer = this.createButtonContainer();
 		menubar.appendChild(ui.buttonContainer);
-		
+
 		// Container for the user element
 		ui.menubarContainer = ui.buttonContainer;
 		ui.tabContainer = this.createTabContainer();
@@ -599,12 +599,12 @@ EditorUi.initMinimalTheme = function()
 		};
 
 		var insertImage = Editor.addBoxImage;
-		
+
 		// Hides hover icons if freehand is active
 		if (ui.hoverIcons != null)
 		{
 			var hoverIconsUpdate = ui.hoverIcons.update;
-			
+
 			ui.hoverIcons.update = function()
 			{
 				if (!graph.freehand.isDrawing())
@@ -613,24 +613,24 @@ EditorUi.initMinimalTheme = function()
 				}
 			};
 		}
-	
+
 		// Removes sketch style from freehand shapes
 		if (graph.freehand != null)
 		{
 			var freehandCreateStyle = graph.freehand.createStyle;
-			
+
 			graph.freehand.createStyle = function(stencil)
 			{
 				return freehandCreateStyle.apply(this, arguments) + 'sketch=0;';
 			};
 		}
-		
+
 		// Connects the status bar to the editor status
 		ui.editor.addListener('statusChanged', mxUtils.bind(this, function()
 		{
 			ui.setStatusText(ui.editor.getStatus());
 		}));
-		
+
 		ui.setStatusText(ui.editor.getStatus());
 
 		var fitFunction = function(evt)
@@ -657,12 +657,12 @@ EditorUi.initMinimalTheme = function()
 		var undoElt = addMenuItem('', undoAction.funct, null, '', undoAction, Editor.undoImage);
 		var redoElt = addMenuItem('', redoAction.funct, null, '', redoAction, Editor.redoImage);
 		var fitElt = addMenuItem('', fitFunction, true, '', resetViewAction, Editor.zoomFitImage);
-		
+
 		ui.actions.get('toggleShapes').funct = mxUtils.bind(this, function()
 		{
 			toggleShapes(ui, null);
 		});
-		
+
 		ui.container.appendChild(ui.tabContainer);
 		ui.container.appendChild(menubar);
 		ui.updateTabContainer();
@@ -671,11 +671,11 @@ EditorUi.initMinimalTheme = function()
 		{
 			toggleFormat(this, true);
 		}
-		
+
         function refreshMenu()
         {
 			iw = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-			
+
 			// Measure embed button width before clearing menubar
 			var embedOffset = 0;
 
@@ -730,54 +730,54 @@ EditorUi.initMinimalTheme = function()
 			menubar.appendChild(ui.statusContainer);
 			menubar.appendChild(ui.buttonContainer);
         };
-        
+
         refreshMenu();
 		ui.addListener('lockedChanged', refreshMenu);
 		ui.addListener('languageChanged', refreshMenu);
 		ui.editor.graph.addListener('enabledChanged', refreshMenu);
-        
+
         mxEvent.addListener(window, 'resize', function()
 		{
-        	refreshMenu();
-        	
+	refreshMenu();
+
             if (ui.sidebarWindow != null)
             {
                 ui.sidebarWindow.window.fit();
             }
-            
+
             if (ui.formatWindow != null)
             {
-            	ui.formatWindow.window.fit();
+	ui.formatWindow.window.fit();
             }
 
             if (ui.actions.outlineWindow != null)
             {
-            	ui.actions.outlineWindow.window.fit();
+	ui.actions.outlineWindow.window.fit();
             }
 
             if (ui.actions.layersWindow != null)
             {
-            	ui.actions.layersWindow.window.fit();
+	ui.actions.layersWindow.window.fit();
             }
 
             if (ui.menus.chatWindow != null)
             {
-            	ui.menus.chatWindow.window.fit();
+	ui.menus.chatWindow.window.fit();
             }
 
             if (ui.menus.tagsWindow != null)
             {
-            	ui.menus.tagsWindow.window.fit();
+	ui.menus.tagsWindow.window.fit();
             }
 
             if (ui.menus.findWindow != null)
             {
-            	ui.menus.findWindow.window.fit();
+	ui.menus.findWindow.window.fit();
             }
 
             if (ui.menus.findReplaceWindow != null)
             {
-            	ui.menus.findReplaceWindow.window.fit();
+	ui.menus.findReplaceWindow.window.fit();
             }
 		});
 	};
@@ -786,21 +786,21 @@ EditorUi.initMinimalTheme = function()
 (function()
 {
 	var initialized = false;
-	
+
 	// ChromeApp has async local storage
 	if (uiTheme == 'min' && !initialized && !mxClient.IS_CHROMEAPP)
 	{
 		EditorUi.initMinimalTheme();
 		initialized = true;
 	}
-	
+
 	var uiInitTheme = EditorUi.initTheme;
-	
+
 	// For async startup like chromeos
 	EditorUi.initTheme = function()
 	{
 		uiInitTheme.apply(this, arguments);
-		
+
 		if (uiTheme == 'min' && !initialized)
 		{
 			this.initMinimalTheme();

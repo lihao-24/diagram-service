@@ -25,14 +25,14 @@ mxShapeDFDStart.prototype.cst = {START : 'mxgraph.dfd.start'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeDFDStart.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var r = Math.min(h * 0.5, w * 0.5);
-	
+
 	c.begin();
 	c.moveTo(w - r, h * 0.5 - r);
 	c.arcTo(r, r, 0, 0, 1, w, h * 0.5);
@@ -50,7 +50,7 @@ mxShapeDFDStart.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var r = Math.min(h * 0.5, w * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.5), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0.5), false, null, 0, -r));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.5), false));
@@ -59,7 +59,7 @@ mxShapeDFDStart.prototype.getConstraints = function(style, w, h)
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - r * 0.293, h * 0.5 - r * 0.707));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - r * 0.293, h * 0.5 + r * 0.707));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, r * 0.293, h * 0.5 + r * 0.707));
-	
+
 	if (w >= 4 * h)
 	{
 		constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
@@ -95,22 +95,22 @@ mxShapeDFDArchive.prototype.cst = {ARCHIVE : 'mxgraph.dfd.archive'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeDFDArchive.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	c.begin();
 	c.moveTo(0,0);
 	c.lineTo(w, 0);
 	c.lineTo(w * 0.5, h);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
-	
+
 	c.begin();
 	c.moveTo(w * 0.1, h * 0.2);
 	c.lineTo(w * 0.9, h * 0.2);
@@ -122,7 +122,7 @@ mxCellRenderer.registerShape(mxShapeDFDArchive.prototype.cst.ARCHIVE, mxShapeDFD
 mxShapeDFDArchive.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
@@ -163,14 +163,14 @@ mxShapeDFDCheck2.prototype.cst = {CHECK2 : 'mxgraph.dfd.check2'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeDFDCheck2.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var size = Math.min(h * 0.5, w * 0.5);
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.lineTo(size, 0);
@@ -181,9 +181,9 @@ mxShapeDFDCheck2.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, h * 0.5);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
-	
+
 	c.begin();
 	c.moveTo(w - size, 0);
 	c.lineTo(w - 2 * size, h * 0.5);
@@ -197,7 +197,7 @@ mxShapeDFDCheck2.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var size = Math.min(h * 0.5, w * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.5), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 1), false));
@@ -250,25 +250,25 @@ mxShapeDFDDataStoreID.prototype.cst = {DATA_STORE_ID : 'mxgraph.dfd.dataStoreID'
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeDFDDataStoreID.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var size = Math.min(h * 0.5, w * 0.5);
-	
+
 	c.begin();
 	c.moveTo(w, h);
 	c.lineTo(0, h);
 	c.lineTo(0, 0);
 	c.lineTo(w, 0);
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
-	
+
 	var s = Math.min(30, w);
-	
+
 	c.begin();
 	c.moveTo(s, 0);
 	c.lineTo(s, h);
@@ -303,14 +303,14 @@ mxShapeDFDExternalEntity.prototype.cst = {EXTERNAL_ENTITY : 'mxgraph.dfd.externa
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeDFDExternalEntity.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var size = 10;
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w - size, 0);
@@ -320,13 +320,13 @@ mxShapeDFDExternalEntity.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, h - size);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
 
 
 	c.setFillColor('#000000');
 	c.setAlpha(0.5);
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w - size, 0);
@@ -340,7 +340,7 @@ mxShapeDFDExternalEntity.prototype.paintVertexShape = function(c, x, y, w, h)
 	var opacity = parseFloat(mxUtils.getValue(this.style, 'opacity', '100'));
 
 	c.setAlpha(opacity / 100);
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w - size, 0);
@@ -363,7 +363,7 @@ mxShapeDFDExternalEntity.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var size = 10;
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, (w - size) * 0.25, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, (w - size) * 0.5, 0));
@@ -410,14 +410,14 @@ mxShapeDFDLoop.prototype.cst = {LOOP : 'mxgraph.dfd.loop'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeDFDLoop.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var r = Math.min(h * 0.8, w * 0.8);
-	
+
 	c.begin();
 	c.moveTo(w - r * 0.25, 0);
 	c.arcTo(r, r, 0, 0, 1, w - r * 0.25, h);
@@ -433,7 +433,7 @@ mxShapeDFDLoop.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var r = Math.min(h * 0.8, w * 0.8);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - r * 0.25, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w - r * 0.25, h));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, r * 0.25, 0));

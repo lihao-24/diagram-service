@@ -11,7 +11,7 @@
 		var r = 400;
 		var sb = this;
 		var s = 'image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/';
-		
+
 		this.setCurrentSearchEntryLibrary('azure2', 'azure2AI Machine Learning');
 		this.addAzure2AIMachineLearningPalette(gn, r, sb, s + 'ai_machine_learning/');
 		this.setCurrentSearchEntryLibrary('azure2', 'azure2Analytics');
@@ -80,7 +80,7 @@
 	Sidebar.prototype.addAzure2AIMachineLearningPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure ai machine learning artificial intelligence ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'AI_Studio.svg;',
@@ -139,7 +139,7 @@
 
 			this.createVertexTemplateEntry(s + 'Azure_OpenAI.svg;',
 				r * 0.17, r * 0.17, '', 'OpenAI', null, null, this.getTagsForStencil(gn, 'openai open ai', dt).join(' ')),
-	
+
 			this.createVertexTemplateEntry(s + 'Personalizers.svg;',
 					r * 0.17, r * 0.138, '', 'Personalizers', null, null, this.getTagsForStencil(gn, 'personalizers', dt).join(' ')),
 			this.createVertexTemplateEntry(s + 'QnA_Makers.svg;',
@@ -151,7 +151,7 @@
 			this.createVertexTemplateEntry(s + 'Translator_Text.svg;',
 					r * 0.17, r * 0.17, '', 'Translator Text', null, null, this.getTagsForStencil(gn, 'translator text', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2AI Machine Learning', 'Azure / AI and Machine Learning', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -164,7 +164,7 @@
 	Sidebar.prototype.addAzure2AnalyticsPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure analytics ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Analysis_Services.svg;',
@@ -202,7 +202,7 @@
 			this.createVertexTemplateEntry(s + 'Azure_Workbooks.svg;',
 					r * 0.17, r * 0.17, '', 'Workbooks', null, null, this.getTagsForStencil(gn, 'workbooks', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Analytics', 'Azure / Analytics', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -215,7 +215,7 @@
 	Sidebar.prototype.addAzure2AppServicesPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure app services ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'API_Management_Services.svg;',
@@ -237,7 +237,7 @@
 			this.createVertexTemplateEntry(s + 'Search_Services.svg;',
 					r * 0.18, r * 0.13, '', 'Search Services', null, null, this.getTagsForStencil(gn, 'search services', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2App Services', 'Azure / App Services', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -250,7 +250,7 @@
 	Sidebar.prototype.addAzure2EcosystemPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure ecosystem ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Applens.svg;',
@@ -260,7 +260,7 @@
 			this.createVertexTemplateEntry(s + 'Azure_Hybrid_Center.svg;',
 					r * 0.17, r * 0.12, '', 'Hybrid Center', null, null, this.getTagsForStencil(gn, 'hybrid center', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Azure Ecosystem', 'Azure / Ecosystem', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -273,7 +273,7 @@
 	Sidebar.prototype.addAzure2AzureStackPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure stack ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Capacity.svg;',
@@ -293,7 +293,7 @@
 			this.createVertexTemplateEntry(s + 'User_Subscriptions.svg;',
 					r * 0.17, r * 0.165, '', 'User Subscriptions', null, null, this.getTagsForStencil(gn, 'user subscriptions', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Azure Stack', 'Azure / Azure Stack', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -306,13 +306,13 @@
 	Sidebar.prototype.addAzure2AzureVMwareSolutionPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure vmware solution ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'AVS.svg;',
 					r * 0.175, r * 0.14, '', 'AVS', null, null, this.getTagsForStencil(gn, 'avs', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Azure VMware Solution', 'Azure / VMware Solution', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -325,7 +325,7 @@
 	Sidebar.prototype.addAzure2BlockchainPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure blockchain ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'ABS_Member.svg;',
@@ -341,7 +341,7 @@
 			this.createVertexTemplateEntry(s + 'Azure_Token_Service.svg;',
 					r * 0.1475, r * 0.17, '', 'Token Service', null, null, this.getTagsForStencil(gn, 'token service', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Blockchain', 'Azure / Blockchain', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -354,7 +354,7 @@
 	Sidebar.prototype.addAzure2ComputePalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure compute ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'App_Services.svg;',
@@ -432,7 +432,7 @@
 			this.createVertexTemplateEntry(s + 'Workspaces.svg;',
 					r * 0.1625, r * 0.14, '', 'Workspaces', null, null, this.getTagsForStencil(gn, 'workspaces', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Compute', 'Azure / Compute', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -445,7 +445,7 @@
 	Sidebar.prototype.addAzure2ContainersPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure containers ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'App_Services.svg;',
@@ -463,7 +463,7 @@
 			this.createVertexTemplateEntry(s + 'Azure_Red_Hat_OpenShift.svg;',
 					r * 0.17, r * 0.17, '', 'Red Hat OpenShift', null, null, this.getTagsForStencil(gn, 'azure red hat openshift', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Containers', 'Azure / Containers', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -476,7 +476,7 @@
 	Sidebar.prototype.addAzure2CXPPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure cxp ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Elixir.svg;',
@@ -484,7 +484,7 @@
 			this.createVertexTemplateEntry(s + 'Elixir_Purple.svg;',
 					r * 0.1225, r * 0.17, '', 'Elixir Purple', null, null, this.getTagsForStencil(gn, 'elixir purple', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2CXP', 'Azure / CXP', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -497,7 +497,7 @@
 	Sidebar.prototype.addAzure2DatabasesPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure database db ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Cache_Redis.svg;',
@@ -555,7 +555,7 @@
 			this.createVertexTemplateEntry(s + 'Virtual_Clusters.svg;',
 					r * 0.165, r * 0.16, '', 'Virtual Clusters', null, null, this.getTagsForStencil(gn, 'virtual clusters', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Databases', 'Azure / Databases', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -568,7 +568,7 @@
 	Sidebar.prototype.addAzure2DevOpsPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure devops ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'API_Connections.svg;',
@@ -584,7 +584,7 @@
 
 			this.createVertexTemplateEntry(s + 'Code_Optimization.svg;',
 				r * 0.17, r * 0.17, '', 'Code Optimization', null, null, this.getTagsForStencil(gn, 'code optimization', dt).join(' ')),
-	
+
 			this.createVertexTemplateEntry(s + 'Azure_DevOps.svg;',
 				r * 0.16, r * 0.16, '', 'DevOps', null, null, this.getTagsForStencil(gn, 'devops', dt).join(' ')),
 			this.createVertexTemplateEntry(s + 'DevOps_Starter.svg;',
@@ -598,7 +598,7 @@
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/other/Load_Testing.svg;',
 					r * 0.148, r * 0.17, '', 'Load Testing', null, null, this.getTagsForStencil(gn, 'load testing', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2DevOps', 'Azure / DevOps', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -611,7 +611,7 @@
 	Sidebar.prototype.addAzure2GeneralPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure general ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'All_Resources.svg;',
@@ -813,7 +813,7 @@
 			this.createVertexTemplateEntry(s + 'Workflow.svg;',
 					r * 0.17, r * 0.175, '', 'Workflow', null, null, this.getTagsForStencil(gn, 'workflow', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2General', 'Azure / General', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -826,7 +826,7 @@
 	Sidebar.prototype.addAzure2HybridAndMulticloudPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure hybrid and multicloud ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_Operator_5G_Core.svg;',
@@ -840,7 +840,7 @@
 			this.createVertexTemplateEntry(s + 'Azure_Programmable_Connectivity.svg;',
 				r * 0.17, r * 0.17, '', 'Azure Programmable Connectivity', null, null, this.getTagsForStencil(gn, 'operator programmable connectivity', dt).join(' ')),
 			];
-			
+
 		this.addPalette('azure2Hybrid and Multicloud', 'Azure / Hybrid and Multicloud', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -853,7 +853,7 @@
 	Sidebar.prototype.addAzure2IdentityPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure identity ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'AAD_Licenses.svg;',
@@ -931,7 +931,7 @@
 			this.createVertexTemplateEntry(s + 'Verification_As_A_Service.svg;',
 				r * 0.17, r * 0.17, '', 'Verification As A Service', null, null, this.getTagsForStencil(gn, 'verification as service', dt).join(' '))
 			];
-			
+
 		this.addPalette('azure2Identity', 'Azure / Identity', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -944,7 +944,7 @@
 	Sidebar.prototype.addAzure2IntegrationPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure integration ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/devops/API_Connections.svg;',
@@ -1004,7 +1004,7 @@
 			this.createVertexTemplateEntry(s + 'System_Topic.svg;',
 					r * 0.17, r * 0.15, '', 'System Topic', null, null, this.getTagsForStencil(gn, 'system topic', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Integration', 'Azure / Integration', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1017,7 +1017,7 @@
 	Sidebar.prototype.addAzure2IntunePalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure intune ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_AD_Roles_and_Administrators.svg;',
@@ -1055,7 +1055,7 @@
 			this.createVertexTemplateEntry(s + 'Tenant_Status.svg;',
 					r * 0.16, r * 0.17, '', 'Tenant Status', null, null, this.getTagsForStencil(gn, 'tenant status', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Intune', 'Azure / Intune', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1068,7 +1068,7 @@
 	Sidebar.prototype.addAzure2IOTPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure iot internet of things ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/databases/Azure_Cosmos_DB.svg;',
@@ -1130,7 +1130,7 @@
 			this.createVertexTemplateEntry(s + 'Windows10_Core_Services.svg;',
 					r * 0.17, r * 0.17, '', 'Windows10 Core Services', null, null, this.getTagsForStencil(gn, 'windows10 core services', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2IoT', 'Azure / IoT', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1143,7 +1143,7 @@
 	Sidebar.prototype.addAzure2ManagementGovernancePalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure management governance ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Activity_Log.svg;',
@@ -1213,7 +1213,7 @@
 			this.createVertexTemplateEntry(s + 'User_Privacy.svg;',
 					r * 0.16, r * 0.17, '', 'User Privacy', null, null, this.getTagsForStencil(gn, 'user privacy', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Management Governance', 'Azure / Management and Governance', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1226,13 +1226,13 @@
 	Sidebar.prototype.addAzure2MenuPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure menu ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Keys.svg;',
 					r * 0.16, r * 0.17, '', 'Keys', null, null, this.getTagsForStencil(gn, 'keys', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Menu', 'Azure / Menu', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1245,7 +1245,7 @@
 	Sidebar.prototype.addAzure2MigratePalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure migrate ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Cost_Management_and_Billing.svg;',
@@ -1263,7 +1263,7 @@
 			this.createVertexTemplateEntry(s + 'Recovery_Services_Vaults.svg;',
 					r * 0.1725, r * 0.15, '', 'Recovery Services Vaults', null, null, this.getTagsForStencil(gn, 'recovery services vaults', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Migrate', 'Azure / Migrate', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1276,7 +1276,7 @@
 	Sidebar.prototype.addAzure2MixedRealityPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure mixed reality ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Remote_Rendering.svg;',
@@ -1284,7 +1284,7 @@
 			this.createVertexTemplateEntry(s + 'Spatial_Anchor_Accounts.svg;',
 					r * 0.167, r * 0.17, '', 'Spatial Anchor Accounts', null, null, this.getTagsForStencil(gn, 'spatial anchor accounts', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Mixed Reality', 'Azure / Mixed Reality', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1297,7 +1297,7 @@
 	Sidebar.prototype.addAzure2MobilePalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure mobile ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/app_services/App_Services.svg;',
@@ -1307,7 +1307,7 @@
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/analytics/Power_Platform.svg;',
 					r * 0.1623, r * 0.17, '', 'Power Platform', null, null, this.getTagsForStencil(gn, 'power platform', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Mobile', 'Azure / Mobile', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1320,7 +1320,7 @@
 	Sidebar.prototype.addAzure2MonitorPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure monitor ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/management_governance/Activity_Log.svg;',
@@ -1346,7 +1346,7 @@
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/analytics/Azure_Workbooks.svg;',
 					r * 0.17, r * 0.17, '', 'Workbooks', null, null, this.getTagsForStencil(gn, 'workbooks', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Monitor', 'Azure / Monitor', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1359,7 +1359,7 @@
 	Sidebar.prototype.addAzure2NetworkingPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure network networking ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Application_Gateway_Containers.svg;',
@@ -1467,7 +1467,7 @@
 			this.createVertexTemplateEntry(s + 'Web_Application_Firewall_Policies_WAF.svg;',
 					r * 0.17, r * 0.17, '', 'Web Application Firewall Policies (WAF)', null, null, this.getTagsForStencil(gn, 'web application firewall policies waf', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Networking', 'Azure / Networking', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1480,7 +1480,7 @@
 	Sidebar.prototype.addAzure2OtherPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure other ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_A.svg;',
@@ -1790,7 +1790,7 @@
 			this.createVertexTemplateEntry(s + 'Workspace_Gateway.svg;',
 				r * 0.17, r * 0.1417, '', 'Workspace Gateway', null, null, this.getTagsForStencil(gn, 'workspace gateway', dt).join(' '))
 			];
-			
+
 		this.addPalette('azure2Other', 'Azure / Other', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1803,7 +1803,7 @@
 	Sidebar.prototype.addAzure2PowerPlatformPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure power platform ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'AIBuilder.svg;',
@@ -1825,7 +1825,7 @@
 			this.createVertexTemplateEntry(s + 'PowerPlatform.svg;',
 				r * 0.1608, r * 0.17, '', 'PowerPlatform', null, null, this.getTagsForStencil(gn, 'powerplatform power platform', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Power Platform', 'Azure / Power Platform', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1838,7 +1838,7 @@
 	Sidebar.prototype.addAzure2PreviewPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure preview ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Azure_Cloud_Shell.svg;',
@@ -1861,7 +1861,7 @@
 					r * 0.18, r * 0.18, '', 'Workbooks', null, null, this.getTagsForStencil(gn, 'workbooks', dt).join(' '))
 
 		];
-			
+
 		this.addPalette('azure2Preview', 'Azure / Preview', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1874,7 +1874,7 @@
 	Sidebar.prototype.addAzure2SecurityPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure security ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/identity/Managed_Identities.svg;',
@@ -1916,7 +1916,7 @@
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/identity/User_Settings.svg;',
 					r * 0.17, r * 0.1423, '', 'User Settings', null, null, this.getTagsForStencil(gn, 'user settings', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Security', 'Azure / Security', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1929,7 +1929,7 @@
 	Sidebar.prototype.addAzure2StoragePalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure storage ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Data_Box.svg;',
@@ -1967,7 +1967,7 @@
 			this.createVertexTemplateEntry(s + 'StorSimple_Device_Managers.svg;',
 					r * 0.175, r * 0.16, '', 'StorSimple Device Managers', null, null, this.getTagsForStencil(gn, 'storsimple device managers', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Storage', 'Azure / Storage', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -1980,7 +1980,7 @@
 	Sidebar.prototype.addAzure2WebPalette = function(gn, r, sb, s)
 	{
 		var dt = 'azure web ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'API_Center.svg;',
@@ -2020,7 +2020,7 @@
 			this.createVertexTemplateEntry('image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/preview/Static_Apps.svg;',
 					r * 0.17, r * 0.135, '', 'Static Apps', null, null, this.getTagsForStencil(gn, 'static apps', dt).join(' '))
 		];
-			
+
 		this.addPalette('azure2Web', 'Azure / Web', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)

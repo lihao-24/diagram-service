@@ -3,7 +3,7 @@
  * Copyright (c) 2020-2025, draw.io AG
  */
 var mxIsElectron = navigator.userAgent != null &&
-	navigator.userAgent.toLowerCase().indexOf(' electron/') > -1 && 
+	navigator.userAgent.toLowerCase().indexOf(' electron/') > -1 &&
 	navigator.userAgent.indexOf(' draw.io/') > -1;
 var GOOGLE_APPS_MAX_AREA = 25000000;
 var GOOGLE_SHEET_MAX_AREA = 1000000; // The maximum number of pixels is 1 million.
@@ -23,9 +23,9 @@ function addShadowBlocker()
 			'        filter: none !important;\n' +
 			'    }\n' +
 			'}\n';
-		
+
 		var head = document.getElementsByTagName('head')[0];
-		
+
 		if (head != null)
 		{
 			head.appendChild(shadowBlocker);
@@ -41,7 +41,7 @@ function mxmeta(content, httpEquiv)
 	try
 	{
 		var s = document.createElement('meta');
-		
+
 		s.setAttribute('content', content);
 		s.setAttribute('http-equiv', httpEquiv);
 
@@ -59,11 +59,11 @@ function mxscript(src, onLoad)
 	var s = document.createElement('script');
 	s.setAttribute('type', 'text/javascript');
 	s.setAttribute('src', src);
-	
+
 	if (onLoad != null)
 	{
 		var r = false;
-	
+
 		s.onload = s.onreadystatechange = function()
 		{
 			if (!r && (!this.readyState || this.readyState == 'complete'))
@@ -75,7 +75,7 @@ function mxscript(src, onLoad)
 	}
 
 	var t = document.getElementsByTagName('script')[0];
-	
+
 	if (t != null)
 	{
 		t.parentNode.insertBefore(s, t);
@@ -87,7 +87,7 @@ if (mxIsElectron)
 	mxmeta('default-src \'self\'; script-src \'self\'; connect-src \'self\' https://*.draw.io https://*.diagrams.net https://fonts.googleapis.com ' +
 		'https://fonts.gstatic.com; img-src * data:; media-src *; font-src * data:; frame-src \'none\'; style-src \'self\' \'unsafe-inline\' ' +
 		'https://fonts.googleapis.com; base-uri \'none\';child-src \'self\';object-src \'none\';', 'Content-Security-Policy');
-	
+
 	// We can't use eval in Electron because of CSP, so load all shapes and disable eval
 	mxscript('js/stencils.min.js', function()
 	{
@@ -101,7 +101,7 @@ if (mxIsElectron)
 			window.shapesLoaded = true;
 		});
 	});
-	
+
 	// Disables eval for JS (uses shapes-14-6-5.min.js)
 	mxStencilRegistry.allowEval = false;
 }
@@ -119,7 +119,7 @@ function render(data)
 	{
 		addShadowBlocker();
 	}
-	
+
 	if (data.csv != null)
 	{
 		// CSV loads orgChart asynchronously and needs mxscript
@@ -134,11 +134,11 @@ function render(data)
 			{
 				s.setAttribute('id', id);
 			}
-			
+
 			if (onLoad != null)
 			{
 				var r = false;
-			
+
 				s.onload = s.onreadystatechange = function()
 				{
 					if (!r && (!this.readyState || this.readyState == 'complete'))
@@ -148,9 +148,9 @@ function render(data)
 					}
 				};
 			}
-			
+
 			var t = document.getElementsByTagName('script')[0];
-			
+
 			if (t != null)
 			{
 				t.parentNode.insertBefore(s, t);
@@ -158,7 +158,7 @@ function render(data)
 		};
 
 		var editorUi = new HeadlessEditorUi();
-		
+
 		editorUi.importCsv(data.csv, function()
 		{
 			data.xml = mxUtils.getXml(editorUi.editor.getGraphXml());
@@ -170,37 +170,37 @@ function render(data)
 	}
 
 	var autoScale = false;
-	
+
 	if (data.scale == 'auto')
 	{
 		autoScale = true;
 		data.scale = 1;
 	}
-	
+
 	document.body.innerText = '';
 	var container = document.createElement('div');
 	container.id = 'graph';
 	container.style.width = '100%';
 	container.style.height = '100%';
 	document.body.appendChild(container);
-	
+
 	var graph = new Graph(container);
 	graph.enableFlowAnimation = true;
-	
+
 	data.border = parseInt(data.border) || 0;
 	data.w = parseFloat(data.w) || 0;
 	data.h = parseFloat(data.h) || 0;
 	data.scale = parseFloat(data.scale) || 1;
-	
+
 	var extras = null;
-	
+
 	try
 	{
 		extras = JSON.parse(data.extras);
-	} 
+	}
 	catch (e)
 	{
-		try 
+		try
 		{
 			extras = JSON.parse(decodeURIComponent(data.extras));
 		}
@@ -218,7 +218,7 @@ function render(data)
 		graph.view.gridSteps = extras.grid.steps;
 		gridColor = extras.grid.color;
 	}
-	
+
 	if (extras != null && extras.diagramLanguage != null)
 	{
 		Graph.diagramLanguage = extras.diagramLanguage;
@@ -234,7 +234,7 @@ function render(data)
 	{
 		document.title = extras.globalVars.filename;
 	}
-	
+
 	// Overrides graph bounds to include background images
 	var graphGetGraphBounds = graph.getGraphBounds;
 
@@ -242,7 +242,7 @@ function render(data)
 	{
 		var bounds = graphGetGraphBounds.apply(this, arguments);
 		var img = this.backgroundImage;
-		
+
 		if (img != null && img.width != null && img.height != null)
 		{
 			var t = this.view.translate;
@@ -256,7 +256,7 @@ function render(data)
 
 		return bounds;
 	};
-	
+
 	// PNG+XML format
 	if (data.xml.substring(0, 5) == 'iVBOR' || (extras != null && extras.isPng))
 	{
@@ -268,13 +268,13 @@ function render(data)
 	{
 		data.xml = Editor.extractGraphModelFromPdf('data:application/pdf;base64,' + data.xml);
 	}
-	
+
 	// IE11 sends incorrect xml
 	if (data.xml.substring(0, 11) == '<#document>')
 	{
 		data.xml = data.xml.substring(11, data.xml.length - 12);
 	}
-	
+
 	// Parses XML
 	var doc = mxUtils.parseXml(data.xml);
 	var node = Editor.extractGraphModel(doc.documentElement, true);
@@ -282,7 +282,7 @@ function render(data)
 	if (node == null)
 	{
 		//Electron pdf export
-		try 
+		try
 		{
 			electron.sendMessage('render-finished', null);
 		}
@@ -290,10 +290,10 @@ function render(data)
 		{
 			console.log(e);
 		}
-		
+
 		return graph;
 	}
-	
+
 	var xmlDoc = node.ownerDocument;
 	var origXmlDoc = xmlDoc;
 	var diagrams = null;
@@ -319,7 +319,7 @@ function render(data)
 		{
 			electron.sendMessage('xml-data-error');
 		}
-		
+
 		return;
 	}
 
@@ -328,7 +328,7 @@ function render(data)
 	{
 		diagrams = xmlDoc.documentElement.getElementsByTagName('diagram');
 	}
-	
+
 	//Add global variables to graph
 	if (extras != null && extras.globalVars != null)
 	{
@@ -347,7 +347,7 @@ function render(data)
 	 * Disables custom links on shapes.
 	 */
 	var graphGetLinkForCell = graph.getLinkForCell;
-	
+
 	graph.getLinkForCell = function(cell)
 	{
 		var link = graphGetLinkForCell.apply(this, arguments);
@@ -356,19 +356,19 @@ function render(data)
 		{
 			link = null;
 		}
-		
+
 		return link;
 	};
-	
+
 	/**
 	 * Disables custom links in labels.
 	 */
 	var cellRendererRedrawLabelShape = graph.cellRenderer.redrawLabelShape;
-	
+
 	graph.cellRenderer.redrawLabelShape = function(shape)
 	{
 		cellRendererRedrawLabelShape.apply(this, arguments);
-		
+
 		if (shape.node != null)
 		{
 			var links = shape.node.getElementsByTagName('a');
@@ -376,15 +376,15 @@ function render(data)
 			for (var i = 0; i < links.length; i++)
 			{
 				var href = links[i].getAttribute('href');
-				
+
 				if (isLinkIgnored(graph, href))
 				{
 					links[i].setAttribute('href', '#');
 				}
-			}	
+			}
 		}
 	};
-	
+
 	var preview = null;
 	var waitCounter = 1;
 	var bounds;
@@ -393,7 +393,7 @@ function render(data)
 	// Waits for all images to finish loading
 	var cache = new Object();
 	var math = false;
-	
+
 	// Decrements waitCounter and invokes callback when finished
 	function decrementWaitCounter()
 	{
@@ -401,11 +401,11 @@ function render(data)
 		{
 			//Note: This code targets Chrome as it is the browser used by export server
 			//Ensure that all fonts have been loaded, this promise is never rejected
-			document.fonts.ready.then(function() 
+			document.fonts.ready.then(function()
 			{
 				// Rewrite page links
 				Graph.rewritePageLinks(document);
-				
+
 				var doneDiv = document.createElement("div");
 				var pageCount = diagrams != null? diagrams.length : 1;
 				doneDiv.id = 'LoadingComplete';
@@ -421,12 +421,12 @@ function render(data)
 				{
 					try
 					{
-						electron.registerMsgListener('get-svg-data', (arg) => 
+						electron.registerMsgListener('get-svg-data', (arg) =>
 						{
 							graph.mathEnabled = math; //Enable math such that getSvg works as expected
 							// Returns the exported SVG for the given graph (see EditorUi.exportSvg)
 							var bg = graph.background;
-								
+
 							if (bg == mxConstants.NONE)
 							{
 								bg = null;
@@ -438,7 +438,7 @@ function render(data)
 							{
 								theme = data.theme;
 							}
-							
+
 							var linkTarget = null;
 
 							if (data.linkTarget == 'same-win')
@@ -452,22 +452,22 @@ function render(data)
 
 							var svgRoot = graph.getSvg(bg, expScale, data.border, false, null,
 								true, null, null, linkTarget, null, null, theme);
-							
+
 							if (graph.shadowVisible)
 							{
 								graph.addSvgShadow(svgRoot);
 							}
-							
+
 							// TODO addFontCss cannot be used as it requires this
 							// Adds CSS
 							//Editor.prototype.addFontCss(svgRoot);
-							
+
 							if (math)
 							{
 								Editor.prototype.addMathCss(svgRoot);
 							}
-						
-							function doSend() 
+
+							function doSend()
 							{
 								var editable = data.embedXml == '1';
 
@@ -498,7 +498,7 @@ function render(data)
 							if (data.embedFonts == '1')
 							{
 								var extFonts = graph.getCustomFonts();
-		
+
 								// Adds external fonts
 								// TODO CSP will not allow external fonts!
 								if (extFonts.length > 0)
@@ -508,14 +508,14 @@ function render(data)
 										svgDoc.createElementNS(mxConstants.NS_SVG, 'style') : svgDoc.createElement('style');
 									(svgDoc.setAttributeNS != null) ? style.setAttributeNS('type', 'text/css') :
 										style.setAttribute('type', 'text/css');
-									
+
 									var prefix = '';
 									var postfix = '';
-											
+
 									for (var i = 0; i < extFonts.length; i++)
 									{
 										var fontName = extFonts[i].name, fontUrl = extFonts[i].url;
-										
+
 										if (Graph.isCssFontUrl(fontUrl))
 										{
 											prefix += '@import url(' + Graph.rewriteGoogleFontUrl(fontUrl) + ');\n';
@@ -523,11 +523,11 @@ function render(data)
 										else
 										{
 											postfix += '@font-face {\n' +
-												'font-family: "' + fontName + '";\n' + 
+												'font-family: "' + fontName + '";\n' +
 												'src: url("' + fontUrl + '");\n}\n';
-										}				
+										}
 									}
-									
+
 									style.appendChild(svgDoc.createTextNode(prefix + postfix));
 									svgRoot.getElementsByTagName('defs')[0].appendChild(style);
 								}
@@ -539,7 +539,7 @@ function render(data)
 								embedFontsDone();
 							}
 						});
-						
+
 						//For some reason, Electron 9 doesn't send this object as is without stringifying. Usually when variable is external to function own scope
 						electron.sendMessage('render-finished', {bounds: JSON.stringify(bounds), pageCount: pageCount});
 					}
@@ -551,7 +551,7 @@ function render(data)
 			});
 		}
 	};
-	
+
 	function waitForImages(tagName, attributeName)
 	{
 		var imgs = document.body.getElementsByTagName(tagName);
@@ -561,7 +561,7 @@ function render(data)
 		{
 			// No load events for image elements in Phantom using indirection instead
 			var src = imgs[i].getAttribute(attributeName);
-			
+
 			if (src != null && src.length > 0 && cache[src] == null)
 			{
 				cache[src] = new Image();
@@ -575,10 +575,10 @@ function render(data)
 			}
 		}
 	};
-	
+
 	// Waits for MathJax autoloading and rendering
 	var editorOnMathJaxDone = Editor.onMathJaxDone;
-	
+
 	Editor.onMathJaxDone = function()
 	{
 		editorOnMathJaxDone.apply(this, arguments);
@@ -619,7 +619,7 @@ function render(data)
 	function waitForFonts(fontCss)
 	{
 		var parts = fontCss.split('url(');
-		
+
 		for (var i = 1; i < parts.length; i++)
 		{
 			try
@@ -641,7 +641,7 @@ function render(data)
 		try
 		{
 			if (Graph.isGoogleFontUrl(url) && cssPreload[url] == null)
-			{			
+			{
 				cssPreload[url] = true;
 
 				var link = document.createElement('link');
@@ -728,13 +728,13 @@ function render(data)
 
 	// Adds wait counter for loading fonts
 	var origAddFont = Graph.addFont;
-	
+
 	Graph.addFont = function(name, url)
 	{
 		waitCounter++;
-		return origAddFont.call(this, name, url, decrementWaitCounter);	
+		return origAddFont.call(this, name, url, decrementWaitCounter);
 	};
-	
+
 	/**
 	 * Renders the given page or all pages.
 	 */
@@ -759,7 +759,7 @@ function render(data)
 		// Configure graph
 		graph.foldingEnabled = false;
 		graph.setEnabled(false);
-		
+
 		// Sets background image
 		var bgImg = xmlDoc.documentElement.getAttribute('backgroundImage');
 
@@ -773,14 +773,14 @@ function render(data)
 		{
 			graph.setBackgroundImage(null);
 		}
-		
+
 		// Parses XML into graph
 		var codec = new mxCodec(xmlDoc);
 		var model = graph.getModel();
 		codec.decode(xmlDoc.documentElement, model);
 
 		var bg;
-		
+
 		if (data.format == 'pdf')
 		{
 			if (data.bg == 'none' || bg == '')
@@ -790,7 +790,7 @@ function render(data)
 			else
 			{
 				bg = xmlDoc.documentElement.getAttribute('background');
-				
+
 				if (bg == 'none' || !bg)
 				{
 					bg = '#ffffff';
@@ -807,26 +807,26 @@ function render(data)
 			{
 				bg = null;
 			}
-			
+
 			// Checks if export format supports transparent backgrounds
 			if (bg == null && data.format != 'gif' && data.format != 'png' && data.format != 'svg')
 			{
 				bg = '#ffffff';
 			}
-			
+
 			// Sets background color on page
 			if (bg != null)
 			{
 				document.body.style.backgroundColor = bg;
 			}
 		}
-		
+
 		//handle layers
-		if (extras != null && ((extras.layers != null && extras.layers.length > 0) || 
+		if (extras != null && ((extras.layers != null && extras.layers.length > 0) ||
 			(extras.layerIds != null && extras.layerIds.length > 0)))
 		{
 			var childCount = model.getChildCount(model.root);
-			
+
 			// Hides all layers
 			for (var i = 0; i < childCount; i++)
 			{
@@ -845,7 +845,7 @@ function render(data)
 				for (var i = 0; i < extras.layers.length; i++)
 				{
 					var layer = model.getChildAt(model.root, extras.layers[i]);
-					
+
 					if (layer != null)
 					{
 						model.setVisible(layer, true);
@@ -873,23 +873,23 @@ function render(data)
 		// Sets initial value for PDF page background
 		var gb = graph.getGraphBounds();
 		graph.pdfPageVisible = false;
-		
+
 		// Handles PDF output where the output should match the page format if the page is visible
 		if (data.print || data.format == 'pdf')
 		{
 			var printScale = 1;
-			
+
 			var pw = data.pageWidth || xmlDoc.documentElement.getAttribute('pageWidth');
 			var ph = data.pageHeight || xmlDoc.documentElement.getAttribute('pageHeight');
 			graph.pdfPageVisible = true;
-			
+
 			if (pw != null && ph != null)
 			{
 				graph.pageFormat = new mxRectangle(0, 0, parseFloat(pw), parseFloat(ph));
 			}
-			
+
 			var ps = data.pageScale || xmlDoc.documentElement.getAttribute('pageScale');
-			
+
 			if (ps != null)
 			{
 				graph.pageScale = ps;
@@ -911,7 +911,7 @@ function render(data)
 					pf.width = Math.ceil(pf.width * temp);
 					pf.height = Math.ceil(pf.height * temp);
 				}
-				
+
 				scale = Math.min((pf.height * v) / (gb.height / graph.view.scale),
 					(pf.width * h) / (gb.width / graph.view.scale));
 			}
@@ -928,7 +928,7 @@ function render(data)
 				return new mxRectangle(0, 0, this.pageFormat.width * this.pageScale,
 					this.pageFormat.height * this.pageScale);
 			};
-			
+
 			graph.getPageLayout = function()
 			{
 				var size = this.getPageSize();
@@ -945,12 +945,12 @@ function render(data)
 					var y = Math.ceil(bounds.y / this.view.scale - this.view.translate.y);
 					var w = Math.floor(bounds.width / this.view.scale);
 					var h = Math.floor(bounds.height / this.view.scale);
-					
+
 					var x0 = Math.floor(x / size.width);
 					var y0 = Math.floor(y / size.height);
 					var w0 = Math.ceil((x + w) / size.width) - x0;
 					var h0 = Math.ceil((y + h) / size.height) - y0;
-					
+
 					return new mxRectangle(x0, y0, w0, h0);
 				}
 			};
@@ -960,7 +960,7 @@ function render(data)
 			{
 				var layout = this.graph.getPageLayout();
 				var page = this.graph.getPageSize();
-				
+
 				return new mxRectangle(
 					this.scale * (this.translate.x + layout.x * page.width),
 					this.scale * (this.translate.y + layout.y * page.height),
@@ -979,12 +979,12 @@ function render(data)
 		if (!graph.pdfPageVisible)
 		{
 			var b = graph.getGraphBounds();
-			
+
 			// Floor is needed to keep rendering crisp
 			if (data.w > 0 || data.h > 0)
 			{
 				var s = 1;
-				
+
 				if (data.w > 0 && data.h > 0)
 				{
 					s = Math.min(data.w / b.width, data.h / b.height);
@@ -997,7 +997,7 @@ function render(data)
 				{
 					s = data.h / b.height;
 				}
-				
+
 				graph.view.scaleAndTranslate(s,
 					Math.floor(data.border / s - Math.floor(b.x)),
 					Math.floor(data.border / s - Math.floor(b.y)));
@@ -1005,11 +1005,11 @@ function render(data)
 			else
 			{
 				var s = data.scale;
-				
+
 				if (autoScale)
 				{
 					var pageWidth = (extras != null && extras.pageWidth != null) ? extras.pageWidth : 800;
-					
+
 					if (b.width < pageWidth & b.height < 1.5 * pageWidth)
 					{
 						s = 4;
@@ -1022,20 +1022,20 @@ function render(data)
 					{
 						s = 2;
 					}
-					
+
 					if (extras != null && extras.isGoogleSheet != null)
 					{
 						GOOGLE_APPS_MAX_AREA = GOOGLE_SHEET_MAX_AREA;
 					}
-					
+
 					//The image cannot exceed 25 MP to be included in Google Apps
 					if (b.width * s * b.height * s > GOOGLE_APPS_MAX_AREA)
 					{
-						//Subtracting 0.01 to prevent any other rounding that can make slightly over 25 MP 
+						//Subtracting 0.01 to prevent any other rounding that can make slightly over 25 MP
 						s = Math.sqrt(GOOGLE_APPS_MAX_AREA / (b.width * b.height)) - 0.01;
 					}
 				}
-				
+
 				graph.view.scaleAndTranslate(s,
 					Math.floor(data.border - Math.floor(b.x)),
 					Math.floor(data.border - Math.floor(b.y)));
@@ -1045,24 +1045,24 @@ function render(data)
 		{
 			// Disables border for PDF page export
 			data.border = 0;
-			
+
 			// Moves to first page in page layout
 			var layout = graph.getPageLayout();
 			var page = graph.getPageSize();
 			var dx = layout.x * page.width;
 			var dy = layout.y * page.height;
-			
+
 			if (dx != 0 || dy != 0)
 			{
 				graph.view.setTranslate(Math.floor(-dx), Math.floor(-dy));
 			}
 		}
-		
+
 		// Gets the diagram bounds and sets the document size
 		bounds = (graph.pdfPageVisible) ? graph.view.getBackgroundPageBounds() : graph.getGraphBounds();
 		bounds.width = Math.ceil(bounds.width + data.border) + 1; //The 1 extra pixels to prevent cutting the cells on the edges when crop is enabled
 		bounds.height = Math.ceil(bounds.height + data.border) + 1; //The 1 extra pixels to prevent starting a new page. TODO Not working in every case
-		
+
 		// Print to pdf fails for 1x1 pages
 		if (bounds.width <= 1 && bounds.height <= 1)
 		{
@@ -1071,7 +1071,7 @@ function render(data)
 		}
 
 		expScale = graph.view.scale || 1;
-		
+
 		// Converts the graph to a vertical sequence of pages for PDF export
 		if (graph.pdfPageVisible)
 		{
@@ -1084,7 +1084,7 @@ function render(data)
 			// Negative coordinates are cropped or shifted if page visible
 			var x0 = 0;
 			var y0 = 0;
-	
+
 			if (data.crop == '1')
 			{
 				pf.width = (gb.width + 1.5) * scale;
@@ -1100,7 +1100,7 @@ function render(data)
 			}
 
 			var anchorId = (currentPageId != null) ? 'page/id,' + currentPageId : null;
-			
+
 			if (preview == null)
 			{
 				preview = new mxPrintPreview(graph, scale, pf, border, x0, y0);
@@ -1110,10 +1110,10 @@ function render(data)
 				preview.pageMargin = (data.pageMargin != null) ?
 					parseInt(data.pageMargin) : ((data.crop == '1') ?
 						0 : preview.pageMargin);
-				
+
 				// Replaces background images with SVG subtrees
 				var previewDrawBackgroundImage = preview.drawBackgroundImage;
-				
+
 				preview.drawBackgroundImage = function(img)
 				{
 					previewDrawBackgroundImage.apply(this, arguments);
@@ -1124,7 +1124,7 @@ function render(data)
 
 						graph.disableSvgLinks(img.node, function(link)
 						{
-							link.setAttribute('href', 'javascript:void(0)');		
+							link.setAttribute('href', 'javascript:void(0)');
 						});
 					}
 				};
@@ -1141,18 +1141,18 @@ function render(data)
 					{
 						div.classList.add('geDisableMathJax')
 					}
-					
+
 					// Adds shadow
 					if (xmlDoc.documentElement.getAttribute('shadow') == '1')
 					{
 						var svgs = div.getElementsByTagName('svg');
-						
+
 						for (var i = 0; i < svgs.length; i++)
 						{
 							graph.addSvgShadow(svgs[i]);
 						}
 					}
-					
+
 					waitForGoogleFontImports(div);
 				};
 
@@ -1168,7 +1168,7 @@ function render(data)
 				preview.gridSize = graph.gridSize;
 				preview.gridSteps = graph.view.gridSteps;
 				preview.backgroundColor = bg;
-				preview.autoOrigin = autoOrigin; 
+				preview.autoOrigin = autoOrigin;
 				preview.appendGraph(graph, scale, x0, y0, null, null, anchorId, pf);
 			}
 
@@ -1204,16 +1204,16 @@ function render(data)
 				bounds.width += size;
 				bounds.height += size;
 			}
-			
+
 			document.body.style.width = Math.ceil(bounds.x + bounds.width) + 'px';
 			document.body.style.height = Math.ceil(bounds.y + bounds.height) + 'px';
 		}
 	};
-	
+
 	if (diagrams != null && diagrams.length > 0)
 	{
 		var to = diagrams.length - 1;
-		
+
 		// Parameters to and all pages should not be sent with formats other than PDF with page view enabled
 		if (data.allPages != '1')
 		{
@@ -1237,12 +1237,12 @@ function render(data)
 				to = isNaN(to)? from : Math.max(from, Math.min(to, diagrams.length - 1));
 			}
 		}
-		
+
 		/**
 		 * Implements %page% and %pagenumber% placeholders
 		 */
 		var graphGetGlobalVariable = graph.getGlobalVariable;
-		
+
 		graph.getGlobalVariable = function(name)
 		{
 			if (name == 'page')
@@ -1254,13 +1254,13 @@ function render(data)
 			{
 				return from + 1;
 			}
-			
+
 			return graphGetGlobalVariable.apply(this, arguments);
 		};
 
 		waitCounter += to - from + 1;
-		
-		for (var i = from; i <= to; i++) 
+
+		for (var i = from; i <= to; i++)
 		{
 			if (diagrams[i] != null)
 			{
@@ -1268,9 +1268,9 @@ function render(data)
 				{
 					pageId = diagrams[i].getAttribute('id');
 				}
-				
+
 				xmlDoc = Editor.parseDiagramNode(diagrams[i]);
-				
+
 				if (xmlDoc != null)
 				{
 					xmlDoc = xmlDoc.ownerDocument;
@@ -1323,19 +1323,19 @@ function render(data)
 	waitForImages('image', 'xlink:href');
 	waitForImages('img', 'src');
 	renderMath(document.body);
-	
+
 	// Invokes callback
 	decrementWaitCounter();
-	
+
 	return graph;
 };
 
 //Electron pdf export
 if (mxIsElectron)
 {
-	try 
+	try
 	{
-		electron.registerMsgListener('render', (arg) => 
+		electron.registerMsgListener('render', (arg) =>
 		{
 			try
 			{

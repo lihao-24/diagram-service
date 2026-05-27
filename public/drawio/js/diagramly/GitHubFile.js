@@ -5,7 +5,7 @@
 GitHubFile = function(ui, data, meta)
 {
 	DrawioFile.call(this, ui, data);
-	
+
 	this.meta = meta;
 	this.peer = this.ui.gitHub;
 };
@@ -15,7 +15,7 @@ mxUtils.extend(GitHubFile, DrawioFile);
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -28,7 +28,7 @@ GitHubFile.prototype.share = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -42,7 +42,7 @@ GitHubFile.prototype.getId = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -119,7 +119,7 @@ GitHubFile.prototype.isConflict = function(err)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -138,7 +138,7 @@ GitHubFile.prototype.isAutosave = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -149,7 +149,7 @@ GitHubFile.prototype.getTitle = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -200,7 +200,7 @@ GitHubFile.prototype.setDescriptorEtag = function(desc, etag)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -211,7 +211,7 @@ GitHubFile.prototype.save = function(revision, success, error, unloading, overwr
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -222,7 +222,7 @@ GitHubFile.prototype.saveAs = function(title, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -231,7 +231,7 @@ GitHubFile.prototype.doSave = function(title, success, error, unloading, overwri
 	// Forces update of data for new extensions
 	var prev = this.meta.name;
 	this.meta.name = title;
-	
+
 	DrawioFile.prototype.save.apply(this, [null, mxUtils.bind(this, function()
 	{
 		this.meta.name = prev;
@@ -241,7 +241,7 @@ GitHubFile.prototype.doSave = function(title, success, error, unloading, overwri
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -266,7 +266,7 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 					this.savingFileTime = new Date();
 					this.setShadowModified(false);
 					this.savingFile = true;
-						
+
 					var savedEtag = this.getCurrentEtag();
 					var savedData = this.data;
 
@@ -276,11 +276,11 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 						this.setModified(this.getShadowModified());
 						this.savingFile = false;
 						this.setDescriptorEtag(this.meta, etag);
-						
+
 						this.fileSaved(savedData, savedEtag, mxUtils.bind(this, function()
 						{
 							this.contentChanged();
-							
+
 							if (success != null)
 							{
 								success();
@@ -290,11 +290,11 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 					mxUtils.bind(this, function(err)
 					{
 						this.savingFile = false;
-	
+
 						if (this.isConflict(err))
 						{
 							this.inConflictState = true;
-							
+
 							if (error != null)
 							{
 								// Adds commit message to save after
@@ -312,7 +312,7 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 				catch (e)
 				{
 					this.savingFile = false;
-					
+
 					if (error != null)
 					{
 						error(e);
@@ -329,7 +329,7 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 				this.savingFileTime = new Date();
 				this.setShadowModified(false);
 				this.savingFile = true;
-				
+
 				this.ui.pickFolder(this.getMode(), mxUtils.bind(this, function(folderId)
 				{
 					this.peer.insertFile(title, this.getData(), mxUtils.bind(this, function(file)
@@ -337,17 +337,17 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 						// Checks for changes during save
 						this.setModified(this.getShadowModified());
 						this.savingFile = false;
-						
+
 						if (success != null)
 						{
 							success();
 						}
-						
+
 						this.ui.fileLoaded(file);
 					}), mxUtils.bind(this, function()
 					{
 						this.savingFile = false;
-						
+
 						if (error != null)
 						{
 							error();
@@ -356,7 +356,7 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 				}));
 			}
 		});
-		
+
 		if (message != null)
 		{
 			doSave(message);
@@ -367,7 +367,7 @@ GitHubFile.prototype.saveFile = function(title, revision, success, error, unload
 				this.getDescriptorEtag(this.meta) == null ||
 				this.meta.isNew, mxUtils.bind(this, function(message)
 			{
-				doSave(message);	
+				doSave(message);
 			}), error);
 		}
 	}

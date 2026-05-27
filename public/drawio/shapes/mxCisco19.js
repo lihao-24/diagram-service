@@ -28,19 +28,19 @@ mxShapeCisco19Rect.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeCisco19Rect.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var prIcon = mxUtils.getValue(this.state.style, 'prIcon', 'l2_switch');
-	
+
 	var fillColor = mxUtils.getValue(this.state.style, 'fillColor', '#ffffff');
 	var strokeColor = mxUtils.getValue(this.state.style, 'strokeColor', '#000000');
 
 	var bgIcon = 'mxgraph.cisco19.bg1';
 	var circleBg = ['router', 'csr_1000v', 'wireless_router', 'l3_modular3', 'ucs_express', 'router_with_voice', 'router_with_firewall', 'netflow_router', 'secure_router', 'ip_telephone_router', 'asr_9000', 'clock', 'vbond', 'vmanage', 'vsmart', 'vts2'];
-	
+
 	c.translate(x, y);
 
 	if (['l2_modular', 'l3_modular', '6500_vss', 'nexus_9500', 'nexus_7k'].includes(prIcon)) // square with 1 hor rect on top
@@ -113,11 +113,11 @@ mxShapeCisco19Rect.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.setShadow(false);
 
-	
+
 	var prStencil = mxStencilRegistry.getStencil('mxgraph.cisco19.' + prIcon);
 
 	c.setFillColor(strokeColor);
-	
+
 	if (prStencil != null)
 	{
 		prStencil.drawShape(c, this, 0, 0, w, h);

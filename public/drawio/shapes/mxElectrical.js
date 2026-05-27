@@ -28,7 +28,7 @@ mxShapeElectricalTestPoint.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTestPoint.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -36,13 +36,13 @@ mxShapeElectricalTestPoint.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.translate(x, y);
 	var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 
-	var size = Math.min(w, h); 
-	
+	var size = Math.min(w, h);
+
 	c.setFillColor(strokeColor);
 	c.begin();
 	c.ellipse(w * 0.5 - size / 2, 0, size, size);
 	c.fillAndStroke();
-	
+
 	if (h > w)
 	{
 		c.begin();
@@ -87,7 +87,7 @@ mxShapeElectricalStraightBus.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalStraightBus.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -96,7 +96,7 @@ mxShapeElectricalStraightBus.prototype.paintVertexShape = function(c, x, y, w, h
 
 	var x1 = w * 0.2;
 	var y1 = 0;
-	
+
 	if (w > h)
 	{
 		y1 = h * 0.5;
@@ -105,7 +105,7 @@ mxShapeElectricalStraightBus.prototype.paintVertexShape = function(c, x, y, w, h
 	{
 		y1 = w / 2;
 	}
-	
+
 	c.begin();
 	c.moveTo(w - x1, 0);
 	c.lineTo(w - x1, h - y1);
@@ -155,7 +155,7 @@ mxShapeElectricalTwoLineBusElbow.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTwoLineBusElbow.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -169,10 +169,10 @@ mxShapeElectricalTwoLineBusElbow.prototype.paintVertexShape = function(c, x, y, 
 	c.lineTo(w, h);
 	c.lineTo(w, 0);
 	c.stroke();
-	
+
 	var wn = Math.min(w, notch);
 	var hn = Math.min(h, notch);
-	
+
 	c.begin();
 	c.moveTo(0, h - hn);
 	c.lineTo(w - wn, h - hn);
@@ -195,7 +195,7 @@ Graph.handleFactory[mxShapeElectricalTwoLineBusElbow.prototype.cst.SHAPE_TWO_LIN
 	{
 		this.state.style['notch'] = Math.round(0.2 * Math.max(0, bounds.width - pt.y + bounds.y)) / 0.2;
 	})];
-			
+
 	return handles;
 
 }
@@ -231,7 +231,7 @@ mxShapeElectricalThreeLineBusElbow.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalThreeLineBusElbow.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -245,16 +245,16 @@ mxShapeElectricalThreeLineBusElbow.prototype.paintVertexShape = function(c, x, y
 	c.lineTo(w, h);
 	c.lineTo(w, 0);
 	c.stroke();
-	
+
 	var wn = Math.min(w, notch);
 	var hn = Math.min(h, notch);
-	
+
 	c.begin();
 	c.moveTo(0, h - hn);
 	c.lineTo(w - wn, h - hn);
 	c.lineTo(w - wn, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn / 2);
 	c.lineTo(w - wn / 2, h - hn / 2);
@@ -277,7 +277,7 @@ Graph.handleFactory[mxShapeElectricalThreeLineBusElbow.prototype.cst.SHAPE_THREE
 	{
 		this.state.style['notch'] = Math.round(0.2 * Math.max(0, bounds.width - pt.y + bounds.y)) / 0.2;
 	})];
-			
+
 	return handles;
 }
 
@@ -312,7 +312,7 @@ mxShapeElectricalFourLineBusElbow.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalFourLineBusElbow.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -326,22 +326,22 @@ mxShapeElectricalFourLineBusElbow.prototype.paintVertexShape = function(c, x, y,
 	c.lineTo(w, h);
 	c.lineTo(w, 0);
 	c.stroke();
-	
+
 	var wn = Math.min(w, notch);
 	var hn = Math.min(h, notch);
-	
+
 	c.begin();
 	c.moveTo(0, h - hn);
 	c.lineTo(w - wn, h - hn);
 	c.lineTo(w - wn, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn / 3);
 	c.lineTo(w - wn / 3, h - hn / 3);
 	c.lineTo(w - wn / 3, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn * 2 / 3);
 	c.lineTo(w - wn * 2 / 3, h - hn * 2 / 3);
@@ -364,7 +364,7 @@ Graph.handleFactory[mxShapeElectricalFourLineBusElbow.prototype.cst.SHAPE_FOUR_L
 	{
 		this.state.style['notch'] = Math.round(0.2 * Math.max(0, bounds.width - pt.y + bounds.y)) / 0.2;
 	})];
-			
+
 	return handles;
 }
 
@@ -399,7 +399,7 @@ mxShapeElectricalEightLineBusElbow.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalEightLineBusElbow.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -413,52 +413,52 @@ mxShapeElectricalEightLineBusElbow.prototype.paintVertexShape = function(c, x, y
 	c.lineTo(w, h);
 	c.lineTo(w, 0);
 	c.stroke();
-	
+
 	var wn = Math.min(w, notch);
 	var hn = Math.min(h, notch);
-	
+
 	c.begin();
 	c.moveTo(0, h - hn);
 	c.lineTo(w - wn, h - hn);
 	c.lineTo(w - wn, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn / 7);
 	c.lineTo(w - wn / 7, h - hn / 7);
 	c.lineTo(w - wn / 7, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn * 2 / 7);
 	c.lineTo(w - wn * 2 / 7, h - hn * 2 / 7);
 	c.lineTo(w - wn * 2 / 7, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn * 3 / 7);
 	c.lineTo(w - wn * 3 / 7, h - hn * 3 / 7);
 	c.lineTo(w - wn * 3 / 7, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn * 4 / 7);
 	c.lineTo(w - wn * 4 / 7, h - hn * 4 / 7);
 	c.lineTo(w - wn * 4 / 7, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn * 5 / 7);
 	c.lineTo(w - wn * 5 / 7, h - hn * 5 / 7);
 	c.lineTo(w - wn * 5 / 7, 0);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h - hn * 6 / 7);
 	c.lineTo(w - wn * 6 / 7, h - hn * 6 / 7);
 	c.lineTo(w - wn * 6 / 7, 0);
 	c.stroke();
-	
+
 };
 
 mxCellRenderer.registerShape(mxShapeElectricalEightLineBusElbow.prototype.cst.SHAPE_EIGHT_LINE_BUS_ELBOW, mxShapeElectricalEightLineBusElbow);
@@ -476,7 +476,7 @@ Graph.handleFactory[mxShapeElectricalEightLineBusElbow.prototype.cst.SHAPE_EIGHT
 	{
 		this.state.style['notch'] = Math.round(0.2 * Math.max(0, bounds.width - pt.y + bounds.y)) / 0.2;
 	})];
-			
+
 	return handles;
 }
 
@@ -517,7 +517,7 @@ mxShapeElectricalLogicGate.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalLogicGate.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -536,7 +536,7 @@ mxShapeElectricalLogicGate.prototype.paintVertexShape = function(c, x, y, w, h)
 	for (var i = 0; i < numInputs; i++)
 	{
 		c.moveTo(0, currH);
-		
+
 		if (operation == 'and')
 		{
 			c.lineTo(w * 0.2, currH);
@@ -545,7 +545,7 @@ mxShapeElectricalLogicGate.prototype.paintVertexShape = function(c, x, y, w, h)
 		{
 			c.lineTo(w * 0.23, currH);
 		}
-		
+
 		currH = currH + spacing;
 	}
 
@@ -578,13 +578,13 @@ mxShapeElectricalLogicGate.prototype.paintVertexShape = function(c, x, y, w, h)
 			c.close();
 			c.fillAndStroke();
 	};
-	
+
 	var negating = mxUtils.getValue(this.style, 'negating', '0');
 
 	if (negating == '1')
 	{
 		var negSize;
-		
+
 		if(this.style.negSize)
 		{
 			var tmpSize = parseFloat(mxUtils.getValue(this.style, 'negSize', '0.13'));
@@ -594,7 +594,7 @@ mxShapeElectricalLogicGate.prototype.paintVertexShape = function(c, x, y, w, h)
 		{
 			negSize = Math.min(w * 0.04, h * 0.07);
 		}
-		
+
 		c.begin();
 		c.ellipse(w * 0.8, h * 0.5 - negSize * 0.5, negSize, negSize);
 		c.fillAndStroke();
@@ -606,7 +606,7 @@ mxCellRenderer.registerShape(mxShapeElectricalLogicGate.prototype.cst.SHAPE_LOGI
 mxShapeElectricalLogicGate.prototype.getConstraints = function(style)
 {
 	var constr = [new mxConnectionConstraint(new mxPoint(1, 0.5), false)];
-	
+
 	var numInputs = parseInt(mxUtils.getValue(style, 'numInputs', '2'));
 	var spacing = 1 / numInputs;
 	var currH = spacing * 0.5;
@@ -650,7 +650,7 @@ mxShapeElectricalBuffer.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalBuffer.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -663,14 +663,14 @@ mxShapeElectricalBuffer.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.moveTo(w * 0.8, h * 0.5);
 	c.lineTo(w, h * 0.5);
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(w * 0.2, 0);
 	c.lineTo(w * 0.8, h * 0.5);
 	c.lineTo(w * 0.2, h);
 	c.close();
 	c.fillAndStroke();
-	
+
 	var negating = mxUtils.getValue(this.style, 'negating', '0');
 
 	if (negating == '1')
@@ -738,7 +738,7 @@ mxShapeElectricalDualInLineIC.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -751,7 +751,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 	var labelNames = decodeURIComponent(mxUtils.getValue(this.style, 'labelNames', '').toString()).split(',');
 
 	c.begin();
-	
+
 	if (startPin == 'n' || startPin == 's')
 	{
 		c.rect(10, 0, w - 20, h);
@@ -766,7 +766,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 	var pinSpacing = parseFloat(mxUtils.getValue(this.style, 'pinSpacing', '20'));
 	var pinStyle = mxUtils.getValue(this.style, 'pinStyle', 'line');
 	var fontSize = parseFloat(mxUtils.getValue(this.style, 'fontSize', '12'));
-	
+
 	if (startPin == 'n' || startPin == 's')
 	{
 		var pinsOne = parseInt(h / pinSpacing);
@@ -775,15 +775,15 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 	{
 		var pinsOne = parseInt(w / pinSpacing);
 	}
-	
+
 	if (pinStyle == 'line')
 	{
 		c.setFontSize(fontSize * 0.8);
 		var pinCount = 1;
 		var currH = pinSpacing * 0.5;
-		
+
 		c.begin();
-		
+
 		if (startPin == 'n' || startPin == 's')
 		{
 			while (pinCount * pinSpacing <= h)
@@ -792,7 +792,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				c.lineTo(10, currH);
 				c.moveTo(w - 10, currH);
 				c.lineTo(w, currH);
-		
+
 				if (startPin == 'n')
 				{
 					var currPinNum = pinCount;
@@ -810,7 +810,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					c.text(20, currH, 0, 0, labelNames[currPinNum - 1].toString(), mxConstants.ALIGN_LEFT, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 				}
-				
+
 				if (startPin == 'n')
 				{
 					var pc2 = 2 * pinsOne - pinCount + 1;
@@ -819,7 +819,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					var pc2 = pinsOne - pinCount + 1;
 				}
-				
+
 				if (pinLabelType == 'gen')
 				{
 					c.text(w - 20, currH, 0, 0, pc2.toString(), mxConstants.ALIGN_RIGHT, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -828,7 +828,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					c.text(w - 20, currH, 0, 0, labelNames[pc2 - 1].toString(), mxConstants.ALIGN_RIGHT, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 				}
-				
+
 				currH = currH + pinSpacing;
 				pinCount++;
 			}
@@ -841,7 +841,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				c.lineTo(currH, 10);
 				c.moveTo(currH, h - 10);
 				c.lineTo(currH, h);
-		
+
 				if (startPin == 'e')
 				{
 					var currPinNum = pinsOne - pinCount + 1;
@@ -850,7 +850,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					var currPinNum = 2 * pinsOne - pinCount + 1;
 				}
-				
+
 				if (pinLabelType == 'gen')
 				{
 					c.text(currH, 20, 0, 0, currPinNum.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -859,7 +859,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					c.text(currH, 20, 0, 0, labelNames[currPinNum - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 				}
-				
+
 				if (startPin == 'e')
 				{
 					var pc2 = pinsOne + pinCount;
@@ -868,7 +868,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					var pc2 = pinCount;
 				}
-				
+
 				if (pinLabelType == 'gen')
 				{
 					c.text(currH, h - 20, 0, 0, pc2.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -877,12 +877,12 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					c.text(currH, h - 20, 0, 0, labelNames[pc2 - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 				}
-				
+
 				currH = currH + pinSpacing;
 				pinCount++;
 			}
 		}
-		
+
 		c.stroke();
 	}
 	else
@@ -902,7 +902,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				c.begin();
 				c.rect(w - 10, currH - pinSpacing * 0.25, 10, pinSpacing * 0.5);
 				c.fillAndStroke();
-				
+
 				if (startPin == 'n')
 				{
 					var currPinNum = pinCount;
@@ -920,7 +920,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					c.text(5, currH + 1, 0, 0, labelNames[currPinNum - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 				}
-				
+
 				if (startPin == 'n')
 				{
 					var pc2 = 2 * pinsOne - pinCount + 1;
@@ -929,7 +929,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					var pc2 = pinsOne - pinCount + 1;
 				}
-				
+
 				if (pinLabelType == 'gen')
 				{
 					c.text(w - 5, currH + 1, 0, 0, pc2.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -954,7 +954,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				c.begin();
 				c.rect(currH - pinSpacing * 0.25, h - 10, pinSpacing * 0.5, 10);
 				c.fillAndStroke();
-				
+
 				if (startPin == 'e')
 				{
 					var currPinNum = pinsOne - pinCount + 1;
@@ -972,7 +972,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					c.text(currH, 5, 0, 0, labelNames[currPinNum - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 				}
-				
+
 				if (startPin == 'e')
 				{
 					var pc2 = pinsOne + pinCount;
@@ -981,7 +981,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				{
 					var pc2 = pinCount;
 				}
-				
+
 				if (pinLabelType == 'gen')
 				{
 					c.text(currH, h - 5, 0, 0, pc2.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -995,13 +995,13 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				pinCount++;
 			}
 		}
-		
+
 	}
-	
+
 	c.setShadow(false);
-	
+
 	c.begin();
-	
+
 	switch(startPin) {
 	  case 'e':
 			if (h > 40)
@@ -1031,7 +1031,7 @@ mxShapeElectricalDualInLineIC.prototype.paintVertexShape = function(c, x, y, w, 
 				c.arcTo(12, 12, 0, 0, 0, w * 0.5 + 10, 0);
 			}
 	}
-	
+
 	c.stroke();
 };
 
@@ -1046,7 +1046,7 @@ mxShapeElectricalDualInLineIC.prototype.getConstraints = function(style, w, h)
 	var pinCount = 1;
 	var currH = pinSpacing * 0.5;
 	var pinsOne = parseInt(h / pinSpacing);
-	
+
 	if (startPin == 'n' || startPin == 's')
 	{
 		while (pinCount * pinSpacing <= h)
@@ -1067,7 +1067,7 @@ mxShapeElectricalDualInLineIC.prototype.getConstraints = function(style, w, h)
 			pinCount++;
 		}
 	}
-	
+
 	return (constr);
 }
 
@@ -1120,13 +1120,13 @@ mxShapeElectricalQFPIC.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	c.begin();
 	c.moveTo(15, 10);
 	c.lineTo(w - 15, 10);
@@ -1147,25 +1147,25 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 	var fontColor = mxUtils.getValue(this.style, 'fontColor', '#000000');
 	c.setFontColor(fontColor);
 	var startPin = mxUtils.getValue(this.style, 'startPin', 'sw');
-	
+
 	if (pinStyle == 'line')
 	{
 		c.setFontSize(fontSize * 0.8);
 		var pinCount = 1;
 		var currH = pinSpacing * 0.5 + 20;
-		
+
 		c.begin();
-		
+
 		var pinsVOne = parseInt((h - pinSpacing - 40) / pinSpacing) + 1;
 		var pinsHOne = parseInt((w - pinSpacing - 40) / pinSpacing) + 1;
-		
+
 		while (currH <= h - pinSpacing * 0.5 - 20)
 		{
 			c.moveTo(0, currH);
 			c.lineTo(10, currH);
 			c.moveTo(w - 10, currH);
 			c.lineTo(w, currH);
-			
+
 			//west pins
 			switch(startPin) {
 			  case 'nw':
@@ -1189,7 +1189,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			{
 				c.text(20, currH, 0, 0, labelNames[currPinNum - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 			}
-			
+
 			//east pins
 			switch(startPin) {
 			  case 'nw':
@@ -1213,21 +1213,21 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			{
 				c.text(w - 20, currH, 0, 0, labelNames[pc2 - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 			}
-			
+
 			currH = currH + pinSpacing;
 			pinCount++;
 		}
-		
+
 		var pinCount = 1;
 		var currH = pinSpacing * 0.5 + 20;
-		
+
 		while (currH <= w - pinSpacing * 0.5 - 20)
 		{
 			c.moveTo(currH, 0);
 			c.lineTo(currH, 10);
 			c.moveTo(currH, h - 10);
 			c.lineTo(currH, h);
-			
+
 			//south pins
 			switch(startPin) {
 			  case 'nw':
@@ -1242,7 +1242,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			  default:
 					var currPinNum = pinCount;
 			}
-			
+
 			if (pinLabelType == 'gen')
 			{
 				c.text(currH, h - 20, 0, 0, currPinNum.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -1266,7 +1266,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			  default:
 					var pc2 = 2 * pinsHOne + pinsVOne - pinCount + 1;
 			}
-			
+
 			if (pinLabelType == 'gen')
 			{
 				c.text(currH, 20, 0, 0, pc2.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -1275,11 +1275,11 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			{
 				c.text(currH, 20, 0, 0, labelNames[pc2 - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 			}
-			
+
 			currH = currH + pinSpacing;
 			pinCount++;
 		}
-		
+
 		c.stroke();
 	}
 	else
@@ -1289,7 +1289,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 		var currH = pinSpacing * 0.5 + 20;
 		var pinsVOne = parseInt((h - pinSpacing - 40) / pinSpacing) + 1;
 		var pinsHOne = parseInt((w - pinSpacing - 40) / pinSpacing) + 1;
-		
+
 		while (currH <= h - pinSpacing * 0.5 - 20)
 		{
 			c.begin();
@@ -1299,7 +1299,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			c.begin();
 			c.rect(w - 10, currH - pinSpacing * 0.25, 10, pinSpacing * 0.5);
 			c.fillAndStroke();
-			
+
 			//west pins
 			switch(startPin) {
 			  case 'nw':
@@ -1323,7 +1323,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			{
 				c.text(5, currH + 1, 0, 0, labelNames[currPinNum - 1].toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 			}
-			
+
 			//east pins
 			switch(startPin) {
 			  case 'nw':
@@ -1351,10 +1351,10 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			currH = currH + pinSpacing;
 			pinCount++;
 		}
-		
+
 		var pinCount = 1;
 		var currH = pinSpacing * 0.5 + 20;
-		
+
 		while (currH <= w - pinSpacing * 0.5 - 20)
 		{
 			c.begin();
@@ -1364,7 +1364,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			c.begin();
 			c.rect(currH - pinSpacing * 0.25, h - 10, pinSpacing * 0.5, 10);
 			c.fillAndStroke();
-			
+
 			//south pins
 			switch(startPin) {
 			  case 'nw':
@@ -1379,7 +1379,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			  default:
 					var currPinNum = pinCount;
 			}
-			
+
 			if (pinLabelType == 'gen')
 			{
 				c.text(currH, h - 4, 0, 0, currPinNum.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -1403,7 +1403,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			  default:
 					var pc2 = 2 * pinsHOne + pinsVOne - pinCount + 1;
 			}
-			
+
 			if (pinLabelType == 'gen')
 			{
 				c.text(currH, 6, 0, 0, pc2.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
@@ -1417,15 +1417,15 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 			pinCount++;
 		}
 	}
-	
+
 	c.setShadow(false);
-	
+
 	if (w > 40)
 	{
 		c.setFillColor(mxUtils.getValue(this.style, 'strokeColor', '#000000'));
 
 		c.begin();
-		
+
 		switch(startPin) {
 		  case 'nw':
 				c.ellipse(15, 15, 10, 10);
@@ -1439,7 +1439,7 @@ mxShapeElectricalQFPIC.prototype.paintVertexShape = function(c, x, y, w, h)
 		  default:
 				c.ellipse(15, h - 25, 10, 10);
 		}
-		
+
 		c.fillAndStroke();
 	}
 };
@@ -1452,24 +1452,24 @@ mxShapeElectricalQFPIC.prototype.getConstraints = function(style, w, h)
 
 	var pinSpacing = parseFloat(mxUtils.getValue(this.style, 'pinSpacing', '20'));
 	var currH = pinSpacing * 0.5 + 20;
-	
+
 	while (currH <= h - pinSpacing * 0.5 - 20)
 	{
 		constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, 0, currH));
 		constr.push(new mxConnectionConstraint(new mxPoint(1, 0), false, null, 0, currH));
 		currH = currH + pinSpacing;
 	}
-	
+
 	var currH = pinSpacing * 0.5 + 20;
-	
+
 	while (currH <= w - pinSpacing * 0.5 - 20)
 	{
 		constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, currH, 0));
 		constr.push(new mxConnectionConstraint(new mxPoint(0, 1), false, null, currH, 0));
 		currH = currH + pinSpacing;
 	}
-	
-	
+
+
 	return (constr);
 }
 
@@ -1508,7 +1508,7 @@ mxShapeElectricalMux.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalMux.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1522,7 +1522,7 @@ mxShapeElectricalMux.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.setFontColor(fontColor);
 	var dir = mxUtils.getValue(this.style, 'direction', 'east');
 	var txtRot = 0;
-	
+
 	switch(dir)
 	{
 		case 'south' :
@@ -1535,8 +1535,8 @@ mxShapeElectricalMux.prototype.paintVertexShape = function(c, x, y, w, h)
 			txtRot = 90;
 			break;
 	}
-		
-	switch(operation) 
+
+	switch(operation)
 	{
 	  case 'demux':
 			c.begin();
@@ -1556,10 +1556,10 @@ mxShapeElectricalMux.prototype.paintVertexShape = function(c, x, y, w, h)
 			c.close();
 			c.fillAndStroke();
 	};
-	
+
 	var numInputs = 1;
 	var numOutputs = 1;
-	
+
 	if (operation == 'mux')
 	{
 		numInputs = Math.pow(2, selectorPins);
@@ -1570,11 +1570,11 @@ mxShapeElectricalMux.prototype.paintVertexShape = function(c, x, y, w, h)
 		numOutputs = Math.pow(2, selectorPins);
 		var spacing = (h - 16) / numOutputs;
 	}
-	
+
 	var currH = 3 + spacing * 0.5;
-	
+
 	c.begin();
-	
+
 	if (numInputs == 1)
 	{
 		c.moveTo(0, (h - 10) * 0.5);
@@ -1609,7 +1609,7 @@ mxShapeElectricalMux.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	var spacing = (w - 20) / selectorPins;
 	var currW = 10 + spacing * 0.5;
-	
+
 	for (var i = 0; i < selectorPins; i++)
 	{
 		if (operation == 'mux')
@@ -1638,10 +1638,10 @@ mxShapeElectricalMux.prototype.getConstraints = function(style, w, h)
 	var pinRange = (h - 16) / h;
 	var selectorPins = parseInt(mxUtils.getValue(this.style, 'selectorPins', '1'));
 	var operation = mxUtils.getValue(this.style, 'operation', 'mux');
-	
+
 	var numInputs = 1;
 	var numOutputs = 1;
-	
+
 	if (operation == 'mux')
 	{
 		numInputs = Math.pow(2, selectorPins);
@@ -1652,9 +1652,9 @@ mxShapeElectricalMux.prototype.getConstraints = function(style, w, h)
 		numOutputs = Math.pow(2, selectorPins);
 		var spacing = pinRange / numOutputs;
 	}
-	
+
 	var currH = spacing * 0.5;
-	
+
 	if (numInputs == 1)
 	{
 		constr.push(new mxConnectionConstraint(new mxPoint(0, 0.5 * (h - 10) / h), false, 0, 0));
@@ -1683,7 +1683,7 @@ mxShapeElectricalMux.prototype.getConstraints = function(style, w, h)
 
 	var spacing = (w - 20) / (w * selectorPins);
 	var currW = spacing * 0.5;
-	
+
 	for (var i = 0; i < selectorPins; i++)
 	{
 		constr.push(new mxConnectionConstraint(new mxPoint(currW, 1), false, null, 10, 0));
@@ -1719,7 +1719,7 @@ mxShapeElectricalBatteryStack.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalBatteryStack.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1729,7 +1729,7 @@ mxShapeElectricalBatteryStack.prototype.paintVertexShape = function(c, x, y, w, 
 	var bw = h * 0.3;
 	var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 	var dashed = mxUtils.getValue(this.style, mxConstants.STYLE_DASHED, '0');
-	
+
 	var bNum = Math.floor((w - 20) / bw);
 	var startX = (w - bNum * bw) * 0.5;
 
@@ -1741,20 +1741,20 @@ mxShapeElectricalBatteryStack.prototype.paintVertexShape = function(c, x, y, w, 
 		c.moveTo(w - startX - bw * 0.2, h * 0.5);
 		c.lineTo(w, h * 0.5);
 		c.stroke();
-		
+
 		var currX = startX;
 		c.setFillColor(strokeColor);
-		
+
 		for (var i = 0; i < bNum; i++)
 		{
 			c.rect(currX + bw * 0.2, h * 0.25, bw * 0.2, h * 0.5);
 			c.fillAndStroke();
-			
+
 			c.begin();
 			c.moveTo(currX + bw * 0.8, 0);
 			c.lineTo(currX + bw * 0.8, h);
 			c.stroke();
-			
+
 			if (i > 0)
 			{
 				c.setDashed('1');
@@ -1764,7 +1764,7 @@ mxShapeElectricalBatteryStack.prototype.paintVertexShape = function(c, x, y, w, 
 				c.stroke();
 				c.setDashed(dashed);
 			}
-			
+
 			currX = currX + bw;
 		}
 	}
@@ -1803,18 +1803,18 @@ mxShapeElectricalDCSource3_v2.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalDCSource3_v2.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	var ss = Math.max(3, Math.min(h, w) * 0.05); // half of symbol size
 	var i = 3; //indent
 	c.ellipse(0, 0, w, h);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(w * 0.5 - ss, h * 0.05 + i);
 	c.lineTo(w * 0.5 + ss, h * 0.05 + i);
@@ -1858,24 +1858,24 @@ mxShapeElectricalSource.prototype.cst = {
 
 mxShapeElectricalSource.prototype.customProperties = [
 	{name: 'elSourceType', dispName: 'Source Type', type: 'enum', defVal: 'independent',
-		enumList: [{val: 'independent', dispName: 'Independent'}, 
+		enumList: [{val: 'independent', dispName: 'Independent'},
 			       {val: 'dependent', dispName: 'Dependent'}]
 	},
 	{name: 'elSignalType', dispName: 'Signal Type', type: 'enum', defVal: 'ac',
-		enumList: [{val: 'ac', dispName: 'AC'}, 
-	       	   {val: 'none', dispName: 'None'},
-	       	   {val: 'square', dispName: 'Square'},
-	       	   {val: 'triangular', dispName: 'Triangular'},
-	       	   {val: 'sawtooth', dispName: 'Sawtooth'},
-	       	   {val: 'noise', dispName: 'Noise'},
-	       	   {val: 'ideal', dispName: 'Ideal'},
-	       	   {val: 'expSquib', dispName: 'Explosive Squib'},
-	       	   {val: 'pulse', dispName: 'Pulse'},
-	       	   {val: 'invPulse', dispName: 'Inverse Pulse'},
-	       	   {val: 'chopSquare', dispName: 'Chopped Square'},
-	       	   {val: 'stepOn', dispName: 'Step On'},
-	       	   {val: 'stepOff', dispName: 'Step Off'},
-	       	   {val: 'dc1', dispName: 'DC Horizontal'},
+		enumList: [{val: 'ac', dispName: 'AC'},
+		   {val: 'none', dispName: 'None'},
+		   {val: 'square', dispName: 'Square'},
+		   {val: 'triangular', dispName: 'Triangular'},
+		   {val: 'sawtooth', dispName: 'Sawtooth'},
+		   {val: 'noise', dispName: 'Noise'},
+		   {val: 'ideal', dispName: 'Ideal'},
+		   {val: 'expSquib', dispName: 'Explosive Squib'},
+		   {val: 'pulse', dispName: 'Pulse'},
+		   {val: 'invPulse', dispName: 'Inverse Pulse'},
+		   {val: 'chopSquare', dispName: 'Chopped Square'},
+		   {val: 'stepOn', dispName: 'Step On'},
+		   {val: 'stepOff', dispName: 'Step Off'},
+		   {val: 'dc1', dispName: 'DC Horizontal'},
 		       {val: 'dc2', dispName: 'DC Vertical'},
 		       {val: 'dc3', dispName: 'DC Plus minus'}]
 	}
@@ -1883,13 +1883,13 @@ mxShapeElectricalSource.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSource.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	var sourceType = mxUtils.getValue(this.style, 'elSourceType', 'independent');
 	var signalType = mxUtils.getValue(this.style, 'elSignalType', 'none');
 
@@ -1910,7 +1910,7 @@ mxShapeElectricalSource.prototype.paintVertexShape = function(c, x, y, w, h)
 				c.fillAndStroke();
 			break;
 	}
-	
+
 	switch (signalType)
 	{
 		case "ac" :
@@ -1987,7 +1987,7 @@ mxShapeElectricalSource.prototype.paintVertexShape = function(c, x, y, w, h)
 
 				var strokeColor = mxUtils.getValue(this.style, mxConstants.STYLE_STROKECOLOR, '#000000');
 				c.setFillColor(strokeColor);
-				
+
 				c.moveTo(w * 0.2, h * 0.25);
 				c.lineTo(w * 0.13, h * 0.4);
 				c.lineTo(w * 0.28, h * 0.33);
@@ -2061,12 +2061,12 @@ mxShapeElectricalSource.prototype.paintVertexShape = function(c, x, y, w, h)
 		case "dc3" :
 				var ss = Math.max(3, Math.min(h, w) * 0.05); // half of symbol size
 				var i = 3; //indent
-				
+
 				if (sourceType == 'dependent')
 				{
 					i += 3;
 				}
-				
+
 				c.begin();
 				c.moveTo(w * 0.5 - ss, h * 0.05 + i);
 				c.lineTo(w * 0.5 + ss, h * 0.05 + i);
@@ -2111,19 +2111,19 @@ mxShapeElectricalTwoWaySwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTwoWaySwitch.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
 	var switchState = mxUtils.getValue(this.style, 'elSwitchState', '1');
-	
+
 	c.begin();
 
 	c.moveTo(0, 0.5 * h);
 	c.lineTo(0.2 * w, 0.5 * h);
-	
+
 	c.moveTo(0.8 * w, 0.88 * h);
 	c.lineTo(w, 0.88 * h);
 
@@ -2142,7 +2142,7 @@ mxShapeElectricalTwoWaySwitch.prototype.paintVertexShape = function(c, x, y, w, 
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.72 * w, 0.77 * h, 0.08 * w, 0.23 * h);
 	c.fillAndStroke();
 	c.ellipse(0.72 * w, 0, 0.08 * w, 0.23 * h);
@@ -2193,7 +2193,7 @@ mxShapeElectricalPushbutton.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalPushbutton.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2228,7 +2228,7 @@ mxShapeElectricalPushbutton.prototype.paintVertexShape = function(c, x, y, w, h)
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.72 * w, 0.65 * h, 0.08 * w, 0.3 * h);
 	c.fillAndStroke();
 	c.ellipse(0.2 * w, 0.65 * h, 0.08 * w, 0.3 * h);
@@ -2276,7 +2276,7 @@ mxShapeElectricalSingleSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSingleSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2303,7 +2303,7 @@ mxShapeElectricalSingleSwitch.prototype.paintVertexShape = function(c, x, y, w, 
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.72 * w, 0.65 * h, 0.08 * w, 0.3 * h);
 	c.fillAndStroke();
 	c.ellipse(0.2 * w, 0.65 * h, 0.08 * w, 0.3 * h);
@@ -2351,7 +2351,7 @@ mxShapeElectricalSwitchDisconnector.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSwitchDisconnector.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2378,7 +2378,7 @@ mxShapeElectricalSwitchDisconnector.prototype.paintVertexShape = function(c, x, 
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.72 * w, 0.68 * h, 0.08 * w, 0.32 * h);
 	c.fillAndStroke();
 };
@@ -2424,7 +2424,7 @@ mxShapeElectricalFuse2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalFuse2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2442,7 +2442,7 @@ mxShapeElectricalFuse2.prototype.paintVertexShape = function(c, x, y, w, h)
 	if (switchState == 'off')
 	{
 		c.lineTo(0.76 * w, 0);
-		
+
 		c.moveTo(0.348 * w, 0.47 * h);
 		c.lineTo(0.563 * w, 0.13 * h);
 		c.lineTo(0.603 * w, 0.46 * h);
@@ -2504,7 +2504,7 @@ mxShapeElectricalLiquidLevelActuatedSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalLiquidLevelActuatedSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2591,7 +2591,7 @@ mxShapeElectricalLiquidLevelActuatedSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalLiquidLevelActuatedSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2690,7 +2690,7 @@ mxShapeElectricalGasFlowActuatedSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalGasFlowActuatedSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2713,7 +2713,7 @@ mxShapeElectricalGasFlowActuatedSwitch.prototype.paintVertexShape = function(c, 
 		c.lineTo(0.58 * w, 0.4 * h);
 		c.lineTo(0.42 * w, 0.4 * h);
 		c.close();
-		
+
 		c.moveTo(0.54 * w, 0.34 * h);
 		c.lineTo(0.54 * w, 0.09 * h);
 		c.lineTo(0.46 * w, 0.09 * h);
@@ -2724,7 +2724,7 @@ mxShapeElectricalGasFlowActuatedSwitch.prototype.paintVertexShape = function(c, 
 		c.moveTo(0.5 * w, 0.63 * h);
 		c.lineTo(0.5 * w, 0.75 * h);
 		c.stroke();
-		
+
 		c.ellipse(0.475 * w, 0.165 * h, 0.025 * w, 0.06 * h);
 		c.stroke();
 	}
@@ -2736,7 +2736,7 @@ mxShapeElectricalGasFlowActuatedSwitch.prototype.paintVertexShape = function(c, 
 		c.lineTo(0.58 * w, 0.65 * h);
 		c.lineTo(0.42 * w, 0.65 * h);
 		c.close();
-		
+
 		c.moveTo(0.54 * w, 0.59 * h);
 		c.lineTo(0.54 * w, 0.34 * h);
 		c.lineTo(0.46 * w, 0.34 * h);
@@ -2747,7 +2747,7 @@ mxShapeElectricalGasFlowActuatedSwitch.prototype.paintVertexShape = function(c, 
 		c.moveTo(0.5 * w, 0.88 * h);
 		c.lineTo(0.5 * w, h);
 		c.stroke();
-		
+
 		c.ellipse(0.475 * w, 0.415 * h, 0.025 * w, 0.06 * h);
 		c.stroke();
 	}
@@ -2794,7 +2794,7 @@ mxShapeElectricalFlowActuatedSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalFlowActuatedSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2829,7 +2829,7 @@ mxShapeElectricalFlowActuatedSwitch.prototype.paintVertexShape = function(c, x, 
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.2 * w, 0, 0.08 * w, 0.2 * h);
 	c.stroke();
 
@@ -2841,7 +2841,7 @@ mxCellRenderer.registerShape(mxShapeElectricalFlowActuatedSwitch.prototype.cst.S
 
 mxShapeElectricalFlowActuatedSwitch.prototype.constraints = [
 	new mxConnectionConstraint(new mxPoint(0, 0.27), true),
-  	new mxConnectionConstraint(new mxPoint(1, 0.27), true)
+	new mxConnectionConstraint(new mxPoint(1, 0.27), true)
 	];
 
 //**********************************************************************************************************************************************************
@@ -2878,7 +2878,7 @@ mxShapeElectricalPressureActuatedSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalPressureActuatedSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2917,7 +2917,7 @@ mxShapeElectricalPressureActuatedSwitch.prototype.paintVertexShape = function(c,
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.2 * w, 0, 0.08 * w, 0.2 * h);
 	c.stroke();
 
@@ -2966,7 +2966,7 @@ mxShapeElectricalTemperatureActuatedSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTemperatureActuatedSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3005,7 +3005,7 @@ mxShapeElectricalTemperatureActuatedSwitch.prototype.paintVertexShape = function
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.2 * w, 0, 0.08 * w, 0.2 * h);
 	c.stroke();
 
@@ -3054,7 +3054,7 @@ mxShapeElectricalSafetyInterlockSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSafetyInterlockSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3085,7 +3085,7 @@ mxShapeElectricalSafetyInterlockSwitch.prototype.paintVertexShape = function(c, 
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.2 * w, 0.27 * h, 0.08 * w, 0.14 * h);
 	c.stroke();
 
@@ -3134,7 +3134,7 @@ mxShapeElectricalTemperatureSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTemperatureSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3158,7 +3158,7 @@ mxShapeElectricalTemperatureSwitch.prototype.paintVertexShape = function(c, x, y
 	}
 
 	c.stroke();
-	
+
 	c.ellipse(0.43 * w, 0, 0.1 * w, 0.22 * h);
 	c.fillAndStroke();
 	c.begin();
@@ -3173,7 +3173,7 @@ mxShapeElectricalTemperatureSwitch.prototype.constraints = [
 	new mxConnectionConstraint(new mxPoint(0, 1), true),
 	new mxConnectionConstraint(new mxPoint(1, 1), true)
 	];
-	
+
 //**********************************************************************************************************************************************************
 // Thermostat2
 //**********************************************************************************************************************************************************
@@ -3208,7 +3208,7 @@ mxShapeElectricalThermostat2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalThermostat2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3219,7 +3219,7 @@ mxShapeElectricalThermostat2.prototype.paintVertexShape = function(c, x, y, w, h
 	c.begin();
 	c.moveTo(0.8 * w, 0.86 * h);
 	c.lineTo(w, 0.86 * h);
-	c.moveTo(0, 0.86 * h);	
+	c.moveTo(0, 0.86 * h);
 	c.lineTo(0.2 * w, 0.86 * h);
 
 	if (switchState == 'off')
@@ -3282,7 +3282,7 @@ mxShapeElectricalLimitSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalLimitSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3293,7 +3293,7 @@ mxShapeElectricalLimitSwitch2.prototype.paintVertexShape = function(c, x, y, w, 
 	c.begin();
 	c.moveTo(0.8 * w, 0.84 * h);
 	c.lineTo(w, 0.84 * h);
-	c.moveTo(0, 0.84 * h);	
+	c.moveTo(0, 0.84 * h);
 	c.lineTo(0.2 * w, 0.84 * h);
 
 	if (switchState == 'off')
@@ -3361,7 +3361,7 @@ mxShapeElectricalCircuitBreaker2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalCircuitBreaker2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3376,7 +3376,7 @@ mxShapeElectricalCircuitBreaker2.prototype.paintVertexShape = function(c, x, y, 
 	c.lineTo(0.85 * w, h);
 	c.moveTo(0.85 * w, 0.6 * h);
 	c.lineTo(0.75 * w, h);
-	c.moveTo(0, 0.8 * h);	
+	c.moveTo(0, 0.8 * h);
 	c.lineTo(0.24 * w, 0.8 * h);
 
 	if (switchState == 'off')
@@ -3428,7 +3428,7 @@ mxShapeElectricalSelectorSwitch3Position2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSelectorSwitch3Position2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3456,7 +3456,7 @@ mxShapeElectricalSelectorSwitch3Position2.prototype.paintVertexShape = function(
 	c.ellipse(0.6 * w, 0.87 * h, 0.08 * w, 0.13 * h);
 	c.fillAndStroke();
 	c.setFillColor(strokeColor);
-	
+
 	if (switchState == '1')
 	{
 		c.begin();
@@ -3535,7 +3535,7 @@ mxShapeElectricalSelectorSwitch4Position2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSelectorSwitch4Position2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3567,7 +3567,7 @@ mxShapeElectricalSelectorSwitch4Position2.prototype.paintVertexShape = function(
 	c.ellipse(0.6 * w, 0.91 * h, 0.08 * w, 0.09 * h);
 	c.fillAndStroke();
 	c.setFillColor(strokeColor);
-	
+
 	if (switchState == '1')
 	{
 		c.begin();
@@ -3659,7 +3659,7 @@ mxShapeElectricalSelectorSwitch6Position2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSelectorSwitch6Position2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3699,7 +3699,7 @@ mxShapeElectricalSelectorSwitch6Position2.prototype.paintVertexShape = function(
 	c.ellipse(0.31 * w, 0.94 * h, 0.08 * w, 0.06 * h);
 	c.fillAndStroke();
 	c.setFillColor(strokeColor);
-	
+
 	if (switchState == '1')
 	{
 		c.begin();
@@ -3822,7 +3822,7 @@ mxShapeElectricalShortingSelectorSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalShortingSelectorSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3944,7 +3944,7 @@ mxShapeElectricalProximityLimitSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalProximityLimitSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3963,7 +3963,7 @@ mxShapeElectricalProximityLimitSwitch2.prototype.paintVertexShape = function(c, 
 	c.lineTo(0.5 * w, h);
 	c.close();
 	c.stroke();
-	
+
 	if (switchState == 'off')
 	{
 		c.begin();
@@ -4030,7 +4030,7 @@ mxShapeElectricalInertiaSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalInertiaSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4044,7 +4044,7 @@ mxShapeElectricalInertiaSwitch2.prototype.paintVertexShape = function(c, x, y, w
 	c.moveTo(0.8 * w, 0.85 * h);
 	c.lineTo(w, 0.85 * h);
 	c.stroke();
-	
+
 	if (switchState == 'off')
 	{
 		c.begin();
@@ -4117,7 +4117,7 @@ mxShapeElectricalPushbuttonBreak2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalPushbuttonBreak2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4131,7 +4131,7 @@ mxShapeElectricalPushbuttonBreak2.prototype.paintVertexShape = function(c, x, y,
 	c.moveTo(0.8 * w, 0.8 * h);
 	c.lineTo(w, 0.8 * h);
 	c.stroke();
-	
+
 	if (switchState == 'off')
 	{
 		c.begin();
@@ -4198,7 +4198,7 @@ mxShapeElectricalManualSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalManualSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4211,7 +4211,7 @@ mxShapeElectricalManualSwitch2.prototype.paintVertexShape = function(c, x, y, w,
 	c.lineTo(w, h);
 	c.moveTo(0, h);
 	c.lineTo(0.25 * w, h);
-	
+
 	if (switchState == 'off')
 	{
 		c.lineTo(0.76 * w, 0.1 * h);
@@ -4232,7 +4232,7 @@ mxShapeElectricalManualSwitch2.prototype.paintVertexShape = function(c, x, y, w,
 		c.moveTo(0.41 * w, 0.45 * h);
 		c.lineTo(0.57 * w, 0.45 * h);
 	}
-	
+
 	c.stroke();
 };
 
@@ -4278,7 +4278,7 @@ mxShapeElectricalTwoWayContact2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTwoWayContact2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4293,7 +4293,7 @@ mxShapeElectricalTwoWayContact2.prototype.paintVertexShape = function(c, x, y, w
 	c.lineTo(w, 0);
 	c.moveTo(0.67 * w, h);
 	c.lineTo(w, h);
-	
+
 	if (switchState == '1')
 	{
 		c.moveTo(0.28 * w, 0.46 * h);
@@ -4309,7 +4309,7 @@ mxShapeElectricalTwoWayContact2.prototype.paintVertexShape = function(c, x, y, w
 		c.moveTo(0.28 * w, 0.5 * h);
 		c.lineTo(0.67 * w, 0.5 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.4 * h, 0.08 * w, 0.2 * h);
 	c.fillAndStroke();
@@ -4357,7 +4357,7 @@ mxShapeElectricalPassingMakeContact2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalPassingMakeContact2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4371,7 +4371,7 @@ mxShapeElectricalPassingMakeContact2.prototype.paintVertexShape = function(c, x,
 	c.lineTo(0.93 * w, h);
 	c.moveTo(0, 0.7 * h);
 	c.lineTo(0.25 * w, 0.7 * h);
-	
+
 	if (switchState == 'off')
 	{
 		c.lineTo(0.76 * w, 0);
@@ -4380,7 +4380,7 @@ mxShapeElectricalPassingMakeContact2.prototype.paintVertexShape = function(c, x,
 	{
 		c.lineTo(0.76 * w, 0.7 * h);
 	}
-	
+
 	c.stroke();
 };
 
@@ -4425,7 +4425,7 @@ mxShapeElectricalDPST2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalDPST2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4442,7 +4442,7 @@ mxShapeElectricalDPST2.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0.2 * w, 0.92 * h);
 	c.moveTo(0.8 * w, 0.92 * h);
 	c.lineTo(w, 0.92 * h);
-	
+
 	if (switchState == 'off')
 	{
 		c.moveTo(0.28 * w, 0.38 * h);
@@ -4469,7 +4469,7 @@ mxShapeElectricalDPST2.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(0.5 * w, 0.76 * h);
 		c.lineTo(0.5 * w, 0.89 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.325 * h, 0.08 * w, 0.15 * h);
 	c.fillAndStroke();
@@ -4524,7 +4524,7 @@ mxShapeElectricalSpringReturn3.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalSpringReturn3.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4559,7 +4559,7 @@ mxShapeElectricalSpringReturn3.prototype.paintVertexShape = function(c, x, y, w,
 		c.lineTo(0.765 * w, 0.62 * h);
 		c.fillAndStroke();
 	}
-	
+
 	c.ellipse(0.205 * w, 0.5 * h, 0.08 * w, 0.24 * h);
 	c.fillAndStroke();
 };
@@ -4605,7 +4605,7 @@ mxShapeElectricalLimitSwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalLimitSwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4638,7 +4638,7 @@ mxShapeElectricalLimitSwitch.prototype.paintVertexShape = function(c, x, y, w, h
 		c.lineTo(0.72 * w, 0.02 * h);
 		c.fillAndStroke();
 	}
-	
+
 	c.ellipse(0.2 * w, 0.04 * h, 0.08 * w, 0.24 * h);
 	c.fillAndStroke();
 	c.ellipse(0.72 * w, 0.04 * h, 0.08 * w, 0.24 * h);
@@ -4686,7 +4686,7 @@ mxShapeElectricalDPDT3.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalDPDT3.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4742,7 +4742,7 @@ mxShapeElectricalDPDT3.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(0.515 * w, 0.73 * h);
 		c.lineTo(0.515 * w, 0.805 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.265 * w, 0.18 * h, 0.105 * w, 0.095 * h);
 	c.fillAndStroke();
@@ -4803,7 +4803,7 @@ mxShapeElectricalTwoPositionSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTwoPositionSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4822,7 +4822,7 @@ mxShapeElectricalTwoPositionSwitch2.prototype.paintVertexShape = function(c, x, 
 	c.lineTo(0.5 * w, h);
 	c.moveTo(0.63 * w, 0.145 * h);
 	c.arcTo(0.2 * w, 0.22 * h, 0, 0, 1, 0.835 * w, 0.36 * h);
-	
+
 	if (switchState == '1')
 	{
 		c.moveTo(0.24 * w, 0.5 * h);
@@ -4853,7 +4853,7 @@ mxShapeElectricalTwoPositionSwitch2.prototype.paintVertexShape = function(c, x, 
 		c.moveTo(0.39 * w, 0.44 * h);
 		c.lineTo(0.55 * w, 0.61 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.4575 * h, 0.08 * w, 0.085 * h);
 	c.fillAndStroke();
@@ -4921,7 +4921,7 @@ mxShapeElectricalThreePositionSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalThreePositionSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -4938,7 +4938,7 @@ mxShapeElectricalThreePositionSwitch2.prototype.paintVertexShape = function(c, x
 	c.lineTo(0.785 * w, 0.825 * h);
 	c.moveTo(0.12 * w, 0.62 * h);
 	c.arcTo(0.38 * w, 0.38 * h, 0, 0, 1, 0.31 * w, 0.26 * h);
-	
+
 	if (switchState == '1')
 	{
 		c.moveTo(0.5 * w, 0.26 * h);
@@ -4954,7 +4954,7 @@ mxShapeElectricalThreePositionSwitch2.prototype.paintVertexShape = function(c, x
 		c.moveTo(0.25 * w, 0.79 * h);
 		c.arcTo(0.5 * w, 0.5 * h, 0, 0, 1, 0.75 * w, 0.79 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.74 * h, 0.1 * w, 0.1 * h);
 	c.fillAndStroke();
@@ -5020,7 +5020,7 @@ mxShapeElectricalFourPositionSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalFourPositionSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5039,7 +5039,7 @@ mxShapeElectricalFourPositionSwitch2.prototype.paintVertexShape = function(c, x,
 	c.lineTo(0.5 * w, h);
 	c.moveTo(0.37 * w, 0.145 * h);
 	c.arcTo(0.2 * w, 0.22 * h, 0, 0, 0, 0.165 * w, 0.36 * h);
-	
+
 	if (switchState == '1')
 	{
 		c.moveTo(0.32 * w, 0.7 * h);
@@ -5100,7 +5100,7 @@ mxShapeElectricalFourPositionSwitch2.prototype.paintVertexShape = function(c, x,
 		c.moveTo(0.68 * w, 0.32 * h);
 		c.lineTo(0.32 * w, 0.68 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.4575 * h, 0.08 * w, 0.085 * h);
 	c.fillAndStroke();
@@ -5167,7 +5167,7 @@ mxShapeElectricalPushbuttonMakeSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalPushbuttonMakeSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5180,7 +5180,7 @@ mxShapeElectricalPushbuttonMakeSwitch2.prototype.paintVertexShape = function(c, 
 	c.lineTo(0.2 * w, 0.94 * h);
 	c.moveTo(0.8 * w, 0.94 * h);
 	c.lineTo(w, 0.94 * h);
-	
+
 	if (switchState == '1')
 	{
 		c.moveTo(0.5 * w, 0);
@@ -5195,7 +5195,7 @@ mxShapeElectricalPushbuttonMakeSwitch2.prototype.paintVertexShape = function(c, 
 		c.moveTo(0.24 * w, 0.87 * h);
 		c.lineTo(0.76 * w, 0.87 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.88 * h, 0.08 * w, 0.12 * h);
 	c.fillAndStroke();
@@ -5244,7 +5244,7 @@ mxShapeElectricalPushbuttonTwoCircuitSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalPushbuttonTwoCircuitSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5261,7 +5261,7 @@ mxShapeElectricalPushbuttonTwoCircuitSwitch2.prototype.paintVertexShape = functi
 	c.lineTo(0.2 * w, 0.96 * h);
 	c.moveTo(0.8 * w, 0.96 * h);
 	c.lineTo(w, 0.96 * h);
-	
+
 	if (switchState == '1')
 	{
 		c.moveTo(0.5 * w, 0);
@@ -5276,7 +5276,7 @@ mxShapeElectricalPushbuttonTwoCircuitSwitch2.prototype.paintVertexShape = functi
 		c.moveTo(0.24 * w, 0.91 * h);
 		c.lineTo(0.76 * w, 0.91 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.92 * h, 0.08 * w, 0.08 * h);
 	c.fillAndStroke();
@@ -5331,7 +5331,7 @@ mxShapeElectricalTimeDelaySwitch.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTimeDelaySwitch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5344,7 +5344,7 @@ mxShapeElectricalTimeDelaySwitch.prototype.paintVertexShape = function(c, x, y, 
 	c.lineTo(0.2 * w, 0.13 * h);
 	c.moveTo(0.8 * w, 0.13 * h);
 	c.lineTo(w, 0.13 * h);
-	
+
 	if (switchState == 'off')
 	{
 		c.moveTo(0.5 * w, 0.37 * h);
@@ -5365,7 +5365,7 @@ mxShapeElectricalTimeDelaySwitch.prototype.paintVertexShape = function(c, x, y, 
 		c.lineTo(0.5 * w, 0.5 * h);
 		c.lineTo(0.56 * w, 0.67 * h);
 	}
-	
+
 	c.stroke();
 	c.ellipse(0.2 * w, 0.03 * h, 0.08 * w, 0.19 * h);
 	c.fillAndStroke();
@@ -5414,7 +5414,7 @@ mxShapeElectricalTimeDelaySwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalTimeDelaySwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5425,7 +5425,7 @@ mxShapeElectricalTimeDelaySwitch2.prototype.paintVertexShape = function(c, x, y,
 	c.begin();
 	c.moveTo(0, 0.45 * h);
 	c.lineTo(0.23 * w, 0.45 * h);
-	
+
 	if (switchState == 'off')
 	{
 		c.lineTo(0.75 * w, 0);
@@ -5451,7 +5451,7 @@ mxShapeElectricalTimeDelaySwitch2.prototype.paintVertexShape = function(c, x, y,
 		c.moveTo(0.4 * w, h);
 		c.arcTo(0.11 * w, 0.25 * h, 0, 0, 1, 0.6 * w, h);
 	}
-	
+
 	c.stroke();
 };
 
@@ -5496,7 +5496,7 @@ mxShapeElectricalIsolatorSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalIsolatorSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5511,7 +5511,7 @@ mxShapeElectricalIsolatorSwitch2.prototype.paintVertexShape = function(c, x, y, 
 	c.lineTo(0.8 * w, h);
 	c.moveTo(0, 0.8 * h);
 	c.lineTo(0.23 * w, 0.8 * h);
-	
+
 	if (switchState == 'off')
 	{
 		c.lineTo(0.75 * w, 0);
@@ -5520,7 +5520,7 @@ mxShapeElectricalIsolatorSwitch2.prototype.paintVertexShape = function(c, x, y, 
 	{
 		c.lineTo(0.8 * w, 0.8 * h);
 	}
-	
+
 	c.stroke();
 };
 
@@ -5565,7 +5565,7 @@ mxShapeElectricalChangeoverContactSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalChangeoverContactSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5576,7 +5576,7 @@ mxShapeElectricalChangeoverContactSwitch2.prototype.paintVertexShape = function(
 	c.begin();
 	c.moveTo(0, h);
 	c.lineTo(0.25 * w, h);
-	
+
 	if (switchState == '1')
 	{
 		c.lineTo(0.76 * w, 0.2 * h);
@@ -5595,7 +5595,7 @@ mxShapeElectricalChangeoverContactSwitch2.prototype.paintVertexShape = function(
 		c.moveTo(w, 0);
 		c.lineTo(0.8 * w, 0);
 	}
-	
+
 	c.stroke();
 };
 
@@ -5641,7 +5641,7 @@ mxShapeElectricalReedSwitch2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeElectricalReedSwitch2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -5664,7 +5664,7 @@ mxShapeElectricalReedSwitch2.prototype.paintVertexShape = function(c, x, y, w, h
 	c.lineTo(0.65 * w, 0.5 * h);
 	c.moveTo(0, 0.5 * h);
 	c.lineTo(0.35 * w, 0.5 * h);
-	
+
 	if (switchState == 'on')
 	{
 		c.lineTo(0.65 * w, 0.5 * h);
@@ -5673,7 +5673,7 @@ mxShapeElectricalReedSwitch2.prototype.paintVertexShape = function(c, x, y, w, h
 	{
 		c.lineTo(0.65 * w, 0.25 * h);
 	}
-	
+
 	c.stroke();
 };
 

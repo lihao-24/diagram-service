@@ -13,13 +13,13 @@
  * and <mxConstants.STYLE_SWIMLANE_LINE> to hide the line between the title
  * region and the content area. The <mxConstants.STYLE_HORIZONTAL> affects
  * the orientation of this shape, not only its label.
- * 
+ *
  * Constructor: mxSwimlane
  *
  * Constructs a new swimlane shape.
- * 
+ *
  * Parameters:
- * 
+ *
  * bounds - <mxRectangle> that defines the bounds. This is stored in
  * <mxShape.bounds>.
  * fill - String that defines the fill color. This is stored in <fill>.
@@ -60,7 +60,7 @@ mxSwimlane.prototype.fixedHeaderDefault = true;
 
 /**
  * Function: apply
- * 
+ *
  * Extends mxShape to update the swimlane styles.
  *
  * Parameters:
@@ -71,7 +71,7 @@ mxSwimlane.prototype.fixedHeaderDefault = true;
 {
 	var old = this.spacing;
 	mxShape.prototype.apply.apply(this, arguments);
-	
+
 	if (this.style != null)
 	{
 		this.laneFill = mxUtils.getValue(this.style,
@@ -82,7 +82,7 @@ mxSwimlane.prototype.fixedHeaderDefault = true;
 
 /**
  * Function: isRoundable
- * 
+ *
  * Adds roundable support.
  */
 mxSwimlane.prototype.isRoundable = function()
@@ -92,7 +92,7 @@ mxSwimlane.prototype.isRoundable = function()
 
 /**
  * Function: getTitleSize
- * 
+ *
  * Returns the title size.
  */
 mxSwimlane.prototype.getTitleSize = function()
@@ -104,7 +104,7 @@ mxSwimlane.prototype.getTitleSize = function()
 
 /**
  * Function: getLabelBounds
- * 
+ *
  * Returns the bounding box for the label.
  */
 mxSwimlane.prototype.getLabelBounds = function(rect)
@@ -149,27 +149,27 @@ mxSwimlane.prototype.getLabelBounds = function(rect)
 	else
 	{
 		var tmp = Math.min(bounds.width, start * this.scale);
-		
+
 		if (realFlipH || realFlipV)
 		{
-			bounds.x += bounds.width - tmp;	
+			bounds.x += bounds.width - tmp;
 		}
 
 		bounds.width = tmp;
 	}
-	
+
 	return bounds;
 };
 
 /**
  * Function: getGradientBounds
- * 
+ *
  * Returns the bounding box for the gradient box for this shape.
  */
 mxSwimlane.prototype.getGradientBounds = function(c, x, y, w, h)
 {
 	var start = this.getTitleSize();
-	
+
 	if (this.isHorizontal())
 	{
 		return new mxRectangle(x, y, w, Math.min(start, h));
@@ -182,7 +182,7 @@ mxSwimlane.prototype.getGradientBounds = function(c, x, y, w, h)
 
 /**
  * Function: getSwimlaneArcSize
- * 
+ *
  * Returns the arcsize for the swimlane.
  */
 mxSwimlane.prototype.getSwimlaneArcSize = function(w, h, start)
@@ -197,7 +197,7 @@ mxSwimlane.prototype.getSwimlaneArcSize = function(w, h, start)
 		var f = mxUtils.getValue(this.style, mxConstants.STYLE_ARCSIZE,
 			mxConstants.RECTANGLE_ROUNDING_FACTOR * 100) / 100;
 
-		return start * f * 3; 
+		return start * f * 3;
 	}
 };
 
@@ -230,7 +230,7 @@ mxSwimlane.prototype.paintVertexShape = function(c, x, y, w, h)
 		}
 
 		var r = 0;
-		
+
 		if (this.isHorizontal())
 		{
 			start = Math.min(start, h);
@@ -239,9 +239,9 @@ mxSwimlane.prototype.paintVertexShape = function(c, x, y, w, h)
 		{
 			start = Math.min(start, w);
 		}
-		
+
 		c.translate(x, y);
-		
+
 		if (!this.isRounded)
 		{
 			this.paintSwimlane(c, x, y, w, h, start);
@@ -252,7 +252,7 @@ mxSwimlane.prototype.paintVertexShape = function(c, x, y, w, h)
 			r = Math.min(((this.isHorizontal()) ? h : w) - start, Math.min(start, r));
 			this.paintRoundedSwimlane(c, x, y, w, h, start, r);
 		}
-		
+
 		var sep = mxUtils.getValue(this.style, mxConstants.STYLE_SEPARATORCOLOR, mxConstants.NONE);
 		this.paintSeparator(c, x, y, w, h, start, sep);
 
@@ -263,7 +263,7 @@ mxSwimlane.prototype.paintVertexShape = function(c, x, y, w, h)
 			c.image(bounds.x - x, bounds.y - y, bounds.width, bounds.height,
 					this.image, false, false, false, clipPath);
 		}
-		
+
 		if (this.glass)
 		{
 			c.setShadow(false);
@@ -282,7 +282,7 @@ mxSwimlane.prototype.configurePointerEvents = function(c)
 	var events = true;
 	var head = true;
 	var body = true;
-	
+
 	if (this.style != null)
 	{
 		events = mxUtils.getValue(this.style, mxConstants.STYLE_POINTER_EVENTS, '1') == '1';
@@ -307,7 +307,7 @@ mxSwimlane.prototype.paintSwimlane = function(c, x, y, w, h, start)
 	var line = true;
 	var head = true;
 	var body = true;
-	
+
 	if (this.style != null)
 	{
 		events = mxUtils.getValue(this.style, mxConstants.STYLE_POINTER_EVENTS, '1') == '1';
@@ -339,12 +339,12 @@ mxSwimlane.prototype.paintSwimlane = function(c, x, y, w, h, start)
 			{
 				c.pointerEvents = false;
 			}
-			
+
 			if (fill != mxConstants.NONE)
 			{
 				c.setFillColor(fill);
 			}
-			
+
 			c.begin();
 			c.moveTo(0, start);
 			c.lineTo(0, h);
@@ -391,18 +391,18 @@ mxSwimlane.prototype.paintSwimlane = function(c, x, y, w, h, start)
 			{
 				c.pointerEvents = false;
 			}
-			
+
 			if (fill != mxConstants.NONE)
 			{
 				c.setFillColor(fill);
 			}
-			
+
 			c.begin();
 			c.moveTo(start, 0);
 			c.lineTo(w, 0);
 			c.lineTo(w, h);
 			c.lineTo(start, h);
-			
+
 			if (body)
 			{
 				if (fill == mxConstants.NONE)
@@ -420,7 +420,7 @@ mxSwimlane.prototype.paintSwimlane = function(c, x, y, w, h, start)
 			}
 		}
 	}
-	
+
 	if (line)
 	{
 		this.paintDivider(c, x, y, w, h, start, fill == mxConstants.NONE);
@@ -439,7 +439,7 @@ mxSwimlane.prototype.paintRoundedSwimlane = function(c, x, y, w, h, start, r)
 	var line = true;
 	var head = true;
 	var body = true;
-	
+
 	if (this.style != null)
 	{
 		events = mxUtils.getValue(this.style, mxConstants.STYLE_POINTER_EVENTS, '1') == '1';
@@ -473,12 +473,12 @@ mxSwimlane.prototype.paintRoundedSwimlane = function(c, x, y, w, h, start, r)
 			{
 				c.pointerEvents = false;
 			}
-			
+
 			if (fill != mxConstants.NONE)
 			{
 				c.setFillColor(fill);
 			}
-			
+
 			c.begin();
 			c.moveTo(0, start);
 			c.lineTo(0, h - r);
@@ -486,7 +486,7 @@ mxSwimlane.prototype.paintRoundedSwimlane = function(c, x, y, w, h, start, r)
 			c.lineTo(w - Math.min(w / 2, r), h);
 			c.quadTo(w, h, w, h - r);
 			c.lineTo(w, start);
-			
+
 			if (body)
 			{
 				if (fill == mxConstants.NONE)
@@ -529,12 +529,12 @@ mxSwimlane.prototype.paintRoundedSwimlane = function(c, x, y, w, h, start, r)
 			{
 				c.pointerEvents = false;
 			}
-			
+
 			if (fill != mxConstants.NONE)
 			{
 				c.setFillColor(fill);
 			}
-			
+
 			c.begin();
 			c.moveTo(start, h);
 			c.lineTo(w - r, h);
@@ -582,7 +582,7 @@ mxSwimlane.prototype.paintDivider = function(c, x, y, w, h, start, shadow)
 		}
 
 		c.begin();
-		
+
 		if (this.isHorizontal())
 		{
 			c.moveTo(0, start);
@@ -610,7 +610,7 @@ mxSwimlane.prototype.paintSeparator = function(c, x, y, w, h, start, color)
 		c.setStrokeColor(color);
 		c.setDashed(true);
 		c.begin();
-		
+
 		if (this.isHorizontal())
 		{
 			c.moveTo(w, start);
@@ -621,7 +621,7 @@ mxSwimlane.prototype.paintSeparator = function(c, x, y, w, h, start, color)
 			c.moveTo(start, 0);
 			c.lineTo(w, 0);
 		}
-		
+
 		c.stroke();
 		c.setDashed(false);
 	}

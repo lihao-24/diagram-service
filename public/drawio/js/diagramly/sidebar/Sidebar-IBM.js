@@ -10,7 +10,7 @@
 		var dt = 'ibm ';
 		var sb = this;
 		var s = 'image;aspect=fixed;perimeter=ellipsePerimeter;html=1;align=center;shadow=0;dashed=0;fontColor=#4277BB;labelBackgroundColor=default;fontSize=12;spacingTop=3;image=img/lib/ibm/';
-		
+
 		// Adds IBM shapes
 		this.setCurrentSearchEntryLibrary('ibm', 'ibmAnalytics');
 		this.addIBMAnalyticsPalette(d, dt, sb, s);
@@ -47,7 +47,7 @@
 	{
 		s += 'analytics/';
 		var gn = 'analytics ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'analytics.svg;',
 					 d, d, '', 'Analytics', false, null, this.getTagsForStencil(gn, '', dt).join(' ')),
@@ -60,8 +60,8 @@
 			 this.createVertexTemplateEntry(s + 'streaming_computing.svg;',
 					 d, d, '', 'Streaming Computing', false, null, this.getTagsForStencil(gn, 'streaming computing', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmAnalytics', 'IBM / Analytics', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmAnalytics', 'IBM / Analytics', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -69,12 +69,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMApplicationsPalette = function(d, dt, sb, s)
 	{
 		s += 'applications/';
 		var gn = 'applications ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'actionable_insight.svg;',
 					 d, d, '', 'Actionable Insight', false, null, this.getTagsForStencil(gn, 'actionable insight', dt).join(' ')),
@@ -117,8 +117,8 @@
 			 this.createVertexTemplateEntry(s + 'visualization.svg;',
 					 d, d, '', 'Visualization', false, null, this.getTagsForStencil(gn, 'visualization', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmApplications', 'IBM / Applications', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmApplications', 'IBM / Applications', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -126,12 +126,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMBlockchainPalette = function(d, dt, sb, s)
 	{
 		s += 'blockchain/';
 		var gn = 'blockchain';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'blockchain.svg;',
 					 d, d, '', 'Blockchain', false, null, this.getTagsForStencil(gn, '', dt).join(' ')),
@@ -178,8 +178,8 @@
 			 this.createVertexTemplateEntry(s + 'wallet.svg;',
 					 d, d, '', 'Wallet', false, null, this.getTagsForStencil(gn, 'wallet', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmBlockchain', 'IBM / Blockchain', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmBlockchain', 'IBM / Blockchain', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -187,12 +187,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMDataPalette = function(d, dt, sb, s)
 	{
 		s += 'data/';
 		var gn = 'data ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'caches.svg;',
 					 d, d, '', 'Caches', false, null, this.getTagsForStencil(gn, 'caches', dt).join(' ')),
@@ -221,8 +221,8 @@
 			 this.createVertexTemplateEntry(s + 'tms_data_interface.svg;',
 					 d, d, '', 'TMS Data Interface', false, null, this.getTagsForStencil(gn, 'tms data interface', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmData', 'IBM / Data', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmData', 'IBM / Data', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -230,12 +230,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMDevOpsPalette = function(d, dt, sb, s)
 	{
 		s += 'devops/';
 		var gn = 'devops ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'artifact_management.svg;',
 					 d, d, '', 'Artifact Management', false, null, this.getTagsForStencil(gn, 'artifact management', dt).join(' ')),
@@ -258,8 +258,8 @@
 			 this.createVertexTemplateEntry(s + 'release_management.svg;',
 					 d, d, '', 'Release Management', false, null, this.getTagsForStencil(gn, 'release management', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmDevOps', 'IBM / DevOps', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmDevOps', 'IBM / DevOps', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -267,12 +267,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMInfrastructurePalette = function(d, dt, sb, s)
 	{
 		s += 'infrastructure/';
 		var gn = 'infrastructure ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'channels.svg;',
 					 d, d, '', 'Channels', false, null, this.getTagsForStencil(gn, 'channels', dt).join(' ')),
@@ -311,8 +311,8 @@
 			 this.createVertexTemplateEntry(s + 'transformation_connectivity.svg;',
 					 d, d, '', 'Transformation \& Connectivity', false, null, this.getTagsForStencil(gn, 'transformation connectivity', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmInfrastructure', 'IBM / Infrastructure', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmInfrastructure', 'IBM / Infrastructure', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -320,12 +320,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMManagementPalette = function(d, dt, sb, s)
 	{
 		s += 'management/';
 		var gn = 'management ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'alert_notification.svg;',
 					 d, d, '', 'Alert Notification', false, null, this.getTagsForStencil(gn, 'alert notification', dt).join(' ')),
@@ -358,8 +358,8 @@
 			 this.createVertexTemplateEntry(s + 'service_management_tools.svg;',
 					 d, d, '', 'Service Management Tools', false, null, this.getTagsForStencil(gn, 'service management tools', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmManagement', 'IBM / Management', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmManagement', 'IBM / Management', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -367,12 +367,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMMiscPalette = function(d, dt, sb, s)
 	{
 		s += 'miscellaneous/';
 		var gn = 'miscellaneous ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'bluemix.svg;',
 					 d, d, '', 'Bluemix', false, null, this.getTagsForStencil(gn, 'bluemix', dt).join(' ')),
@@ -403,8 +403,8 @@
 			 this.createVertexTemplateEntry(s + 'text_to_speech.svg;',
 					 d, d, '', 'Text to Speech', false, null, this.getTagsForStencil(gn, 'text to speech', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmMiscellaneous', 'IBM / Miscellaneous', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmMiscellaneous', 'IBM / Miscellaneous', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -412,12 +412,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMSecurityPalette = function(d, dt, sb, s)
 	{
 		s += 'security/';
 		var gn = 'security ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'api_security.svg;',
 					 d, d, '', 'API Security', false, null, this.getTagsForStencil(gn, 'api security', dt).join(' ')),
@@ -448,8 +448,8 @@
 			 this.createVertexTemplateEntry(s + 'vpn.svg;',
 					 d, d, '', 'VPN', false, null, this.getTagsForStencil(gn, 'vpn virtual private network', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmSecurity', 'IBM / Security', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmSecurity', 'IBM / Security', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -457,12 +457,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMSocialPalette = function(d, dt, sb, s)
 	{
 		s += 'social/';
 		var gn = 'social ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'communities.svg;',
 					 d, d, '', 'Communities', false, null, this.getTagsForStencil(gn, 'communities', dt).join(' ')),
@@ -475,8 +475,8 @@
 			 this.createVertexTemplateEntry(s + 'networking.svg;',
 					 d, d, '', 'Networking', false, null, this.getTagsForStencil(gn, 'networking', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmSocial', 'IBM / Social', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmSocial', 'IBM / Social', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -484,12 +484,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMUsersPalette = function(d, dt, sb, s)
 	{
 		s += 'users/';
 		var gn = 'users ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'browser.svg;',
 					 d, d, '', 'Browser', false, null, this.getTagsForStencil(gn, 'browser', dt).join(' ')),
@@ -504,8 +504,8 @@
 			 this.createVertexTemplateEntry(s + 'user.svg;',
 					 d, d, '', 'User', false, null, this.getTagsForStencil(gn, 'user', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmUsers', 'IBM / Users', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmUsers', 'IBM / Users', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -513,12 +513,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMVPCPalette = function(d, dt, sb, s)
 	{
 		s += 'vpc/';
 		var gn = 'vpc virtual private cloud ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'Instance.svg;',
 					 d, d, '', 'Instance', false, null, this.getTagsForStencil(gn, 'instance', dt).join(' ')),
@@ -571,8 +571,8 @@
 			 this.createVertexTemplateEntry(s + 'BareMetalServer.svg;',
 					 d, d, '', 'Bare Metal Server', false, null, this.getTagsForStencil(gn, 'bare metal server', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmVPC', 'IBM / VPC', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmVPC', 'IBM / VPC', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -580,12 +580,12 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMBoxesPalette = function(d, dt, sb, s)
 	{
 		s += 'boxes/';
 		var gn = 'boxes box ';
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(
 					 'shape=mxgraph.ibm.box;prType=cloud;fontStyle=0;verticalAlign=top;align=left;spacingLeft=32;spacingTop=4;fillColor=none;rounded=0;whiteSpace=wrap;html=1;strokeColor=#4376BB;strokeWidth=3;dashed=0;container=1;spacing=-4;collapsible=0;expand=0;recursiveResize=0;',
@@ -624,8 +624,8 @@
 					 'fontStyle=0;verticalAlign=top;align=center;spacingTop=-2;fillColor=none;rounded=0;whiteSpace=wrap;html=1;strokeColor=#4376BB;strokeWidth=1;dashed=0;container=1;collapsible=0;expand=0;recursiveResize=0;',
 					 200, 200, 'Cloud Services', 'Cloud Services', true, null, this.getTagsForStencil(gn, 'cloud services', dt).join(' '))
 		];
-			   	
-   		this.addPalette('ibmBoxes', 'IBM / Boxes', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmBoxes', 'IBM / Boxes', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
@@ -633,33 +633,33 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addIBMConnectorsPalette = function(d, dt, sb, s)
 	{
 		var gn = 'connectors ';
-		
+
 		var fns = [
-		 	 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;endArrow=none;endFill=0;', 
+			 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;endArrow=none;endFill=0;',
 					 d, d, '', 'Connector', null, dt + 'connector'),
-		 	 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;', 
+			 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;',
 					 d, d, '', 'Connector (Single Arrow)', null, dt + 'connector single arrow'),
-		 	 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;', 
+			 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;',
 					 d, d, '', 'Connector (Double Arrow)', null, dt + 'connector double arrow'),
-		 	 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;endArrow=none;endFill=0;jettySize=auto;orthogonalLoop=1;strokeWidth=1;dashed=1;fontSize=14;', 
+			 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;endArrow=none;endFill=0;jettySize=auto;orthogonalLoop=1;strokeWidth=1;dashed=1;fontSize=14;',
 					 d, d, '', 'Dashed Connector', null, dt + 'dashed connector'),
-		 	 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;startArrow=none;startFill=0;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;dashed=1;fontSize=14;', 
+			 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;startArrow=none;startFill=0;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;dashed=1;fontSize=14;',
 					 d, d, '', 'Dashed Connector (Single Arrow)', null, dt + 'dashed connector single arrow'),
-		 	 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;dashed=1;fontSize=14;', 
+			 this.createEdgeTemplateEntry('html=1;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;dashed=1;fontSize=14;',
 					 d, d, '', 'Dashed Connector (Double Arrow)', null, dt + 'dashed connector double arrow'),
-		 	 this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;rounded=0;elbow=vertical;html=1;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;endArrow=none;endFill=0;', 
+			 this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;rounded=0;elbow=vertical;html=1;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;endArrow=none;endFill=0;',
 					 d, d, '', 'Elbow Connector', null, dt + 'elbow connector'),
-		 	 this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;rounded=0;elbow=vertical;html=1;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;', 
+			 this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;rounded=0;elbow=vertical;html=1;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;',
 					 d, d, '', 'Elbow Connector (Single Arrow)', null, dt + 'elbow connector single arrow'),
-		 	 this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;rounded=0;elbow=vertical;html=1;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;', 
-		 			 d, d, '', 'Elbow Connector (Double Arrow)', null, dt + 'elbow connector double arrow')
+			 this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;rounded=0;elbow=vertical;html=1;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;startSize=6;endArrow=classic;endFill=1;endSize=6;jettySize=auto;orthogonalLoop=1;strokeWidth=1;fontSize=14;',
+					 d, d, '', 'Elbow Connector (Double Arrow)', null, dt + 'elbow connector double arrow')
 		];
-			   	
-   		this.addPalette('ibmConnectors', 'IBM / Connectors', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('ibmConnectors', 'IBM / Connectors', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{

@@ -5,7 +5,7 @@
 OneDriveFile = function(ui, data, meta, isSP)
 {
 	DrawioFile.call(this, ui, data);
-	
+
 	this.meta = meta;
 	this.isSP = isSP;
 };
@@ -33,7 +33,7 @@ OneDriveFile.prototype.getFileUrl = function()
 {
 	var url = this.meta.webUrl;
 	url = url.substring(0, url.lastIndexOf('/'));
-	
+
 	if (this.meta.parentReference != null)
 	{
 		try
@@ -48,29 +48,29 @@ OneDriveFile.prototype.getFileUrl = function()
 			{
 				var path = this.meta.parentReference.path;
 				path = path.substring(path.indexOf('/root:') + 6);
-				
+
 				var id = this.meta.webUrl;
-				var url = id.substring(0, id.length - path.length - encodeURIComponent(this.meta.name).length - 1); 
+				var url = id.substring(0, id.length - path.length - encodeURIComponent(this.meta.name).length - 1);
 				id = id.substring(id.indexOf('/', 8));
-				
+
 				url = url + '/Forms/AllItems.aspx?id=' + id + '&parent=' + id.substring(0, id.lastIndexOf('/'));
 			}
 			else if (this.meta.parentReference.driveType == 'business')
 			{
 				var url = this.meta['@microsoft.graph.downloadUrl'];
 				var idx = url.indexOf('/_layouts/15/download.aspx?');
-			
+
 				// Strips protocol
 				var id = this.meta.webUrl;
 				var parent = id;
-				
+
 				id = id.substring(8);
-			
+
 				// Gets path and parent path
 				id = id.substring(id.indexOf('/'));
 				parent = parent.substring(0, parent.lastIndexOf('/'));
 				parent = parent.substring(parent.indexOf('/', 8))
-				
+
 				url = url.substring(0, idx) + '/_layouts/15/onedrive.aspx?id=' + id + '&parent=' + parent;
 			}
 		}
@@ -90,7 +90,7 @@ OneDriveFile.prototype.getFolderUrl = function()
 {
 	var url = this.meta.webUrl;
 	var name = encodeURIComponent(this.meta.name);
-	
+
 	if (url.substring(url.length - name.length, url.length) == name)
 	{
 		url = url.substring(0, url.length - name.length);
@@ -101,7 +101,7 @@ OneDriveFile.prototype.getFolderUrl = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -112,7 +112,7 @@ OneDriveFile.prototype.share = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -123,7 +123,7 @@ OneDriveFile.prototype.getId = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -134,13 +134,13 @@ OneDriveFile.prototype.getParentId = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 OneDriveFile.prototype.getIdOf = function(itemObj, parent)
 {
-	//TODO driveId is most probably always there. No need to check if it exists. Also, after some time, the code that check the old id format won't be needed 
+	//TODO driveId is most probably always there. No need to check if it exists. Also, after some time, the code that check the old id format won't be needed
 	return ((itemObj.parentReference != null && itemObj.parentReference.driveId != null) ? itemObj.parentReference.driveId + '/' : '') +
 		((parent != null) ? itemObj.parentReference.id : (itemObj.id + (itemObj.folder && itemObj.folder.isRoot? '/root' : '')));
 };
@@ -155,7 +155,7 @@ OneDriveFile.prototype.getChannelId = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -166,7 +166,7 @@ OneDriveFile.prototype.getHash = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -185,7 +185,7 @@ OneDriveFile.prototype.isAutosaveOptional = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -196,7 +196,7 @@ OneDriveFile.prototype.getTitle = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -339,7 +339,7 @@ OneDriveFile.prototype.getChannelKey = function()
 			this.meta.createdBy.user != null) ?
 			this.meta.createdBy.user.id : '')).toString();
 	}
-	
+
 	return null;
 };
 
@@ -353,7 +353,7 @@ OneDriveFile.prototype.getLastModifiedDate = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -364,7 +364,7 @@ OneDriveFile.prototype.save = function(revision, success, error, unloading, over
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -375,7 +375,7 @@ OneDriveFile.prototype.saveAs = function(title, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -384,7 +384,7 @@ OneDriveFile.prototype.doSave = function(title, revision, success, error, unload
 	// Forces update of data for new extensions
 	var prev = this.meta.name;
 	this.meta.name = title;
-	
+
 	DrawioFile.prototype.save.apply(this, [null, mxUtils.bind(this, function()
 	{
 		this.meta.name = prev;
@@ -394,7 +394,7 @@ OneDriveFile.prototype.doSave = function(title, revision, success, error, unload
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -419,7 +419,7 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 					this.savingFileTime = new Date();
 					this.setShadowModified(false);
 					this.savingFile = true;
-					
+
 					var etag = (!overwrite && this.constructor == OneDriveFile &&
 						(DrawioFile.SYNC == 'manual' || DrawioFile.SYNC == 'auto')) ?
 						this.getCurrentEtag() : null;
@@ -436,11 +436,11 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 						this.setModified(this.getShadowModified());
 						this.savingFile = false;
 						this.meta = meta;
-	
+
 						this.fileSaved(savedData, lastDesc, mxUtils.bind(this, function()
 						{
 							this.contentChanged();
-							
+
 							if (success != null)
 							{
 								success();
@@ -451,15 +451,15 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 						try
 						{
 							this.savingFile = false;
-							
+
 							if (this.isConflict(req))
-					    	{
+						{
 								this.inConflictState = true;
-		
+
 								if (this.sync != null)
-								{	
+								{
 									this.savingFile = true;
-									
+
 									this.sync.fileConflict(null, mxUtils.bind(this, function()
 									{
 										// Adds random cool-off
@@ -471,7 +471,7 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 									}), mxUtils.bind(this, function()
 									{
 										this.savingFile = false;
-							
+
 										if (error != null)
 										{
 											error();
@@ -491,7 +491,7 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 						catch (e)
 						{
 							this.savingFile = false;
-				
+
 							if (error != null)
 							{
 								error(e);
@@ -506,7 +506,7 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 				catch (e)
 				{
 					this.savingFile = false;
-					
+
 					if (error != null)
 					{
 						error(e);
@@ -517,7 +517,7 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 					}
 				}
 			});
-			
+
 			doSave();
 		}
 		else
@@ -526,23 +526,23 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 			this.savingFileTime = new Date();
 			this.setShadowModified(false);
 			this.savingFile = true;
-		
+
 			(this.isSP? this.ui.m365 : this.ui.oneDrive).insertFile(title, this.getData(), mxUtils.bind(this, function(file)
 			{
 				// Checks for changes during save
 				this.setModified(this.getShadowModified());
 				this.savingFile = false;
-				
+
 				if (success != null)
 				{
 					success();
 				}
-				
+
 				this.ui.fileLoaded(file);
 			}), mxUtils.bind(this, function()
 			{
 				this.savingFile = false;
-				
+
 				if (error != null)
 				{
 					error();
@@ -554,25 +554,25 @@ OneDriveFile.prototype.saveFile = function(title, revision, success, error, unlo
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 OneDriveFile.prototype.rename = function(title, success, error)
 {
 	var rev = this.getCurrentRevisionId();
-	
+
 	(this.isSP? this.ui.m365 : this.ui.oneDrive).renameFile(this, title, mxUtils.bind(this, function(meta)
 	{
 		if (!this.hasSameExtension(title, this.getTitle()))
 		{
 			this.meta = meta;
-			
+
 			if (this.sync != null)
 			{
 				this.sync.descriptorChanged(rev);
 			}
-			
+
 			this.save(true, success, error);
 		}
 		else
@@ -584,7 +584,7 @@ OneDriveFile.prototype.rename = function(title, success, error)
 			{
 				this.sync.descriptorChanged(rev);
 			}
-			
+
 			if (success != null)
 			{
 				success(meta);
@@ -595,7 +595,7 @@ OneDriveFile.prototype.rename = function(title, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -605,7 +605,7 @@ OneDriveFile.prototype.move = function(folderId, success, error)
 	{
 		this.meta = meta;
 		this.descriptorChanged();
-		
+
 		if (success != null)
 		{
 			success(meta);

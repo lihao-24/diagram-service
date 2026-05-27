@@ -37,7 +37,7 @@ Menus.prototype.hiddenMenuItems = null;
  * Adds the label menu items to the given menu and parent.
  */
 Menus.prototype.defaultFonts = ['Helvetica', 'Verdana', 'Times New Roman', 'Garamond', 'Comic Sans MS',
-           		             'Courier New', 'Georgia', 'Lucida Console', 'Tahoma'];
+		             'Courier New', 'Georgia', 'Lucida Console', 'Tahoma'];
 
 /**
  * Adds the label menu items to the given menu and parent.
@@ -60,7 +60,7 @@ Menus.prototype.init = function()
 	{
 		var state = graph.view.getState(graph.getSelectionCell());
 		var shape = (state != null) ? mxUtils.getValue(state.style, mxConstants.STYLE_SHAPE) : null;
-		
+
 		if (shape != 'arrow')
 		{
 			Format.processMenuIcon(this.edgeStyleChange(menu, '', [mxConstants.STYLE_EDGE, mxConstants.STYLE_CURVED, mxConstants.STYLE_NOEDGESTYLE],
@@ -75,18 +75,18 @@ Menus.prototype.init = function()
 				['isometricEdgeStyle', null, null, null], null, parent, true, Format.horizontalIsometricImage.src)).setAttribute('title', mxResources.get('isometric'));
 			Format.processMenuIcon(this.edgeStyleChange(menu, '', [mxConstants.STYLE_EDGE, mxConstants.STYLE_ELBOW, mxConstants.STYLE_CURVED, mxConstants.STYLE_NOEDGESTYLE],
 				['isometricEdgeStyle', 'vertical', null, null], null, parent, true, Format.verticalIsometricImage.src)).setAttribute('title', mxResources.get('isometric'));
-	
+
 			if (shape == null || shape == 'connector')
 			{
 				Format.processMenuIcon(this.edgeStyleChange(menu, '', [mxConstants.STYLE_EDGE, mxConstants.STYLE_CURVED, mxConstants.STYLE_NOEDGESTYLE],
 					['orthogonalEdgeStyle', '1', null], null, parent, true, Format.curvedImage.src)).setAttribute('title', mxResources.get('curved'));
 			}
-			
+
 			Format.processMenuIcon(this.edgeStyleChange(menu, '', [mxConstants.STYLE_EDGE, mxConstants.STYLE_CURVED, mxConstants.STYLE_NOEDGESTYLE],
 				['entityRelationEdgeStyle', null, null], null, parent, true, Format.entityImage.src)).setAttribute('title', mxResources.get('entityRelation'));
 		}
 	})));
-	
+
 	this.put('edgeShape', new Menu(mxUtils.bind(this, function(menu, parent)
 	{
 		var keys = [mxConstants.STYLE_SHAPE, mxConstants.STYLE_STARTSIZE, mxConstants.STYLE_ENDSIZE, mxConstants.STYLE_DASHED, 'width'];
@@ -132,7 +132,7 @@ Menus.prototype.init = function()
 				{
 					elt.removeAttribute('face');
 					elt.style.fontFamily = null;
-					
+
 					if (elt.nodeName == 'PRE')
 					{
 						graph.replaceElement(elt, 'div');
@@ -142,32 +142,32 @@ Menus.prototype.init = function()
 
 			tr.firstChild.nextSibling.style.fontFamily = fontFamily;
 		});
-		
+
 		for (var i = 0; i < this.defaultFonts.length; i++)
 		{
 			addItem(this.defaultFonts[i]);
 		}
 
 		menu.addSeparator(parent);
-		
+
 		if (this.customFonts.length > 0)
 		{
 			for (var i = 0; i < this.customFonts.length; i++)
 			{
 				addItem(this.customFonts[i]);
 			}
-			
+
 			menu.addSeparator(parent);
-			
+
 			menu.addItem(mxResources.get('reset'), null, mxUtils.bind(this, function()
 			{
 				this.customFonts = [];
 				this.editorUi.fireEvent(new mxEventObject('customFontsChanged'));
 			}), parent);
-			
+
 			menu.addSeparator(parent);
 		}
-		
+
 		this.promptChange(menu, mxResources.get('custom') + '...', '', mxConstants.DEFAULT_FONTFAMILY, mxConstants.STYLE_FONTFAMILY, parent, true, mxUtils.bind(this, function(newValue)
 		{
 			if (mxUtils.indexOf(this.customFonts, newValue) < 0)
@@ -187,20 +187,20 @@ Menus.prototype.init = function()
 				if (graph.cellEditor.textarea != null)
 				{
 					graph.cellEditor.textarea.focus();
-		      		document.execCommand('formatBlock', false, '<' + tag + '>');
+				document.execCommand('formatBlock', false, '<' + tag + '>');
 				}
 			}), parent);
 		};
-		
+
 		addItem(mxResources.get('normal'), 'p');
-		
+
 		addItem('', 'h1').firstChild.nextSibling.innerHTML = '<h1 style="margin:0px;">' + mxResources.get('heading') + ' 1</h1>';
 		addItem('', 'h2').firstChild.nextSibling.innerHTML = '<h2 style="margin:0px;">' + mxResources.get('heading') + ' 2</h2>';
 		addItem('', 'h3').firstChild.nextSibling.innerHTML = '<h3 style="margin:0px;">' + mxResources.get('heading') + ' 3</h3>';
 		addItem('', 'h4').firstChild.nextSibling.innerHTML = '<h4 style="margin:0px;">' + mxResources.get('heading') + ' 4</h4>';
 		addItem('', 'h5').firstChild.nextSibling.innerHTML = '<h5 style="margin:0px;">' + mxResources.get('heading') + ' 5</h5>';
 		addItem('', 'h6').firstChild.nextSibling.innerHTML = '<h6 style="margin:0px;">' + mxResources.get('heading') + ' 6</h6>';
-		
+
 		addItem('', 'pre').firstChild.nextSibling.innerHTML = '<pre style="margin:0px;">' + mxResources.get('formatted') + '</pre>';
 		addItem('', 'blockquote').firstChild.nextSibling.innerHTML = '<blockquote style="margin-top:0px;margin-bottom:0px;">' + mxResources.get('blockquote') + '</blockquote>';
 	})));
@@ -223,19 +223,19 @@ Menus.prototype.init = function()
 			{
 				// Creates an element with arbitrary size 3
 				document.execCommand('fontSize', false, '3');
-				
+
 				// Changes the css font size of the first font element inside the in-place editor with size 3
 				// hopefully the above element that we've just created. LATER: Check for new element using
 				// previous result of getElementsByTagName (see other actions)
 				var elts = graph.cellEditor.textarea.getElementsByTagName('font');
-				
+
 				for (var i = 0; i < elts.length; i++)
 				{
 					if (elts[i].getAttribute('size') == '3')
 					{
 						elts[i].removeAttribute('size');
 						elts[i].style.fontSize = fontSize + 'px';
-						
+
 						break;
 					}
 				}
@@ -246,7 +246,7 @@ Menus.prototype.init = function()
 					'cells', [graph.cellEditor.getEditingCell()]));
 			}
 		});
-		
+
 		var addItem = mxUtils.bind(this, function(fontSize)
 		{
 			this.styleChange(menu, fontSize, [mxConstants.STYLE_FONTSIZE],
@@ -255,14 +255,14 @@ Menus.prototype.init = function()
 				setFontSize(fontSize);
 			});
 		});
-		
+
 		for (var i = 0; i < sizes.length; i++)
 		{
 			addItem(sizes[i]);
 		}
 
 		menu.addSeparator(parent);
-		
+
 		if (this.customFontSizes.length > 0)
 		{
 			var counter = 0;
@@ -275,22 +275,22 @@ Menus.prototype.init = function()
 					counter++;
 				}
 			}
-			
+
 			if (counter > 0)
 			{
 				menu.addSeparator(parent);
 			}
-			
+
 			menu.addItem(mxResources.get('reset'), null, mxUtils.bind(this, function()
 			{
 				this.customFontSizes = [];
 			}), parent);
-			
+
 			menu.addSeparator(parent);
 		}
 
 		var selState = null;
-		
+
 		this.promptChange(menu, mxResources.get('custom') + '...',
 			'(' + mxResources.get('points') + ')', this.defaultFontSize,
 			mxConstants.STYLE_FONTSIZE, parent, true,
@@ -358,7 +358,7 @@ Menus.prototype.init = function()
 			{
 				var tmp = graph.getSelectionCell();
 				var roots = null;
-				
+
 				if (tmp == null || graph.getModel().getChildCount(tmp) == 0)
 				{
 					if (graph.getModel().getEdgeCount(tmp) == 0)
@@ -370,12 +370,12 @@ Menus.prototype.init = function()
 				{
 					roots = graph.findTreeRoots(tmp);
 				}
-	
+
 				if (roots != null && roots.length > 0)
 				{
 					tmp = roots[0];
 				}
-				
+
 				if (tmp != null)
 				{
 					this.editorUi.executeLayout(function()
@@ -385,7 +385,7 @@ Menus.prototype.init = function()
 						if (!graph.isSelectionEmpty())
 						{
 							tmp = graph.getModel().getParent(tmp);
-							
+
 							if (graph.getModel().isVertex(tmp))
 							{
 								graph.updateGroupBounds([tmp], graph.gridSize * 2, true);
@@ -414,7 +414,7 @@ Menus.prototype.init = function()
 			this.editorUi.tryAndHandle(mxUtils.bind(this, function()
 			{
 				var layout = new mxHierarchicalLayout(graph, mxConstants.DIRECTION_NORTH);
-				
+
 				this.editorUi.executeLayout(function()
 				{
 					var selectionCells = graph.getSelectionCells();
@@ -474,24 +474,24 @@ Menus.prototype.init = function()
 		menu.addItem(mxResources.get('organic'), null, mxUtils.bind(this, function()
 		{
 			var layout = new mxFastOrganicLayout(graph);
-			
+
 			promptSpacing(layout.forceConstant, mxUtils.bind(this, function(newValue)
 			{
 				this.editorUi.tryAndHandle(mxUtils.bind(this, function()
 				{
 					layout.forceConstant = newValue;
-					
+
 					this.editorUi.executeLayout(function()
 					{
 						var tmp = graph.getSelectionCell();
-						
+
 						if (tmp == null || graph.getModel().getChildCount(tmp) == 0)
 						{
 							tmp = graph.getDefaultParent();
 						}
-						
+
 						layout.execute(tmp);
-						
+
 						if (graph.getModel().isVertex(tmp))
 						{
 							graph.updateGroupBounds([tmp], graph.gridSize * 2, true);
@@ -505,18 +505,18 @@ Menus.prototype.init = function()
 			this.editorUi.tryAndHandle(mxUtils.bind(this, function()
 			{
 				var layout = new mxCircleLayout(graph);
-				
+
 				this.editorUi.executeLayout(function()
 				{
 					var tmp = graph.getSelectionCell();
-					
+
 					if (tmp == null || graph.getModel().getChildCount(tmp) == 0)
 					{
 						tmp = graph.getDefaultParent();
 					}
-					
+
 					layout.execute(tmp);
-					
+
 					if (graph.getModel().isVertex(tmp))
 					{
 						graph.updateGroupBounds([tmp], graph.gridSize * 2, true);
@@ -560,14 +560,14 @@ Menus.prototype.init = function()
 		{
 			this.addMenuItems(menu, ['format'], parent);
 		}
-		
+
 		this.addMenuItems(menu, ['outline', 'layers'], parent);
 	})));
 	this.put('viewZoom', new Menu(mxUtils.bind(this, function(menu, parent)
 	{
 		this.addMenuItems(menu, ['smartFit', '-'], parent);
 		var scales = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4];
-		
+
 		for (var i = 0; i < scales.length; i++)
 		{
 			(function(scale)
@@ -607,7 +607,7 @@ Menus.prototype.init = function()
 Menus.prototype.put = function(name, menu)
 {
 	this.menus[name] = menu;
-	
+
 	return menu;
 };
 
@@ -631,11 +631,11 @@ Menus.prototype.addSubmenu = function(name, menu, parent, label)
 
 	var entry = this.get(name);
 	var submenu = null;
-	
+
 	if (entry != null)
 	{
 		var enabled = entry.isEnabled();
-	
+
 		if (menu.showDisabled || enabled)
 		{
 			submenu = menu.addItem(label || mxResources.get(name),
@@ -759,7 +759,7 @@ Menus.prototype.addInsertTableCellItem = function(menu, parent)
 			{
 				graph.getModel().endUpdate();
 			}
-			
+
 			if (select != null && select.length > 0)
 			{
 				graph.scrollCellToVisible(select[0]);
@@ -790,9 +790,9 @@ Menus.prototype.addInsertTableCellItem = function(menu, parent)
 				}
 			}));
 			elt.setAttribute('title', mxResources.get('insertColumnBefore'));
-			
+
 			elt = menu.addItem(mxResources.get('insertColumnAfter'), Editor.addColumnRightImage, mxUtils.bind(this, function()
-			{	
+			{
 				try
 				{
 					if (isStack)
@@ -834,7 +834,7 @@ Menus.prototype.addInsertTableCellItem = function(menu, parent)
 			}));
 			elt.setAttribute('title', mxResources.get('deleteColumn'));
 		}
-		
+
 		if (showRows)
 		{
 			elt = menu.addItem(mxResources.get('insertRowBefore'), Editor.addRowAboveImage, mxUtils.bind(this, function()
@@ -896,9 +896,9 @@ Menus.prototype.addInsertTableCellItem = function(menu, parent)
 				}
 			}));
 			elt.setAttribute('title', mxResources.get('deleteRow'));
-			
+
 			var ss = this.editorUi.getSelectionState();
-			
+
 			if (ss.mergeCell != null)
 			{
 				this.addMenuItem(menu, 'mergeCells');
@@ -909,7 +909,7 @@ Menus.prototype.addInsertTableCellItem = function(menu, parent)
 			}
 		}
 	}
-};	
+};
 
 /**
  * Adds a menu item to insert a table.
@@ -918,28 +918,28 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 {
 	showOptions = (showOptions != null) ? showOptions : true;
 	var graph = this.editorUi.editor.graph;
-	
+
 	function createTable(rows, cols)
 	{
 		var html = ['<table>'];
-		
+
 		for (var i = 0; i < rows; i++)
 		{
 			html.push('<tr>');
-			
+
 			for (var j = 0; j < cols; j++)
 			{
 				html.push('<td><br></td>');
 			}
-			
+
 			html.push('</tr>');
 		}
-		
+
 		html.push('</table>');
-		
+
 		return html.join('');
 	};
-	
+
 	insertFn = (insertFn != null) ? insertFn : mxUtils.bind(this, function(evt, rows, cols)
 	{
 		var td = graph.getParentByName(mxEvent.getSource(evt), 'TD');
@@ -947,22 +947,22 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 		if (td != null && graph.cellEditor.textarea != null)
 		{
 			// To find the new link, we create a list of all existing links first
-    		// LATER: Refactor for reuse with code for finding inserted image below
+		// LATER: Refactor for reuse with code for finding inserted image below
 			var tmp = graph.cellEditor.textarea.getElementsByTagName('table');
 			var oldTables = [];
-			
+
 			for (var i = 0; i < tmp.length; i++)
 			{
 				oldTables.push(tmp[i]);
 			}
-			
+
 			// Finding the new table will work with insertHTML, but IE does not support that
 			graph.container.focus();
 			graph.pasteHtmlAtCaret(createTable(rows, cols));
-			
+
 			// Moves cursor to first table cell
 			var newTables = graph.cellEditor.textarea.getElementsByTagName('table');
-			
+
 			if (newTables.length == oldTables.length + 1)
 			{
 				// Inverse order in favor of appended tables
@@ -977,7 +977,7 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 			}
 		}
 	});
-	
+
 	if (parent == null)
 	{
 		menu.div.classList.add('geToolbarMenu');
@@ -995,7 +995,7 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 		tds[1].style.display = 'none';
 		tds[2].style.display = 'none';
 	}
-	
+
 	function createPicker(rows, cols)
 	{
 		var table2 = document.createElement('table');
@@ -1006,17 +1006,17 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 		table2.style.marginBottom = '4px';
 		table2.style.marginTop = '8px';
 		table2.setAttribute('cellPadding', '8');
-		
+
 		for (var i = 0; i < rows; i++)
 		{
 			var row = table2.insertRow(i);
-			
+
 			for (var j = 0; j < cols; j++)
 			{
 				row.insertCell(-1);
 			}
 		}
-		
+
 		return table2;
 	};
 
@@ -1025,26 +1025,26 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 		for (var i = picker.rows.length; i < rows; i++)
 		{
 			var row = picker.insertRow(i);
-			
+
 			for (var j = 0; j < picker.rows[0].cells.length; j++)
 			{
 				row.insertCell(-1);
 			}
 		}
-		
+
 		for (var i = 0; i < picker.rows.length; i++)
 		{
 			var row = picker.rows[i];
-			
+
 			for (var j = row.cells.length; j < cols; j++)
 			{
 				row.insertCell(-1);
 			}
 		}
 	};
-	
+
 	elt2.firstChild.innerText = '';
-	
+
 	var titleOption = document.createElement('input');
 	titleOption.setAttribute('id', 'geTitleOption');
 	titleOption.setAttribute('type', 'checkbox');
@@ -1059,17 +1059,17 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 	{
 		mxEvent.consume(e);
 	}));
-	
+
 	mxEvent.addGestureListeners(titleOption, null, null, mxUtils.bind(this, function(e)
 	{
 		mxEvent.consume(e);
 	}));
-	
+
 	var containerOption = document.createElement('input');
 	containerOption.setAttribute('id', 'geContainerOption');
 	containerOption.setAttribute('type', 'checkbox');
 	containerOption.style.verticalAlign = 'middle';
-	
+
 	var containerLbl = document.createElement('label');
 	mxUtils.write(containerLbl, mxResources.get('container'));
 	containerLbl.setAttribute('for', 'geContainerOption');
@@ -1079,12 +1079,12 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 	{
 		mxEvent.consume(e);
 	}));
-	
+
 	mxEvent.addGestureListeners(containerOption, null, null, mxUtils.bind(this, function(e)
 	{
 		mxEvent.consume(e);
 	}));
-	
+
 	if (showOptions)
 	{
 		var titleRow = document.createElement('div');
@@ -1099,46 +1099,46 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 		containerRow.appendChild(containerLbl);
 		elt2.firstChild.appendChild(containerRow);
 	}
-	
+
 	var picker = createPicker(5, 5);
 	elt2.firstChild.appendChild(picker);
-	
+
 	var label = document.createElement('div');
 	label.style.textAlign = 'center';
 	label.style.padding = '4px';
 	label.style.width = '100%';
 	label.innerHTML = '1x1';
 	elt2.firstChild.appendChild(label);
-	
+
 	var row2 = null;
 	var td = null;
-	
+
 	function mouseover(e)
 	{
-		td = graph.getParentByName(mxEvent.getSource(e), 'TD');		
+		td = graph.getParentByName(mxEvent.getSource(e), 'TD');
 		var selected = false;
-		
+
 		if (td != null)
 		{
 			row2 = graph.getParentByName(td, 'TR');
 			var ext = (mxEvent.isMouseEvent(e)) ? 2 : 4;
 			extendPicker(picker, Math.min(20, row2.sectionRowIndex + ext), Math.min(20, td.cellIndex + ext));
 			label.innerHTML = (td.cellIndex + 1) + 'x' + (row2.sectionRowIndex + 1);
-			
+
 			for (var i = 0; i < picker.rows.length; i++)
 			{
 				var r = picker.rows[i];
-				
+
 				for (var j = 0; j < r.cells.length; j++)
 				{
 					var cell = r.cells[j];
-					
+
 					if (i == row2.sectionRowIndex &&
 						j == td.cellIndex)
 					{
 						selected = cell.style.backgroundColor == 'blue';
 					}
-					
+
 					if (i <= row2.sectionRowIndex && j <= td.cellIndex)
 					{
 						cell.style.backgroundColor = 'blue';
@@ -1150,21 +1150,21 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 				}
 			}
 		}
-		
+
 		mxEvent.consume(e);
 
 		return selected;
 	};
-	
+
 	mxEvent.addGestureListeners(picker, null, null, mxUtils.bind(this, function(e)
 	{
 		var selected = mouseover(e);
-		
+
 		if (td != null && row2 != null && selected)
 		{
 			insertFn(e, row2.sectionRowIndex + 1, td.cellIndex + 1,
 				titleOption.checked, containerOption.checked);
-			
+
 			// Async required to block event for elements under menu
 			window.setTimeout(mxUtils.bind(this, function()
 			{
@@ -1172,7 +1172,7 @@ Menus.prototype.addInsertTableItem = function(menu, insertFn, parent, showOption
 			}), 0);
 		}
 	}));
-	
+
 	mxEvent.addListener(picker, 'mouseover', mouseover);
 };
 
@@ -1185,13 +1185,13 @@ Menus.prototype.edgeStyleChange = function(menu, label, keys, values, sprite, pa
 	{
 		var graph = this.editorUi.editor.graph;
 		graph.stopEditing(false);
-		
+
 		graph.getModel().beginUpdate();
 		try
 		{
 			var cells = graph.getSelectionCells();
 			var edges = [];
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				var cell = cells[i];
@@ -1229,7 +1229,7 @@ Menus.prototype.edgeStyleChange = function(menu, label, keys, values, sprite, pa
 					edges.push(cell);
 				}
 			}
-			
+
 			this.editorUi.fireEvent(new mxEventObject(
 				'styleChanged', 'cells', edges,
 				'keys', keys, 'values', values,
@@ -1256,7 +1256,7 @@ Menus.prototype.showIconOnly = function(elt)
 			td[i].style.display = 'none';
 		}
 	}
-	
+
 	return elt;
 };
 
@@ -1266,11 +1266,11 @@ Menus.prototype.showIconOnly = function(elt)
 Menus.prototype.styleChange = function(menu, label, keys, values, sprite, parent, fn, post, iconOnly, image)
 {
 	var apply = this.createStyleChangeFunction(keys, values);
-	
+
 	var elt = menu.addItem(label, image, mxUtils.bind(this, function()
 	{
 		var graph = this.editorUi.editor.graph;
-		
+
 		if (fn != null && graph.cellEditor.isContentEditing())
 		{
 			fn();
@@ -1280,17 +1280,17 @@ Menus.prototype.styleChange = function(menu, label, keys, values, sprite, parent
 			apply(post);
 		}
 	}), parent, sprite);
-	
+
 	if (iconOnly)
 	{
 		this.showIconOnly(elt);
 	}
-	
+
 	return elt;
 };
 
 /**
- * 
+ *
  */
 Menus.prototype.createStyleChangeFunction = function(keys, values)
 {
@@ -1298,13 +1298,13 @@ Menus.prototype.createStyleChangeFunction = function(keys, values)
 	{
 		var graph = this.editorUi.editor.graph;
 		graph.stopEditing(false);
-		
+
 		graph.getModel().beginUpdate();
 		try
 		{
 			var cells = graph.getEditableCells(graph.getSelectionCells());
 			var autoSizeCells = false;
-			
+
 			for (var i = 0; i < keys.length; i++)
 			{
 				graph.setCellStyles(keys[i], values[i], cells);
@@ -1318,7 +1318,7 @@ Menus.prototype.createStyleChangeFunction = function(keys, values)
 						elt.style.textAlign = null;
 					});
 				}
-				
+
 				// Updates autosize after font changes
 				if (keys[i] == mxConstants.STYLE_FONTFAMILY ||
 					keys[i] == 'fontSource')
@@ -1326,7 +1326,7 @@ Menus.prototype.createStyleChangeFunction = function(keys, values)
 					autoSizeCells = true;
 				}
 			}
-			
+
 			if (autoSizeCells)
 			{
 				for (var j = 0; j < cells.length; j++)
@@ -1337,12 +1337,12 @@ Menus.prototype.createStyleChangeFunction = function(keys, values)
 					}
 				}
 			}
-			
+
 			if (post != null)
 			{
 				post();
 			}
-			
+
 			this.editorUi.fireEvent(new mxEventObject('styleChanged',
 				'keys', keys, 'values', values, 'cells', cells));
 		}
@@ -1362,15 +1362,15 @@ Menus.prototype.promptChange = function(menu, label, hint, defaultValue, key, pa
 	{
 		var graph = this.editorUi.editor.graph;
 		var value = defaultValue;
-    	var state = graph.getView().getState(graph.getSelectionCell());
-    	
-    	if (state != null)
-    	{
-    		value = state.style[key] || value;
-    	}
+	var state = graph.getView().getState(graph.getSelectionCell());
+
+	if (state != null)
+	{
+		value = state.style[key] || value;
+	}
 
 		var doStopEditing = (beforeFn != null) ? beforeFn() : true;
-    	
+
 		var dlg = new FilenameDialog(this.editorUi, value, mxResources.get('apply'),
 			mxUtils.bind(this, function(newValue)
 		{
@@ -1389,7 +1389,7 @@ Menus.prototype.promptChange = function(menu, label, hint, defaultValue, key, pa
 						graph.getModel().endUpdate();
 					}
 				}
-				
+
 				if (fn != null)
 				{
 					fn(newValue);
@@ -1491,7 +1491,7 @@ Menus.prototype.addMenuItem = function(menu, key, parent, trigger, sprite, label
 				this.editorUi.handleError(e);
 			}
 		}), parent, sprite, action.isEnabled());
-		
+
 		// Adds checkmark image
 		if (action.toggleAction && action.isSelected())
 		{
@@ -1499,10 +1499,10 @@ Menus.prototype.addMenuItem = function(menu, key, parent, trigger, sprite, label
 		}
 
 		this.addShortcut(item, action, menu.hideShortcuts);
-		
+
 		return item;
 	}
-	
+
 	return null;
 };
 
@@ -1519,7 +1519,7 @@ Menus.prototype.addShortcut = function(item, action, asTooltip)
 		}
 		else
 		{
-			var td = item.firstChild.nextSibling.nextSibling;	
+			var td = item.firstChild.nextSibling.nextSibling;
 			var span = document.createElement('span');
 			span.style.color = 'gray';
 			mxUtils.write(span, action.shortcut);
@@ -1563,7 +1563,7 @@ Menus.prototype.addPopupMenuItems = function(menu, cell, evt)
 {
 	if (this.isShowHistoryItems())
 	{
-		this.addPopupMenuHistoryItems(menu, cell, evt);	
+		this.addPopupMenuHistoryItems(menu, cell, evt);
 	}
 
 	this.addPopupMenuEditItems(menu, cell, evt);
@@ -1676,7 +1676,7 @@ Menus.prototype.isShowArrangeItems = function()
 Menus.prototype.addPopupMenuArrangeItems = function(menu, cell, evt)
 {
 	var graph = this.editorUi.editor.graph;
-	
+
 	// Shows group actions
 	if (graph.getSelectionCount() > 1 || (graph.getSelectionCount() > 0 &&
 		!graph.getModel().isEdge(cell) && !graph.isSwimlane(cell) &&
@@ -1697,7 +1697,7 @@ Menus.prototype.addPopupMenuArrangeItems = function(menu, cell, evt)
 	if (count >= 1)
 	{
 		this.addMenuItems(menu, ['-', 'toFront', 'toBack'], null, evt);
-		
+
 		if (this.isShowCellEditItems() && graph.getSelectionCount() == 1)
 		{
 			this.addMenuItems(menu, ['bringForward', 'sendBackward'], null, evt);
@@ -1713,7 +1713,7 @@ Menus.prototype.addPopupMenuCellItems = function(menu, cell, evt)
 	var graph = this.editorUi.editor.graph;
 	var ss = this.editorUi.getSelectionState();
 	var state = graph.view.getState(cell);
-	
+
 	if (state != null)
 	{
 		// Adds reset waypoints option if waypoints exist
@@ -1732,12 +1732,12 @@ Menus.prototype.addPopupMenuCellItems = function(menu, cell, evt)
 				{
 					this.addMenuItem(menu, 'turn', null, evt, null, mxResources.get('reverse'));
 				}
-				
+
 				if (graph.getSelectionCount() == 1)
-				{	
+				{
 					var handler = graph.selectionCellsHandler.getHandler(cell);
 					var isWaypoint = false;
-					
+
 					if (hasWaypoints && handler instanceof mxEdgeHandler &&
 						handler.bends != null && handler.bends.length > 2)
 					{
@@ -1759,7 +1759,7 @@ Menus.prototype.addPopupMenuCellItems = function(menu, cell, evt)
 							isWaypoint = true;
 						}
 					}
-					
+
 					this.addMenuItems(menu, [(isWaypoint) ? 'removeWaypoint' : 'addWaypoint'], null, evt);
 				}
 			}
@@ -1772,7 +1772,7 @@ Menus.prototype.addPopupMenuCellItems = function(menu, cell, evt)
 		{
 			this.addMenuItems(menu, ['clearWaypoints'], null, evt);
 		}
-		
+
 		if (this.isShowCellEditItems() &&
 			graph.getSelectionCount() == 1 &&
 			graph.isCellEditable(cell))
@@ -1798,7 +1798,7 @@ Menus.prototype.addPopupMenuCellEditItems = function(menu, cell, evt, parent)
 	var graph = this.editorUi.editor.graph;
 	var state = graph.view.getState(cell);
 	this.addMenuItems(menu, ['-', 'editStyle', 'editData', 'editLink'], parent, evt);
-	
+
 	// Shows edit image action if there is an image in the style
 	if (graph.getModel().isVertex(cell) && mxUtils.getValue(state.style, mxConstants.STYLE_IMAGE, null) != null)
 	{
@@ -1839,7 +1839,7 @@ Menus.prototype.createMenubar = function(container)
 	var initMenubar = mxUtils.bind(this, function()
 	{
 		var menus = this.defaultMenuItems;
-		
+
 		for (var i = 0; i < menus.length; i++)
 		{
 			(mxUtils.bind(this, function(menu)
@@ -1856,11 +1856,11 @@ Menus.prototype.createMenubar = function(container)
 						// ignore
 					}
 				}));
-				
+
 				this.menuCreated(menu, elt);
 			}))(this.get(menus[i]));
 		}
-		
+
 		if (Editor.currentTheme == 'kennedy' ||
 			Editor.currentTheme == 'atlas')
 		{
@@ -1892,15 +1892,15 @@ Menus.prototype.menuCreated = function(menu, elt, className)
 	{
 		className = (className != null) ? className : 'geItem';
 		elt.className = className;
-		
+
 		menu.addListener('stateChanged', function()
 		{
 			elt.enabled = menu.enabled;
-			
+
 			if (!menu.enabled)
 			{
 				elt.className = className + ' mxDisabled';
-				
+
 				if (document.documentMode == 8)
 				{
 					elt.style.color = '#c3c3c3';
@@ -1909,7 +1909,7 @@ Menus.prototype.menuCreated = function(menu, elt, className)
 			else
 			{
 				elt.className = className;
-				
+
 				if (document.documentMode == 8)
 				{
 					elt.style.color = '';
@@ -1942,17 +1942,17 @@ Menubar.prototype.hideMenu = function()
 Menubar.prototype.addMenu = function(label, fn, before, clickFn)
 {
 	var elt = this.editorUi.createMenuElement(label, fn, clickFn);
-	elt.className = 'geMenubar';	
-	
+	elt.className = 'geMenubar';
+
     if (before != null)
     {
-    	this.container.insertBefore(elt, before);
+	this.container.insertBefore(elt, before);
     }
     else
     {
-    	this.container.appendChild(elt);
+	this.container.appendChild(elt);
     }
-	
+
 	return elt;
 };
 

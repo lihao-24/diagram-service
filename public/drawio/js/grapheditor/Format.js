@@ -121,12 +121,12 @@ Format.prototype.init = function()
 	var ui = this.editorUi;
 	var editor = ui.editor;
 	var graph = editor.graph;
-	
+
 	this.update = mxUtils.bind(this, function(sender, evt)
 	{
 		this.refresh();
 	});
-	
+
 	graph.getSelectionModel().addListener(mxEvent.CHANGE, this.update);
 	graph.getModel().addListener(mxEvent.CHANGE, this.update);
 	graph.addListener(mxEvent.EDITING_STARTED, this.update);
@@ -138,7 +138,7 @@ Format.prototype.init = function()
 	ui.addListener('lockedChanged', this.update);
 	ui.addListener('languageChanged', this.update);
 	ui.addListener('formatWidthChanged', this.update);
-	
+
 	this.refresh();
 };
 
@@ -148,7 +148,7 @@ Format.prototype.init = function()
 Format.prototype.clear = function()
 {
 	this.container.innerText = '';
-	
+
 	// Destroy existing panels
 	if (this.panels != null)
 	{
@@ -157,7 +157,7 @@ Format.prototype.clear = function()
 			this.panels[i].destroy();
 		}
 	}
-	
+
 	this.panels = [];
 };
 
@@ -188,22 +188,22 @@ Format.prototype.immediateRefresh = function()
 	{
 		return;
 	}
-	
+
 	this.clear();
 	var ui = this.editorUi;
 	var graph = ui.editor.graph;
-	
+
 	var div = document.createElement('div');
 	div.className = 'geFormatContent';
 	var label = document.createElement('div');
 	label.className = 'geFormatTitle';
 	this.container.appendChild(div);
-	
+
 	var ss = ui.getSelectionState();
 	var containsLabel = ss.containsLabel;
 	var currentLabel = null;
 	var currentPanel = null;
-	
+
 	var addClickHandler = mxUtils.bind(this, function(elt, panel, index, lastEntry)
 	{
 		var clickHandler = mxUtils.bind(this, function(evt, skipIndex)
@@ -225,7 +225,7 @@ Format.prototype.immediateRefresh = function()
 						this.currentIndex = index;
 					}
 				}
-				
+
 				if (currentLabel != null)
 				{
 					currentLabel.classList.remove('geActiveFormatTitle');
@@ -240,26 +240,26 @@ Format.prototype.immediateRefresh = function()
 					{
 						currentPanel.style.display = 'none';
 					}
-					
+
 					currentPanel = panel;
 					currentPanel.style.display = '';
 				}
 			}
 		});
-		
+
 		mxEvent.addListener(elt, 'click', clickHandler);
 
 		var currentIndex = (containsLabel) ? this.labelIndex :
 			((graph.isSelectionEmpty()) ? this.diagramIndex :
 				this.currentIndex);
-		
+
 		if ((lastEntry && currentLabel == null) ||
 			index == currentIndex)
 		{
 			clickHandler(null, lastEntry && currentLabel == null);
 		}
 	});
-	
+
 	var idx = 0;
 
 	if (graph.isSelectionEmpty())
@@ -273,10 +273,10 @@ Format.prototype.immediateRefresh = function()
 		this.panels.push(new DiagramFormatPanel(this, ui, diagramPanel));
 		this.container.appendChild(diagramPanel);
 		diagramPanel.style.display = 'none';
-		
+
 		var label2 = label.cloneNode(false);
 		addClickHandler(label, diagramPanel, idx++);
-		
+
 		var stylePanel = div.cloneNode(false);
 		stylePanel.style.display = 'none';
 		var title = document.createElement('div');
@@ -286,7 +286,7 @@ Format.prototype.immediateRefresh = function()
 		div.appendChild(label2);
 		this.panels.push(new DiagramStylePanel(this, ui, stylePanel));
 		this.container.appendChild(stylePanel);
-		
+
 		addClickHandler(label2, stylePanel, idx++, true);
 	}
 	else if (graph.isEditing())
@@ -309,7 +309,7 @@ Format.prototype.immediateRefresh = function()
 	{
 		var label2 = label.cloneNode(false);
 		var label3 = label2.cloneNode(false);
-		
+
 		// Style
 		if (ss.cells.length > 0)
 		{
@@ -318,7 +318,7 @@ Format.prototype.immediateRefresh = function()
 			label.appendChild(title);
 			label.setAttribute('title', mxResources.get('style'));
 			div.appendChild(label);
-			
+
 			var stylePanel = div.cloneNode(false);
 			stylePanel.style.display = 'none';
 			this.panels.push(new StyleFormatPanel(this, ui, stylePanel));
@@ -326,7 +326,7 @@ Format.prototype.immediateRefresh = function()
 
 			addClickHandler(label, stylePanel, idx++);
 		}
-		
+
 		// Text
 		var title = document.createElement('div');
 		mxUtils.write(title, mxResources.get('text'));
@@ -338,7 +338,7 @@ Format.prototype.immediateRefresh = function()
 		textPanel.style.display = 'none';
 		this.panels.push(new TextFormatPanel(this, ui, textPanel));
 		this.container.appendChild(textPanel);
-		
+
 		// Arrange
 		var title = document.createElement('div');
 		mxUtils.write(title, mxResources.get('arrange'));
@@ -359,10 +359,10 @@ Format.prototype.immediateRefresh = function()
 		{
 			label2.style.display = 'none';
 		}
-		
+
 		addClickHandler(label3, arrangePanel, idx++, true);
 	}
-	
+
 	div.className = 'geFormatTitleContainer';
 };
 
@@ -378,7 +378,7 @@ BaseFormatPanel = function(format, editorUi, container)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.buttonBackgroundColor = 'transparent';
 
@@ -389,17 +389,17 @@ BaseFormatPanel.prototype.installInputHandler = function(input, key, defaultValu
 {
 	unit = (unit != null) ? unit : '';
 	isFloat = (isFloat != null) ? isFloat : false;
-	
+
 	var ui = this.editorUi;
 	var graph = ui.editor.graph;
-	
+
 	min = (min != null) ? min : 1;
 	max = (max != null) ? max : 999;
-	
+
 	var selState = null;
 	var updating = false;
 	var lastValue = null;
-	
+
 	var update = mxUtils.bind(this, function(evt)
 	{
 		var value = (isFloat) ? parseFloat(input.value) : parseInt(input.value);
@@ -420,24 +420,24 @@ BaseFormatPanel.prototype.installInputHandler = function(input, key, defaultValu
 				// use integer and round all numbers to two decimal point
 				value = mxUtils.mod(Math.round(value * 100), 36000) / 100;
 			}
-			
+
 			value = Math.min(max, Math.max(min, (isNaN(value)) ? defaultValue : value));
-			
+
 			if (graph.cellEditor.isContentEditing() && textEditFallback)
 			{
 				if (!updating)
 				{
 					updating = true;
-					
+
 					if (selState != null)
 					{
 						graph.cellEditor.restoreSelection(selState);
 						selState = null;
 					}
-					
+
 					textEditFallback(value);
 					input.value = (useUnits? this.inUnit(value) : value) + unit;
-		
+
 					// Restore focus and selection in input
 					updating = false;
 				}
@@ -448,7 +448,7 @@ BaseFormatPanel.prototype.installInputHandler = function(input, key, defaultValu
 				{
 					graph.stopEditing(true);
 				}
-				
+
 				graph.getModel().beginUpdate();
 				try
 				{
@@ -462,14 +462,14 @@ BaseFormatPanel.prototype.installInputHandler = function(input, key, defaultValu
 						{
 							elt.removeAttribute('size');
 							elt.style.fontSize = '';
-							
+
 							if (elt.getAttribute('style') == '')
 							{
 								elt.removeAttribute('style');
 							}
 						});
 					}
-					
+
 					for (var i = 0; i < cells.length; i++)
 					{
 						if (graph.model.getChildCount(cells[i]) == 0)
@@ -485,7 +485,7 @@ BaseFormatPanel.prototype.installInputHandler = function(input, key, defaultValu
 								graph.getCurrentCellStyle(cells[i], true));
 						}
 					}
-					
+
 					ui.fireEvent(new mxEventObject('styleChanged', 'keys', [key],
 							'values', [value], 'cells', cells));
 				}
@@ -494,7 +494,7 @@ BaseFormatPanel.prototype.installInputHandler = function(input, key, defaultValu
 					graph.getModel().endUpdate();
 				}
 			}
-			
+
 			input.value = (useUnits? this.inUnit(value) : value) + unit;
 		}
 
@@ -511,7 +511,7 @@ BaseFormatPanel.prototype.installInputHandler = function(input, key, defaultValu
 			}
 		}));
 	}
-	
+
 	mxEvent.addListener(input, 'change', update);
 	mxEvent.addListener(input, 'blur', update);
 
@@ -525,7 +525,7 @@ BaseFormatPanel.prototype.createPanel = function()
 {
 	var div = document.createElement('div');
 	div.className = 'geFormatSection';
-	
+
 	return div;
 };
 
@@ -624,7 +624,7 @@ BaseFormatPanel.prototype.addAction = function(div, name)
 				this.editorUi.handleError(e);
 			}
 		}));
-		
+
 		var short = (action.shortcut != null) ? ' (' + action.shortcut + ')' : '';
 		btn.setAttribute('title', action.getTitle() + short);
 		btn.style.marginBottom = '2px';
@@ -636,7 +636,7 @@ BaseFormatPanel.prototype.addAction = function(div, name)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.addActions = function(div, names)
 {
@@ -669,25 +669,25 @@ BaseFormatPanel.prototype.addActions = function(div, names)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.createStepper = function(input, update, step, height, disableFocus, defaultValue, isFloat)
 {
 	step = (step != null) ? step : 1;
 	height = (height != null) ? height : 9;
 	var bigStep = 10 * step;
-	
+
 	var stepper = document.createElement('div');
 	stepper.className = 'geBtnStepper';
 	stepper.style.position = 'absolute';
 	stepper.style.left = '200px';
-	
+
 	var up = document.createElement('div');
 	up.style.height = '9px';
 	up.style.backgroundImage = 'url(' + Editor.arrowUpImage + ')';
 	up.style.width = '10px';
 	stepper.appendChild(up);
-	
+
 	var down = up.cloneNode(false);
 	down.style.backgroundImage = 'url(' + Editor.arrowDownImage + ')';
 	stepper.appendChild(down);
@@ -698,20 +698,20 @@ BaseFormatPanel.prototype.createStepper = function(input, update, step, height, 
 		{
 			input.value = (defaultValue != null) ? defaultValue : localDefaultValue;
 		}
-		
+
 		var val = isFloat? parseFloat(input.value) : parseInt(input.value);
-		
+
 		if (!isNaN(val))
 		{
 			input.value = val + increment;
-			
+
 			if (update != null)
 			{
 				update(evt);
 			}
 		}
 	};
-	
+
 	mxEvent.addGestureListeners(up, function(evt)
 	{
 		// Stops text selection on shift+click
@@ -721,7 +721,7 @@ BaseFormatPanel.prototype.createStepper = function(input, update, step, height, 
 		changeValue(mxEvent.isShiftDown(evt) ? bigStep : step, '0', evt);
 		mxEvent.consume(evt);
 	});
-	
+
 	mxEvent.addGestureListeners(down, function(evt)
 	{
 		// Stops text selection on shift+click
@@ -731,14 +731,14 @@ BaseFormatPanel.prototype.createStepper = function(input, update, step, height, 
 		changeValue(-(mxEvent.isShiftDown(evt) ? bigStep : step), '2', evt);
 		mxEvent.consume(evt);
 	});
-	
+
 	// Disables transfer of focus to DIV but also :active CSS
 	// so it's only used for fontSize where the focus should
 	// stay on the selected text, but not for any other input.
 	if (disableFocus)
 	{
 		var currentSelection = null;
-		
+
 		mxEvent.addGestureListeners(stepper,
 			function(evt)
 			{
@@ -758,7 +758,7 @@ BaseFormatPanel.prototype.createStepper = function(input, update, step, height, 
 					{
 						// ignore
 					}
-					
+
 					currentSelection = null;
 					mxEvent.consume(evt);
 				}
@@ -773,7 +773,7 @@ BaseFormatPanel.prototype.createStepper = function(input, update, step, height, 
 			mxEvent.consume(evt);
 		});
 	}
-	
+
 	return stepper;
 };
 
@@ -784,7 +784,7 @@ BaseFormatPanel.prototype.createOption = function(label, isCheckedFn, setChecked
 {
 	var div = document.createElement('div');
 	div.className = 'geFormatEntry';
-	
+
 	var cb = document.createElement('input');
 	cb.setAttribute('type', 'checkbox');
 	cb.setAttribute('title', label);
@@ -798,13 +798,13 @@ BaseFormatPanel.prototype.createOption = function(label, isCheckedFn, setChecked
 
 	var applying = false;
 	var value = isCheckedFn();
-	
+
 	var apply = function(newValue, evt)
 	{
 		if (!applying)
 		{
 			applying = true;
-			
+
 			if (newValue)
 			{
 				cb.setAttribute('checked', 'checked');
@@ -817,18 +817,18 @@ BaseFormatPanel.prototype.createOption = function(label, isCheckedFn, setChecked
 				cb.defaultChecked = false;
 				cb.checked = false;
 			}
-			
+
 			if (value != newValue)
 			{
 				value = newValue;
-				
+
 				// Checks if the color value needs to be updated in the model
 				if (isCheckedFn() != value)
 				{
 					setCheckedFn(value, evt);
 				}
 			}
-			
+
 			applying = false;
 		}
 	};
@@ -839,24 +839,24 @@ BaseFormatPanel.prototype.createOption = function(label, isCheckedFn, setChecked
 		{
 			// Toggles checkbox state for click on label
 			var source = mxEvent.getSource(evt);
-			
+
 			if (source == div || source == elt)
 			{
 				cb.checked = !cb.checked;
 			}
-			
+
 			apply(cb.checked, evt);
 		}
 	});
-	
+
 	apply(value);
-	
+
 	if (listener != null)
 	{
 		listener.install(apply);
 		this.listeners.push(listener);
 	}
-	
+
 	if (fn != null)
 	{
 		fn(div);
@@ -869,11 +869,11 @@ BaseFormatPanel.prototype.createOption = function(label, isCheckedFn, setChecked
  * The string 'null' means use null in values.
  */
 BaseFormatPanel.prototype.createCellOption = function(label, key, defaultValue, enabledValue, disabledValue, fn, action, stopEditing, cells)
-{	
+{
 	var ui = this.editorUi;
 	var editor = ui.editor;
 	var graph = editor.graph;
-	
+
 	enabledValue = (enabledValue != null) ? ((enabledValue == 'null') ? null : enabledValue) : 1;
 	disabledValue = (disabledValue != null) ? ((disabledValue == 'null') ? null : disabledValue) : 0;
 
@@ -888,7 +888,7 @@ BaseFormatPanel.prototype.createCellOption = function(label, key, defaultValue, 
 		{
 			graph.stopEditing();
 		}
-		
+
 		if (action != null)
 		{
 			action.funct();
@@ -906,7 +906,7 @@ BaseFormatPanel.prototype.createCellOption = function(label, key, defaultValue, 
 				{
 					fn(temp, value);
 				}
-				
+
 				ui.fireEvent(new mxEventObject('styleChanged', 'keys',
 					[key], 'values', [value], 'cells', temp));
 			}
@@ -923,7 +923,7 @@ BaseFormatPanel.prototype.createCellOption = function(label, key, defaultValue, 
 			{
 				apply(mxUtils.getValue(style, key, defaultValue) != disabledValue);
 			};
-			
+
 			graph.getModel().addListener(mxEvent.CHANGE, this.listener);
 		},
 		destroy: function()
@@ -945,7 +945,7 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 	var graph = this.editorUi.editor.graph;
 	var div = document.createElement('div');
 	div.className = 'geFormatEntry';
-	
+
 	var cb = document.createElement('input');
 	cb.setAttribute('type', 'checkbox');
 	cb.setAttribute('title', label);
@@ -1005,9 +1005,9 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 			mxEvent.consume(evt);
 		});
 	}
-	
+
 	var selState = null;
-	
+
 	var apply = function(color, disableUpdate)
 	{
 		if (!applying)
@@ -1018,7 +1018,7 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 			{
 				callbackFn(color);
 			}
-			
+
 			if (!disableUpdate)
 			{
 				if (selState != null)
@@ -1044,7 +1044,7 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 			div.style.backgroundColor = cssColor.cssText;
 			btn.innerText = '';
 			btn.appendChild(div);
-			
+
 			if (!singleColorMode && mxUtils.isLightDarkColor(value) &&
 				cssColor.light != cssColor.dark)
 			{
@@ -1114,12 +1114,12 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 					cb.checked = false;
 				}
 			}
-	
+
 			btn.style.display = (cb.checked || hideCheckbox) ? '' : 'none';
 			applying = false;
 		}
 	};
-	
+
 	div.appendChild(clrInput);
 
 	mxEvent.addListener(clrInput, 'change', function()
@@ -1168,7 +1168,7 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 
 		mxEvent.consume(evt);
 	}));
-	
+
 	btn.className = 'geColorBtn';
 	btn.style.display = (cb.checked || hideCheckbox) ? '' : 'none';
 	div.appendChild(btn);
@@ -1187,15 +1187,15 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 		mxEvent.addListener(div, 'click', function(evt)
 		{
 			var source = mxEvent.getSource(evt);
-			
+
 			if (source == cb || source.nodeName != 'INPUT')
-			{		
+			{
 				// Toggles checkbox state for click on label
 				if (source != cb)
 				{
 					cb.checked = !cb.checked;
 				}
-		
+
 				// Overrides default value with current value to make it easier
 				// to restore previous value if the checkbox is clicked twice
 				if (!cb.checked && value != null && value != mxConstants.NONE &&
@@ -1203,7 +1203,7 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 				{
 					defaultColor = getActualColorValue(value);
 				}
-				
+
 				apply((cb.checked) ? defaultColor : mxConstants.NONE);
 			}
 		});
@@ -1215,7 +1215,7 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 				selState = graph.cellEditor.saveSelection();
 			}
 		}));
-	
+
 		mxEvent.addGestureListeners(div, mxUtils.bind(this, function(evt)
 		{
 			if (document.activeElement == graph.cellEditor.textarea)
@@ -1224,9 +1224,9 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 			}
 		}));
 	}
-	
+
 	apply(value, true);
-	
+
 	if (listener != null)
 	{
 		listener.install(function()
@@ -1239,7 +1239,7 @@ BaseFormatPanel.prototype.createColorOption = function(label, getColorFn, setCol
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.createArrayCellColorOption = function(label, colorKey, defaultColor,
 	callbackFn, setStyleFn, defaultColorValue, undefinedValue)
@@ -1274,7 +1274,7 @@ BaseFormatPanel.prototype.createArrayCellColorOption = function(label, colorKey,
 					{
 						setStyleFn(color);
 					}
-					
+
 					ui.fireEvent(new mxEventObject('styleChanged', 'keys', [colorKey],
 						'values', [temp], 'cells', cells));
 				}
@@ -1299,7 +1299,7 @@ BaseFormatPanel.prototype.createArrayCellColorOption = function(label, colorKey,
 							apply(values[i], true);
 						}
 					};
-					
+
 					graph.getModel().addListener(mxEvent.CHANGE, this.listener);
 				},
 				destroy: function()
@@ -1314,7 +1314,7 @@ BaseFormatPanel.prototype.createArrayCellColorOption = function(label, colorKey,
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.createCellColorOption = function(label, colorKey, defaultColor,
 	callbackFn, setStyleFn, defaultColorValue, undefinedValue, allowArrays, title)
@@ -1365,7 +1365,7 @@ BaseFormatPanel.prototype.createCellColorOption = function(label, colorKey, defa
 				{
 					setStyleFn(color);
 				}
-				
+
 				ui.fireEvent(new mxEventObject('styleChanged', 'keys', [colorKey],
 					'values', [color], 'cells', cells));
 			}
@@ -1387,7 +1387,7 @@ BaseFormatPanel.prototype.createCellColorOption = function(label, colorKey, defa
 							undefinedValue, true);
 					}
 				};
-				
+
 				graph.getModel().addListener(mxEvent.CHANGE, this.listener);
 			},
 			destroy: function()
@@ -1399,7 +1399,7 @@ BaseFormatPanel.prototype.createCellColorOption = function(label, colorKey, defa
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.addArrow = function(elt)
 {
@@ -1413,19 +1413,19 @@ BaseFormatPanel.prototype.addArrow = function(elt)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.addUnitInput = function(container, unit, right, width, update, step, marginTop, disableFocus, isFloat)
 {
 	marginTop = (marginTop != null) ? marginTop : 0;
-	
+
 	var input = document.createElement('input');
 	input.style.position = 'absolute';
 	input.style.left = (216 - right - width) + 'px';
 
 	input.style.width = width + 'px';
 	container.appendChild(input);
-	
+
 	var stepper = this.createStepper(input, update, step, disableFocus, null, isFloat);
 	stepper.style.left = (216 - right) + 'px';
 	container.appendChild(stepper);
@@ -1434,7 +1434,7 @@ BaseFormatPanel.prototype.addUnitInput = function(container, unit, right, width,
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.addGenericInput = function(container, unit, left, width, readFn, writeFn)
 {
@@ -1454,7 +1454,7 @@ BaseFormatPanel.prototype.addGenericInput = function(container, unit, left, widt
 			input.value = readFn() + unit;
 		}
 	});
-	
+
 	mxEvent.addListener(input, 'keydown', function(e)
 	{
 		if (e.keyCode == 13)
@@ -1469,7 +1469,7 @@ BaseFormatPanel.prototype.addGenericInput = function(container, unit, left, widt
 			mxEvent.consume(e);
 		}
 	});
-	
+
 	graph.getModel().addListener(mxEvent.CHANGE, listener);
 	this.listeners.push({destroy: function() { graph.getModel().removeListener(listener); }});
 	listener();
@@ -1481,12 +1481,12 @@ BaseFormatPanel.prototype.addGenericInput = function(container, unit, left, widt
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.createRelativeOption = function(label, key, width, handler, init)
 {
 	width = (width != null) ? width : 52;
-	
+
 	var ui = this.editorUi;
 	var graph = ui.editor.graph;
 	var div = this.createPanel();
@@ -1506,7 +1506,7 @@ BaseFormatPanel.prototype.createRelativeOption = function(label, key, width, han
 			var value = parseInt(input.value);
 			value = Math.min(100, Math.max(0, (isNaN(value)) ? 100 : value));
 			var state = graph.view.getState(ui.getSelectionState().cells[0]);
-			
+
 			if (state != null && value != mxUtils.getValue(state.style, key, 100))
 			{
 				// Removes entry in style (assumes 100 is default for relative values)
@@ -1514,16 +1514,16 @@ BaseFormatPanel.prototype.createRelativeOption = function(label, key, width, han
 				{
 					value = null;
 				}
-				
+
 				var cells = ui.getSelectionState().cells;
 				graph.setCellStyles(key, value, cells);
 				this.editorUi.fireEvent(new mxEventObject('styleChanged', 'keys', [key],
 					'values', [value], 'cells', cells));
 			}
-	
+
 			input.value = ((value != null) ? value : '100') + ' %';
 		}
-		
+
 		mxEvent.consume(evt);
 	});
 
@@ -1542,7 +1542,7 @@ BaseFormatPanel.prototype.createRelativeOption = function(label, key, width, han
 				input.value = (isNaN(tmp)) ? '' : tmp + ' %';
 			}
 		});
-		
+
 		mxEvent.addListener(input, 'keydown', function(e)
 		{
 			if (e.keyCode == 13)
@@ -1557,7 +1557,7 @@ BaseFormatPanel.prototype.createRelativeOption = function(label, key, width, han
 				mxEvent.consume(e);
 			}
 		});
-		
+
 		graph.getModel().addListener(mxEvent.CHANGE, listener);
 		this.listeners.push({destroy: function() { graph.getModel().removeListener(listener); }});
 		listener();
@@ -1565,7 +1565,7 @@ BaseFormatPanel.prototype.createRelativeOption = function(label, key, width, han
 
 	mxEvent.addListener(input, 'blur', update);
 	mxEvent.addListener(input, 'change', update);
-	
+
 	if (init != null)
 	{
 		init(input);
@@ -1575,7 +1575,7 @@ BaseFormatPanel.prototype.createRelativeOption = function(label, key, width, han
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.addLabel = function(div, title, right, width)
 {
@@ -1596,7 +1596,7 @@ BaseFormatPanel.prototype.addLabel = function(div, title, right, width)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.addKeyHandler = function(input, listener)
 {
@@ -1611,7 +1611,7 @@ BaseFormatPanel.prototype.addKeyHandler = function(input, listener)
 		{
 			if (listener != null)
 			{
-				listener(null, null, true);				
+				listener(null, null, true);
 			}
 
 			this.editorUi.editor.graph.container.focus();
@@ -1631,7 +1631,7 @@ BaseFormatPanel.prototype.destroy = function()
 		{
 			this.listeners[i].destroy();
 		}
-		
+
 		this.listeners = null;
 	}
 };
@@ -1734,7 +1734,7 @@ ArrangePanel.prototype.init = function()
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addTable = function(div)
 {
@@ -1955,23 +1955,23 @@ ArrangePanel.prototype.addTable = function(div)
 	{
 		div.style.display = 'none';
 	}
-	
+
 	return div;
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addLayerOps = function(div)
 {
 	this.addActions(div, ['toFront', 'toBack']);
 	this.addActions(div, ['bringForward', 'sendBackward']);
-	
+
 	return div;
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addGroupOps = function(div)
 {
@@ -2046,12 +2046,12 @@ ArrangePanel.prototype.addGroupOps = function(div)
 	{
 		div.style.display = 'none';
 	}
-	
+
 	return div;
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addAlign = function(div)
 {
@@ -2059,7 +2059,7 @@ ArrangePanel.prototype.addAlign = function(div)
 	var ss = ui.getSelectionState();
 	var graph = ui.editor.graph;
 	div.appendChild(this.createTitle(mxResources.get('align')));
-	
+
 	if (ss.vertices.length > 1)
 	{
 		var stylePanel = document.createElement('div');
@@ -2071,7 +2071,7 @@ ArrangePanel.prototype.addAlign = function(div)
 			function() { graph.alignCells(mxConstants.ALIGN_CENTER); }, stylePanel);
 		ui.addButton(Editor.alignHorizontalRightImage, mxResources.get('right'),
 			function() { graph.alignCells(mxConstants.ALIGN_RIGHT); }, stylePanel);
-		
+
 		ui.addButton(Editor.alignVerticalTopImage, mxResources.get('top'),
 			function() { graph.alignCells(mxConstants.ALIGN_TOP); }, stylePanel).
 			style.marginLeft = '12px';
@@ -2083,12 +2083,12 @@ ArrangePanel.prototype.addAlign = function(div)
 	}
 
 	this.addActions(div, ['snapToGrid']);
-	
+
 	return div;
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addFlip = function(div)
 {
@@ -2101,54 +2101,54 @@ ArrangePanel.prototype.addFlip = function(div)
 	{
 		graph.flipCells(ss.cells, true);
 	})
-	
+
 	btn.setAttribute('title', mxResources.get('horizontal'));
 	btn.style.width = '104px';
 	btn.style.marginRight = '2px';
 	div.appendChild(btn);
-	
+
 	var btn = mxUtils.button(mxResources.get('vertical'), function(evt)
 	{
 		graph.flipCells(ss.cells, false);
 	})
-	
+
 	btn.setAttribute('title', mxResources.get('vertical'));
 	btn.style.width = '104px';
 	div.appendChild(btn);
-	
+
 	return div;
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addDistribute = function(div)
 {
 	var ui = this.editorUi;
 	var editor = ui.editor;
 	var graph = editor.graph;
-	
+
 	div.appendChild(this.createTitle(mxResources.get('distribute')));
 
 	var btn = mxUtils.button(mxResources.get('horizontal'), function(evt)
 	{
 		graph.distributeCells(true, null, cb.checked);
 	})
-	
+
 	btn.setAttribute('title', mxResources.get('horizontal'));
 	btn.style.width = '104px';
 	btn.style.marginRight = '2px';
 	div.appendChild(btn);
-	
+
 	var btn = mxUtils.button(mxResources.get('vertical'), function(evt)
 	{
 		graph.distributeCells(false, null, cb.checked);
 	})
-	
+
 	btn.setAttribute('title', mxResources.get('vertical'));
 	btn.style.width = '104px';
 	div.appendChild(btn);
-	
+
 	mxUtils.br(div);
 
 	var panel = document.createElement('div');
@@ -2177,7 +2177,7 @@ ArrangePanel.prototype.addDistribute = function(div)
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addAngle = function(div)
 {
@@ -2192,17 +2192,17 @@ ArrangePanel.prototype.addAngle = function(div)
 	span.style.width = '70px';
 	span.style.fontWeight = 'bold';
 	div.style.minHeight = '20px';
-	
+
 	var input = null;
 	var update = null;
 	var btn = null;
-	
+
 	if (ss.rotatable && !ss.table && !ss.row && !ss.cell)
 	{
 		mxUtils.write(span, mxResources.get('angle'));
 		span.setAttribute('title', mxResources.get('angle'));
 		div.appendChild(span);
-		
+
 		input = this.addUnitInput(div, '°', 16, 52, function()
 		{
 			update.apply(this, arguments);
@@ -2215,7 +2215,7 @@ ArrangePanel.prototype.addAngle = function(div)
 	if (!ss.containsLabel)
 	{
 		var label = mxResources.get('reverse');
-		
+
 		if (ss.vertices.length > 0 && ss.edges.length > 0)
 		{
 			label = mxResources.get('turn') + ' / ' + label;
@@ -2229,17 +2229,17 @@ ArrangePanel.prototype.addAngle = function(div)
 		{
 			ui.actions.get('turn').funct(evt);
 		})
-		
+
 		btn.setAttribute('title', label + ' (' + this.editorUi.actions.get('turn').shortcut + ')');
 		btn.className = 'geFullWidthElement';
 		div.appendChild(btn);
-		
+
 		if (input != null)
 		{
 			btn.style.marginTop = '10px';
 		}
 	}
-	
+
 	if (input != null)
 	{
 		var listener = mxUtils.bind(this, function(sender, evt, force)
@@ -2251,10 +2251,10 @@ ArrangePanel.prototype.addAngle = function(div)
 				input.value = (isNaN(tmp)) ? '' : tmp  + '°';
 			}
 		});
-	
+
 		update = this.installInputHandler(input, mxConstants.STYLE_ROTATION, 0, 0, 360, '°', null, true);
 		this.addKeyHandler(input, listener);
-	
+
 		graph.getModel().addListener(mxEvent.CHANGE, listener);
 		this.listeners.push({destroy: function() { graph.getModel().removeListener(listener); }});
 		listener();
@@ -2264,13 +2264,13 @@ ArrangePanel.prototype.addAngle = function(div)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.getUnit = function(prefix)
 {
 	var unit = this.editorUi.editor.graph.view.unit;
 	var retUnit = '';
-	
+
 	switch(unit)
 	{
 		case mxConstants.POINTS:
@@ -2290,7 +2290,7 @@ BaseFormatPanel.prototype.getUnit = function(prefix)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.inUnit = function(pixels)
 {
@@ -2298,12 +2298,12 @@ BaseFormatPanel.prototype.inUnit = function(pixels)
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.fromUnit = function(value)
 {
 	var unit = this.editorUi.editor.graph.view.unit;
-	
+
 	switch(unit)
 	{
 		case mxConstants.POINTS:
@@ -2323,12 +2323,12 @@ BaseFormatPanel.prototype.isFloatUnit = function()
 };
 
 /**
- * 
+ *
  */
 BaseFormatPanel.prototype.getUnitStep = function()
 {
 	var unit = this.editorUi.editor.graph.view.unit;
-	
+
 	switch(unit)
 	{
 		case mxConstants.POINTS:
@@ -2343,7 +2343,7 @@ BaseFormatPanel.prototype.getUnitStep = function()
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addGeometry = function(container)
 {
@@ -2355,7 +2355,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 
 	var div = this.createPanel();
 	div.style.height = '60px';
-		
+
 	var span = document.createElement('div');
 	span.className = 'geStyleLabel';
 	span.style.position = 'absolute';
@@ -2377,7 +2377,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 		heightUpdate.apply(this, arguments);
 	}, this.getUnitStep(), null, null, this.isFloatUnit());
 	height.setAttribute('title', mxResources.get('height'));
-	
+
 	var autosizeBtn = document.createElement('div');
 	autosizeBtn.style.backgroundImage = 'url(' + Editor.autosizeImage + ')';
 	autosizeBtn.className = 'geButton';
@@ -2394,7 +2394,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 	});
 
 	div.appendChild(autosizeBtn);
-	
+
 	if (rect.row)
 	{
 		width.style.visibility = 'hidden';
@@ -2404,7 +2404,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 	{
 		this.addLabel(div, mxResources.get('width'), 87, 64).style.marginTop = '0px';
 	}
-	
+
 	this.addLabel(div, mxResources.get('height'), 16, 64).style.marginTop = '0px';
 	mxUtils.br(div);
 
@@ -2415,7 +2415,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 		mxConstants.STYLE_ASPECT, null, 'fixed', 'null');
 	opt.className = 'geFullWidthElement';
 	wrapper.appendChild(opt);
-		
+
 	if (!rect.cell && !rect.row)
 	{
 		div.appendChild(wrapper);
@@ -2424,19 +2424,19 @@ ArrangePanel.prototype.addGeometry = function(container)
 	{
 		autosizeBtn.style.visibility = 'hidden';
 	}
-	
+
 	var constrainCheckbox = opt.getElementsByTagName('input')[0];
 	this.addKeyHandler(width, listener);
 	this.addKeyHandler(height, listener);
-	
+
 	widthUpdate = this.addGeometryHandler(width, function(geo, value, cell)
 	{
 		value = Math.max(1, panel.fromUnit(value));
-		
+
 		if (graph.isTableCell(cell))
 		{
 			graph.setTableColumnWidth(cell, value - geo.width, true);
-			
+
 			// Blocks processing in caller
 			return true;
 		}
@@ -2446,23 +2446,23 @@ ArrangePanel.prototype.addGeometry = function(container)
 			{
 				geo.height = Math.round((geo.height * value * 100) / geo.width) / 100;
 			}
-			
+
 			geo.width = value;
 		}
 	});
 	heightUpdate = this.addGeometryHandler(height, function(geo, value, cell)
 	{
 		value = Math.max(1, panel.fromUnit(value));
-		
+
 		if (graph.isTableCell(cell))
 		{
 			cell = model.getParent(cell);
 		}
-		
+
 		if (graph.isTableRow(cell))
 		{
 			graph.setTableRowHeight(cell, value - geo.height);
-			
+
 			// Blocks processing in caller
 			return true;
 		}
@@ -2472,19 +2472,19 @@ ArrangePanel.prototype.addGeometry = function(container)
 			{
 				geo.width = Math.round((geo.width  * value * 100) / geo.height) / 100;
 			}
-			
+
 			geo.height = value;
 		}
 	});
-	
+
 	if (rect.resizable || rect.row || rect.cell)
 	{
 		container.appendChild(div);
 	}
-	
+
 	var div2 = this.createPanel();
 	div2.style.paddingBottom = '30px';
-	
+
 	var span = document.createElement('div');
 	span.style.position = 'absolute';
 	span.style.width = '70px';
@@ -2504,7 +2504,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 	}, this.getUnitStep(), null, null, this.isFloatUnit());
 
 	mxUtils.br(div2);
-	
+
 	var coordinateLabels = true;
 	var dx = null;
 	var dy = null;
@@ -2533,7 +2533,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 				}, function(value)
 				{
 					value = parseFloat(value);
-					
+
 					if (!isNaN(value))
 					{
 						model.beginUpdate();
@@ -2575,7 +2575,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 					}, function(value)
 					{
 						value = parseFloat(value);
-						
+
 						if (!isNaN(value))
 						{
 							model.beginUpdate();
@@ -2612,12 +2612,12 @@ ArrangePanel.prototype.addGeometry = function(container)
 			rect.width != null && rect.height != null)
 		{
 			div.style.display = '';
-			
+
 			if (force || document.activeElement != width)
 			{
 				width.value = this.inUnit(rect.width) + ' ' + this.getUnit();
 			}
-			
+
 			if (force || document.activeElement != height)
 			{
 				height.value = this.inUnit(rect.height) + ' ' + this.getUnit();
@@ -2627,19 +2627,19 @@ ArrangePanel.prototype.addGeometry = function(container)
 		{
 			div.style.display = 'none';
 		}
-		
+
 		if (rect.vertices.length == graph.getSelectionCount() &&
 			rect.vertices.length > 0 && rect.x != null &&
 			rect.y != null)
 		{
 			var geo = graph.getCellGeometry(rect.vertices[0]);
 			div2.style.display = '';
-			
+
 			if (force || document.activeElement != left)
 			{
 				left.value = this.inUnit(rect.x) + ' ' + this.getUnit();
 			}
-			
+
 			if (force || document.activeElement != top)
 			{
 				top.value = this.inUnit(rect.y) + ' ' + this.getUnit();
@@ -2676,11 +2676,11 @@ ArrangePanel.prototype.addGeometry = function(container)
 	this.addKeyHandler(left, listener);
 	this.addKeyHandler(top, listener);
 	listener();
-	
+
 	leftUpdate = this.addGeometryHandler(left, function(geo, value)
 	{
 		value = panel.fromUnit(value);
-		
+
 		if (geo.relative)
 		{
 			geo.offset = (geo.offset != null) ? geo.offset : new mxPoint();
@@ -2694,7 +2694,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 	topUpdate = this.addGeometryHandler(top, function(geo, value)
 	{
 		value = panel.fromUnit(value);
-		
+
 		if (geo.relative)
 		{
 			geo.offset = (geo.offset != null) ? geo.offset : new mxPoint();
@@ -2712,7 +2712,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 			model.isEdge(model.getParent(rect.vertices[0])))
 		{
 			var geo = graph.getCellGeometry(rect.vertices[0]);
-			
+
 			if (geo != null && geo.relative)
 			{
 				// Adds move drop down with center, start and end options
@@ -2775,12 +2775,12 @@ ArrangePanel.prototype.addGeometry = function(container)
 						finally
 						{
 							model.endUpdate();
-						}	
+						}
 					}
 
 					moveSelect.value = 'none';
 				});
-				
+
 				mxUtils.br(div2);
 				mxUtils.br(div2);
 				div2.appendChild(moveSelect);
@@ -2791,7 +2791,7 @@ ArrangePanel.prototype.addGeometry = function(container)
 };
 
 /**
- * 
+ *
  */
 ArrangePanel.prototype.addGeometryHandler = function(input, fn)
 {
@@ -2799,14 +2799,14 @@ ArrangePanel.prototype.addGeometryHandler = function(input, fn)
 	var graph = ui.editor.graph;
 	var initialValue = null;
 	var panel = this;
-	
+
 	function update(evt)
 	{
 		if (input.value != '')
 		{
 			var value = parseFloat(input.value);
 
-			if (isNaN(value)) 
+			if (isNaN(value))
 			{
 				input.value = initialValue + ' ' + panel.getUnit();
 			}
@@ -2816,26 +2816,26 @@ ArrangePanel.prototype.addGeometryHandler = function(input, fn)
 				try
 				{
 					var cells = ui.getSelectionState().cells;
-					
+
 					for (var i = 0; i < cells.length; i++)
 					{
 						if (graph.getModel().isVertex(cells[i]))
 						{
 							var geo = graph.getCellGeometry(cells[i]);
-							
+
 							if (geo != null)
 							{
 								geo = geo.clone();
-								
+
 								if (!fn(geo, value, cells[i]))
 								{
 									var state = graph.view.getState(cells[i]);
-									
+
 									if (state != null && graph.isRecursiveVertexResize(state))
 									{
 										graph.resizeChildCells(cells[i], geo);
 									}
-									
+
 									graph.getModel().setGeometry(cells[i], geo);
 									graph.constrainChildCells(cells[i]);
 								}
@@ -2847,12 +2847,12 @@ ArrangePanel.prototype.addGeometryHandler = function(input, fn)
 				{
 					graph.getModel().endUpdate();
 				}
-				
+
 				initialValue = value;
 				input.value = value + ' ' + panel.getUnit();
 			}
 		}
-		
+
 		mxEvent.consume(evt);
 	};
 
@@ -2862,7 +2862,7 @@ ArrangePanel.prototype.addGeometryHandler = function(input, fn)
 	{
 		initialValue = input.value;
 	});
-	
+
 	return update;
 };
 
@@ -3166,7 +3166,7 @@ TextFormatPanel.prototype.init = function()
 
 
 /**
- * 
+ *
  */
 TextFormatPanel.prototype.addFontOps = function(div)
 {
@@ -3211,17 +3211,17 @@ TextFormatPanel.prototype.addFont = function(container)
 	var editor = ui.editor;
 	var graph = editor.graph;
 	var ss = ui.getSelectionState();
-	
+
 	var title = this.createTitle(mxResources.get('font'));
 	container.appendChild(title);
 
 	var stylePanel = this.createPanel();
 	stylePanel.className = 'geFormatEntry';
-	
+
 	if (graph.cellEditor.isContentEditing())
 	{
 		var cssPanel = stylePanel.cloneNode();
-		
+
 		var cssMenu = ui.toolbar.addMenu(
 			ui.menus.get('formatBlock'),
 			mxResources.get('style'), null, cssPanel);
@@ -3231,10 +3231,10 @@ TextFormatPanel.prototype.addFont = function(container)
 		cssMenu.classList.add('geFullWidthElement');
 		container.appendChild(cssPanel);
 	}
-	
+
 	var fontFamilyPanel = stylePanel.cloneNode(false);
 	container.appendChild(fontFamilyPanel);
-	
+
 	var colorPanel = this.createPanel();
 	var fontMenu = ui.toolbar.addMenu(
 		ui.menus.get('fontFamily'),
@@ -3249,19 +3249,19 @@ TextFormatPanel.prototype.addFont = function(container)
 	{
 		fontFamilyPanel.style.display = 'none';
 	}
-	
+
 	var stylePanel2 = stylePanel.cloneNode(false);
 	var fontStyleItems = ui.toolbar.addItems(['bold', 'italic', 'underline'], stylePanel2, true,
 		[Editor.boldImage, Editor.italicImage, Editor.underlineImage]);
 	fontStyleItems[0].setAttribute('title', mxResources.get('bold') + ' (' + ui.actions.get('bold').shortcut + ')');
 	fontStyleItems[1].setAttribute('title', mxResources.get('italic') + ' (' + ui.actions.get('italic').shortcut + ')');
 	fontStyleItems[2].setAttribute('title', mxResources.get('underline') + ' (' + ui.actions.get('underline').shortcut + ')');
-	
+
 	var verticalItem = ui.toolbar.addItems(['vertical'], stylePanel2, true, [Editor.verticalTextImage])[0];
 	container.appendChild(stylePanel2);
 
 	var stylePanel3 = stylePanel.cloneNode(false);
-	
+
 	// Helper function to return a wrapper function does not pass any arguments
 	var callFn = function(fn)
 	{
@@ -3270,7 +3270,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			return fn();
 		};
 	};
-	
+
 	var left = ui.addButton(Editor.alignLeftImage, mxResources.get('left'),
 		(graph.cellEditor.isContentEditing()) ?
 		function(evt)
@@ -3301,12 +3301,12 @@ TextFormatPanel.prototype.addFont = function(container)
 				'values', [mxConstants.ALIGN_RIGHT],
 				'cells', ss.cells));
 		} : callFn(ui.menus.createStyleChangeFunction([mxConstants.STYLE_ALIGN], [mxConstants.ALIGN_RIGHT])), stylePanel3);
-	
+
 	// Returns the absolute font size for the given computed style
 	function getAbsoluteFontSize(css)
 	{
 		var fontSize = (css != null) ? css.fontSize : null;
-			
+
 		if (fontSize != null && fontSize.substring(fontSize.length - 2) == 'px')
 		{
 			return parseFloat(fontSize);
@@ -3336,7 +3336,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			}
 		}
 	};
-	
+
 	// Quick hack for strikethrough
 	// TODO: Add translations and toggle state
 	if (graph.cellEditor.isContentEditing())
@@ -3347,7 +3347,7 @@ TextFormatPanel.prototype.addFont = function(container)
 				document.execCommand('strikeThrough', false, null);
 			}, stylePanel2);
 	}
-	
+
 	var top = ui.addButton(Editor.alignTopImage, mxResources.get('top'),
 		callFn(ui.menus.createStyleChangeFunction([mxConstants.STYLE_VERTICAL_ALIGN],
 			[mxConstants.ALIGN_TOP])), stylePanel3);
@@ -3357,20 +3357,20 @@ TextFormatPanel.prototype.addFont = function(container)
 	var bottom = ui.addButton(Editor.alignBottomImage, mxResources.get('bottom'),
 		callFn(ui.menus.createStyleChangeFunction([mxConstants.STYLE_VERTICAL_ALIGN],
 			[mxConstants.ALIGN_BOTTOM])), stylePanel3);
-	
+
 	container.appendChild(stylePanel3);
-	
+
 	// Hack for updating UI state below based on current text selection
 	// currentTable is the current selected DOM table updated below
 	var sub, sup, strike, full, tableWrapper, currentTable, tableCell, tableRow;
-	
+
 	if (graph.cellEditor.isContentEditing())
 	{
 		top.style.display = 'none';
 		middle.style.display = 'none';
 		bottom.style.display = 'none';
 		verticalItem.style.display = 'none';
-		
+
 		full = ui.addButton(Editor.alignJustifyImage, mxResources.get('block'),
 			function()
 			{
@@ -3384,7 +3384,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			{
 				document.execCommand('subscript', false, null);
 			}, stylePanel3)
-		sub.style.marginLeft = '10px';	
+		sub.style.marginLeft = '10px';
 
 		sup = ui.addButton(Editor.superscriptImage,
 			mxResources.get('superscript') + ' (' + Editor.ctrlKey + '+.)',
@@ -3393,7 +3393,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			document.execCommand('superscript', false, null);
 		}, stylePanel3)
 		sub.style.marginLeft = '10px';
-		
+
 		var tmp = stylePanel3.cloneNode(false);
 		tmp.style.paddingTop = '4px';
 		var btns = [ui.addButton(Editor.orderedListImage, mxResources.get('numberedList'),
@@ -3427,7 +3427,7 @@ TextFormatPanel.prototype.addFont = function(container)
 					graph.cellEditor.toggleViewMode();
 				}, tmp)];
 		btns[btns.length - 2].style.marginLeft = '10px';
-		
+
 		container.appendChild(tmp);
 	}
 	else
@@ -3435,7 +3435,7 @@ TextFormatPanel.prototype.addFont = function(container)
 		fontStyleItems[2].style.marginRight = '12px';
 		right.style.marginRight = '12px';
 	}
-	
+
 	// Label position
 	var stylePanel4 = stylePanel.cloneNode(false);
 	mxUtils.write(stylePanel4, mxResources.get('position'));
@@ -3446,7 +3446,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	positionSelect.setAttribute('title', mxResources.get('position'));
 	positionSelect.style.left = '114px';
 	positionSelect.style.width = '98px';
-	
+
 	var directions = ['topLeft', 'top', 'topRight', 'left', 'center', 'right', 'bottomLeft', 'bottom', 'bottomRight'];
 	var lset = {'topLeft': [mxConstants.ALIGN_LEFT, mxConstants.ALIGN_TOP, mxConstants.ALIGN_RIGHT, mxConstants.ALIGN_BOTTOM],
 		'top': [mxConstants.ALIGN_CENTER, mxConstants.ALIGN_TOP, mxConstants.ALIGN_CENTER, mxConstants.ALIGN_BOTTOM],
@@ -3467,7 +3467,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	}
 
 	stylePanel4.appendChild(positionSelect);
-	
+
 	// Writing direction
 	var stylePanel5 = stylePanel4.cloneNode(false);
 	mxUtils.write(stylePanel5, mxResources.get('writingDirection'));
@@ -3515,18 +3515,18 @@ TextFormatPanel.prototype.addFont = function(container)
 	}
 
 	stylePanel5.appendChild(dirSelect);
-	
+
 	if (!graph.isEditing())
 	{
 		container.appendChild(stylePanel4);
-		
+
 		mxEvent.addListener(positionSelect, 'change', function(evt)
 		{
 			graph.getModel().beginUpdate();
 			try
 			{
 				var vals = lset[positionSelect.value];
-				
+
 				if (vals != null)
 				{
 					graph.setCellStyles(mxConstants.STYLE_LABEL_POSITION, vals[0], ss.cells);
@@ -3539,14 +3539,14 @@ TextFormatPanel.prototype.addFont = function(container)
 			{
 				graph.getModel().endUpdate();
 			}
-			
+
 			mxEvent.consume(evt);
 		});
 
 		// LATER: Update dir in text editor while editing and update style with label
 		// NOTE: The tricky part is handling and passing on the auto value
 		container.appendChild(stylePanel5);
-		
+
 		mxEvent.addListener(dirSelect, 'change', function(evt)
 		{
 			graph.setCellStyles(mxConstants.STYLE_TEXT_DIRECTION, dirSet[dirSelect.value], ss.cells);
@@ -3561,7 +3561,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	input.style.width = '52px';
 	input.setAttribute('title', mxResources.get('fontSize'));
 	stylePanel2.appendChild(input);
-	
+
 	var inputUpdate = this.installInputHandler(input, mxConstants.STYLE_FONTSIZE,
 		Menus.prototype.defaultFontSize, 1, 999, ' ' + Editor.fontSizeUnit, function(fontSize)
 	{
@@ -3582,7 +3582,7 @@ TextFormatPanel.prototype.addFont = function(container)
 					fonts[i].removeAttribute('size');
 					fonts[i].style.fontSize = '';
 					var css = mxUtils.getCurrentStyle(fonts[i]);
-					
+
 					if (fontSize != getAbsoluteFontSize(css))
 					{
 						fonts[i].style.fontSize = fontSize + 'px';
@@ -3595,7 +3595,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			}
 		}
 	}, true);
-	
+
 	var stepper = this.createStepper(input, inputUpdate, 1, true, Menus.prototype.defaultFontSize);
 	stepper.style.display = input.style.display;
 	stepper.style.left = '198px';
@@ -3605,11 +3605,11 @@ TextFormatPanel.prototype.addFont = function(container)
 		input.style.display = 'none';
 		stepper.style.display = 'none';
 	}
-	
+
 	stylePanel2.appendChild(stepper);
 	var bgColorApply = null;
 	var currentBgColor = graph.shapeBackgroundColor;
-	
+
 	var fontColorApply = null;
 	var currentFontColor = graph.shapeForegroundColor;
 
@@ -3633,7 +3633,7 @@ TextFormatPanel.prototype.addFont = function(container)
 				{
 					color = graph.shapeBackgroundColor;
 				}
-				
+
 				Graph.setTextColor(graph.cellEditor.textarea, color, false);
 				ui.fireEvent(new mxEventObject('styleChanged',
 					'keys', [mxConstants.STYLE_LABEL_BACKGROUNDCOLOR],
@@ -3653,14 +3653,14 @@ TextFormatPanel.prototype.addFont = function(container)
 				elt.style.backgroundColor = null;
 			});
 		}, graph.shapeBackgroundColor);
-	
+
 	bgPanel.style.fontWeight = 'bold';
 
 	var borderPanel = this.createCellColorOption(mxResources.get('borderColor'),
 		mxConstants.STYLE_LABEL_BORDERCOLOR, 'default', null, null,
 		graph.shapeForegroundColor);
 	borderPanel.style.fontWeight = 'bold';
-	
+
 	// Gets default colors for selection
 	var defs = (ss.vertices.length >= 1) ?
 		graph.stylesheet.getDefaultVertexStyle() :
@@ -3704,7 +3704,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			{
 				bgPanel.style.display = '';
 			}
-			
+
 			borderPanel.style.display = bgPanel.style.display;
 		}, function(color)
 		{
@@ -3716,7 +3716,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			{
 				graph.setCellStyles(mxConstants.STYLE_NOLABEL, null, ss.cells);
 			}
-			
+
 			graph.setCellStyles(mxConstants.STYLE_FONTCOLOR, color, ss.cells);
 
 			graph.updateLabelElements(ss.cells, function(elt)
@@ -3730,7 +3730,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	{
 		panel.style.display = 'none';
 	}
-	
+
 	panel.style.fontWeight = 'bold';
 	colorPanel.appendChild(panel);
 	// Hide label background/border options for curvedText shapes
@@ -3742,7 +3742,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	}
 
 	colorPanel.appendChild(bgPanel);
-	
+
 	var textShadow = this.createCellOption(mxResources.get('shadow'),
 		mxConstants.STYLE_TEXT_SHADOW, 0);
 	textShadow.style.width = '100%';
@@ -3765,7 +3765,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	var extraPanel = this.createPanel();
 	extraPanel.style.paddingTop = '2px';
 	extraPanel.style.paddingBottom = '4px';
-	
+
 	var wwCells = graph.filterSelectionCells(mxUtils.bind(this, function(cell)
 	{
 		var state = graph.view.getState(cell);
@@ -3828,7 +3828,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	});
 	convertToSvg.style.fontWeight = 'bold';
 	extraPanel.appendChild(convertToSvg);
-	
+
 	if (!formatted)
 	{
 		convertToSvg.style.opacity = '0.5';
@@ -3848,7 +3848,7 @@ TextFormatPanel.prototype.addFont = function(container)
 		{
 			var state = graph.view.getState(cells[i]);
 			var label = (state != null) ? graph.cellRenderer.getLabelValue(state) : null;
-			
+
 			if (label != null && label.length > 0)
 			{
 				var tmp = document.createElement('div');
@@ -3893,7 +3893,7 @@ TextFormatPanel.prototype.addFont = function(container)
 		}
 	}));
 	autosizeOpt.style.fontWeight = 'bold';
-	
+
 	// Word wrap in edge labels only supported via labelWidth style
 	if (ss.vertices.length > 0)
 	{
@@ -3948,7 +3948,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	this.addLabel(spacingPanel, mxResources.get('left'), 158, 64);
 	this.addLabel(spacingPanel, mxResources.get('bottom'), 87, 64);
 	this.addLabel(spacingPanel, mxResources.get('right'), 16, 64);
-	
+
 	if (!graph.cellEditor.isContentEditing())
 	{
 		container.appendChild(extraPanel);
@@ -3966,7 +3966,7 @@ TextFormatPanel.prototype.addFont = function(container)
 	{
 		var selState = null;
 		var lineHeightInput = null;
-		
+
 		container.appendChild(this.createRelativeOption(mxResources.get('lineheight'), null, null, function(input)
 		{
 			var value = (input.value == '') ? 120 : parseInt(input.value);
@@ -3987,7 +3987,7 @@ TextFormatPanel.prototype.addFont = function(container)
 				if (graph.cellEditor.textarea != null && node == graph.cellEditor.textarea)
 				{
 					var sel = window.getSelection();
-					
+
 					if (sel.getRangeAt && sel.rangeCount > 0)
 					{
 						// Wraps the selection in a new div
@@ -4041,7 +4041,7 @@ TextFormatPanel.prototype.addFont = function(container)
 					selState = graph.cellEditor.saveSelection();
 				}
 			}));
-			
+
 			mxEvent.addListener(input, 'touchstart', function()
 			{
 				if (document.activeElement == graph.cellEditor.textarea)
@@ -4049,11 +4049,11 @@ TextFormatPanel.prototype.addFont = function(container)
 					selState = graph.cellEditor.saveSelection();
 				}
 			});
-			
+
 			// Default value for lineHeight is 1.2
 			input.value = '120 %';
 		}));
-		
+
 		var insertPanel = stylePanel.cloneNode(false);
 		ui.toolbar.addItems(['link', 'image'], insertPanel, true, [Editor.linkImage, Editor.imageImage]);
 
@@ -4067,14 +4067,14 @@ TextFormatPanel.prototype.addFont = function(container)
 			{
 				ui.menus.addInsertTableItem(menu, null, null, false);
 			})), null, Editor.tableImage, insertPanel)];
-		
+
 		var wrapper2 = this.createPanel();
 		wrapper2.appendChild(this.createTitle(mxResources.get('insert')));
 		wrapper2.appendChild(insertPanel);
 		container.appendChild(wrapper2);
-		
+
 		var tablePanel = stylePanel.cloneNode(false);
-		
+
 		var btns = [
 			ui.addButton(Editor.addColumnLeftImage, mxResources.get('insertColumnBefore'),
 			mxUtils.bind(this, function()
@@ -4167,13 +4167,13 @@ TextFormatPanel.prototype.addFont = function(container)
 				}
 			}), tablePanel)];
 	btns[2].style.marginRight = '10px';
-	
+
 	var wrapper3 = this.createPanel();
 	wrapper3.appendChild(this.createTitle(mxResources.get('table')));
 	wrapper3.appendChild(tablePanel);
 
 	var tablePanel2 = stylePanel.cloneNode(false);
-	
+
 	var btns = [
 		ui.addButton(Editor.strokeColorImage, mxResources.get('borderColor'),
 		mxUtils.bind(this, function(evt)
@@ -4253,7 +4253,7 @@ TextFormatPanel.prototype.addFont = function(container)
 			if (currentTable != null)
 			{
 				var value = currentTable.getAttribute('cellPadding') || 0;
-				
+
 				var dlg = new FilenameDialog(ui, value, mxResources.get('apply'),
 					mxUtils.bind(this, function(newValue)
 				{
@@ -4295,13 +4295,13 @@ TextFormatPanel.prototype.addFont = function(container)
 			}
 		}, tablePanel2)];
 		btns[2].style.marginRight = '10px';
-		
+
 		wrapper3.appendChild(tablePanel2);
 		container.appendChild(wrapper3);
-		
+
 		tableWrapper = wrapper3;
 	}
-	
+
 	function setSelected(elt, selected)
 	{
 		if (selected)
@@ -4337,26 +4337,26 @@ TextFormatPanel.prototype.addFont = function(container)
 			Menus.prototype.defaultFont));
 
 		setSelected(verticalItem, mxUtils.getValue(ss.style, mxConstants.STYLE_HORIZONTAL, '1') == '0');
-		
+
 		if (force || document.activeElement != input)
 		{
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_FONTSIZE, Menus.prototype.defaultFontSize));
 			input.value = (isNaN(tmp)) ? '' : tmp + ' ' + Editor.fontSizeUnit;
 		}
-		
+
 		var align = mxUtils.getValue(ss.style, mxConstants.STYLE_ALIGN, mxConstants.ALIGN_CENTER);
 		setSelected(left, align == mxConstants.ALIGN_LEFT);
 		setSelected(center, align == mxConstants.ALIGN_CENTER);
 		setSelected(right, align == mxConstants.ALIGN_RIGHT);
-		
+
 		var valign = mxUtils.getValue(ss.style, mxConstants.STYLE_VERTICAL_ALIGN, mxConstants.ALIGN_MIDDLE);
 		setSelected(top, valign == mxConstants.ALIGN_TOP);
 		setSelected(middle, valign == mxConstants.ALIGN_MIDDLE);
 		setSelected(bottom, valign == mxConstants.ALIGN_BOTTOM);
-		
+
 		var pos = mxUtils.getValue(ss.style, mxConstants.STYLE_LABEL_POSITION, mxConstants.ALIGN_CENTER);
 		var vpos = mxUtils.getValue(ss.style, mxConstants.STYLE_VERTICAL_LABEL_POSITION, mxConstants.ALIGN_MIDDLE);
-		
+
 		if (pos == mxConstants.ALIGN_LEFT && vpos == mxConstants.ALIGN_TOP)
 		{
 			positionSelect.value = 'topLeft';
@@ -4393,9 +4393,9 @@ TextFormatPanel.prototype.addFont = function(container)
 		{
 			positionSelect.value = 'center';
 		}
-		
+
 		var dir = mxUtils.getValue(ss.style, mxConstants.STYLE_TEXT_DIRECTION, mxConstants.DEFAULT_TEXT_DIRECTION);
-		
+
 		if (dir == mxConstants.TEXT_DIRECTION_RTL)
 		{
 			dirSelect.value = 'rightToLeft';
@@ -4416,7 +4416,7 @@ TextFormatPanel.prototype.addFont = function(container)
 		{
 			dirSelect.value = 'vertical-rightToLeft';
 		}
-		
+
 		if (force || document.activeElement != globalSpacing)
 		{
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_SPACING, 2));
@@ -4428,19 +4428,19 @@ TextFormatPanel.prototype.addFont = function(container)
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_SPACING_TOP, 0));
 			topSpacing.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		if (force || document.activeElement != rightSpacing)
 		{
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_SPACING_RIGHT, 0));
 			rightSpacing.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		if (force || document.activeElement != bottomSpacing)
 		{
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_SPACING_BOTTOM, 0));
 			bottomSpacing.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		if (force || document.activeElement != leftSpacing)
 		{
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_SPACING_LEFT, 0));
@@ -4448,15 +4448,15 @@ TextFormatPanel.prototype.addFont = function(container)
 		}
 	});
 
-	globalUpdate = this.installInputHandler(globalSpacing, mxConstants.STYLE_SPACING, 2, -999, 999, 
+	globalUpdate = this.installInputHandler(globalSpacing, mxConstants.STYLE_SPACING, 2, -999, 999,
 			this.getUnit(' '), null, this.isFloatUnit(), true);
-	topUpdate = this.installInputHandler(topSpacing, mxConstants.STYLE_SPACING_TOP, 0, -999, 999, 
+	topUpdate = this.installInputHandler(topSpacing, mxConstants.STYLE_SPACING_TOP, 0, -999, 999,
 			this.getUnit(' '), null, this.isFloatUnit(), true);
-	rightUpdate = this.installInputHandler(rightSpacing, mxConstants.STYLE_SPACING_RIGHT, 0, -999, 999, 
+	rightUpdate = this.installInputHandler(rightSpacing, mxConstants.STYLE_SPACING_RIGHT, 0, -999, 999,
 			this.getUnit(' '), null, this.isFloatUnit(), true);
-	bottomUpdate = this.installInputHandler(bottomSpacing, mxConstants.STYLE_SPACING_BOTTOM, 0, -999, 999, 
+	bottomUpdate = this.installInputHandler(bottomSpacing, mxConstants.STYLE_SPACING_BOTTOM, 0, -999, 999,
 			this.getUnit(' '), null, this.isFloatUnit(), true);
-	leftUpdate = this.installInputHandler(leftSpacing, mxConstants.STYLE_SPACING_LEFT, 0, -999, 999, 
+	leftUpdate = this.installInputHandler(leftSpacing, mxConstants.STYLE_SPACING_LEFT, 0, -999, 999,
 			this.getUnit(' '), null, this.isFloatUnit(), true);
 
 	this.addKeyHandler(input, listener);
@@ -4469,18 +4469,18 @@ TextFormatPanel.prototype.addFont = function(container)
 	graph.getModel().addListener(mxEvent.CHANGE, listener);
 	this.listeners.push({destroy: function() { graph.getModel().removeListener(listener); }});
 	listener();
-	
+
 	if (graph.cellEditor.isContentEditing())
 	{
 		var propertiesPanel = null;
 		var updating = false;
-		
+
 		var updateCssHandler = mxUtils.bind(this, function()
 		{
 			if (!updating)
 			{
 				updating = true;
-			
+
 				window.setTimeout(mxUtils.bind(this, function()
 				{
 					var node = graph.getSelectedEditingElement();
@@ -4542,7 +4542,7 @@ TextFormatPanel.prototype.addFont = function(container)
 								temp = temp.parentNode;
 							}
 						}
-						
+
 						function getParentBlock(elt)
 						{
 							while (elt != null && elt != graph.cellEditor.textarea)
@@ -4559,7 +4559,7 @@ TextFormatPanel.prototype.addFont = function(container)
 
 							return null;
 						};
-						
+
 						function hasParentOrOnlyChild(name)
 						{
 							if (graph.getParentByName(node, name, graph.cellEditor.textarea) != null)
@@ -4569,21 +4569,21 @@ TextFormatPanel.prototype.addFont = function(container)
 							else
 							{
 								var child = node;
-								
+
 								while (child != null && child.childNodes.length == 1)
 								{
 									child = child.childNodes[0];
-									
+
 									if (child.nodeName == name)
 									{
 										return true;
 									}
 								}
 							}
-							
+
 							return false;
 						};
-						
+
 						function isEqualOrPrefixed(str, value)
 						{
 							if (str != null && value != null)
@@ -4598,10 +4598,10 @@ TextFormatPanel.prototype.addFont = function(container)
 										str.length) == '-' + value;
 								}
 							}
-							
+
 							return false;
 						};
-						
+
 						if (css != null)
 						{
 							setSelected(fontStyleItems[0], css.fontWeight == 'bold' ||
@@ -4618,7 +4618,7 @@ TextFormatPanel.prototype.addFont = function(container)
 
 							// Adds editing for block CSS styles
 							var block = getParentBlock(node);
-							
+
 							if (block != null)
 							{
 								var blockCss = mxUtils.getCurrentStyle(block);
@@ -4639,7 +4639,7 @@ TextFormatPanel.prototype.addFont = function(container)
 								};
 
 								var cssProps = [];
-								
+
 								function addLengthProperty(name, dispName)
 								{
 									cssProps.push({name: name, dispName: dispName, type: 'string',
@@ -4649,7 +4649,7 @@ TextFormatPanel.prototype.addFont = function(container)
 										}, valueChanged: function(newValue, input)
 										{
 											block.style[name] = checkUnit(newValue, 'px', input);
-											
+
 											if (newValue == '' && input != null)
 											{
 												input.value = blockCss[name];
@@ -4680,7 +4680,7 @@ TextFormatPanel.prototype.addFont = function(container)
 
 								propertiesPanel = newPropertiesPanel;
 							}
-							
+
 							if (!graph.cellEditor.isTableSelected())
 							{
 								var align = graph.cellEditor.align || mxUtils.getValue(ss.style, mxConstants.STYLE_ALIGN, mxConstants.ALIGN_CENTER);
@@ -4707,12 +4707,12 @@ TextFormatPanel.prototype.addFont = function(container)
 								setSelected(center, isEqualOrPrefixed(css.textAlign, 'center'));
 								setSelected(right, isEqualOrPrefixed(css.textAlign, 'right'));
 							}
-							
+
 							currentTable = graph.getParentByName(node, 'TABLE', graph.cellEditor.textarea);
 							tableRow = (currentTable == null) ? null : graph.getParentByName(node, 'TR', currentTable);
 							tableCell = (currentTable == null) ? null : graph.getParentByNames(node, ['TD', 'TH'], currentTable);
 							tableWrapper.style.display = (currentTable != null) ? '' : 'none';
-							
+
 							if (document.activeElement != input)
 							{
 								input.value = (isNaN(fontSize)) ? '' : fontSize + ' ' + Editor.fontSizeUnit;
@@ -4724,7 +4724,7 @@ TextFormatPanel.prototype.addFont = function(container)
 								else
 								{
 									var lh = parseFloat(lineHeight);
-									
+
 									if (!isNaN(lh))
 									{
 										lineHeightInput.value = Math.round(lh * 100) + ' %';
@@ -4735,13 +4735,13 @@ TextFormatPanel.prototype.addFont = function(container)
 									}
 								}
 							}
-							
+
 							if (fontColorApply != null)
 							{
 								currentFontColor = graph.getTextColor(node, true);
 								fontColorApply(currentFontColor, true);
 							}
-							
+
 							if (bgColorApply != null)
 							{
 								currentBgColor = graph.getTextColor(node, false);
@@ -4752,12 +4752,12 @@ TextFormatPanel.prototype.addFont = function(container)
 								mxUtils.getCssFontFamily(css.fontFamily));
 						}
 					}
-					
+
 					updating = false;
 				}), 0);
 			}
 		});
-		
+
 		mxEvent.addListener(graph.cellEditor.textarea, 'input', updateCssHandler);
 		mxEvent.addListener(graph.cellEditor.textarea, 'touchend', updateCssHandler);
 		mxEvent.addListener(graph.cellEditor.textarea, 'mouseup', updateCssHandler);
@@ -4790,7 +4790,7 @@ StyleFormatPanel.prototype.init = function()
 {
 	var ui = this.editorUi;
 	var ss = ui.getSelectionState();
-	
+
 	if (!ss.containsLabel && ss.cells.length > 0)
 	{
 		if (ss.containsImage && ss.vertices.length == 1 && ss.style.shape == 'image' &&
@@ -4858,7 +4858,7 @@ StyleFormatPanel.prototype.getCssRules = function(css)
 {
 	var doc = document.implementation.createHTMLDocument('');
 	var styleElement = document.createElement('style');
-	
+
 	mxUtils.setTextContent(styleElement, css);
 	doc.body.appendChild(styleElement);
 
@@ -4880,11 +4880,11 @@ StyleFormatPanel.prototype.addSvgStyles = function(container)
 	try
 	{
 		var exp = ss.style.editableCssRules;
-		
+
 		if (exp != null)
 		{
 			var regex = new RegExp(exp);
-			
+
 			var data = ss.style.image.substring(ss.style.image.indexOf(',') + 1);
 			var xml = (window.atob) ? decodeURIComponent(escape(atob((data)))) :
 				Base64.decode(data, true);
@@ -4900,7 +4900,7 @@ StyleFormatPanel.prototype.addSvgStyles = function(container)
 				for (var i = 0; i < styles.length; i++)
 				{
 					var rules = this.getCssRules(mxUtils.getTextContent(styles[i]));
-					
+
 					for (var j = 0; j < rules.length; j++)
 					{
 						this.addSvgRule(container, rules[j], svg, styles[i],
@@ -4914,7 +4914,7 @@ StyleFormatPanel.prototype.addSvgStyles = function(container)
 	{
 		// ignore
 	}
-	
+
 	return container;
 };
 
@@ -4936,7 +4936,7 @@ StyleFormatPanel.prototype.addSvgRule = function(container, rule, svg, styleElem
 {
 	var ui = this.editorUi;
 	var graph = ui.editor.graph;
-	
+
 	if (regex.test(rule.selectorText))
 	{
 		var addStyleRule = mxUtils.bind(this, function(rule, key, label, tempSingleColorMode)
@@ -4946,7 +4946,7 @@ StyleFormatPanel.prototype.addSvgRule = function(container, rule, svg, styleElem
 			if (value != '' && value.substring(0, 4) != 'url(')
 			{
 				var colorValue = value;
-				
+
 				if (colorValue == 'transparent')
 				{
 					colorValue = mxConstants.NONE;
@@ -4965,7 +4965,7 @@ StyleFormatPanel.prototype.addSvgRule = function(container, rule, svg, styleElem
 							', ' + colorValue + ')';
 					}
 				}
-				
+
 				var option = this.createColorOption(label + ' ' + rule.selectorText, function()
 				{
 					return colorValue;
@@ -4979,15 +4979,15 @@ StyleFormatPanel.prototype.addSvgRule = function(container, rule, svg, styleElem
 					{
 						svg.documentElement.style.colorScheme = 'light dark';
 					}
-					
-					for (var i = 0; i < rules.length; i++) 
+
+					for (var i = 0; i < rules.length; i++)
 					{
 						cssTxt += rules[i].cssText + ' ';
 					}
-					
+
 					styleElem.textContent = cssTxt;
 					var xml = mxUtils.getXml(svg.documentElement);
-					
+
 					graph.setCellStyles(mxConstants.STYLE_IMAGE, 'data:image/svg+xml,' +
 						((window.btoa) ? btoa(unescape(encodeURIComponent(xml))) :
 							Base64.encode(xml, true)),
@@ -5003,12 +5003,12 @@ StyleFormatPanel.prototype.addSvgRule = function(container, rule, svg, styleElem
 						// ignore
 					}
 				}, null, null, null, tempSingleColorMode);
-				
+
 				container.appendChild(option);
 				container.style.display = '';
 			}
 		});
-		
+
 		addStyleRule(rule, 'fill', mxResources.get('fill'), singleColorMode);
 		addStyleRule(rule, 'stroke', mxResources.get('line'), singleColorMode);
 		addStyleRule(rule, 'stop-color', mxResources.get('gradient'), singleColorMode);
@@ -5028,7 +5028,7 @@ StyleFormatPanel.prototype.addEditOps = function(div)
 		editSelect.style.position = 'relative';
 		editSelect.style.marginBottom = '2px';
 		editSelect.className = 'geFullWidthElement';
-		
+
 		var ops = ['edit', 'copyAsText', 'editLink', 'editShape', 'editImage',
 			'editData', 'copyData', 'pasteData',
 			'editConnectionPoints', 'editGeometry', 'editPolygon', 'editTooltip', 'editStyle'];
@@ -5113,7 +5113,7 @@ StyleFormatPanel.prototype.addEditOps = function(div)
 					}
 				}
 			}));
-			
+
 			if (ss.image)
 			{
 				var graph = this.editorUi.editor.graph;
@@ -5162,7 +5162,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 
 	var fillStyleSelect = gradientSelect.cloneNode(false);
 	fillStyleSelect.setAttribute('title', mxResources.get('fill'));
-	
+
 	// Stops events from bubbling to color option event handler
 	mxEvent.addListener(gradientSelect, 'click', function(evt)
 	{
@@ -5172,7 +5172,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 	{
 		mxEvent.consume(evt);
 	});
-	
+
 	var gradientPanel = this.createCellColorOption(mxResources.get('gradient'),
 		mxConstants.STYLE_GRADIENTCOLOR, 'default', function(color)
 	{
@@ -5190,7 +5190,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 	}, graph.getDefaultColor(ss.style, mxConstants.STYLE_GRADIENTCOLOR,
 		graph.shapeForegroundColor, graph.shapeBackgroundColor),
 		null, null, mxResources.get('gradientColor'));
-	
+
 	gradientPanel.style.fontWeight = 'bold';
 
 	var fillKey = (ss.style.shape == 'image') ? mxConstants.STYLE_IMAGE_BACKGROUND : mxConstants.STYLE_FILLCOLOR;
@@ -5221,16 +5221,16 @@ StyleFormatPanel.prototype.addFill = function(container)
 		mxUtils.write(gradientOption, mxResources.get(directions[i]));
 		gradientSelect.appendChild(gradientOption);
 	}
-	
+
 	gradientPanel.appendChild(gradientSelect);
-	
+
 	var curFillStyle;
 
 	function populateFillStyle()
 	{
 		fillStyleSelect.innerHTML = '';
 		curFillStyle = 1;
-		
+
 		for (var i = 0; i < Editor.fillStyles.length; i++)
 		{
 			var fillStyleOption = document.createElement('option');
@@ -5269,18 +5269,18 @@ StyleFormatPanel.prototype.addFill = function(container)
 		var value = mxUtils.getValue(ss.style, mxConstants.STYLE_GRADIENT_DIRECTION,
 			mxConstants.DIRECTION_SOUTH);
 		var fillStyle = mxUtils.getValue(ss.style, 'fillStyle', 'auto');
-		
+
 		// Handles empty string which is not allowed as a value
 		if (value == '')
 		{
 			value = mxConstants.DIRECTION_SOUTH;
 		}
-		
+
 		gradientSelect.value = value;
 		container.style.display = (ss.fill) ? '' : 'none';
-		
+
 		var fillColor = mxUtils.getValue(ss.style, fillKey, null);
-		
+
 		if (!ss.fill || fillColor == null || fillColor == mxConstants.NONE ||
 			ss.style.shape == 'filledEdge')
 		{
@@ -5300,7 +5300,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 			{
 				populateFillStyle();
 			}
-			
+
 			fillStyleSelect.value = fillStyle;
 
 			//In case of switching from sketch to regular and fill type is not there
@@ -5318,7 +5318,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 				'' : 'none';
 		}
 	});
-	
+
 	graph.getModel().addListener(mxEvent.CHANGE, listener);
 	this.listeners.push({destroy: function() { graph.getModel().removeListener(listener); }});
 	listener();
@@ -5330,7 +5330,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 			'values', [gradientSelect.value], 'cells', ss.cells));
 		mxEvent.consume(evt);
 	});
-	
+
 	mxEvent.addListener(fillStyleSelect, 'change', function(evt)
 	{
 		graph.setCellStyles('fillStyle', fillStyleSelect.value, ss.cells);
@@ -5338,7 +5338,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 			'values', [fillStyleSelect.value], 'cells', ss.cells));
 		mxEvent.consume(evt);
 	});
-	
+
 	container.appendChild(fillPanel);
 	container.appendChild(gradientPanel);
 
@@ -5347,7 +5347,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 
 	// Adds custom colors
 	var custom = this.getCustomColors();
-	
+
 	for (var i = 0; i < custom.length; i++)
 	{
 		if (!ignoredColors[custom[i].key])
@@ -5368,7 +5368,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 			var tokens = colorStyles.split(',');
 			var defaultTokens = (defaultValues != null) ?
 				defaultValues.split(',') : null;
-			
+
 			for (var i = 0; i < tokens.length; i++)
 			{
 				if (!ignoredColors[tokens[i]])
@@ -5387,7 +5387,7 @@ StyleFormatPanel.prototype.addFill = function(container)
 			}
 		}
 	});
-	
+
 	addColorStyles(ss.style.fillColorStyles, ss.style.defaultFillColors,
 		graph.shapeBackgroundColor);
 	addColorStyles(ss.style.strokeColorStyles, ss.style.defaultStrokeColors,
@@ -5438,7 +5438,7 @@ StyleFormatPanel.prototype.getCustomColors = function()
 			key: 'swimlaneFillColor', defaultValue: 'default',
 			defaultColorValue: graph.shapeBackgroundColor});
 	}
-	
+
 	return result;
 };
 
@@ -5457,7 +5457,7 @@ StyleFormatPanel.prototype.addDashPattern = function(elt, pattern)
 		{
 			sum += parseInt(tokens[i]);
 		}
-		
+
 		var img = Graph.createSvgImage(sum, 1, '<line transform="translate(0,1)" x1="0" y1="0" x2="' + sum +
 			'" y2="0" stroke-dasharray="' + pattern + '" stroke-width="2" stroke="black"/>', sum, 1);
 		elt.style.backgroundImage = 'url(' + img.src + ')';
@@ -5479,15 +5479,15 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	var ui = this.editorUi;
 	var graph = ui.editor.graph;
 	var ss = ui.getSelectionState();
-	
+
 	var colorPanel = document.createElement('div');
 	colorPanel.className = 'geFormatEntry';
-	
+
 	if (!ss.stroke)
 	{
 		colorPanel.style.display = 'none';
 	}
-	
+
 	// Adds path style option
 	var styleSelect = document.createElement('select');
 	styleSelect.setAttribute('title', mxResources.get('style'));
@@ -5504,7 +5504,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		mxUtils.write(styleOption, mxResources.get(styles[i]));
 		styleSelect.appendChild(styleOption);
 	}
-	
+
 	mxEvent.addListener(styleSelect, 'change', function(evt)
 	{
 		graph.getModel().beginUpdate();
@@ -5512,7 +5512,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		{
 			var keys = [mxConstants.STYLE_ROUNDED, mxConstants.STYLE_CURVED];
 			var values = ['0', '0'];
-			
+
 			if (styleSelect.value == 'rounded')
 			{
 				values = ['1', '0'];
@@ -5521,12 +5521,12 @@ StyleFormatPanel.prototype.addStroke = function(container)
 			{
 				values = ['0', '1'];
 			}
-			
+
 			for (var i = 0; i < keys.length; i++)
 			{
 				graph.setCellStyles(keys[i], values[i], ss.cells);
 			}
-			
+
 			ui.fireEvent(new mxEventObject('styleChanged', 'keys', keys,
 				'values', values, 'cells', ss.cells));
 		}
@@ -5534,10 +5534,10 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		{
 			graph.getModel().endUpdate();
 		}
-		
+
 		mxEvent.consume(evt);
 	});
-	
+
 	// Stops events from bubbling to color option event handler
 	mxEvent.addListener(styleSelect, 'click', function(evt)
 	{
@@ -5575,10 +5575,10 @@ StyleFormatPanel.prototype.addStroke = function(container)
 			}
 		}
 	}), graph.shapeForegroundColor, null, null, strokeTitle);
-	
+
 	lineColor.style.fontWeight = 'bold';
 	lineColor.appendChild(styleSelect);
-	
+
 	// Used if only edges selected
 	var stylePanel = colorPanel.cloneNode(false);
 	stylePanel.style.position = 'relative';
@@ -5612,7 +5612,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 
 		return customDiv;
 	};
-	
+
 	var pattern = ui.toolbar.addMenu(new Menu(mxUtils.bind(this, function(menu)
 	{
 		addItem(menu, 110, 'solid', dashKeys, [null, null]).setAttribute('title', mxResources.get('solid'));
@@ -5668,7 +5668,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		addItem(menu, 44, 'dotted', dashKeys, ['1', '1 1']).setAttribute('title', mxResources.get('dotted') + ' (1)');
 		addItem(menu, 44, '1 2', dashKeys, ['1', '1 2']).setAttribute('title', mxResources.get('dotted') + ' (2)');
 		addItem(menu, 44, '1 4', dashKeys, ['1', '1 4']).setAttribute('title', mxResources.get('dotted') + ' (3)');
-		
+
 		menu.addItem('', null, mxUtils.bind(this, function()
 		{
 			ui.prompt(mxResources.get('pattern'), mxUtils.getValue(ss.style, mxConstants.STYLE_DASH_PATTERN, '8 4 1 4'),
@@ -5678,7 +5678,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 				}), true);
 		})).firstChild.appendChild(createCustomDiv(44));
 	})), '', null, altStylePanel);
-	
+
 	var stylePanel2 = stylePanel.cloneNode(false);
 
 	// Stroke width
@@ -5687,9 +5687,9 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	input.style.width = '52px';
 	input.style.left = '148px';
 	input.setAttribute('title', mxResources.get('linewidth'));
-	
+
 	stylePanel.appendChild(input);
-	
+
 	var altInput = input.cloneNode(true);
 	altInput.style.width = '56px';
 	altInput.style.left = '144px';
@@ -5700,7 +5700,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		// Maximum stroke width is 999
 		var value = panel.fromUnit(parseFloat(input.value));
 		value = Math.min(999, Math.max(0, (isNaN(value)) ? 1 : value));
-		
+
 		if (value != mxUtils.getValue(ss.style, mxConstants.STYLE_STROKEWIDTH, 1))
 		{
 			graph.setCellStyles(mxConstants.STYLE_STROKEWIDTH, value, ss.cells);
@@ -5717,7 +5717,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		// Maximum stroke width is 999
 		var value = panel.fromUnit(parseFloat(altInput.value));
 		value = Math.min(999, Math.max(0, (isNaN(value)) ? 1 : value));
-		
+
 		if (value != mxUtils.getValue(ss.style, mxConstants.STYLE_STROKEWIDTH, 1))
 		{
 			graph.setCellStyles(mxConstants.STYLE_STROKEWIDTH, value, ss.cells);
@@ -5736,13 +5736,13 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	var altStepper = this.createStepper(altInput, altUpdate, this.getUnitStep(), null, null, this.isFloatUnit());
 	altStepper.style.display = altInput.style.display;
 	altStylePanel.appendChild(altStepper);
-	
+
 	mxEvent.addListener(input, 'blur', update);
 	mxEvent.addListener(input, 'change', update);
 
 	mxEvent.addListener(altInput, 'blur', altUpdate);
 	mxEvent.addListener(altInput, 'change', altUpdate);
-	
+
 	var edgeStyle = ui.toolbar.addMenu(new Menu(mxUtils.bind(this, function(menu)
 	{
 		if (ss.style.shape != 'arrow')
@@ -5759,13 +5759,13 @@ StyleFormatPanel.prototype.addStroke = function(container)
 				['isometricEdgeStyle', null, null, null], null, null, true, Format.horizontalIsometricImage.src)).setAttribute('title', mxResources.get('isometric'));
 			Format.processMenuIcon(this.editorUi.menus.edgeStyleChange(menu, '', [mxConstants.STYLE_EDGE, mxConstants.STYLE_ELBOW, mxConstants.STYLE_CURVED, mxConstants.STYLE_NOEDGESTYLE],
 				['isometricEdgeStyle', 'vertical', null, null], null, null, true, Format.verticalIsometricImage.src)).setAttribute('title', mxResources.get('isometric'));
-			
+
 			if (ss.style.shape == 'connector')
 			{
 				Format.processMenuIcon(this.editorUi.menus.edgeStyleChange(menu, '', [mxConstants.STYLE_EDGE, mxConstants.STYLE_CURVED, mxConstants.STYLE_NOEDGESTYLE],
 					['orthogonalEdgeStyle', '1', null], null, null, true, Format.curvedImage.src)).setAttribute('title', mxResources.get('curved'));
 			}
-			
+
 			Format.processMenuIcon(this.editorUi.menus.edgeStyleChange(menu, '', [mxConstants.STYLE_EDGE, mxConstants.STYLE_CURVED, mxConstants.STYLE_NOEDGESTYLE],
 				['entityRelationEdgeStyle', null, null], null, null, true, Format.entityImage.src)).setAttribute('title', mxResources.get('entityRelation'));
 		}
@@ -5793,10 +5793,10 @@ StyleFormatPanel.prototype.addStroke = function(container)
 						ui.getImageForMarker(otherMarker, otherFill, ss.style.shape, ss.style.shape))).
 							setAttribute('title', mxResources.get('copy'));
 			}
-			
+
 			Format.processMenuIcon(this.editorUi.menus.edgeStyleChange(menu, '', [mxConstants.STYLE_STARTARROW, 'startFill'],
 				[mxConstants.NONE, 0], null, null, false, Format.noMarkerImage.src)).setAttribute('title', mxResources.get('none'));
-			
+
 			if (ss.style.shape == 'connector' || ss.style.shape == 'filledEdge' ||
 				ss.style.shape == 'wire' || ss.style.shape == 'pipe' ||
 				ss.style.shape == 'mxgraph.basic.arc')
@@ -5909,10 +5909,10 @@ StyleFormatPanel.prototype.addStroke = function(container)
 						ui.getImageForMarker(otherMarker, otherFill, ss.style.shape, ss.style.shape)),
 							'scaleX(-1)').setAttribute('title', mxResources.get('copy'));
 			}
-			
+
 			Format.processMenuIcon(this.editorUi.menus.edgeStyleChange(menu, '', [mxConstants.STYLE_ENDARROW, 'endFill'],
 				[mxConstants.NONE, 0], null, null, false, Format.noMarkerImage.src)).setAttribute('title', mxResources.get('none'));
-			
+
 			if (ss.style.shape == 'connector' || ss.style.shape == 'filledEdge' ||
 				ss.style.shape == 'wire' || ss.style.shape == 'pipe' ||
 				ss.style.shape == 'mxgraph.basic.arc')
@@ -6020,17 +6020,17 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	this.addArrow(edgeStyle).appendChild(document.createElement('div'));
 	this.addArrow(lineStart);
 	this.addArrow(lineEnd);
-	
+
 	pattern.style.width = '142px';
 	var symbol = this.addArrow(pattern);
 	var altSymbol = this.addArrow(altPattern);
-	
+
 	var solid = document.createElement('div');
 	solid.className = 'gePatternPreview';
 	solid.style.width = '100px';
 	solid.style.borderBottomStyle = 'solid';
 	symbol.appendChild(solid);
-	
+
 	var altSolid = document.createElement('div');
 	altSolid.className = 'gePatternPreview';
 	altSolid.style.width = '36px';
@@ -6047,7 +6047,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	arrowPanel.style.paddingTop = '2px';
 	arrowPanel.style.paddingBottom = '10px';
 	arrowPanel.style.overflow = 'visible';
-	
+
 	var span = document.createElement('div');
 	span.style.position = 'absolute';
 	span.style.maxWidth = '78px';
@@ -6055,7 +6055,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	span.style.textOverflow = 'ellipsis';
 	span.style.marginTop = '4px';
 	span.style.fontWeight = 'normal';
-	
+
 	mxUtils.write(span, mxResources.get('size'));
 	span.setAttribute('title', mxResources.get('size'));
 	arrowPanel.appendChild(span);
@@ -6075,11 +6075,11 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	endSize.setAttribute('title', mxResources.get('lineend'));
 
 	mxUtils.br(arrowPanel);
-	
+
 	var spacer = document.createElement('div');
 	spacer.style.height = '12px';
 	arrowPanel.appendChild(spacer);
-	
+
 	var spacingLabel = span.cloneNode(false);
 	span = spacingLabel;
 	mxUtils.write(span, mxResources.get('spacing'));
@@ -6104,10 +6104,10 @@ StyleFormatPanel.prototype.addStroke = function(container)
 	this.addLabel(arrowPanel, mxResources.get('linestart'), 82, 62).style.fontSize = '10px';
 	this.addLabel(arrowPanel, mxResources.get('lineend'), 16, 62).style.fontSize = '10px';
 	mxUtils.br(arrowPanel);
-	
+
 	var perimeterPanel = colorPanel.cloneNode(false);
 	perimeterPanel.className = 'geFormatEntry';
-	
+
 	var span = document.createElement('div');
 	mxUtils.write(span, mxResources.get('perimeter'));
 	span.setAttribute('title', mxResources.get('perimeter'));
@@ -6142,7 +6142,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 
 		container.appendChild(perimeterPanel);
 	}
-	
+
 	var listener = mxUtils.bind(this, function(sender, evt, force)
 	{
 		ss = ui.getSelectionState();
@@ -6152,17 +6152,17 @@ StyleFormatPanel.prototype.addStroke = function(container)
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_STROKEWIDTH, 1));
 			input.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		if (force || document.activeElement != altInput)
 		{
 			var tmp = parseFloat(mxUtils.getValue(ss.style, mxConstants.STYLE_STROKEWIDTH, 1));
 			altInput.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		styleSelect.style.visibility = (ss.style.shape == 'connector' ||
 			ss.style.shape == 'filledEdge' || ss.style.shape == 'wire' ||
 			ss.style.shape == 'pipe') ? '' : 'hidden';
-		
+
 		if (mxUtils.getValue(ss.style, mxConstants.STYLE_CURVED, null) == '1')
 		{
 			styleSelect.value = 'curved';
@@ -6173,7 +6173,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		}
 
 		solid.style.borderBottom = '1px solid black';
-		
+
 		if (mxUtils.getValue(ss.style, mxConstants.STYLE_DASHED, null) == '1')
 		{
 			var pat = mxUtils.getValue(ss.style, mxConstants.STYLE_DASH_PATTERN, '');
@@ -6195,23 +6195,23 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		altSolid.style.backgroundSize = solid.style.backgroundSize;
 		altSolid.style.backgroundRepeat = solid.style.backgroundRepeat;
 		altSolid.style.borderBottom = solid.style.borderBottom;
-		
+
 		// Updates toolbar icon for edge style
 		var edgeStyleDiv = edgeStyle.getElementsByTagName('div')[1];
-		
+
 		if (edgeStyleDiv != null)
 		{
 			edgeStyleDiv.style.backgroundImage = 'url(' + ui.getImageForEdgeStyle(ss.style) + ')';
 		}
-		
+
 		// Updates icon for edge shape
 		var edgeShapeDiv = edgeShape.getElementsByTagName('div')[1];
-		
+
 		if (edgeShapeDiv != null)
 		{
 			edgeShapeDiv.style.backgroundImage = 'url(' + ui.getImageForEdgeShape(ss.style) + ')';
 		}
-		
+
 		if (ss.edges.length == ss.cells.length)
 		{
 			altStylePanel.style.display = '';
@@ -6232,22 +6232,22 @@ StyleFormatPanel.prototype.addStroke = function(container)
 		function updateArrow(marker, fill, elt, prefix)
 		{
 			var markerDiv = elt.getElementsByTagName('div')[0];
-			
+
 			if (markerDiv != null)
 			{
 				ui.updateCssForMarker(markerDiv, prefix, ss.style.shape, marker, fill);
 			}
-			
+
 			return markerDiv;
 		};
-		
+
 		updateArrow(mxUtils.getValue(ss.style, mxConstants.STYLE_STARTARROW, null),
 				mxUtils.getValue(ss.style, 'startFill', '1'), lineStart, 'start');
 		updateArrow(mxUtils.getValue(ss.style, mxConstants.STYLE_ENDARROW, null),
 				mxUtils.getValue(ss.style, 'endFill', '1'), lineEnd, 'end');
 
-		mxUtils.setOpacity(edgeStyle, (ss.style.shape == 'arrow') ? 30 : 100);			
-		
+		mxUtils.setOpacity(edgeStyle, (ss.style.shape == 'arrow') ? 30 : 100);
+
 		if (ss.style.shape != 'connector' && ss.style.shape != 'flexArrow' &&
 			ss.style.shape != 'filledEdge' && ss.style.shape != 'wire' &&
 			ss.style.shape != 'pipe' && ss.style.shape != 'mxgraph.basic.arc')
@@ -6261,7 +6261,7 @@ StyleFormatPanel.prototype.addStroke = function(container)
 			var tmp = parseInt(mxUtils.getValue(ss.style, mxConstants.STYLE_STARTSIZE, mxConstants.DEFAULT_MARKERSIZE));
 			startSize.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		if (force || document.activeElement != startSpacing)
 		{
 			var tmp = parseInt(mxUtils.getValue(ss.style, mxConstants.STYLE_SOURCE_PERIMETER_SPACING, 0));
@@ -6273,29 +6273,29 @@ StyleFormatPanel.prototype.addStroke = function(container)
 			var tmp = parseInt(mxUtils.getValue(ss.style, mxConstants.STYLE_ENDSIZE, mxConstants.DEFAULT_MARKERSIZE));
 			endSize.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		if (force || document.activeElement != startSpacing)
 		{
 			var tmp = parseInt(mxUtils.getValue(ss.style, mxConstants.STYLE_TARGET_PERIMETER_SPACING, 0));
 			endSpacing.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
-		
+
 		if (force || document.activeElement != perimeterSpacing)
 		{
 			var tmp = parseInt(mxUtils.getValue(ss.style, mxConstants.STYLE_PERIMETER_SPACING, 0));
 			perimeterSpacing.value = (isNaN(tmp)) ? '' : this.inUnit(tmp) + ' ' + this.getUnit();
 		}
 	});
-	
-	startSizeUpdate = this.installInputHandler(startSize, mxConstants.STYLE_STARTSIZE, mxConstants.DEFAULT_MARKERSIZE, 0, 999, 
+
+	startSizeUpdate = this.installInputHandler(startSize, mxConstants.STYLE_STARTSIZE, mxConstants.DEFAULT_MARKERSIZE, 0, 999,
 		this.getUnit(' '), null, this.isFloatUnit(), true);
-	startSpacingUpdate = this.installInputHandler(startSpacing, mxConstants.STYLE_SOURCE_PERIMETER_SPACING, 0, -999, 999, 
+	startSpacingUpdate = this.installInputHandler(startSpacing, mxConstants.STYLE_SOURCE_PERIMETER_SPACING, 0, -999, 999,
 		this.getUnit(' '), null, this.isFloatUnit(), true);
-	endSizeUpdate = this.installInputHandler(endSize, mxConstants.STYLE_ENDSIZE, mxConstants.DEFAULT_MARKERSIZE, 0, 999, 
+	endSizeUpdate = this.installInputHandler(endSize, mxConstants.STYLE_ENDSIZE, mxConstants.DEFAULT_MARKERSIZE, 0, 999,
 		this.getUnit(' '), null, this.isFloatUnit(), true);
-	endSpacingUpdate = this.installInputHandler(endSpacing, mxConstants.STYLE_TARGET_PERIMETER_SPACING, 0, -999, 999, 
+	endSpacingUpdate = this.installInputHandler(endSpacing, mxConstants.STYLE_TARGET_PERIMETER_SPACING, 0, -999, 999,
 		this.getUnit(' '), null, this.isFloatUnit(), true);
-	perimeterUpdate = this.installInputHandler(perimeterSpacing, mxConstants.STYLE_PERIMETER_SPACING, 0, 0, 999, 
+	perimeterUpdate = this.installInputHandler(perimeterSpacing, mxConstants.STYLE_PERIMETER_SPACING, 0, 0, 999,
 		this.getUnit(' '), null, this.isFloatUnit(), true);
 
 	this.addKeyHandler(input, listener);
@@ -6322,19 +6322,19 @@ StyleFormatPanel.prototype.addLineJumps = function(container)
 	var graph = editor.graph;
 	var ss = ui.getSelectionState();
 	container.style.height = '22px';
-	
+
 	if (Graph.lineJumpsEnabled && ss.edges.length > 0 &&
 		ss.vertices.length == 0 && ss.lineJumps)
 	{
 		container.style.display = 'flex';
 		container.style.alignItems = 'center';
-		
+
 		var span = document.createElement('div');
 		span.style.position = 'absolute';
 		span.style.maxWidth = '72px';
 		span.style.overflow = 'hidden';
 		span.style.textOverflow = 'ellipsis';
-		
+
 		mxUtils.write(span, mxResources.get('lineJumps'));
 		span.setAttribute('title', mxResources.get('lineJumps'));
 		container.appendChild(span);
@@ -6353,7 +6353,7 @@ StyleFormatPanel.prototype.addLineJumps = function(container)
 			mxUtils.write(styleOption, mxResources.get(styles[i]));
 			styleSelect.appendChild(styleOption);
 		}
-		
+
 		mxEvent.addListener(styleSelect, 'change', function(evt)
 		{
 			graph.getModel().beginUpdate();
@@ -6367,20 +6367,20 @@ StyleFormatPanel.prototype.addLineJumps = function(container)
 			{
 				graph.getModel().endUpdate();
 			}
-			
+
 			mxEvent.consume(evt);
 		});
-		
+
 		// Stops events from bubbling to color option event handler
 		mxEvent.addListener(styleSelect, 'click', function(evt)
 		{
 			mxEvent.consume(evt);
 		});
-		
+
 		container.appendChild(styleSelect);
-		
+
 		var jumpSizeUpdate;
-		
+
 		var jumpSize = this.addUnitInput(container, this.getUnit(), 16, 52, function()
 		{
 			jumpSizeUpdate.apply(this, arguments);
@@ -6389,7 +6389,7 @@ StyleFormatPanel.prototype.addLineJumps = function(container)
 
 		jumpSizeUpdate = this.installInputHandler(jumpSize, 'jumpSize', Graph.defaultJumpSize,
 				0, 999, this.getUnit(' '), null, this.isFloatUnit(), true);
-		
+
 		var listener = mxUtils.bind(this, function(sender, evt, force)
 		{
 			ss = ui.getSelectionState();
@@ -6412,7 +6412,7 @@ StyleFormatPanel.prototype.addLineJumps = function(container)
 	{
 		container.style.display = 'none';
 	}
-	
+
 	return container;
 };
 
@@ -6437,7 +6437,7 @@ StyleFormatPanel.prototype.addEffects = function(div)
 	left.style.padding = '0px';
 	left.style.width = '50%';
 	left.style.verticalAlign = 'top';
-	
+
 	var right = left.cloneNode(true);
 	right.style.paddingLeft = '8px';
 	row.appendChild(left);
@@ -6447,7 +6447,7 @@ StyleFormatPanel.prototype.addEffects = function(div)
 	div.appendChild(table);
 
 	var current = left;
-	
+
 	var addOption = mxUtils.bind(this, function(label, key, defaultValue, fn)
 	{
 		var opt = this.createCellOption(label, key, defaultValue, null, null, fn);
@@ -6461,21 +6461,21 @@ StyleFormatPanel.prototype.addEffects = function(div)
 	var listener = mxUtils.bind(this, function(sender, evt, force)
 	{
 		ss = ui.getSelectionState();
-		
+
 		left.innerText = '';
 		right.innerText = '';
 		current = left;
-		
+
 		if (ss.rounded)
 		{
 			addOption(mxResources.get('rounded'), mxConstants.STYLE_ROUNDED, 0);
 		}
-		
+
 		if (ss.swimlane)
 		{
 			addOption(mxResources.get('divider'), 'swimlaneLine', 1);
 		}
-		
+
 		addOption(mxResources.get('sketch'), 'sketch', 0, function(cells, enabled)
 		{
 			graph.updateCellStyles({'sketch': (enabled) ? '1' : null,
@@ -6487,7 +6487,7 @@ StyleFormatPanel.prototype.addEffects = function(div)
 		{
 			addOption(mxResources.get('glass'), mxConstants.STYLE_GLASS, 0);
 		}
-		
+
 		var option = addOption(mxResources.get('shadow'), mxConstants.STYLE_SHADOW, 0);
 
 		if (!Editor.enableShadowOption)
@@ -6500,7 +6500,7 @@ StyleFormatPanel.prototype.addEffects = function(div)
 		{
 			addOption(mxResources.get('flowAnimation', null, 'Flow Animation'), 'flowAnimation', 0);
 		}
-		
+
 		// Adds primary custom shape options
 		if (ss.customProperties != null)
 		{
@@ -6517,7 +6517,7 @@ StyleFormatPanel.prototype.addEffects = function(div)
 			}
 		}
 	});
-	
+
 	graph.getModel().addListener(mxEvent.CHANGE, listener);
 	this.listeners.push({destroy: function() { graph.getModel().removeListener(listener); }});
 	listener();
@@ -6584,7 +6584,7 @@ DiagramStylePanel.prototype.getGlobalStyleButtons = function()
 		if (graph.isEnabled())
 		{
 			var value = !Editor.sketchMode;
-			
+
 			graph.updateCellStyles({'sketch': (value) ? '1' : null,
 				'curveFitting': (value) ? Editor.sketchDefaultCurveFitting : null,
 				'jiggle': (value) ? Editor.sketchDefaultJiggle : null},
@@ -6680,7 +6680,7 @@ DiagramStylePanel.prototype.addView = function(div)
 	var ui = this.editorUi;
 	var editor = ui.editor;
 	var graph = editor.graph;
-	
+
 	var opts = document.createElement('div');
 	opts.className = 'geFormatEntry';
 
@@ -6768,18 +6768,18 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 	var gridColor = graph.view.gridColor;
 	var defaultStyles = ['fillColor', 'strokeColor', 'fontColor', 'gradientColor'];
 	div.style.whiteSpace = 'normal';
-	
+
 	var updateCells = mxUtils.bind(this, function(styles, graphStyle)
 	{
 		var cells = graph.getVerticesAndEdges();
-		
+
 		model.beginUpdate();
 		try
 		{
 			for (var i = 0; i < cells.length; i++)
 			{
 				var style = graph.getCellStyle(cells[i]);
-				
+
 				// Handles special label background color
 				if (!ignoreGraphStyle && style['labelBackgroundColor'] != null)
 				{
@@ -6790,7 +6790,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 				{
 					graph.updateCellStyles({'labelBackgroundColor': mxConstants.NONE}, [cells[i]]);
 				}
-				
+
 				var edge = model.isEdge(cells[i]);
 				var newStyle = model.getStyle(cells[i]);
 				var current = (edge) ? graph.currentEdgeStyle : graph.currentVertexStyle;
@@ -6811,7 +6811,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 						}
 					}
 				}
-				
+
 				model.setStyle(cells[i], newStyle);
 			}
 		}
@@ -6820,7 +6820,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 			model.endUpdate();
 		}
 	});
-			
+
 	var removeStyles = mxUtils.bind(this, function(style, styles, defaultStyle)
 	{
 		if (style != null)
@@ -6851,17 +6851,17 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 				{
 					var bg = (graphStyle != null) ? graphStyle.background : null;
 					theGraph = (theGraph != null) ? theGraph : graph;
-					
+
 					if (bg == null)
 					{
 						bg = theGraph.background;
 					}
-					
+
 					if (bg == null)
 					{
 						bg = theGraph.defaultPageBackgroundColor;
 					}
-					
+
 					result['labelBackgroundColor'] = bg;
 				}
 				else if (ignoreGraphStyle)
@@ -6869,7 +6869,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 					result['labelBackgroundColor'] = mxConstants.NONE;
 				}
 			}
-			
+
 			for (var key in style)
 			{
 				if (cell == null || ((result[key] != null &&
@@ -6900,7 +6900,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 		div.style.width = '60px';
 		div.style.height = '60px';
 		container.appendChild(div);
-		
+
 		var graph2 = new Graph(div, null, null, graph.getStylesheet());
 		graph2.shapeForegroundColor = 'light-dark(#000000, #c0c0c0)';
 		graph2.shapeBackgroundColor = 'light-dark(var(--ge-panel-color), var(--ge-dark-panel-color))';
@@ -6919,17 +6919,17 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 			var result = mxUtils.clone(graph.getCellStyle.apply(this, arguments));
 			var defaultStyle = graph.stylesheet.getDefaultVertexStyle();
 			var appliedStyle = vertexStyle;
-			
+
 			if (model.isEdge(cell))
 			{
 				defaultStyle = graph.stylesheet.getDefaultEdgeStyle();
-				appliedStyle = edgeStyle;	
+				appliedStyle = edgeStyle;
 			}
-			
+
 			removeStyles(result, defaultStyles, defaultStyle);
 			applyStyle(commonStyle, result, cell, graphStyle, graph2);
 			applyStyle(appliedStyle, result, cell, graphStyle, graph2);
-			
+
 			if (resolve)
 			{
 				result = graph.postProcessCellStyle(cell, result);
@@ -6937,7 +6937,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 
 			return result;
 		};
-		
+
 		// Avoid HTML labels to capture events in bubble phase
 		graph2.model.beginUpdate();
 		try
@@ -6955,7 +6955,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 
 		// Adds dark and light mode preview
 		var root = graph2.view.getDrawPane().ownerSVGElement;
-			
+
 		if (root != null)
 		{
 			var clone = root.cloneNode(true);
@@ -6966,12 +6966,12 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 			root.parentNode.appendChild(clone);
 		}
 	});
-	
+
 	// Entries
 	var entries = document.createElement('div');
 	entries.style.whiteSpace = 'normal';
 	div.appendChild(entries);
-	
+
 	// Cached entries
 	if (this.format.cachedStyleEntries == null)
 	{
@@ -6991,19 +6991,19 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 	var addEntry = mxUtils.bind(this, function(commonStyle, vertexStyle, edgeStyle, graphStyle, index)
 	{
 		var panel = this.format.cachedStyleEntries[index];
-		
+
 		if (panel == null)
 		{
 			panel = document.createElement('div');
 			panel.className = 'geGraphStylePreview';
-	
+
 			if (!ignoreGraphStyle && graphStyle != null && graphStyle.background != null)
 			{
 				panel.style.backgroundColor = graphStyle.background;
 			}
-			
-			createPreview(commonStyle, vertexStyle, edgeStyle, graphStyle, panel); 
-			
+
+			createPreview(commonStyle, vertexStyle, edgeStyle, graphStyle, panel);
+
 			mxEvent.addGestureListeners(panel, mxUtils.bind(this, function(evt)
 			{
 				panel.style.opacity = 0.6;
@@ -7012,7 +7012,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 				panel.style.opacity = '';
 				graph.currentVertexStyle = mxUtils.clone(graph.defaultVertexStyle);
 				graph.currentEdgeStyle = mxUtils.clone(graph.defaultEdgeStyle);
-				
+
 				applyStyle(commonStyle, graph.currentVertexStyle);
 				applyStyle(commonStyle, graph.currentEdgeStyle);
 				applyStyle(vertexStyle, graph.currentVertexStyle);
@@ -7022,13 +7022,13 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 				try
 				{
 					updateCells(addKeys(commonStyle, defaultStyles.slice()), graphStyle);
-					
+
 					if (!ignoreGraphStyle)
 					{
 						var change = new ChangePageSetup(ui, (graphStyle != null) ? graphStyle.background : null);
 						change.ignoreImage = true;
 						model.execute(change);
-							
+
 						model.execute(new ChangeGridColor(ui,
 							(graphStyle != null && graphStyle.gridColor != null) ?
 							graphStyle.gridColor : gridColor));
@@ -7039,7 +7039,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 					model.endUpdate();
 				}
 			}));
-			
+
 			if (!mxClient.IS_TOUCH)
 			{
 				mxEvent.addListener(panel, 'mouseenter', mxUtils.bind(this, function(evt)
@@ -7047,71 +7047,71 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 					var prev = graph.getCellStyle;
 					var prevBg = graph.background;
 					var prevGrid = graph.view.gridColor;
-		
+
 					if (!ignoreGraphStyle)
 					{
 						graph.background = (graphStyle != null) ? graphStyle.background : null;
 						graph.view.gridColor = (graphStyle != null && graphStyle.gridColor != null) ?
 							graphStyle.gridColor : gridColor;
 					}
-					
+
 					graph.getCellStyle = function(cell, resolve)
 					{
 						resolve = (resolve != null) ? resolve : true;
 						var result = mxUtils.clone(prev.apply(this, arguments));
-						
+
 						var defaultStyle = graph.stylesheet.getDefaultVertexStyle();
 						var appliedStyle = vertexStyle;
-						
+
 						if (model.isEdge(cell))
 						{
 							defaultStyle = graph.stylesheet.getDefaultEdgeStyle();
-							appliedStyle = edgeStyle;	
+							appliedStyle = edgeStyle;
 						}
-						
+
 						removeStyles(result, defaultStyles, defaultStyle);
 						applyStyle(commonStyle, result, cell, graphStyle);
 						applyStyle(appliedStyle, result, cell, graphStyle);
-						
+
 						if (resolve)
 						{
 							result = this.postProcessCellStyle(cell, result);
 						}
-						
+
 						return result;
 					};
-					
+
 					graph.refresh();
 					graph.getCellStyle = prev;
 					graph.background = prevBg;
 					graph.view.gridColor = prevGrid;
 				}));
-				
+
 				mxEvent.addListener(panel, 'mouseleave', mxUtils.bind(this, function(evt)
 				{
 					graph.refresh();
 				}));
 			}
-			
+
 			this.format.cachedStyleEntries[index] = panel;
 		}
-		
+
 		entries.appendChild(panel);
 	});
-		
+
 	// Maximum palettes to switch the switcher
 	var maxEntries = 10;
 	var pageCount = Math.ceil(Editor.styles.length / maxEntries);
 	this.format.currentStylePage = (this.format.currentStylePage != null) ? this.format.currentStylePage : 0;
 	var dots = [];
-	
+
 	var addEntries = mxUtils.bind(this, function()
 	{
 		if (dots.length > 0)
 		{
 			dots[this.format.currentStylePage].style.background = '#84d7ff';
 		}
-		
+
 		for (var i = this.format.currentStylePage * maxEntries;
 			i < Math.min((this.format.currentStylePage + 1) * maxEntries,
 			Editor.styles.length); i++)
@@ -7120,7 +7120,7 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 			addEntry(s.commonStyle, s.vertexStyle, s.edgeStyle, s.graph, i);
 		}
 	});
-	
+
 	var selectPage = mxUtils.bind(this, function(index)
 	{
 		if (index >= 0 && index < pageCount)
@@ -7131,19 +7131,19 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 			addEntries();
 		}
 	});
-	
+
 	if (pageCount > 1)
 	{
 		// Selector
 		var switcher = document.createElement('div');
 		switcher.className = 'geSwitcher';
 		switcher.style.width = '200px';
-		
+
 		for (var i = 0; i < pageCount; i++)
 		{
 			var dot = document.createElement('div');
 			dot.className = 'geSwitcherDot';
-			
+
 			(mxUtils.bind(this, function(index, elt)
 			{
 				mxEvent.addListener(dot, 'click', mxUtils.bind(this, function()
@@ -7151,31 +7151,31 @@ DiagramStylePanel.prototype.addGraphStyles = function(div)
 					selectPage(index);
 				}));
 			}))(i, dot);
-			
+
 			switcher.appendChild(dot);
 			dots.push(dot);
 		}
-		
+
 		div.appendChild(switcher);
 		addEntries();
-		
+
 		if (pageCount < 15 && dots.length > 0)
 		{
 			var left = document.createElement('div');
 			left.className = 'geButton';
 			left.style.backgroundImage = 'url(' + Editor.chevronLeftImage + ')';
-			
+
 			var right = left.cloneNode(false);
 			right.style.backgroundImage = 'url(' + Editor.chevronRightImage + ')';
 
 			switcher.insertBefore(left, dots[0]);
 			switcher.appendChild(right);
-			
+
 			mxEvent.addListener(left, 'click', mxUtils.bind(this, function()
 			{
 				selectPage(mxUtils.mod(this.format.currentStylePage - 1, pageCount));
 			}));
-			
+
 			mxEvent.addListener(right, 'click', mxUtils.bind(this, function()
 			{
 				selectPage(mxUtils.mod(this.format.currentStylePage + 1, pageCount));
@@ -7244,12 +7244,12 @@ DiagramFormatPanel.prototype.addView = function(div)
 	var ui = this.editorUi;
 	var editor = ui.editor;
 	var graph = editor.graph;
-	
+
 	div.appendChild(this.createTitle(mxResources.get('view')));
-	
+
 	// Grid
 	this.addGridOption(div);
-	
+
 	// Page View
 	if (DiagramFormatPanel.showPageView)
 	{
@@ -7267,7 +7267,7 @@ DiagramFormatPanel.prototype.addView = function(div)
 				{
 					apply(graph.pageVisible);
 				};
-				
+
 				ui.addListener('pageViewChanged', this.listener);
 			},
 			destroy: function()
@@ -7276,7 +7276,7 @@ DiagramFormatPanel.prototype.addView = function(div)
 			}
 		}));
 	}
-	
+
 	if (graph.isEnabled())
 	{
 		if (this.showBackgroundImageOption)
@@ -7301,7 +7301,7 @@ DiagramFormatPanel.prototype.addView = function(div)
 					{
 						apply(graph.backgroundImage != null);
 					};
-					
+
 					ui.addListener('backgroundImageChanged', this.listener);
 				},
 				destroy: function()
@@ -7316,9 +7316,9 @@ DiagramFormatPanel.prototype.addView = function(div)
 			{
 				input.style.visibility = graph.backgroundImage != null ? 'visible' : 'hidden';
 			}
-			
+
 			var label = bg.getElementsByTagName('span')[0];
-			
+
 			if (label != null)
 			{
 				label.style.maxWidth = '80px';
@@ -7331,13 +7331,13 @@ DiagramFormatPanel.prototype.addView = function(div)
 					ui.editor.graph.background);
 				mxEvent.consume(evt);
 			})
-			
+
 			btn.style.position = 'absolute';
 			btn.style.height = '22px';
 			btn.style.left = '102px';
 			btn.style.width = '110px';
 			btn.style.maxWidth = btn.style.width;
-			
+
 			bg.appendChild(btn);
 			div.appendChild(bg);
 		}
@@ -7364,7 +7364,7 @@ DiagramFormatPanel.prototype.addView = function(div)
 			change.ignoreColor = true;
 			change.ignoreImage = true;
 			change.shadowVisible = checked;
-			
+
 			graph.model.execute(change);
 		},
 		{
@@ -7374,7 +7374,7 @@ DiagramFormatPanel.prototype.addView = function(div)
 				{
 					apply(graph.shadowVisible);
 				};
-				
+
 				ui.addListener('shadowVisibleChanged', this.listener);
 			},
 			destroy: function()
@@ -7382,7 +7382,7 @@ DiagramFormatPanel.prototype.addView = function(div)
 				ui.removeListener(this.listener);
 			}
 		});
-		
+
 		if (!Editor.enableShadowOption)
 		{
 			option.getElementsByTagName('input')[0].setAttribute('disabled', 'disabled');
@@ -7391,7 +7391,7 @@ DiagramFormatPanel.prototype.addView = function(div)
 
 		div.appendChild(option);
 	}
-	
+
 	return div;
 };
 
@@ -7403,7 +7403,7 @@ DiagramFormatPanel.prototype.addOptions = function(div)
 	var ui = this.editorUi;
 	var editor = ui.editor;
 	var graph = editor.graph;
-	
+
 	if (graph.isEnabled())
 	{
 		// Connection arrows
@@ -7421,7 +7421,7 @@ DiagramFormatPanel.prototype.addOptions = function(div)
 				{
 					apply(graph.connectionArrowsEnabled);
 				};
-				
+
 				ui.addListener('connectionArrowsChanged', this.listener);
 			},
 			destroy: function()
@@ -7429,7 +7429,7 @@ DiagramFormatPanel.prototype.addOptions = function(div)
 				ui.removeListener(this.listener);
 			}
 		}));
-		
+
 		// Connection points
 		div.appendChild(this.createOption(mxResources.get('connectionPoints'), function()
 		{
@@ -7445,7 +7445,7 @@ DiagramFormatPanel.prototype.addOptions = function(div)
 				{
 					apply(graph.connectionHandler.isEnabled());
 				};
-				
+
 				ui.addListener('connectionPointsChanged', this.listener);
 			},
 			destroy: function()
@@ -7469,7 +7469,7 @@ DiagramFormatPanel.prototype.addOptions = function(div)
 				{
 					apply(graph.graphHandler.guidesEnabled);
 				};
-				
+
 				ui.addListener('guidesEnabledChanged', this.listener);
 			},
 			destroy: function()
@@ -7483,14 +7483,14 @@ DiagramFormatPanel.prototype.addOptions = function(div)
 };
 
 /**
- * 
+ *
  */
 DiagramFormatPanel.prototype.addGridOption = function(container)
 {
 	var fPanel = this;
 	var ui = this.editorUi;
 	var graph = ui.editor.graph;
-	
+
 	var input = document.createElement('input');
 	input.style.position = 'absolute';
 	input.style.width = '50px';
@@ -7515,12 +7515,12 @@ DiagramFormatPanel.prototype.addGridOption = function(container)
 			mxEvent.consume(e);
 		}
 	});
-	
+
 	function update(evt)
 	{
 		var value = fPanel.isFloatUnit()? parseFloat(input.value) : parseInt(input.value);
 		value = fPanel.fromUnit(Math.max(fPanel.inUnit(1), (isNaN(value)) ? fPanel.inUnit(10) : value));
-		
+
 		if (value != graph.getGridSize())
 		{
 			mxGraph.prototype.gridSize = value;
@@ -7554,7 +7554,7 @@ DiagramFormatPanel.prototype.addGridOption = function(container)
 	}, function(color)
 	{
 		var enabled = graph.isGridEnabled();
-		
+
 		if (color == mxConstants.NONE)
 		{
 			graph.setGridEnabled(false);
@@ -7564,10 +7564,10 @@ DiagramFormatPanel.prototype.addGridOption = function(container)
 			graph.setGridEnabled(true);
 			ui.setGridColor(color, isDarkModeFn());
 		}
-		
+
 		input.style.display = (graph.isGridEnabled()) ? '' : 'none';
 		stepper.style.display = input.style.display;
-		
+
 		if (enabled != graph.isGridEnabled())
 		{
 			graph.defaultGridEnabled = graph.isGridEnabled();
@@ -7583,7 +7583,7 @@ DiagramFormatPanel.prototype.addGridOption = function(container)
 					graph.view.gridColor :
 					mxConstants.NONE);
 			};
-			
+
 			ui.addListener('darkModeChanged', this.listener);
 			ui.addListener('gridColorChanged', this.listener);
 			ui.addListener('gridEnabledChanged', this.listener);
@@ -7618,7 +7618,7 @@ DiagramFormatPanel.prototype.addPaperSize = function(div)
 	var ui = this.editorUi;
 	var editor = ui.editor;
 	var graph = editor.graph;
-	
+
 	var accessor = PageSetupDialog.addPageFormatPanel(div, 'formatpanel', graph.pageFormat, function(pageFormat)
 	{
 		if (graph.pageFormat == null || graph.pageFormat.width != pageFormat.width ||
@@ -7627,11 +7627,11 @@ DiagramFormatPanel.prototype.addPaperSize = function(div)
 			var change = new ChangePageSetup(ui, null, null, pageFormat);
 			change.ignoreColor = true;
 			change.ignoreImage = true;
-			
+
 			graph.model.execute(change);
 		}
 	});
-	
+
 	this.addKeyHandler(accessor.widthInput, function()
 	{
 		accessor.set(graph.pageFormat);
@@ -7639,20 +7639,20 @@ DiagramFormatPanel.prototype.addPaperSize = function(div)
 
 	this.addKeyHandler(accessor.heightInput, function()
 	{
-		accessor.set(graph.pageFormat);	
+		accessor.set(graph.pageFormat);
 	});
-	
+
 	var listener = function()
 	{
 		accessor.set(graph.pageFormat);
 	};
-	
+
 	ui.addListener('pageFormatChanged', listener);
 	this.listeners.push({destroy: function() { ui.removeListener(listener); }});
-	
+
 	graph.getModel().addListener(mxEvent.CHANGE, listener);
 	this.listeners.push({destroy: function() { graph.getModel().removeListener(listener); }});
-	
+
 	return div;
 };
 
@@ -7673,7 +7673,7 @@ DiagramFormatPanel.prototype.addStyleOps = function(div)
 DiagramFormatPanel.prototype.destroy = function()
 {
 	BaseFormatPanel.prototype.destroy.apply(this, arguments);
-	
+
 	if (this.gridEnabledListener)
 	{
 		this.editorUi.removeListener(this.gridEnabledListener);

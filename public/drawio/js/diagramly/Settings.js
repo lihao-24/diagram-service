@@ -11,9 +11,9 @@ var mxSettings =
 	 * Defines current version of settings.
 	 */
 	currentVersion: 18,
-	
+
 	defaultFormatWidth: (screen.width < 600) ? '0' : '240',
-	
+
 	// NOTE: Hardcoded in index.html due to timing of JS loading
 	key: Editor.settingsKey,
 
@@ -129,7 +129,7 @@ var mxSettings =
 	{
 		//Convert from old format to the new one
 		var custFonts = mxSettings.settings.customFonts || [];
-		
+
 		for (var i = 0 ; i < custFonts.length; i++)
 		{
 			if (typeof custFonts[i] === 'string')
@@ -137,7 +137,7 @@ var mxSettings =
 				custFonts[i] = {name: custFonts[i], url: null};
 			}
 		}
-		
+
 		return custFonts;
 	},
 	getLibraries: function()
@@ -152,13 +152,13 @@ var mxSettings =
 	{
 		// Makes sure to update the latest data from the localStorage
 		mxSettings.load();
-		
+
 		//If the setting is incorrect, reset it to an empty array
 		if (!Array.isArray(mxSettings.settings.customLibraries))
 		{
 			mxSettings.settings.customLibraries = [];
 		}
-		
+
 		if (mxUtils.indexOf(mxSettings.settings.customLibraries, id) < 0)
 		{
 			// Makes sure scratchpad is below search in sidebar
@@ -171,7 +171,7 @@ var mxSettings =
 				mxSettings.settings.customLibraries.push(id);
 			}
 		}
-		
+
 		mxSettings.save();
 	},
 	removeCustomLibrary: function(id)
@@ -383,12 +383,12 @@ var mxSettings =
 		else
 		{
 			mxSettings.settings = config;
-			
+
 			if (mxSettings.settings.plugins == null)
 			{
 				mxSettings.settings.plugins = [];
 			}
-			
+
 			if (mxSettings.settings.recentColors == null)
 			{
 				mxSettings.settings.recentColors = [];
@@ -398,52 +398,52 @@ var mxSettings =
 			{
 				mxSettings.settings.customFonts = [];
 			}
-			
+
 			if (mxSettings.settings.libraries == null)
 			{
 				mxSettings.settings.libraries = Sidebar.prototype.defaultEntries;
 			}
-			
+
 			if (mxSettings.settings.customLibraries == null)
 			{
 				mxSettings.settings.customLibraries = Editor.defaultCustomLibraries;
 			}
-			
+
 			if (mxSettings.settings.ui == null)
 			{
 				mxSettings.settings.ui = '';
 			}
-			
+
 			if (mxSettings.settings.formatWidth == null)
 			{
 				mxSettings.settings.formatWidth = mxSettings.defaultFormatWidth;
 			}
-			
+
 			if (mxSettings.settings.lastAlert != null)
 			{
 				delete mxSettings.settings.lastAlert;
 			}
-			
+
 			if (mxSettings.settings.createTarget == null)
 			{
 				mxSettings.settings.createTarget = false;
 			}
-			
+
 			if (mxSettings.settings.pageFormat == null)
 			{
 				mxSettings.settings.pageFormat = mxGraph.prototype.pageFormat;
 			}
-			
+
 			if (mxSettings.settings.search == null)
 			{
 				mxSettings.settings.search = true;
 			}
-			
+
 			if (mxSettings.settings.showStartScreen == null)
 			{
 				mxSettings.settings.showStartScreen = false;
 			}
-			
+
 			if (mxSettings.settings.gridColor == null)
 			{
 				mxSettings.settings.gridColor = mxGraphView.prototype.defaultGridColor;
@@ -453,7 +453,7 @@ var mxSettings =
 			{
 				mxSettings.settings.darkGridColor = mxGraphView.prototype.defaultDarkGridColor;
 			}
-			
+
 			if (mxSettings.settings.autosave == null)
 			{
 				mxSettings.settings.autosave = !EditorUi.isElectronApp;
@@ -464,14 +464,14 @@ var mxSettings =
 				mxSettings.settings.autosave = false;
 				mxSettings.save();
 			}
-			
+
 			if (mxSettings.settings.scratchpadSeen != null)
 			{
 				delete mxSettings.settings.scratchpadSeen;
 			}
 		}
 	},
-	clear: function() 
+	clear: function()
 	{
 		if (isLocalStorage)
 		{
@@ -482,7 +482,7 @@ var mxSettings =
 
 /**
  * Variable: mxLoadSettings
- * 
+ *
  * Optional global config variable to toggle loading the settings. Default is true.
  *
  * (code)

@@ -44,7 +44,7 @@
 		this.addGMDLTextFieldsPalette();
 		this.setCurrentSearchEntryLibrary();
 	}
-	
+
 	//Adds Google Media Design shapes
 	Sidebar.prototype.addGMDLBottomNavigationPalette = function(expand)
 	{
@@ -55,14 +55,14 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library bottom navigation ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'bottom navigation', 358, 48, 'Bottom Navigation',
 				'7VbbjtowFPyaPIJyIVv6yGWhD9tq1fYHTHISW3VyItuw0K/vcexAKKFCu9qquyoRkT3nMo5nYiVIFtV+rVjDP2MOMkjug2ShEI0bVfsFSBnEociDZBnEcUj/IF5diUZtNGyYgtrcUhC7gh2TW3CIA7Q5SA/kTHOw6WGQzJkUZU3jjPqDIqDA2nwTP21uFNNcc9bYiYLM2LCQcoESVdsrKdqfTTMKf0AXqbEGV5vjk2fiLONbBWvWEDAhoEFhOe93RK19kmVfsUrIAwEzlXFhiFfTAyzZtuS9JeJWZXZd3JiG4mkyoxtti73ZBD0uEUsJrBF6nGHVBjLdpq4KR0HDM5I0nvdo/E6CMrC/qkYLeSnWgBUYRX3DJ5Eb7jKSdOrKOAhq7cCJx5h28/JYetKWBl7eYamTC6m/Qtbu5R8V56aSVtyettW+tIYdl1Uux8o3udB6GtrrmtZ2z4eS7f6JjMmZN5rBxrZoWCbq8gEK01O+852dS7YB+YhaGIFnBu0aPvyWsEFjSOYBS3uyuU9o6Tz23a5mObp7lj8/gdyBXcutZomHzeILwnGUuppDB/h5z03+9T8zU4cpkMyIHZzxDznML+HRPuCJfxSFZ/SjbjldCywKDebCoscnucm1kwvXrtgOFb2CL/QtB6YGTqgw/PDxbn6ja4/Jb8K16b/h2ueZNpq+kmknr2Da9MK0X8htm8PLHFu7Hv8P2r9u2en7O2hpevrKdOn9j9Bf'),
 			this.addDataEntry(dt + 'bottom navigation', 358, 48, 'Bottom Navigation',
 				'7Zddb9owFIZ/TS5B+SAZuxy0ZRetVGm7n0xykli1cyLnEGC/fnbslK+gditslTokJJ/X5/jErx8s4kVzuVkoVpcPmIHwolsvmitEsiO5mYMQXujzzItuvDD09dcL787MBt2sXzMFFb2mILQFLRMrsIoVGtoKJ2SsKcGk+140Y4IXlR6nen1QWsixom/8p8kNQh03JatNoCAlM82FmKNA1a0V+f6nz8nMpJHCJ+hnKqzA1ma4dp1KlpYrBQtWa2GihRq56Xnb6taNSzLd75jkYquFryBaIJ4yPeG2BYpgc9aaTnK+LAAlkNrqlDXPqLQZUTy1ZSXwonRlE6exxsbFc+nOaD1wXg/7Hv2m7yVJYSzec1huCoPNuJCZGLc8A/wRnjqed59zjhv/hpKNcdpI8cUdN2FtlqhZyqviHnLa878/fRMLtgTxiA0njgeY9AveHyUskQjlEFiu2cwldO2c9t08zc0o0QoahczpJ38JmnAYGlfgj4PY1mx7wcV7VLnf5AFUQWI1BYIRb+Gg/xBp7hEezQZ3/UeBf9B+dMQq5nkDdELq80ZeBe/kBN6HVcPTtxEsuyU+Er/x+wA2mr4IbDA5BbaH+NLA9r0uSmx84et2ifj0oVh9n3dtEr6MbnI9dKdH5PpXIDe5MLlrWNasgP/w/nN4p3/2R+Fq9278dnp1uHt1sen7bza/AA==')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlBottom Navigation', 'GMDL / Bottom Navigation', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -87,7 +87,7 @@
 				'7ZbRbtsgFIafxrcVgbjJLud0Sau12rQ9wETjE4yKwQLSOnv6gSFpFhwJaUsvqiaKxDnnPyfm+4VMQRZtv9K0ax5UDaIgXwqy0ErZsGr7BQhRYMTrgtwUGCP3K/DyTHUyVFFHNUib04BDwzMVWwiZkDB2J2KipqYBL0cFqajgTLr12s0H7RIbJe1P/ttrJ9jFpqGdDzSsrS9zIRZKKD3MIpvh42VWqyfYV6SSEHpr9RL/yQ3YasOf4QeYMN9n4+OCttCf3fKQivtdgWrB6p2TvPDaNkFBynloa4CzJraRyApRExLs0PtK0C0ixHGgJAH6rQPpBTIhe8JqlMkxwJjaeyBgY6MDR4jnyH9PnJnmosPj6PYNEdAuhmUIj8BihFKw/4PrNOH6FaA7i7TtmT9TV6ytxdWTV2bwdfSW02qGqhSyoI8gvivDLVc+rcPuKo+Tr6m4P6m3vK79Mx0En+O8Q8F0dM0lux/m3+C3cewajTh2GcPKxLA7+aj6PMf4IP2wzIeTEc/wZTy7Tjy7pZKprTV5tjVBnWkcWn6aleX7NS73sOF/N26WGPcAxoBk7h2d5Vx7kH8cOi9+w0M3T7xbKcXc3nGV5x0b5L86sTWZ7jls7gr0ft273GvOha+X86H21939Dw=='),
 			this.addDataEntry(dt + 'grid style options', 358, 642, 'Grid Style With Some Options',
 				'7Vxbb+I6EP41SHseQPElFx5Lu+152ErV2SPtY5WCC1ENRom7bc+vPzaJKcEOOMSmlC7VSsRxHHu++WbG42F76HL+epOny9ktmxDaQ9976DJnjJff5q+XhNIeDLJJD131IAzEvx68brgLVneDZZqTBbd5AJYP/E7pMylbyoaCv9GqYZIWMyK7Bz00Smk2XYjvYzE+yUXDI1vwn9l/si+A4rqYpUt5kZMxl7czSi8ZZflqLPS4+shuPGdPRN1ZsIV4ZlTNheScvDauZ9VULeaGsDnh+Zvo8lbdHQAUJVGC4hiCCEQBIn2AylFesgmfld1QmJRtM5JNZ9XIEa4WnxZlw3Q9/LsExZdKiGaBIk2gUiwXKHArV9U/L6e/LWd4hYZJ1CRnOfZG5+vVR3ZepuNsMf2nEgl+b/qXLeVE1LyqRQRb80TiOieFuPpViRrYogrNqO6DDOKyLSc05dlvUhu/C4y4JS9mfE6r9Sqk5q9TSevBdD6hA86W9w9p3knzkVlG9QcqHgSDUFN6HOkCBG0FWL3/jmViWuuX94ew9vp+XB+BPT4WhGsArFdhhUmoYXJBM9FwyRYLlhduCWYmTp1laIjjYWxU+o3RpdD2Ua7kV18SSCpBNk7pRTXheTaZyBWtV0DJI39/8sfq6iqGdSV8mWWc/BRd5AxehB56JmIYd9OjtzqfnepN5JjLCoCahujOTakDtBV9uNOzmRgNTIyOnDBasU0ROvEATOwYGDLJbKm7xqoLMtaW1yNO/egIQCWOgRIz4sJ2FScJVugPqyoY94rVsCVWPhxjsPqIdiadFJfLhcHRg0PFjI4+KQEeUAKBY0pxQslyVqJhFbtch2AU2iIwbO2alKp3itbtXBOAPgACGkDfojD4SzSFYSjeibAGmJAg3yIQ1mO/NTkaIz2dJvtjP1PAt6EznlA2b8oCJ7zrbz/iBlc943HLHjIhdws0kY5mGOBrfH0eaILQRNq2aNpusYGeKulmAmfpYsqebX3U6Er+dRSmfQQYu+eJiirwVlShfItb3rTNiPyJK/bYN6DyMW5x0rMk3xBEym9FcTI8O79V6ua5Oy49jfGL5U9n57Y+DExrv+U6beHTbzVJ8ws5rrbJi/N1XI7s23pv5BYni8SFkjzNDPvcTTHXM7DAmeBLZWqkUzCAAdjPKZiY8oGOnE/oARvYNltxvhxyFPxB5INDUE9adHNN8zSjO486mrJKBx6BlIrWLtGEDVxydAaC6/7JR7pWIbQBmSDPuDrSxAF5TedLSgZjNteg/Oxx+wFof7643VARckfygi1SagPop4rdDwD0uDmn1nUdfxzZPkc29JHFMNR6CCTuv4hZ/ArpDENVxlmmMz4MTGuTaJHO+PB914E2ztGeCoVebJyemLhZxds7HdImEYKmsH1axe3bbOCyzGxE0wdC71iR8YzVfJvq/mOrwwPjXNjZBm9oomGtrC06hDZmwNf7bIATjTem+kZ1Stu5cqOK4pRGqHpHtxqhp0D+rnKD3XXiPct4GloB9MAIDC+C8HtTFOVahQwFsoZQFPsp/UGJD5OC9DzNDWNTebg9cmFWVmPdL+lzcVJqdBR1SUIcW5kcZxqDjqExesbo1o0POikXhHeco9jW8aJjuTGDFULQixXCQx/11mqymzpFiiKd6jU2B6hVNdKpaFbf4MdaqxY+jnszZEqxK8WCdcVSVQZuFUtPpd2y3IlWyWFORaVAZK1SR/V1BrsE/NglIRcf6nNSyT+3O+G32gP79sXK63TNDGEfJyJIz/3thmnfIdZDOn7aaYybIDrwEAvtrrkIBlsFzMa0uOlUy9FeNq693ctP9ZDFb64UVuLJbFkY80ofhtD5A9Qi62e0bh+JTnxu8IjL95/8l903/0eA/wE='),
-			this.addDataEntry(dt + 'grid style all options', 358, 642, 'Grid Style With All Options', 
+			this.addDataEntry(dt + 'grid style all options', 358, 642, 'Grid Style With All Options',
 				'7Vtdb+I4FP01SLMPRYnt8PFY6NB9mErVzkjzOApgwKqJo8Sdlv31a5OYEuxQh9iFskNViRjbse851+fm2unA8fr1PovT1QObY9qBXztwnDHGi2/r1zGmtAMCMu/Auw4AgfjvgEnNr+H21yCNM5xwmwagaPA7ps+4KCkKcr6hZcE8zldYVg86cBRTskzE95noH2eiYMES/p38K+uGQFznqziVFxmecfkzoXTMKMu2fcHF9iOr8Yw9YfVLwhLRZlSOBWccv9bOZ1tUTuYeszXm2UZUeSFzvipqwGhQNFthslyVzXqonFmcFwXLXds384gvpYXM1oKateScb2Hg1miqflYM/9CI4A4OB706I8q+9ypPth9ZOY1nJFn+U5oEvRX9YKkciBpXOYngYJxQXGc4F1c/S1OHtpCB0yADqCjLMI05+Y0r/beBETUk/YqvaTlfhdT6dSl9trtcz2mXs/TXNM6aImVlO2i2XbXBpnT1blRc71kW9XTDhk0NW97/kRExrN3Nb4agcvubfrUHtljkmGvA7GZhhVWkYXVLiSgYsyRhWe7W8cwOVcUUDlF/2Dc6w17v0mjvuWLhd3KckgNkFtPbcrxrMp/LCe0mQPGCvzX8tr2664MqN19WhOPvooocwIugp2f/jPrtaLSpurlT2vQcu7gCoEIQXdAUG4Ct6SOz6Y84dGhy6J4Th1bOpvx54AGYvmNg8JzYeu4OqzbIWC+8HnG66X0AUAPHQIkRcbF25RcJVuQPqzIA94rVsCFWPnQx2H5EOZMixeV0QfDhMaPyjJaaNAg9oBQGjl2KY4rTVYGGVegyicJRZIvAsLE0Kaq3CuLtpCkEPgAKNYC+9KLgL1EURZG4J0QaYMKC/MCBkB767ZzjzJFec0zNT2aBEy+7OWziBkU9p/HApkRY2QI7qGMXBWiCJsew05e460bT9jk71PMl7Ra8VZws2bOtIo3u5F9LY9rHe333fqJiCHQQQyglces3TdMif6KId9a3UCVf3OKkp0S+QACVSvX6g6E3lTrXSldw89qFS09a/GTZ09XJ1tnAtNYt10kKn7pVZ83/kXA1TVVcr3A5Wt92T0JucbJIUyjLU2J4qt03czXfGjozfEGmWncKuiAI3/cpMDBl/xyJT+QBG9A0N3G9PuQo+APQhw8BPUXRTprWMaFHNzbqckgnbngURGuWVkIGX3K044Gq+uQjOasQ2oNMOM+s3L9EAX6N1ynF3Rlba1B+9rj9BLQ/X9xuOBbyiLOcJTG1AfRTxe5nA9Q2drc53HH2IONEZXIUQIChFy/Q0xL3W3E5Kk91UUNFo5alSB16A5cHKEY0nmL6yHLCCatEJKr6t4MKU8a5WGtrYhiTG1YObPSqrtQG8F1QGaKB5jemkztqA6L1piSs6B4EPo7uGA5h/F0+CLfnxNsj9WWwItRDpXB4G0Rf62Jf1xQyHP0ybMchP7va0I+w6nmYe8aWcidn5GJZ2fb1K6XP+UXR6EPoMohQ32rJccaYwyXHC2P0VNCDGw26KAlCR5KGtkfU4EfJmGEVgsDLKoRUrOeWU3ra6gHnebzUN5RPoFXZ06Uw68agY42phT5G3gxpAeSKWKBKrNBHfAT1nNuYpRsHrJrJbi6FUuCAUYnpwJJOM59kMoofNPHJ0T6I4s+OTz4STVDPDU7EE/6UMX0PsTmnFqqrS+GV/UrlKYSyfWjzFEFF6niNWxLp2cofL4RLXNpziJc9/aFQvap9egI1PfTldSfJbYJuU2nwXrpOLQ9tk9bIi1i4fgluGs+ejsaIdRCduJEEj78ZF3QPjgwbjz6YdpYcpdiqiu/l3Tiop1w1DBVWoiVJc2PgdTaErh8gi9fQjq5u50Snf23wiMu3F+uL6vvv3f8H'),
 			this.addDataEntry(dt + 'list style', 358, 642, 'List Style',
 				'7Vtbb+I6EP41PLZy7ITAI6W7e7Q6K1XbXZ3HIy8YEjXEkeNe2F+/dm4QbIqzsWkpUFUiju3Y8803MxkPAzRdvXxhOIu+0TlJBujTAE0Zpbz8tnqZkiQZQBDPB+h2ACEQ/wP4ec9dr7gLMsxIyk0GwHLAE04eSdlSNuR8nVQNc5xHRHYHA3SDk3iZiu8zMT9homFBU34f/5Z9PSiu8whn8oKRGZe34ySZ0oSyYi60KD6yG2f0gdR3UpqKMTfVWgjj5GXvfoqmajNfCF0Rztaiy3M851HZAwWjclhE4mVUDRv61c5wXjYsm7Eb8YgvlYT00kKKtOSeJwjYFVrdn5XL3xUivEXj0XCfEOXcW50/Fx/ZOcOzOF1+r0Tib5p+0EwupF5XtQmws04krhnJxdV/lag9U8jg30EG/bKNkQTz+Im05u8Do99R6SO+Sqr91kitXpaSs9fL1Ty55jT7/xdmXZEykh3Sy649YF1R/Toor7ck6w9VwXpdBVs9/47GYlnNw6/GsPX4q7A9A10scsIVYJpdGGEVKFhN5H2bdNPTqI0kGvvhONRSYGt2KapDBCzZJtcpkY9nOJlU613F87ncULOBhCz4ZuC/xdVtCNsa6ZKBQdhPUdZtIltVjKFlEmeMLIiQ2IzkhjrRODMjCAI9BK9QtxZbi7pDK9Stp6mZO3IAUGjbyrIYp8uCIO8BHQ9o+GIHHOC30UEO0BlZRicnmM0iBZttILYBqjArO9fWFPZEy9gpejqnaIdZV8PAPbXG1sHjXHiYoxo+Y7ACd1hB3z1WtZ3YAusrTuW04I6whzjNX8fORTQDio9opzK04HL7EBwKbjxfDW6aiezEMs9RzMm96CKf9yz003V809NgV3oz8lzojWeb5Lx4RTHRj1sR7w4/Gb+Rg87Os36Tbr3ueXa8505oU/PPLjhd8yaHwHnMiSk4IyD/+oJjbH6RxlciS/Y3ADtYOTHAatbmGy5k8JVGaU7Ti/09cfvr1fpoV29sp4nccbxvkuj0Oa6mie6IpCsEU8yS/MLyD8DysZMwy3YeyR3L+75InT7L1ZTSD0aeqKT5PzjNyYXkp07y5rzCruLYzna5I3l49iTvmtx6W1a75FQt356cQsCF44RqXkvBqZZ8Em9le3VibueBPWuCL5VpL53ANQTeYU7BkYZUdrC5cnE0BtXU0QQzGQKDG5KmhPP3zKiLnzThdG0m7SqOmtaaKKoihMLbMEENTE0KcS9Mu8UmitaZwbCnHqjjuWrnWhPD5CN0gZKa0Hqn0cw+cM4nmtHUGt1HQkLHN8DNod2bWFydmT1WEYslixs6cdVq4qofl/NCuzSx1rD4qHrRtP/lWXyp4d1KJ0KNAQZWWL1jU9yc/mhqj35mCcXzc2P16cdRPnQSR9mufXos1ctMJxpGm8l/aCWAOqHCNE3t05Rm6wt5T468Iycu2XZ11Uwql6lH7lcYV6r2WTljpOah7li5DB7FeSGg5dnF26dP7gC58MzIdlVVVujaEeNt1L3aytPllu34a7jzEu3CXyM1K3V8OjektHsEsG4NOEQt31bS2QlMttNSv/DsQccsbUH5/tMEc2btwWhzWNAu7dZSTRcaW/q5VdimmotfWyGDmqcaKzEyznJtruHNEPr4ABnki161bm+JTvjR4BGXm59ql923f8n9Bw=='),
@@ -97,8 +97,8 @@
 				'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'),
 			this.addDataEntry(dt + 'long list', 358, 642, 'Long list',
 				'7Zpdb5swFIZ/DZeNjIEQLvPRdNNarVon7bIi4ACqwQhol+zXz8aQQgyt02A2RU1VKZhjY5/n9bE5jmYs491N5qbhHfER1oxrzVhmhBT8W7xbIow1CCJfM1YahID+a3Ddc1cv74LUzVBSyFSAvMKLi58RL+EFebHHVYHv5iFi5kAzFi6OgoR+92j7KKMFW5IUD9EfZqtDep2HbsouMuQV7HaE8ZJgkpVtGdvyw8yKjDyh+k5CElpnUfUFZQXa9Y6nLKoGc4NIjIpsT01+R34RcgvDmvFqIYqCsKo2NauRuTkvCA51X91Dv1Qe6vaWIXiLjXlugGGdVttnvPvHTgSObcyv+5zI2m4Yr8sPM05dL0qCH5VLzNeinyRlHan7VQ0CHPXToNcZyunVr8rVuiwy+DFk0ORlGcJuEb2gVvvnYDRPFH1YxLgab00q3gVszk6C2MeTgqSPGzc7lZSU74xu37Ur7KupPrH4dcOz5lR0rH6qY6vn35OIduvw8CsHth5/ZbdbINttjgoBzGEUUqwsxQGqew4dY5ytlvPR9T8F52Hat6fRoFimA0+hNENbRD3moVwWysy0pkAWgfUugtpNrYkyHWSi1M3UQIACIPbAQHLkZl4osGg6vgmkYsSN6wkCz6TTrtBgpXcFtWFYXdmGelizgWGxWDbqvOkn0xHHhiJjmOrJOAKZ7ylKmEEiIDp1JamK6hUKo20h7tdmgP0drVtmWwMDLToQABEWPHPRqTsEWqwcRwGr+hkNWN8QSns5tabME7OUmzFrc2GDhUgOuxuE70keFRFpbtcZmMhz8e3R/Tjyfdang8G8au9wo9qQ35btr+BYMhhLBbqpYiui64IMviYbspPTQVSafgqBWcDRhOAoEYKYzPjiJgF5pmujlBZCbi27kK4d27IuVw1dYQGqUANUExbEZM0dynOUBPS1UEoO8cH8MzyMGh6gmvAgpn1uCAmoQ+FCThBBaf6Y4mfZzTZlQd/tL1cSo20dDDUxQswuPYQIya4XObeVkwLU5+bUvFgpdL2SDyUF2JaCmuggZrRWxJMUgs8s5WRgrmfX68uNCOPJwFQTEcQ82gOOfCQbEbit5H7BWjg6+JTC+VJQExHELN19SAoiKYWU214q3fGWfkvNRBczfQJX9QdL5Wfwg6V9q8J7x0zm7Dxq9elf3c6gmKCY43sb03up8o3rPXWdahx+mdCH6INHG1xnvRl0MKlPON84w63fXFSc4dqtpys5woVigq43hNKaUZqj/4rQ5QMSE2e9gDqj27+kY18aHnr5+vsvbt78edhf')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlBottom Sheets', 'GMDL / Bottom Sheets', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -117,7 +117,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library button ';
 		var sb = this;
-		
+
 		var fns = [
 			this.createVertexTemplateEntry(s + 'rect;fillColor=#e0e0e0;strokeColor=none;fontStyle=1;shadow=1',
 					100, 36, 'NORMAL', 'Raised Button (Normal)', null, null, this.getTagsForStencil(gn, 'button', dt).join(' ')),
@@ -163,7 +163,7 @@
 			this.addEntry('dropdown menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 100, 180),
-			    	'swimlane;shape=rect;strokeColor=#eeeeee;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#eeeeee;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('State 1', new mxGeometry(0, 0, 100, 45),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=14;fontColor=#FF4081;');
@@ -181,10 +181,10 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.bottomButton;rSize=5;fillColor=none;fontColor=inherit;fontSize=14;');
 				field4.vertex = true;
 				cell.insert(field4);
-				
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Dropdown Menu');
 			}),
-		    
+
 			this.addDataEntry(dt + 'dropdown button', 100, 30, 'Dropdown Button',
 				'xZTvaoMwEMCfJh9XrOkeoHVbv3Qw6BMEPU1YNBJvre7pdzHRam1hY4MFhNz/3C8XGU/Kdm9FLV9NBprxZ8YTawz6XdkmoDWLI5Ux/sTiOKKPxS93rOveGtXCQoXfCYh9wEnoD/Aar2iw00GRiUaCc48Y3wmtior2KeUHS4rcVHhUn853HZPcSFE7wUKKzqy0Tow2ts/F8345N7TmHSaWtF9kOUuFcKxF6rKcCQzpJJbaFaBtOC9YhPZuz70qNLwHUwLajlzOKkMZPCLPJZKgChnCNkEnGi8XY+iFIG0CxNtA+QLo1iqhF1Tp+BjwTShE/SK9a1ClQm8D71JlmQvdNURGVcUBcnfoNb+6gs0fEYz/j+DmhyM5aW0YvrIt3ItaFWWmV0j8q6KHdzWN48zNp7EyFfyS0zygCy9x9ejlGcUlxOBlQQtUJ5ilugU2lH8zik411n4Y8nSDPJQfcpg8bwAXVzO2ceu2SLz8nLz79N/1BQ=='),
 			this.addDataEntry(dt + 'dropdown button editable', 100, 40, 'Dropdown Button (Editable)',
@@ -193,17 +193,17 @@
 			this.addEntry('dropdown button selected', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 100, 180),
-			    	'swimlane;shape=rect;strokeColor=#eeeeee;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#eeeeee;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Arial', new mxGeometry(0, 0, 100, 36),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=14;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('', new mxGeometry(1, 0.5, 10, 5), 'shape=triangle;direction=south;fillColor=#CCCCCC;strokeColor=none;perimeter=none;sketch=0;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-22, -2.5);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
+				var marker1 = new mxCell('', new mxGeometry(1, 0.5, 10, 5), 'shape=triangle;direction=south;fillColor=#CCCCCC;strokeColor=none;perimeter=none;sketch=0;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-22, -2.5);
+				marker1.vertex = true;
+				field1.insert(marker1);
 				var divider = new mxCell('', new mxGeometry(0, 0, 40, 8), 'line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;');
 				divider.vertex = true;
 				cell.insert(divider);
@@ -227,14 +227,14 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;rSize=5;fillColor=none;fontColor=inherit;fontSize=14;');
 				field6.vertex = true;
 				cell.insert(field6);
-				
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Dropdown Button (Selected)');
 			}),
-		    
+
 			this.addEntry('dropdown button selected editable', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 100, 150),
-			    	'swimlane;shape=rect;strokeColor=#CCCCCC;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#CCCCCC;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Arial', new mxGeometry(0, 0, 100, 40),
 					'text;strokeColor=#CCCCCC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=14;fontColor=inherit;');
@@ -242,15 +242,15 @@
 				cell.insert(field1);
 				var field1a = new mxCell('', new mxGeometry(1, 0, 40, 40),
 					'text;strokeColor=#CCCCCC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=14;fontColor=inherit;');
-			   	field1a.geometry.relative = true;
-			   	field1a.geometry.offset = new mxPoint(-40, 0);
+				field1a.geometry.relative = true;
+				field1a.geometry.offset = new mxPoint(-40, 0);
 				field1a.vertex = true;
 				field1.insert(field1a);
-			   	var marker1 = new mxCell('', new mxGeometry(0.5, 0.5, 10, 5), 'shape=triangle;direction=south;fillColor=#CCCCCC;strokeColor=none;perimeter=none;sketch=0;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-5, -2.5);
-			   	marker1.vertex = true;
-			   	field1a.insert(marker1);
+				var marker1 = new mxCell('', new mxGeometry(0.5, 0.5, 10, 5), 'shape=triangle;direction=south;fillColor=#CCCCCC;strokeColor=none;perimeter=none;sketch=0;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-5, -2.5);
+				marker1.vertex = true;
+				field1a.insert(marker1);
 				var field2 = new mxCell('', new mxGeometry(0, 0, 100, 10),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;rSize=5;fillColor=none;fontColor=inherit;fontSize=14;');
 				field2.vertex = true;
@@ -271,14 +271,14 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;rSize=5;fillColor=none;fontColor=inherit;fontSize=14;');
 				field6.vertex = true;
 				cell.insert(field6);
-				
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Dropdown Button (Selected, Editable)');
 			}),
-		    
+
 			this.addEntry('persistent footer button', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 300, 40),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#2196F3;fontStyle=0;childLayout=stackLayout;horizontal=0;startSize=0;horizontalStack=1;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#2196F3;fontStyle=0;childLayout=stackLayout;horizontal=0;startSize=0;horizontalStack=1;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('BUTTON', new mxGeometry(0, 0, 75, 40),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=12;fontColor=inherit;');
@@ -296,14 +296,14 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=12;fontColor=inherit;');
 				field4.vertex = true;
 				cell.insert(field4);
-				
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Persistent Footer Buttons');
 			}),
-		    
+
 			this.addEntry('persistent footer button fixed', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 300, 40),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#2196F3;fontStyle=0;childLayout=stackLayout;horizontal=0;startSize=0;horizontalStack=1;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#2196F3;fontStyle=0;childLayout=stackLayout;horizontal=0;startSize=0;horizontalStack=1;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('BUTTON', new mxGeometry(0, 0, 75, 40),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=12;fontColor=inherit;');
@@ -321,10 +321,10 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=12;fontColor=inherit;');
 				field4.vertex = true;
 				cell.insert(field4);
-				
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Persistent Footer Buttons (fixed)');
 			}),
-		    
+
 			this.addEntry(dt + 'floating action button', function()
 			{
 				var bg1 = new mxCell('', new mxGeometry(0, 0, 56, 56), 'shape=ellipse;fillColor=#FF4081;strokeColor=none;shadow=1;aspect=fixed;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
@@ -332,9 +332,9 @@
 				var part1 = new mxCell('', new mxGeometry(20, 20, 16, 16), s2 + 'plus;strokeColor=#ffffff;strokeWidth=2;shadow=0;sketch=0;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
-			
+
 			this.addEntry(dt + 'floating action button', function()
 			{
 				var bg1 = new mxCell('', new mxGeometry(0, 0, 56, 56), fac);
@@ -342,7 +342,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'edit;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -351,7 +351,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'star;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -360,7 +360,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 19, 20, 18), s2 + 'heart;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -369,7 +369,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 19, 20, 18), s2 + 'reply;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -378,7 +378,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 20, 24, 16), s2 + 'users;strokeColor=#ffffff;fillColor=#737373;strokeWidth=2;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -387,7 +387,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'gps;strokeColor=#737373;fillColor=#737373;strokeWidth=2;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -396,7 +396,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'share2;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -405,7 +405,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'navigate;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -414,7 +414,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'chat;strokeColor=#737373;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -423,7 +423,7 @@
 				var part1 = new mxCell('', new mxGeometry(22, 18, 12, 20), s2 + 'voice;strokeColor=#737373;fillColor=#737373;strokeWidth=2;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -432,7 +432,7 @@
 				var part1 = new mxCell('', new mxGeometry(20, 16, 16, 24), s2 + 'google;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -441,7 +441,7 @@
 				var part1 = new mxCell('', new mxGeometry(16, 20, 24, 16), s2 + 'video;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -450,7 +450,7 @@
 				var part1 = new mxCell('', new mxGeometry(16, 17, 24, 22), s2 + 'gallery;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -459,7 +459,7 @@
 				var part1 = new mxCell('', new mxGeometry(16, 17, 24, 22), s2 + 'birthday;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -468,7 +468,7 @@
 				var part1 = new mxCell('', new mxGeometry(16, 20, 24, 16), s2 + 'cloud;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -477,7 +477,7 @@
 				var part1 = new mxCell('', new mxGeometry(20, 20, 16, 16), s2 + 'x;strokeColor=#737373;strokeWidth=2;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -486,7 +486,7 @@
 				var part1 = new mxCell('', new mxGeometry(22, 18, 12, 20), s2 + 'bookmark;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -495,7 +495,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'calendar;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -504,7 +504,7 @@
 				var part1 = new mxCell('', new mxGeometry(17, 20, 22, 16), s2 + 'attractions;strokeColor=#ffffff;fillColor=#737373;strokeWidth=1;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -513,7 +513,7 @@
 				var part1 = new mxCell('', new mxGeometry(20, 18, 16, 20), s2 + 'dining;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -522,7 +522,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'education;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -531,7 +531,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'family;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -540,7 +540,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 19, 20, 18), s2 + 'health;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -549,7 +549,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'office;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -558,7 +558,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'promotions;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -567,7 +567,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'radio;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -576,7 +576,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'recipes;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -585,7 +585,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'sports;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button', function()
 			{
@@ -594,7 +594,7 @@
 				var part1 = new mxCell('', new mxGeometry(18, 18, 20, 20), s2 + 'travel;strokeColor=none;fillColor=#737373;direction=south;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
+				return sb.createVertexTemplateFromCells([bg1], 56, 56, 'Floating Action Button');
 			}),
 			this.addEntry(dt + 'floating action button mini', function()
 			{
@@ -603,7 +603,7 @@
 				var part1 = new mxCell('', new mxGeometry(12, 12, 16, 16), s2 + 'plus;strokeColor=#737373;strokeWidth=2;shadow=0;sketch=0;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 40, 40, 'Floating Action Button (Mini)');
+				return sb.createVertexTemplateFromCells([bg1], 40, 40, 'Floating Action Button (Mini)');
 			}),
 			this.addDataEntry(dt + 'toolbar',  358, 64, 'Toolbar',
 				'7ZbLbsIwEEW/JstGjkP6WBZaWFWq1EXXVjKJrdpxZBsK/fqOY/MIDxUJVm1BRPadmdxx5gglySdqOTOs4y+6Apnkz0k+MVq7sFLLCUiZUCKqJH9KKCX4S+j0RDTro6RjBlp3TgENBQsm5xCUIFi3klGwnHV+aaDEW45rIeVES236aF73H9StM/oD1pFWt1gzbgwT2Mmeaj/AlRz3GW44K/ncwIx1KIxQ6LRoHZjnBRZa1Ig31a2bMiXkCoVHU3LhsBuLjT6xecMxPSa96bkpfbfcuQ7jRf6IFzy+v/gEmzZaNxJYJ2xaatUHStunTutggcuBSUHH+zbiy5tQ31t8gmAcLE9OoZfiCGagFTiDPuRTVI6HjLy4D2UcBFoF8XYUNGbDvtmUbmeKizjW4yPOfx5xxSyHKj5r7pSMs1mPXi0bT2jaqEqmJVNg2MHEd1nYY+Su/24q3uOh6S4K5M+gQI+jEAtISotQs1oLcb/DCh0dopJFfAxI5sQCBv7H+IktvPpnvPW/yejA/uZheAdd1xbcAX+bg5yF5OjKSC5EBfrUf9A/jBfA+PtZLK7MYsOkBG/+T+PVabw7A0dyiON6pBfjSIY4ZtnlPOJ2+7YX0ndfBr8B'),
@@ -613,8 +613,8 @@
 				'7VdNj9owEP01OS5KnBDoEdiFSyut1EPP3mQSW+tkItuw0F/fSWy+sypqoap2ARF53sxjPM7LkxLEs2q90LwR3zAHFcRPQTzTiNatqvUMlApYKPMgfgwYC+kXsPk72ajLhg3XUNtLCMwRVlwtwSEOMHajPGAEb9olEWVjaDU1VuMrzFChJrzGugULqdQWClhcdJ+2WPAc3wiMKCg1zyVt7YRrXsFmguKQAsEzsdSw4A0BCQENytqCfloR0fiiAms755VUGwImOhPSQkZZFj7yZSmo3Bd9x6XO2u0LaxvKD+MJXeg82ktbYAYlYqmAN9IMMqy6RGa60nnhWtDyqMmQTU/byJ9tE9YNYCvl51X8BdQzGmkl1oRlUDvOCrSVGVdfTwpe0FraQzzlSpa9jIlPWKTzmfrbRzlYvyuBDvL3fwFYgdU0U/gmcytcReJUEgqQNNUxxo2Lyx1zrydaeEn1yyv+vbxybgTk23u/P7qt7Kp12T4dg7LK1SDH7Ex/h2I7EeGo++4YP/zA7MNJ7iIZsH4ZeEI4GDrK5iQ+kEmUnMskSh2mQXErV3DUvk87fgfP7RHv2z+Mjro/jI//AIvCgD2T3m6Mi9SY3M3u05qdJ4zDM1HfyvuGV/Y+02jgORHoObh74B96YPL3HpjezgO/3N4D07sHfnYPjNJ/Z4Kja5tgr/31K3LvfB9KbRcpIP2vfW58dZ+jcP/S7MoP36l/AQ=='),
 			this.addDataEntry(dt + 'floating action button', 50, 456, 'Floating action buttons',
 				'7ZhLj5swEMc/DcdGxOR1zWOTSyut1EPPXhiwtQYje5JN+uk7xibv3SK1ilYtIJDnPzOeMfzwgShZlvuN4bX4pjNQUfIUJUujNfpRuV+CUhGLZRYlq4ixmK6Ird/xDhtvXHMDFXZJYD5hx9UWvOIFiwcVhIxbAS48jpKFwJJ6XA1paAWvXUi5L1z7g6LM1GBrwTgfGv0KS600WatKVxS4yKVSrRSxZBa700+U6bcwK82VSWr+Kte+AqaibYKnYmtgw2sSRiTUWlYI5mlHiTYE5brCNS+lOpAwN6mQCCl5Wbzi20Jg06cL+q63JnULEYg1+cfJnG70xNzNBdhBoXWhgNfSDlJdNo7UNqHr3Jeg4UWRMVtcl5E/XRHmelP8BdSzthKlrkhMofKBOzAoU66+XgW8aEQqnCy4ksXdjHlwoKaHsghvlXywf5eMRgpYbECXgIYWEoeEmU94kxkKr4w8SrEASQu71Lj1dnGc5wQdDQJ39xlMegZ7Bj9i8BCs+GFIjnokeyQ7IDmcPI7Jcc9kz2QHJo+wPYDJSc9kz2QHJhP2OCanv2eyZY8SZW2hI3F5c/yXxJ19t58avkOL0S1u48ktbq32J7jN/vIWuL+hkdCbNufR8yMsi/1zoH0OuqYfbm3xYHyxuR3tM9qGd2hrNQOKo9zBRfl7CIYOnt07PJX/crm1tmY7gc5zC3hD8HEZ96Am8/TLyYef/5H6BQ==')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlButtons', 'GMDL / Buttons', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -632,7 +632,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library card ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'card', 342, 356, 'Card',
 				'5VZdb9owFP01eSzKd7tHPos0tlVlWvvqJTeJNceOHNPAfv2uiSHQJC0UtD0MhLCPr32vzzm5iuWN8/W9JEX2RcTALG9qeWMphKpH+XoMjFmuTWPLm1iua+PPcmc9q8521S6IBK5O2eDWG14IW0GN1ECpNswAZUYKPZQQ4ZGjhDI2FkzI7aqXbD+Il0qKX7Bb4YKDBjMSiwrnDk5MKpAK1r3lbiFT6z2IHJTcYEhFY5XVEZ5vasyAppnZ5gVhDZKyBtL93ub2ODAEdJPhnU1G56VfMTSa6C/iVUYVLAsS6QMqlPxUTtyPceJ8ugInfouTz4SnBB2K6A/CGOhSliQhkrbYwktplvT1aETYkNGU48pPoZTINVOCqyX9raORfKQTyaE8XUCir+CEDYRTu5mNzAGTmwBBCSWe8WTYcHqYzlTOzjFiD+kb81QNgsA29L6ngx/UmARGFH2Bo5SXaBO0tFmIiCiIEVSVFigTK1lqTcQKS3RtkWixNjHfqka5DsxAYzoApAbmWDkjPC538V+hMhH490QY4ArWZg8Ggz7FuwToF/fRcNUh+IFDHL9T6xqZ7/h2/qnUt+GZUpusD4Jy1aQM7OMdIklKUC1r7Gs9yS3hRa1+19C7Gt4VSL5K/75t3XA5Hz5O+0x66C3XzA/69mw2DDy/ceR3URhTvuFuE/G64+U0jnX2ETFAhLyA3BVhSvuId8M3ab3x/ZZx7+yOFuVfxbf7dFc17l1L1unzw+Lb/yns+ljEv6zzO9kvkR2nzWtvHX74VvwH'),
@@ -646,18 +646,18 @@
 				'5Vptb+I4EP41fAQlTnj7WOh1b6XbvdNupdN+OhliiNUkjhJT4H79je0kzYuzDeDsAU1VwBOPX+aZseexPHCW4eFTgmP/C/NIMHB+GzjLhDGufoWHJQmCAbKoN3AeBwhZ8D9ATy1vbfnWinFCIt5FASmFVxzsiJIoQcqPQSbwcOoTUd0aOIvUx7GQJ2QN7S82NAiWLGCJrOps5COq8YS9kPxNxCLQWWRdkYSTQ+twpSgb6yfCQsKTI1TZU4/7qoYznik1n9Ctn6lN3GzgOFWCbaH7Nnv4kRlAbwynYQwbxvLgWCfZBAd0G4miGl3dRpY1nU8WbTbasIiXKj/JR1SO8ZpG22/ZjN030TOLQWBnut+zMVp5mf4rirYD5YSkUPo7s6TdFRF0HiLIVbKEBJjTV1Jp/xKU3DNdNjxsRZiNtqEXjDiL/1nh5CJXdfSGqSocsygcjVW5ZDZ30rSafarVsv7/YhSGVXQ+nKNK98NptQW22aSEN6xezKITEOMGEE8ErC4Gjz2SnBQ0+mCoR858MpsJdHS+XPJ2ZL0fSSpsREWBMl3j4CGL25B6nhhyXvMPshHgTFEptgMpW+x9ysl3qCZ63YN3gcznYfALwms8vcxRjtUoNeoYExMRGidkQ8BMa5J29g8XSefoZPex3u4/idfcVpV4nRiJ17yZPFxnPaAyNYEKgAKh5zcQKZu/DRalkccsuhCozsusrVtmzcA2nIz7x21mAjcYBoe17JeGUmeExv0BlMdsnwDNTQAU4mRLo29qNxSb4hcpgGqzimDBOGchiIdu5/wb3hD5qM49ts82KLWL/p7b3dZurH3uYmiKjGxjM7sHXG3rfWB/zocWj+LvoiRz3iW2Smaeala7qaFgmld3qYxaGja63TD6c4JfgRnXTQ9W45r0bZUFSC19Q66GEdVyxLl8tEFgItNrgbKcYYytJnquZSZE+gCreXzwlexB8IMlL/C1pPzYFbeWtLuOm5hfHTdLPneKW/1gwwxwzaOOR3xU1C2OCUzeG0Hp2SfwyUkYk5RLFKlsJsFbSfT2FCyArF3k0ZBGVO5xyNrsxDDAttZqJ7S4bGVPI7HxiC74LolkTc6K1ynbcX9IcMpFx5+F3h6mDPMWLeJXtkvwKhA11z6OtuIHjrxC/RlHL4J0SvkW02jU5nfSI9KqR+i8JHND4SiT2tLhatyXs5JSsUlbdcI5tPV+at4nndxxyj45mxnxSdvqZTVpnuw8LJ8///kVZPaFy4juPKy2irjL8ePioUTy12BtklRcoWgmG0fPS8yxolACd67JpVwz2A7HvSw4zcOiAttmVnUatrM7w1a3l1yI7aHqNv1CbeT4pysfypbVWyBDBQN2UZMD6+lRbrqrpEcdDpR6p0fK2T4SP2oeB0GQQNrGKYu6LqTXy5Ha8LxlktQ8H3raRaKXt+R4QfDav3AbvAKm9D+j1wtVQs1TIKBFkmjs1VcKzYkvQEcQFrbJWAtAFuYwR4xFZcqSCo0VWWOpGjLZkEeBYEVrrqZQMKPdvZOZDm5ze2wGNQ+yPgqbacPzfuhMnup8QDpzOrg3zmc014IaCF/KZ26JveTZ8nvkxVRK1gd3OfsS0UnXVVpzLQM4NONMD4KhVdTtZYtsHgqdEVkrvH7RxUkRQW24nHkfQflOK+W0Rqh6KUB7J0F3lcTQ1a9pdU3s4+ZXlxs+OVagSeOUXBVC9w/Q6Wcz14PO9N7ggeLbjW5VvXzh+z8='),
 			this.addDataEntry(dt + 'card collection', 358, 642, 'Card collection',
 				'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'),
-		
+
 			this.addEntry(dt + 'card', function()
 			{
 				var bg1 = new mxCell('', new mxGeometry(0, 0, 344, 254), 'shape=rect;fillColor=#BDBDBD;strokeColor=#BDBDBD;shadow=1;');
 				bg1.vertex = true;
-				var part1 = new mxCell('Greyhound divisively hello couldly wonderfully marginally far upon excluding.', 
+				var part1 = new mxCell('Greyhound divisively hello couldly wonderfully marginally far upon excluding.',
 						new mxGeometry(0, 172, 344, 82), 'shape=rect;strokeColor=none;whiteSpace=wrap;html=1;align=left;spacingLeft=16;fontColor=#666666;fontSize=14;');
 				part1.vertex = true;
 				bg1.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg1], 300, 230, 'Card');
+				return sb.createVertexTemplateFromCells([bg1], 300, 230, 'Card');
 			}),
-			
+
 			this.addDataEntry(dt + 'card', 342, 378, 'Card',
 				'5Zhtb5swEIB/DR9Tgc1bPzYkrSbtTWulffaCAWsGI2OSsF8/Y5wmBFBSAp22ESXgs882z5195xgwSPdPHOXJJxZiasC1AQPOmGie0n2AKTWASUIDrgwATPk1wONAraVqzRxxnIlrFECjsEW0xI2kERSiolpQJCivHzneyC6XEaE0YJRxVQuXq/oj5YXg7Cc+qcHqqmsSFLKdFFqykIiU6kc9NOYC7wenr0R67k+YpVjwSjbZkVAkTQto6zknmMSJVoOe3whR0QjiV90jDfmggfTDgW+GMwzhDFukLinnuCC/8Hf9OmMIgXGEvMYxTI4pEmSLW/3fQs2+nppUJHmBO+AylvUwu1fXCELwIiHb7AKy3wpIj/CVETkwMA/zcRqNql08dMCiqMCiw/d1mlchdzrIX4iQsM+5S0i1l+4SIvBzjja1eCf3nlmYAuh0oYJpoLrvANXtQH0ufyQYhUNYI5aJPnf953DDOXB7HdxPHFcJKzMJ3AzJlhTyBWil3pBSJu8bVtJQSXYsCzGPSqpKKeIxyVBTiBCXv2XOMnnD+w0tQ5LFd9Pv5AOWRpTEmSxSHKl+Za0c/6MqrSy36zeuuqS8dgmyQfRB9yBYfuzgpS6sLFPrP8sgUpfhscU37QZqjImCinYA4Gi/uhRkLDBBGPbfIQyPMp7dNd5rOjRbXK9aCpcMYPu3bQB6tIV9ZsdJlvz9jYbtTxMegRcEYARw/43AD5lOa8O150gaFnAO/JZ5mX+IigTX7c0mkVfGSPdxfWC5i9OQ3smIyK81zdKBa98ZYZr7ftPsW3l61co/Twxl+T07k3v7xmRZ8ziwu1yu1n+3A7ttm8zkwFecXi87MMe5TBSuPYI4a3/UMXbgHPunPbh7xH0IXj58+TypH58nOA/g0QGHxEUPYfUkMieQ+4LzLWuirTC4QryecyF0J1khC8sB7TVyiN/TrpHucXxCC0NvFcCuhf3Acpzgv7ew50xvYFk8/jvYND/98/A3'),
 			this.addDataEntry(dt + 'card', 344, 420, 'Card',
@@ -696,8 +696,8 @@
 				'7VbZbqMwFP0aHiuBTTLNY0MXVZpNSn7ADZfYGoORuc0yXz/emoQADTNN3+ZKSPjczZzjixzRrNw9aVbzbyoHGdGHiGZaKfRv5S4DKSMSizyi9xEhsXki8jjgTZw3rpmGCsckEJ+wYfIVPLIUKMFAHDR4Z4N7GZw5azjY1Dii84az2uIaVqbXvBBSZkoq7UJp4cyGoVa/4MQDznyBXG0NmNh0VeFJUOws4Avx2zYi6ds67Mj6N6BRrJi8k2JdGQxVbUvXbCWq9VwhqvJtvx77CoWlJpkeoaXNuU8mBmGhjHRR80CP6QG7QYodFPh9AlUC6r0J2YocuY+gaSCag1jzkEbIrQdZ44H1IfeomHkJovULSDsCLl5f8D0NzZdgl++ZszbfCR3BdynyXMJ4yrdcICwMbgtuzcE3GMdShmMwinBykfDkS9xDeMA0SIZiA636fSKEFj+VMJ1JvPcRk1k7QxVFA9gR7bCxUTqmHR07wr0/by/OOvNWqQo+SGs74ZTkSc+pPoD/ynJod5NMw3gE2s3puT7tkw7td9ny+cd3gyUXBTiblF7ih/6KZ+OXOjsbt+Rzx2U/pOttz+zQ66jalvQmjT9B0+mwppeH6r+mf63pbHp9Uc3yeAny4ad3pD8='),
 			this.addDataEntry(dt + 'card', 342, 272, 'Card',
 				'zZVdb4MgFIZ/jZdtFLTr9dzWqyVL9gtoPQopFIOs6r8fAv1wtWkT7VISE3gPh4/38YQAp6JZKVLST5kBD/B7gFMlpXY90aTAeYBClgX4LUAoNF+APq5EIxsNS6Jgp+9JQC5hT/gPOMUJlW65FypKyq6rYGOWfM0Z56nkUtkozm0zeqWV3MJZBGzrIpRksjZiZAY1ZRq+S7LplqzNvY1GteA+7I8DSkNz9UpW8vdZgRSgVWum1CzT1M3Asb8HBVZQn4ZevEgqJxTH3JNDpuNNGjYMjzVsbduFYTu5g4nsQTftQXE4YM9BVMCJZnvobTDkmd/jSzKzNQoPJ1q4jLY/PCwg87wCfWH58aB3UYhvU8hIRaGbHrpf0CIRTdGV2rwQGZ9TIEpfA/GH2sK2kQT6Cec8BnBEy0lozBLcw4GXD8CRTIFjLeVWELV9CiJRPFAg09THLIl6RJaPKJDFFEQUlLx9Chz/WCARTsbzMMPTG+6mnz/xvw==')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlCards', 'GMDL / Cards', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -714,11 +714,11 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library chip ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'chip', 170, 32, 'Chip with text and icon',
 				'rZRRb8IgEMc/TR81Fazb69TNPWzJEpfsmdhrS0ahAdS6T7+D0qqpm10cTRO4438Hv7s2oouyXmlWFa8qBRHRx4gutFK2mZX1AoSISMzTiC4jQmJ8I/L0g3fivXHFNEg7REAawY6JLTSWdw07pdH2zKQB2fiNPYjgNwWr3FTDBjPMmd6s+ZczJDEujdXqExZKYAi6lEqiZ55xIVpTRCj4gXattjIFd5KJk1Zsw2X+Apk7OZk6oZI2RJ9Ql0zwXOJig7cDjDbfF9zCGoVuyx4poq2wpQghw+VAW6h/BORNgc4KVAlWH3DLnqe2CDvuGohxATwvgowGdMw067yTHnHjJBC/TJ/26Pdwp8wUHpGnG9iXde46ZpyXqRhvjUcxhPzMj6FgyFUwLYNLXDQIZvkOzsLfAmt6HVbLB4W8MjCQykPiHtdepvJNvcx47ZjfhOlccAgf4zhp1qfdNetDbG2DIYb8b4rjsbrkoxZaSD+6P4+gssyA7RWhu8WguiT/0cR1r1ZYmMyPzvMRmJGhlZn+WpnkDE2/LhfKMvtzF+Py+DNv4J7+678B'),
-			
+
             this.addEntry(dt + 'chip', function()
 		    {
 				var bg = new mxCell('ANZ Bank', new mxGeometry(0, 0, 170, 32), 'shape=rect;arcSize=50;strokeColor=none;fillColor=#eeeeee;rounded=1;spacingLeft=24;fontSize=13;align=center;whiteSpace=wrap;html=1;');
@@ -727,14 +727,14 @@
 				part1.geometry.relative = true;
 				part1.vertex = true;
 				bg.insert(part1);
-			   	return sb.createVertexTemplateFromCells([bg], bg.geometry.width, bg.geometry.height, 'Chip with text and icon');
+				return sb.createVertexTemplateFromCells([bg], bg.geometry.width, bg.geometry.height, 'Chip with text and icon');
 		    }),
 			this.addDataEntry(dt + 'list style', 358, 642, 'List Style',
 				'7VlRb5swEP41aE+NjCGEPLZpt07apmmttMfJDSZ4MRiB0yT79fMZk4RAEtJAW01Dqgrns7nc931n52I5k3j1KSNp9FUElFvOneVMMiFkcRevJpRzCyMWWM6thTFSfxb+eGDU1qMoJRlNZJsJuJjwTPiCFpbCkMs1N4aA5BEFd2Q5N3lEUrBndKrWvwkZ5xPBRaZdnVBf4CYzMaflSCISNefGvIpmkq4OhqtNJtZPVMRUZmvlsmSBjAoPZ+gX0yLKZpGZ5rkmcJIXhtlm7vbTqxuTgOZkOLVk2CqWawedlxORyAf2Byy2o54JZ7MEhoto93M2wbY/vDmUM1hsx/mjvsA5JVOWzH6YDLhb06NI4c1lICZmiDOjuQrrp8kkeCwjJumDmgcuS0VCZYtkzM1wK8DwywDDbmHLKCeSPdPK+peA6L6Q0fFqBioczOKAD6RIfz2R7CImO82JqU5YG5EOhsXzTtpcr541+9ysmfd/F0yFtXn51RhXXn81qq4gwjCnspb1zadoBcSwBsRExKnI6VlqalZFVUJ3Y/vOcxoZviNGjE7rqRDP1a5sOQ3l1uGLfrod4bdVz3B0GQ/WVRF2irvXhQDLrFfQr+8wJdS4bb6Hzfk+IkO7SYZeJzIsJVKq0O8BjVEXaOQ0CVpqcQPQJXC0rpHlp6nsLLibGunsoWPbPcDj1+B5FBfURwUA1dcRYI4WScXsWpEc6+v8IqnXessieeFmaYD3+8B9XMc9o88q4xjdk0TprUaCPdxJNjWQDVFLaW6YkYlFEmhC2TXQsNtwhO0CRP/8ylsevHdBdbpR9wjtidvrAWQbdVF8Fzk9eBDdQ9jTF7AjTzVNbkO2gtXbQTQ+rbOGelvaLjm0l7V1J1PXXEWK0TfKc/FfDfBVtD81YOS/hhxe2mzoWg6t+hAtGhF9iaHeh/jO1aagTKHeIWREIRJK53AuOyGNffaef2A4vcm/q85CR9u+XZ7/utVAvT1xzyys5nkckvuk8PVmcPdZef1e5BDRkiQSaIukOhuiaUSnc1gygeCAACinQAgWQvRiAfkggR6EfKWGOzJi8G+RTkWs8NsyaKBuf8ICKveFXzIvHESoc0uC4nGRljF8IymBaV8gIWgB684TsdwJ4gMEwNmcllNmYhPukn7QSYmJHlbsodmzwkok+eAcOrtt6oAxNRES+MemhF8bgks42B6g+2GqF5b7koH26zHdRagbqvvjPqhebwC1K/dndH6QvhphuSTx68qEkzD4naBw5fbx/d/upB3zRFTJOdaOOYTLC9s09vHGABrstU4aD0xuHaqu+qej6nGpj/ap3aJzU2KlZrI0p+8KoX8foHrv5tTm9X7QGf1r8KjH7a+mhfvuj6p/AQ=='),
 			this.addDataEntry(dt + 'list style', 358, 642, 'List Style',
 				'5Vpbj5s4FP41UZ8mMuYS8jjJTDsrdbvVtlIfR57gBBqDETiTzP76tbkkAZuEgEnaKdJowDdOzvediw8emfNw9ylBsf839TAZmY8jc55QyvK7cDfHhIwgCLyR+TCCEPC/EfzY0GtkvSBGCY5Ymwkwn/CKyAbnLXlDyt5I0eCh1MdiOBiZs9RHsWhP8IKvP1sGhMwpoUk21FxmlxjGErrGZU9EIz5nVrwKJwzvGsXNmgpZP2EaYpa88SHbwGN+PsK03Xyaj4OVX0xzrEJwlOYNq/3cw6/nN4UC1MowJWUYXJZ7E1ymExqxb8F/osUw+TMiwSoS3bm0dZ3NoeHasyadicWOBn/MLjE4RosgWv1baMA6NH2nsXhzKUghs5AzwSkX60ehSTFi6wcMf+PzxJAtJyFv81lIiu5WgMFugEErb0swQSx4xZX1+4BodWR0uFsJKxyvQo+MGY2fX1DSi8mmWjHVCW+FkY7t/PlIbZYja824VGvF+7/SgIu1f/ndFFZefzeprkCXyxQzSev7X9EKCFsCYk7DmKb4ImtSW0XVhB6nxqNjKhl+ZIwQnLen3Hjujs2W4CU7DPicPT1M4G2tx57048Fb1Qi14u7oMMBS6xX05QhTQg3b6ttW6/uEGRoqM3S0mGFpIqUVugOgMdGBRoojr6Ut7gHqA0drH1n+mkpkgXp8pFlDxzAGgMeV4PlOe/hHDgDOrhPAnHSSnNmSk5xm1+VOMlvrlk6yZ7AsgHeHwH0q457gV65xCJ5QxO1NIkENd5QsCshs0NI098xI6CbyMkIZEmjQUqSwrVByL3etZWZ9jJqpx3wnoGa9zgAoGkCHd92kuDHTrEHoZJeAP40zHjwsg51YvR1E0/OGpHCoZVufrLx0nkeauidcUgi+YJLSP4PucDi6Q+Beg+9dywW6+d6qktCilDAU2+VKwlfC3TpvWmY+nvlYSILxWmRWZ7hfp+flIf98mP6lagOaArdRZnB6bUAuMDwFI8jnOUQo94Xj66zE3V981M9NKiTaoogJ2gLGszuw8PFiLZaMhHCCACDFghDBUkhPN0IfyMs6hb7igjvMD8S/TbygIcfvwKAxv/0hFuC6z8dF63wAXWa6RV7+uIlLGb6gGIlpn4VCwEasu47o9kiID0IAEqxxOWVF9+Ju8YdMKSHKujl7cPLKsaJROr6EzlYbP1A0qQgp+BcsELkvCM5EatpA92aq5y1PJQON6zHdAkAP1d3pEFSXSzjt3P0FtZvDhp4znvPvGJFjjDShAKeWjILh6imr2U4lBrtD7OeNruWVCzABYOZmJWUdMcBo2OOfA2WiIw5rqX50yVfaqca5OIc0FdUoU081yqjvmAahr1zwmPN4gBZCkAiFcnGYK7AeNRQ1ioMbkWoU9RjxQhmjoZQG2bYuwp9G1ZIwVdK/3Br3or9cZWBZleHZH1kA71AYEzzmyUQbpVu9lJ4HZrHsP2IsE8pwwM1AMK+IAuxaJODLBHGKBym8NumnfeVVsZeFPZOZfeUV1jxRDQUtngjKFYkOsWGn2o/t42fHjxS5HhvBqWYZjgSNIs90mzFoTeOb7f17pRkHCpvvL5oqTizkDr6DfzfbFv6Bwr2HgecRPKA7P42uq/BPg7lzLQcMbmcHrhz6fnszkPepfvYR5Zn9WXZgWOCKhnCVnai4tBcE3ioTzhZp3H6mUHLfGoT7Wra4L2ixVmUy+6SyCZeuGc7p9BOMa0cjlJ9TVJUcTeejJlWvNcTxKMWnfwm4czuBWyL0/gGSd8+NADUdxrgZOpP3Bg9/PJyKzocfH5r+Hw==')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlChips', 'GMDL / Chips', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -743,7 +743,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLDialogsPalette = function(expand)
 	{
 		var s = "dashed=0;shape=";
@@ -751,7 +751,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library dialog ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'dialog persistent footer', 280, 472, 'Dialog with persistent footer button',
 				'5ZjbbqMwEIafhstUxoRDL1ua5iabjdRKvXaDE6w1ODLOaZ9+bTAU6pDmAFJWoaoUxh6D/29mbGM5YbIbc7SKf7EIU8sZWU7IGRPFr2QXYkotCEhkOS8WhED+W/C1pdXOW8EKcZyKUxxg4bBBdI0LS2HIxJ5qQ4SyGKvuwHKesxitlJ3juRz/eUEoDRllPO/qLPJLdROc/cG1FpxfxQAR20qjLW/0wzEXeNc6gdyk336MWYIF38suWxKJWE8iKCYJYkyWsXYb+noqKCsMy8r3Sw/5Q0tyWB7HkGfM2FIqA8EHGbwSQyw5EaWLmhKZI/pEyTKVLQmJIppPf4XmJF2q+XtKP5aKN/JXOUNQ3uvRlEAcZ7L1Q09VWbYxEfhNjqK6bGXcSFssEnqOovAyRT1t45giQTa4Mf41Kg8Nld+kbIjm0srXXsrXahFa6znBC1HXtBZ5AVB/Ta1t+8v1nUkJX7xbE9s5V2z9iBkj8skQ7JvMSg+2WGRYGHCqFzuJl2vwGu3msouacwunuvhuIw9gO8WbzYSO4Dz2AcczkwnP15yI/anF6pMJwZLDWLTpWXd5cQ8kVlsC3hRCtxuENuyDoW8wDAB8sHfSNnqanVkL62l301k17AiJ3weSwEAyQ1m2ZTy6dA9wZM0C4NELglvj01HVg3YffB4NPpYfXlrxqvIGfkyratt2N/gctwd8ZUwcO4iUZw9KUlydMUpx1TYiZRP0iUstjTPIESzX6K4dwANwfe1VRzEM+kPRy+7Ots0dRCyPbEqMlor37VRokqGKy4xlRBCmEo4XWlSJOPnWXtVKpDOU5tl3XU1V16G48PLr22o5VHHC1mmUH33zeNIJ30/GHkhYeGWU7JrD7MvY6yV/zQ8JOmhQtEHpXKoIAVspvNndh09Vf3LS9v8eUG4vVcj89BI+TcPRpG1Nr6vvHNjqtq3RrTHR41LddNg37moMfddkOISdMBzYXpPioBy4W4rmp53w93Q6Ct/vCGPQI8Zy7C4pytuvD9BF9/r36X8='),
@@ -771,8 +771,8 @@
 				'7ZZbb9sgFMc/jR8b2Th218ctvbxs0tRM2jMxJwYVjAU4l376HQy52q3SqYo0aUSROP9zAZ8fviT5TG2eDG35D81AJvlDks+M1i7M1GYGUiYkFSzJ7xNCUvwn5PENb9Z705YaaNwlCSQkrKjsIChzcCgsaPXStTihVaU7rNWHWbeVMcxy2vqpgQoX+rYUUs601Kb35st+oG6d0S9w5IF+eA+nTK9RzHy6btxcvPqCuOFgHyWl/UCdSlE3qElY+lVtSyvR1L5IieYKjBMVlV9jlNPtrnbceHpI+uWd9zcFKngNnbFiBc9gwyZ83JoLB3MM9sIaCaHGnZJxy7FxuCRs3mx+L8XOP4FW4MwWQ9aCOR4BfAmAUg6i5jGNFFGkNgj1PvfAEicR5zjafIC2s2AaqiCZprWiQk4qrQZgGbUc2K5XkbLa1P6ITmrF5MSXOWWWFZ/GTAnG/FbOT1TxcHf7WA5OVKMbHyzpAuRPbYUT2lcxoZf76t/P/PtVPgqUjAPdJRQhYxvMMppHuKcjtKefAHs6Cjsl/1FfB3WWp1djXQxYU8YueFRjFdFauDrPBfO/f4zn3fXu3XLA8y/u1FZ2dux9e/Ym/h0vh1zateL9rpHTrpFB07Jy2LSd9oGmoXn4KOp9J99MfwA='),
 			this.addDataEntry(dt + 'simple dialog', 280, 250, 'Simple dialog',
 				'7Zlbb5swFIB/DY+puDQheWxol0nL2kidtGcnnIA1gyPj3PbrZ2NDLoYmauFhCKRIcMyxT/x9YMWxvCA5zBjaxD9pCMTyXiwvYJRydZYcAiDEcm0cWt6z5bq2+Fjut5pWJ2+1N4hByu9JcFXCDpEtqMgipimIEMNpxPNTeUPGj0TfkMVoI08ZrMQQ0zUmJKCEsrzVW+eHiGec0T9w1gL5IVtiFNK9CDoynab8Hf+VHYpS1fVZkp0fMmmDVqKiX3QjGgb+KVIkErQEsqAZ5pimIrgSMwCilykiOJIBAmtZ7w4YxytEnnSYyx6n+xhzeBc9ykL2AoeIxTwhuko9SyIVDrUznYf0NM+AJsDZUdyyxyGP9WyPFQ07BhzFOm2oEdkoU4GozD2BEyeaXTVHz+D4WsUuRFkMMsVWHHKQySGS/j1ESUgeGAoxXW45l5N4TscZ3UvHvg2Hqa9fwphftSc4DGXNt+CV9ynbfuupdqv8G+XHJ7i6t7lWYC1iDAjieAcX3Veh1iMsKBYDu3ZRz0hlHNWlf9UBXa8z4IYpZZl3yfNoyBMgQnDGaS9Q1wRyild+owYNDYOecf/+6aI+vteCPiNDnxlKjwmEvUGdM6hcbho1yDcM+o7SiG55JqJyNetF6pxI/rAFkcaGSPNtinp7LoqdjMZj86dfGf+frfKKxahRqyaGVW9LYIJQ71XH3kqe77fgj2MbAi1iuqRZL1DXBHoslqBmBXIMgQx1rjf2zszwPzKjdqOvbmvwCvnJpNxABpkYtQD9VYbHi4Tbe3FfQ6pHGxT9NMvQ3KwNnl6Dl7lBUszTNUGviqBer41nu2o39ETJ/ugxLdiW2695Ebo0p7ln8zKhlrLfAmQ99MAZ2Rejt0Td3Np9+9ETryU+aZH4pAXg4vL0d4+6/fzfoH8=')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlDialogs', 'GMDL / Dialogs', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -781,7 +781,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLDividersPalette = function(expand)
 	{
 		var s = "dashed=0;shape=";
@@ -789,7 +789,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library divider ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'email list full bleed divider', 358, 642, 'Full-bleed dividers',
 				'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'),
@@ -801,8 +801,8 @@
 				'7Vtdk9oqGP41Xq6TgJ+XVbu9OZ3pdHfmXJ5BgwnHJKSAde2v7wtJ1g/immiyurrpbBUChLzP+8LDI7TwOHr5JkgSfOceDVv4awuPBecq/Ra9jGkYtpDDvBaetBBy4K+FHg/cdc1dJyGCxqpMBZRW+E3CJU1z0gyp1mGW4REZUF3caeGRDEii8wWdQfujOQvDMQ+5MEXx3Fy6mBJ8QfM7MY+hzih7FBWKvhzsrsnK+vqN8ogqsYYiK+apIC2Bu4O0WkCZH2TVep2s40SmGf5r3c3bw5fMAMXGwJYxXOjLF+xUsgkJmR/rZNq7fRs5Tn/YGx2y0ZzHaqvwo7l04YTMWOz/zN64s8l65glkuFndp6yPTp5mf3TSxZAWVELq38ySusYqYIo+QTu6zAqcEPICFYXZ7VKAodMAQ500T9CQKPab7rR/DoidEz06evF1FLb9yAvbiif/TYmw0UMTPBz0zvJwXGyw3QrrLHjb3TS9Zc5Oz7amW9Wa2fN/cAbden34wxDtPP6hv9sCn88lVRYar29RCqCuBdAjBTR054lHRaVYK46h/YAb9gaDQv/fihDkHI++NNQedCxpjNmMhF+yYI+Y5+kOv0Z/SOdqU/Mfk5r00WWDrts/z03Wu7Fbq1v06ojbRNA5BTPNqCztHR2ER2Xt3i22+xvRmttqJ1p7tURr3kwerIMGUOnXgQqAArEXWIhsm/8QLGmNPGjRmUCVHmTdokG2Htgeet3mcRvUgRt0Q8Hg9a6hVBqhbnMA5THbJEDD4wCdxLXhDjVXCqrHVxnCV8X+XAfXMhMN3AagcR0LmwlZpwQlSSi8vdeG1HNA4X9Fo4RKZZBjphlBfENnVgxMgJxl7LGIxcwE2z7EYFp1AIk9LuKYq4B5KE1K9mnHNvXvbmiITvY2yRFXikf5CLDDcfTCp8BlSvnE8KhPoE7BrNhzKrpE2RWB61p4jrmIDUhTSue6+4LLGVuCOSDhCw6gtdvtKnDtEr1tK+drtu28VvEK7RDmx/HqvjtcqCpcxRHcaWJwdW1ZQwe1A3H4rpgiG9Ohuc7AtOoIfVl4+6gJeG2h5gR2ExHhs/hnOrnqOfa7ychx2+Rk+Kdj4t4sPJrof2fpAQcAetkDZ5uc5v5dOKWeNVSWUE8+aclRr3cHTayQXVs5AQ4iNAtZpR8SmtMfwAUkfHI9tRH4A7oQ6a+6izHnlQbBj8tDUme+JiJiaxzPgVlgAY/UzIPG//P1h2cdVYP1VJyumoHYwomru2/Lm7fOPy6MbjMEpBZ55VoIyCGELsNAPoWROtweDZr46QbZysjjMtazl+CJJgN6DpMzQEfeCcW4Nq0D2VpHqlPF5uHQM6LZxoxH8Brm0aHu768lo0qLWk8pgzTMUZmKkrBQbigm8QmLP74yUnkWu+wyOt+CUG80F6gkd8pRblAkKdjN8pE5yjWpJGX2mHxylOOD2rCRUc1WSX5wsYCckGv5Fya0pSS+mdoCEi8AMASNOgtGwymRWi6ZkpnWSPIfBwSb3gmdQdemmBTsCpmIZSTBjhpRtRQLujZI8mVoNg858tcS3ugWfr2pHM43qKMUbEBB98lRLoxuMxzlpnSUQwhdhqPcu47i1jOoDfewqMXvsa2jjAMqzJtNQy4lj/SS29AVSMO4ch/049rUFGyrKU+J0PaAMtL0IhVFYs8oJPqraWAR89VdUpAblEmwLZPgO6UgNyiT4JuSSa5qMwk+9ShOpcMd2Qh36pRTbK/1ToVjZCNf+Zzp3w+NrKCwrYec4OBTAgvuAir4ShIP4XLi/n38Npd22mh3E33hHv6ioxc1HZTq7zy9kXNSuMSJmBwrqMkSSa8KodsHqMThmDeHtEui0781eCC5OTadFt8+Vf0X'),
 			this.addDataEntry(dt + 'inset divider', 358, 642, 'Inset dividers',
 				'7Ztdb+I4FIZ/DZdUjp2QcEnpzKxGO6tqO9JerlwwxGqIkeNpYX/92vmABJtOIPaQDlBVwo6dhPPkPXbeOAM0XW2+cLyOv7E5SQbo0wBNOWOi+LbaTEmSDCCg8wF6GEAI5P8Afj6y1cu3gjXmJBVtOsCiwytOfpCipqjIxDYpK+Y4i4lqDgboPovxWtVzMpP7v1/QJJmyhPG8KVrkH9VMcPZCqi0pS2Wf+/JQhAuyOXq6eVV5rl8IWxHBt7LJG52LuGiBgqjoFhO6jMtuI788cZwVFctd3/2vl1/KAJiDgbRgePJcJgicFBOc0GWqisXZHcYIPqBxNDoWowVLRa3x5/yjGq/xjKbLv8tf7O+rvrO1rPDKvk/lOYKqTP9TRQ/JMieZLP1TRlL1eIupIE9yP6rNm7wIZV0sVkm5uRUweB4w6Bd1nCRY0FfS2H8XiP6ZV/Rqs1QqvFuu5smdYOt/nzE/lV6rgCFzwJodtqV474KiXAunP9Kj6Z0azfL4j4zK09odfDiGjcMPw+Ye2GKREaHR2P2KVoACDdBEbT9BYWblNEGhsR+OQ+NVX9MFBD/XXCGwIapJOyELsW/wZ156COFlFRWE3a6BbVOYVpmPbIhyzcmCyDDNSNbyItiNR63iHpjj/o4Uq1g1pDiyIsVqN5USIwdUQiupklOcLlX7XiDxgEEZdogAv4kEOUAS2UCSEcxnsQakHv06lRJU0bhKlLAjotbDmWcazuxoaDgK3ItobIeYEHIk+aV5rTWhwB0g6LsHVGWEGqGvOFW7BY+Ev9A0awfsvcnHu5MMz9cnGSD/yHrFjs5wMimnFis6nxfJVJ9cHEw/LjnX6JhSS96R54K3Z0WRIp/+t1Hjg5xsjj61vsEFJ49p1Y1p4/7JszOoHUwzPCdEznUZGkR+ZKQtkQiov65EWidIZBjCkKUMGYADQE5SpO58fMN5DL6yOM1Y2ssM2e+7MTsZ0quuI7u8rZgk7gTZ1SL5+ILUTZJHImS4IZhinmQ3SV5QkmMnY6QVi8SdJLveRHx8SepuyXdOXpnS5B84zchNkZdS5M4StwvcihfjTpHh1SuyhfVSMUlozeOqxZzkH8398oxi7CKFTQUCguoeq36HFxlgRFbEgYALcUDdVJlgrmYl4J6kKRHilg0vlA1RpQu7wHVXZaIhlkERBw/YDJh2fslRTIdPsitsMxniPJ22w3CG02J4oHPyk+qWTgt0QanfTssxItczZhnWmEyen4kKwjTmNBPkNpO8ZO4MXTz9trMmxZ0qr95uMa5JoUqTLE0Z7+cDomvQow+dzGX67bV0fmD78fWoey2TREYMgr9IcvM+L6jHyMn42G+nBV6902JY5DJJRcxSFYYnQV5JTxdRXIMmA+RijES6wdMrTY6vXZPo3GUuJyyi3gnMrhe6bXT4mUx8Oz7o0HdCwYrh8oxnLyZ32rhcs87lzDWb6MhbNnuTurlw0rhu07T22dJrCGFTPy7eQkC6EaOBq1jJnnSdkV4R+v0BtTBN3k1pl6QT/m54ZHH/UmLRvP7O4v8=')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlDividers', 'GMDL / Dividers', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -819,7 +819,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library grid list ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'grid titles', 358, 642, 'Grid titles',
 				'7VvRjps4FP0aHjPCNgTymGQ6syvtSKt2pX2saOIALQQEnk6yX782GALYJCTY7YSW0UjxxQbnnut7ji/EQOv48Jx5afCSbHFkoA8GWmdJQspP8WGNo8iAZrg10KMBoUn/DfjUcxYUZ83Uy/CeDBkAywHfvegVl5bSkJNjxA1bLw8w624aaJUHXsrsGd7Q6692YRStkyjJiq5oVxysG8mSb7g6s0/2dMyK3wpnBB96p1uY+FyfcRJjkh1pl7dwS4KyB7LdcliAQz/gw+YWn7iXlwa/Hnv69vQDd4DcGUhwBqBzWSLzKp94UejvWbOcXddHJnTdR9Dno12yJ43OT8XBOqfeJtz7H/k3tk6mf5KUGgAf+4nP0aza4X+sCRBtZzinrX+5J9mItyAk+BO9DuvzRoOQ2gISR/z0IMDgbYBBq7RlOPJI+B23rj8GROvGiI4PPluFD368jR5Ikn7+4mUS9BYOWn4YFeFI7rD2gCNfvA922W6405qL3gTXepPf/+8kpNOqbz5bwNbtZ077Cslul2MioFF/i0EA2eNSjnzZdFBCy8WTJQ15nTEN4HwcDMf22lDq9rmKdRHhnYgBc7hr2XOzPlM5HA51uH3R4UAW9SPdzedTRWTlfVOD9x3B+yTJDXaruReztOuT2lcNRKjPSDuTs2/RZQnbWVtPdpcSZiznM7+HGy9aclKKw+2WXVxJ6u9B7dga0MDQlmB4NQ/Il8zM1oGaK6C2wt4muBGmLpm/V5hg5UuVOB3aIaAVtoWKVJdjL6NQn0t2TdbhRKQ2/x36INKYDWcO0p8OgakCohjvX4cqggozPXDIxIAiOJDVggPokGQAKIHDy/xw/7GUaUytvRQGo9yunAyrhJAkZqkPtuzV5qYwd/BbPbK/PrDpdLbJG5+bqPlKyx8VOKCdQ2UpdlCUXFaJwFlIAqMyjqQ8oCV3ArEi8OfL82cLIPPha+qrC4u/CinZCY0qBKA8YGBfAMgw7LBvXZvo5dpq485FbnP73BBXbBrmqVnPrWErib3LECwLFQe1J6wjYUBCWxqy13I86Kmb9JK8NDSriHqXYgyI5ZlQCMcqAunQMM0lRLApjnPll6qEAsQYWhRHJzYGkzzoSRiDd/46Wb9DMzNXB4IDajMigEPoHSwf4XC1dTlxWxIFbI1cHNV83DafIy1r5dYiSytzp9FrrmO3X8ZB70KoQ//cUrAkS0FREcxprwQtgktJNaZfcLX5s+Qjudi6b63VjZg7115ilYhrL6BFe51RWWKgWD3wDXmMMXHtNZ++9hIrYXemvZxfXXspKYoNZZxGgtFMLhofYdbRAB3XnQK/QLHqxvkFquWXc/Hwm0Ok+WkxeQ6BYpHxvjikXD6/MIdUlPFjOGSaO5TpkYpYluOkgn5vWt4v4VwQPZMgHLHceGeEM/ZVsbsnHCVlzPe3aRlDKCe4bWc+kEBMNctUE4H80FqoSlXRwlTtq4b9pfCpoC7WOoehfs1roBV7qsWmlyKlL4VarhqKtLQkWLGud8Pa++JtvgmQNBVUHy43Pj+C54t5VFtP/gHSkHfcLj1K/ZkITR4gNOANt7Mp7Wei40wNHto8/aaq7N78ydX/'),
@@ -831,8 +831,8 @@
 				'7VtRc6o4FP41POpAUNBHtbf3zm57p9PuzJ3dl51cjZJpIG6IVffXb0KCQgMuKqg4l07VHBISzne+j+NparmTcPOVwWXwTGeIWO4Xy50wSrn6FG4miBAL2HhmuQ8WALb4tcBjyVknOWsvIUMRrzIAqAEfkKyQsihDzLdEG2YwDpDsblvuOA7gUtoZmorrj+eYkAkllCVdXTs5ZDfO6DtKz0Q0EmPGeirEONqULjcx6bV+RTREnG1FlzWe8UD1cPsDNSxAeBHoYV5PLxzGyrDYjd3fvfigHVDsDNdwhiPWMnLto3wCCV5EsqlWd5yP5jTimc7z5JCdl3CKo8WrvuPe3vQHXQqDo8e+6TXaaRv/K5uOK9oMxaL1Q3tSjlgHmKM3cR3ZZy2CUNgCHhJ9uhJg4DTAQE/ZGCKQ4w+Uu/45IPZOjOhws5As7C7CGelyuvz7J2RnRbJb7Jj8gK0mabev2hm39TzTa86xXtPzv1AslrWbvDMEuek7fv4KdD6PETe8vruLSkD0DSDGjK5jdBSZikmSZxRIjsIAz1AA2Ca9HpPjM5c6kiwSXDyFZKTZHOLZTC54R2+C5nw/8ilpPfjguqzq++fFxzZPzlrjwauDmKnXc2GRE8rkTBoDoKq/+8X+PkBPp4ieXi30TKmTsnPQABp+HWiEkC1w9KqoKhn7nBi04/cGxau8TTOmA0xCjx/kTxn7xUpmdK2XZVJeWb6lqNTIOMcfFkA+cGuh3MBpAOSBAbJEAthPOOZxfXgreHs5W5qplAliWaLzWXe5vPZn0c1mNv29CMumt2+OKec0TO8np/DegbyMyp5cwgL6ZTFoht2xAu+fFm6+01DaNDRCZRTxgEZyUY8MoRBGFhBXsf9CkRE54kb5kTjnn5sJbKWP3CzczsW875ve11+mzuW66zXAdce+tqKnlL91Sd8ceKi3TuIdxyQu4YhFaqWNarwm76UlftASiVeMvCGNd8xqzzfRI6CraBYrdX9EBG/E+w+Jp5wumonXbrfbgOYPLqv5leBom+ibJasGRb8lKfvuSxsYVFb4Yyl3SYU3K1oPMJrWru3FD/PbzN8H1xf3kvLe/4WaN2xK3M162zNmMBCm5+l3hIkS+Be4kqO+4w29gzy+Egpt0/RaCmVVNb2tSfu9ibxZj/tCBEiMRnjarNJL6t5uGn8DSu/dmtIXlPVknGw2SuJHwhFQDnhFH/hDfmp96l4FgrbJvFlxa1Dm25a69z3/DlQdmDW5F1mA/5W4X1HOhzcm58Cs4L2tdLF9DGX55TfhhwZE/NK5ehXHt0zEU83+latXytXvRNXNoturJaPUg2GimcmrZG+zSn/T5ffrC31ZdF5P6M1C3phR+k62kczak75vHDJdiv9djJbrvYvieyUw2ib+ZsXtSa48ttK/m0xgiBhU2kBSWonmdIeP989KbvUVTnSHyZE1ZRBPjfICnbV20Eh0iSgL5Ve8/ShvId//XEUwnVXciJpYnTpBlZYEbhEzo8tLjk8R46ZtPYNjyktBJpKJqGobVWt5QjkeyD2jHOP5JGTLDMt+PWHZGTaxtevknXZH7LncabmJ1Tm4lKNQtNuxN6gHhV4jKNSyw+4nnL4bkGRl/fDu8qP3QYKSSsuOMMDI6cyMrleQ0NW0cdnPzd7IvuWCXXMGcClWYiRexuimELp/gCpUzg5K2jXR8e8NHtHc/7uS6p79b6b/AA=='),
 			this.addDataEntry(dt + 'two line grid list', 358, 642, 'Two-line grid list',
 				'7Vtrc6I8FP41fmyHBAT9qGj3MtvdTtuZ9+M7qFEyC8QJ2Vb312+4BIUEGxVaS4vTSw45EM6T85zkcOyZbrj5Qr21f0sWKOiZ057pUkJY9l+4cVEQ9KCBFz1z0oPQ4D89eFNzFqRnjbVHUcR0FGCm8OQFf1AmyQQx2wa5YOHFPkq6Gz1zHPveOpFTNOfXHy9xELgkIDTtai7TI+nGKPmNxJmIRFxnnN8KUYY2tcNNRflYvyASIka3vMszXjA/62H2B5maj/DKz9VsKx+4F2eCVaG7e3r+T24AtTFMyRiAj2VkGkfZxAvwKkqa2eiqNgJDx57AOhstScSUBl17cxyt7vMntnaiR7LmApDrPuRjNEQb/02awORtimLe+i+3ZKLx7GOGHvh1kj7PfBJymc/CID+tBRg8DTBoZTKKAo/hJ1S6/jkgWifO6HCzSrzwehUugmtG1v/PPHrWTDbVhikrbHMnve5n7T2zWbZsNXCs1fL73xHMh1Xc/GoIS7e/cspXIMtljJhk9eIptIDon0ctavco+xIEQ/tGPbXbnLsAGOfBsC37QKNmtyWzPyCPzn0uu0NkzU2fhATbCxNnz34npwJOAvEJnhJ6dIWj+wyzBLrbVMC72ZogFhxX4b5x+lHwWIUL+0Zr3NY/MRgdOz10uc1pgtvibDpUweEWt9OjglAOWtZZGBjqWtBWW/AA7QGVww0aoT1YYb1hC+43aAKiJ4LnSBuhfXmzMGnHKgAUEf5MkhSxyjHKqAnybRS2YTOexRgnpliT+ArQXgUi1WqiGbe6Mst3b8WvBOr7ce1uOuV/jcm30Q8JLW7K/cX4nNsRUTnI3KSHYvGcoIHnXjDKLxDixSJAlWhkvXbk2ZYUSg44lPG1zsRX4Cmu0yygQAL0fupOfz4+fBAsN8JXTX6UHKgT8MqZBffXz8eR+/Hw5STvdA9fOVlyS2Y42V5U0D2cMhpPkk9dxOS6C/KcwyzmR4CWTIH6jDBGwt3+QETqrPUjVZoAeyca5wqTwYG5Jk+ZTPJVAPV6eRTgqJbGpt3ILAFmv41ZImdjOFxc4JIoIjTe34tyqw8d0yzsJROEyswvJMz2YdemiT3oTkwsgJrkTz0BqLA9dwVdEEAbeQYg53c+CaAFAijCiGLX5SiixoUTgpyeGs1mKHlQ16c4ZiiKUXTxtKBHAkcv4lV4XjYJyBmpTxJogQSKfT13S0sveFw4D8h5slsvfdTvxI9i0hUKcLq/DpBTZ58U8ArrgJco4d0tDaCc4RtTzJjHZV9JwDrCCMPOLwqgnNlrjwve2i0LN7SgPehCZBZgfQj0akm1Bs33R6pymu6N0WzE2WzLgHrO5jTDlC2ho1Gs9H7QqXWmGrQUznTZaGlUNAm0uCZex6gOmLo6phbML68o+opXwf0zSUy8Chb1D8XLerE9aBYJOYskIaFRukQoqi/ErClS0kPo8CshWK5oAIpIo4BIPOM5BUQnVxAdUZRnpMfpufPD3C9PZ2UJ1kW/O2umSGjmzX9LkJTq6WpwObFGCNbkMgregVXeV2SsLRmqpmpay+9YWylp1SkTeikCvCVCnQfIlHMItQApKe0t0XG6Bg9v7r7JknXf/6LLPw==')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlGrid Lists', 'GMDL / Grid Lists', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -841,14 +841,14 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLIconsPalette = function(expand)
 	{
 		var s2 = "html=1;dashed=0;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;align=center;shape=mxgraph.gmdl.";
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library icon ';
 		var sb = this;
-		
+
 		var fns = [
 			this.createVertexTemplateEntry(s2 + 'edit;strokeColor=none;fillColor=#737373;shadow=0;sketch=0;',
 					20, 20, '', 'Edit', null, null, this.getTagsForStencil(gn, 'edit', dt).join(' ')),
@@ -908,8 +908,8 @@
 					20, 20, '', 'Sports', null, null, this.getTagsForStencil(gn, 'sports', dt).join(' ')),
 			this.createVertexTemplateEntry(s2 + 'travel;strokeColor=none;fillColor=#737373;shadow=0;direction=south;sketch=0;',
 					20, 20, '', 'Travel', null, null, this.getTagsForStencil(gn, 'travel', dt).join(' '))
-   		];
-		  
+		];
+
 		this.addPalette('gmdlIcons', 'GMDL / Icons', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -918,7 +918,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLListsPalette = function(expand)
 	{
 		var s = "dashed=0;shape=";
@@ -926,7 +926,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library list ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'scannable list', 358, 642, 'Scannable list',
 				'7Vtdk9oqGP41Xq6TgJ+XVbu9OZ3pdHfmXJ5BgwnHJKSAde2v7wtJ1g/immiyurrpbBUChLzP+8LDI7TwOHr5JkgSfOceDVv4awuPBecq/Ra9jGkYtpDDvBaetBBy4K+FHg/cdc1dJyGCxqpMBZRW+E3CJU1z0gyp1mGW4REZUF3caeGRDEii8wWdQfujOQvDMQ+5MEXx3Fy6mBJ8QfM7MY+hzih7FBWKvhzsrsnK+vqN8ogqsYYiK+apIC2Bu4O0WkCZH2TVep2s40SmGf5r3c3bw5fMAMXGwJYxXOjLF+xUsgkJmR/rZNq7fRs5Tn/YGx2y0ZzHaqvwo7l04YTMWOz/zN64s8l65glkuFndp6yPTp5mf3TSxZAWVELq38ySusYqYIo+QTu6zAqcEPICFYXZ7VKAodMAQ500T9CQKPab7rR/DoidEz06evF1FLb9yAvbiif/TYmw0UMTPBz0zvJwXGyw3QrrLHjb3TS9Zc5Oz7amW9Wa2fN/cAbden34wxDtPP6hv9sCn88lVRYar29RCqCuBdAjBTR054lHRaVYK46h/YAb9gaDQv/fihDkHI++NNQedCxpjNmMhF+yYI+Y5+kOv0Z/SOdqU/Mfk5r00WWDrts/z03Wu7Fbq1v06ojbRNA5BTPNqCztHR2ER2Xt3i22+xvRmttqJ1p7tURr3kwerIMGUOnXgQqAArEXWIhsm/8QLGmNPGjRmUCVHmTdokG2Htgeet3mcRvUgRt0Q8Hg9a6hVBqhbnMA5THbJEDD4wCdxLXhDjVXCqrHVxnCV8X+XAfXMhMN3AagcR0LmwlZpwQlSSi8vdeG1HNA4X9Fo4RKZZBjphlBfENnVgxMgJxl7LGIxcwE2z7EYFp1AIk9LuKYq4B5KE1K9mnHNvXvbmiITvY2yRFXikf5CLDDcfTCp8BlSvnE8KhPoE7BrNhzKrpE2RWB61p4jrmIDUhTSue6+4LLGVuCOSDhCw6gtdvtKnDtEr1tK+drtu28VvEK7RDmx/HqvjtcqCpcxRHcaWJwdW1ZQwe1A3H4rpgiG9Ohuc7AtOoIfVl4+6gJeG2h5gR2ExHhs/hnOrnqOfa7ychx2+Rk+Kdj4t4sPJrof2fpAQcAetkDZ5uc5v5dOKWeNVSWUE8+aclRr3cHTayQXVs5AQ4iNAtZpR8SmtMfwAUkfHI9tRH4A7oQ6a+6izHnlQbBj8tDUme+JiJiaxzPgVlgAY/UzIPG//P1h2cdVYP1VJyumoHYwomru2/Lm7fOPy6MbjMEpBZ55VoIyCGELsNAPoWROtweDZr46QbZysjjMtazl+CJJgN6DpMzQEfeCcW4Nq0D2VpHqlPF5uHQM6LZxoxH8Brm0aHu768lo0qLWk8pgzTMUZmKkrBQbigm8QmLP74yUnkWu+wyOt+CUG80F6gkd8pRblAkKdjN8pE5yjWpJGX2mHxylOOD2rCRUc1WSX5wsYCckGv5Fya0pSS+mdoCEi8AMASNOgtGwymRWi6ZkpnWSPIfBwSb3gmdQdemmBTsCpmIZSTBjhpRtRQLujZI8mVoNg858tcS3ugWfr2pHM43qKMUbEBB98lRLoxuMxzlpnSUQwhdhqPcu47i1jOoDfewqMXvsa2jjAMqzJtNQy4lj/SS29AVSMO4ch/049rUFGyrKU+J0PaAMtL0IhVFYs8oJPqraWAR89VdUpAblEmwLZPgO6UgNyiT4JuSSa5qMwk+9ShOpcMd2Qh36pRTbK/1ToVjZCNf+Zzp3w+NrKCwrYec4OBTAgvuAir4ShIP4XLi/n38Npd22mh3E33hHv6ioxc1HZTq7zy9kXNSuMSJmBwrqMkSSa8KodsHqMThmDeHtEui0781eCC5OTadFt8+Vf0X'),
@@ -970,8 +970,8 @@
 				'7Zxdk5o8GIZ/jYfuAEHQw/3otgftdKfb6Xv4TlaCZhoMA9kP++sbCKAYYkETlxXd2RmJCYTnfu7LzAM4ArfR2+cExstvNEBkBD6NwG1CKRPvordbRMjIsXAwAncjx7H4/8i5V3xq559aMUzQirUZ4IgBL5A8I9EiGlK2JkVDANMlyrpbI3CTLmGctSdozvd/E2JCbimhSd4VhPkr68YS+huVn6zoio+5KQ6FEobelNPNm4q5fkY0QixZ8y6vOGBL0QNMpmLYEuHFshjmucXEYSoaFtXYzdnzN0UAmoMBpGDYfC7XwOoUE0jwYpVtitntxsiy/Jl3o4pRSFdsq/N9/so6x3COV4sfxRm7m6afNOYNdjH2sZijVW7jP9mmDfh2glK+9V8RyWzE6xIz9Mj3k/V55UnI25YsIsXHrQRzDhPMcUVbgghk+AXV9n+MiO6BGR29LTIXXi2igFwxGv//BJOjMhk0B6Y+YF2Y9GoitrfC5npy1OyuUSuO/0Axn1Z18PHMqR1+7Nf3QMMwRUyKenUWrYSYSELwVMXztJOZmk2y66iZN502JviWBRz73/YSXhpnZsnExXNIrgs3RzgIsglX9iYoZJuRX/OtO995X1dN/OPyY103p9Z88HQYM05QiHiY5ihtmR3Vd1KruE+a477HpmWsajb1tNi03E3p0qkBVXwdqvBpMG6Ck0rSmqMTY/qMS+1NCjSVBLpmLIFzhulKP0sraWSWlkT8Cp8QeaApzmawh4xKgjYgU0xNQW7bf1+oulMtUJ3aBrJjpsO+cCuhdtNk+1tyJ1f8/K9t8Kd6yHqkFgqyzgxIY1s6tHmOmySpQl83TmalkOD4VxdXKIRpzVfbkWXSxFews0wFJmSyJZnu8Irz6VzYen4ktR0jfj20FlLzayByp11GdCOoraiN7PNm0+JHD0KLwpJZhMoVmV4iVKXMYBgqF10+Bc9zmFPsgtG+YtQ3Ufax5brPAZ5FVfoYIanbmaROg0M/0mJUS/XlBCRVKDMYksr1mHsYYbK+YLSvGK0qTHoTQa77HGDYUOSOEYb6vWKofwKGaim2nIChCmWGwlBHLrx8QZDws7swtK8M9Y0kglzaOcCwS5E7JhgqMnVIDC2n33eGqpQZDEPlysv3MMScMBeG9pShYHeInkTQcj8NFbljhKGK+2z2MdSSRShP61iGTuvetI1ooqXEcgKIHnsL1EeHqFx0eUhoRM/q0v0ZgtQzsvLRcqdNvMkfIzD1usO04Sp955s72xVGSxzo1UVLoeUEMFVIMxiYytWXHzDA9MLRvnLUtU1cXwJabqtJ8tQxgtBZd4Q2OFMXQnfXoyYQCrTUWU6AUIU0Q0FoeYxthKI5jtFlMdpfiHomri4BLTfWJEXymMAoUIT9jFeiQEupxTxGVdIMBqNy+eUxpgm7ULS3FJ3YRhJBy001qcgdIxA94HGmprWooweiO9eXjNRGgZYyywkgeuxjTR8donLZ5WcCXxC5QLS3EPWMGFbLXTVM5E5HiAY4yyOheUqf86v87dyr52mm8kKU7tWpZUAn94M8zqSSZihgdQ8txnR64j57NSL1GI6tawNORLVxuR+9Kjg63PIE57+b/FJ9pal0kX3UShd3/3Ms1lV55XmffZqe2tT0sxU7C0gT5WW3RWWk1IqPxHGKeqXQ+QvUokqyF2nvqY5/bvLwzc2PVYnu279l9Rc='),
 			this.addDataEntry(dt + 'item list expanded', 358, 642, 'Item list (expanded)',
 				'7VvLcqM4FP0alk4BAoOXeXR6Fj0zqU7XzHJKsYVRRTwK5E7cX98CAcYIPIAlv0klZQkJ5HvuORInQgOPwefXBMb+n9ECEQ180cBjEkWUfwo+HxEhmqnjhQaeNNPU2a9mPnecNfKzegwTFNI+HUze4SckK8RreEVK16SoWMDUR1lzXQMPqQ/jrD5Bc3b9Bw8T8hiRKMmbAi8/smY0id5ReSaMQtbnobgVSij67BxuXlWM9SuKAkSTNWvygRfU5y2A7fJuPsJLv+g2tYqBw5RXLKu+m2/PPhQBaA8GEIJhsLHcA31QTCDByzAr8tE1Y6Trzmz60BUjLwpprfFzfmSNYzjH4fJ78Y2tTdWPKGYVRtH3tRijXpbxr6xoAFZOUMpK/xaRzHp8+JiiV3adrM0HS0JW59OAFKd7AWaOA8y0eF2CCKT4J9q6/j4gWiMzOvhcZiy8WwYLckej+L83mOyVyaA9MNsd1gVJ72xeroXNmopRM4ZGrbj/S4TZsKqbT2bm1u0nzvYVIs9LERWiXn2LXkDYAhAsVfE8HUSmdpI0GTWbum5rgtcoYBr/Ty/OpUlGlgxcPIfkvmBzgBeLbMAVvQny6Kbnt7z05JjHZZXt7Jcf621ySs2HqQxixgnyEAvTHKU9s6Oak3rF3W6P+w6alrHaoulUCk3Ly5QsdRWg4shAhQ2DMhIcFJLeOmorw2dSYq8SIFcA6J7SBM4pjkL5WlpBI2ppqYjf4BsiL1GKsxHsUMZOBW2RzPpSxTmuhE5NKRLqGgpyYSaDrLCWPs2kqM+Jjcxw8p+qRz0zesHhylFWV4myzhSAZegy0FrFbSB1gJFTieD4HwnA9NZXw2whkRx9BY1lKlABkzESJoJzARWwQfnRKqEqdatMtz11ywAqJrEyR2pBfsIhmwQudQJrPGhUjyjnP7EZlhIWit7LCLFc8Jwa+NjYK+hGR9R3CWPbylPO/FUu25XOX1KclMHz115oXM2kJZorTPDguwfTbCiaOYVBFnj+l9W8Jatw7gv4sRgPUbqmq+icmqto7Umv0v/QbRWgiQ7IX+iDVdwHKGHhD2/w9ITHVsIp0Qp5XaU+ztgDE/FR+wZOKzhAV/Hka4g2SL/J6DJX6cBS4dAaor/wZbGaw3ydfKEL9fNfkANLxerPlOJeoCp9+iVFtS7sFXeer8M8pZZ1nyxP6QBrcnOsWXFgT6kLmWtZn5ew1HB6hgEm65uMnuq6xdKnKhJBiq/h8dxRoaFdUb9gDT2OrzFYQ7uQuRoNFT2OPxAkVHQxbhp6KhpqK9FQKTtHfJ47SjR0xK6RM9dQKdtGDqCh+24eOXcNFW2Tvz0PM4W5aeiJaqitmyoSQcrWkYjnjhINHbE/RBdBKL/WvhrqbnPTUOFpgjPZIHLtO0SAaLq8JFEQ3XbgnbaQ2rqKZBCdnRGkjTf5o0JMQcdbNAM32w1+R6NDTBub7Uo5kIuLFKNFvZh2QXM1YjrWfRn0Qkh2SP/f3nqrw4FUbGKp2I8HRG9lBFve4Py9jS/VFNaFy8hdPzx3Ormj35WW0S76tG0qlvRWVePBW8VLVaCHF1JixXriOBWX68dE6PIB6uGM7JS0Y6LjXBo8rLh5l5o3r79q/Rs=')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlLists', 'GMDL / Lists', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -980,7 +980,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLMenusPalette = function(expand)
 	{
 		var s = "perimeter=none;dashed=0;shape=";
@@ -990,12 +990,12 @@
 		var sb = this;
 		var divider = new mxCell('', new mxGeometry(0, 0, 40, 8), 'line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;');
 		divider.vertex = true;
-		
+
 		var fns = [
 			this.addEntry('menu simple', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 170, 168),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Refresh', new mxGeometry(0, 0, 170, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1013,42 +1013,42 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
 				field4.vertex = true;
 				cell.insert(field4);
-				
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Menu');
 			}),
-		    
+
 			this.addEntry('menu simple', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 170, 168),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Preview', new mxGeometry(0, 0, 170, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=46;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('', new mxGeometry(0, 0.5, 16, 12), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.preview;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(13, -6);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
+				var marker1 = new mxCell('', new mxGeometry(0, 0.5, 16, 12), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.preview;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(13, -6);
+				marker1.vertex = true;
+				field1.insert(marker1);
 				var field2 = new mxCell('Share', new mxGeometry(0, 0, 170, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=46;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
 				field2.vertex = true;
 				cell.insert(field2);
-			   	var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.share3;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(12, -7);
-			   	marker2.vertex = true;
-			   	field2.insert(marker2);
+				var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.share3;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(12, -7);
+				marker2.vertex = true;
+				field2.insert(marker2);
 				var field3 = new mxCell('Get link', new mxGeometry(0, 0, 170, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=46;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
 				field3.vertex = true;
 				cell.insert(field3);
-			   	var marker3 = new mxCell('', new mxGeometry(0, 0.5, 18, 10), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.link;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
-			   	marker3.geometry.relative = true;
-			   	marker3.geometry.offset = new mxPoint(12, -5);
-			   	marker3.vertex = true;
-			   	field3.insert(marker3);
+				var marker3 = new mxCell('', new mxGeometry(0, 0.5, 18, 10), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.link;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
+				marker3.geometry.relative = true;
+				marker3.geometry.offset = new mxPoint(12, -5);
+				marker3.vertex = true;
+				field3.insert(marker3);
 				var divider = new mxCell('', new mxGeometry(0, 0, 40, 8), 'line;strokeColor=#eeeeee;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;');
 				divider.vertex = true;
 				cell.insert(divider);
@@ -1056,38 +1056,38 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=46;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
 				field4.vertex = true;
 				cell.insert(field4);
-			   	var marker4 = new mxCell('', new mxGeometry(0, 0.5, 12, 16), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.copy;verticalAlign=middle;align=left;labelPosition=right;strokeWidth=2;fontSize=15;spacing=16;resizeWidth=1;strokeColor=#747474;fillColor=none;html=1;');
-			   	marker4.geometry.relative = true;
-			   	marker4.geometry.offset = new mxPoint(15, -8);
-			   	marker4.vertex = true;
-			   	field4.insert(marker4);
+				var marker4 = new mxCell('', new mxGeometry(0, 0.5, 12, 16), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.copy;verticalAlign=middle;align=left;labelPosition=right;strokeWidth=2;fontSize=15;spacing=16;resizeWidth=1;strokeColor=#747474;fillColor=none;html=1;');
+				marker4.geometry.relative = true;
+				marker4.geometry.offset = new mxPoint(15, -8);
+				marker4.vertex = true;
+				field4.insert(marker4);
 				var field5 = new mxCell('Download', new mxGeometry(0, 0, 170, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=46;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
 				field5.vertex = true;
 				cell.insert(field5);
 				cell.insert(divider.clone());
-			   	var marker5 = new mxCell('', new mxGeometry(0, 0.5, 12, 16), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.download;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
-			   	marker5.geometry.relative = true;
-			   	marker5.geometry.offset = new mxPoint(15, -8);
-			   	marker5.vertex = true;
-			   	field5.insert(marker5);
+				var marker5 = new mxCell('', new mxGeometry(0, 0.5, 12, 16), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.download;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
+				marker5.geometry.relative = true;
+				marker5.geometry.offset = new mxPoint(15, -8);
+				marker5.vertex = true;
+				field5.insert(marker5);
 				var field6 = new mxCell('Remove', new mxGeometry(0, 0, 170, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=46;spacingRight=10;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=15;fontColor=inherit;');
 				field6.vertex = true;
 				cell.insert(field6);
-			   	var marker6 = new mxCell('', new mxGeometry(0, 0.5, 12, 16), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.remove;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
-			   	marker6.geometry.relative = true;
-			   	marker6.geometry.offset = new mxPoint(15, -8);
-			   	marker6.vertex = true;
-			   	field6.insert(marker6);
-				
+				var marker6 = new mxCell('', new mxGeometry(0, 0.5, 12, 16), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.remove;verticalAlign=middle;align=left;labelPosition=right;fontSize=15;spacing=16;resizeWidth=1;strokeColor=none;fillColor=#747474;html=1;');
+				marker6.geometry.relative = true;
+				marker6.geometry.offset = new mxPoint(15, -8);
+				marker6.vertex = true;
+				field6.insert(marker6);
+
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Menu');
 			}),
-		    
+
 			this.addEntry('simple menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 280, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('', new mxGeometry(0, 0, 280, 10),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;shape=mxgraph.bootstrap.topButton;rSize=3;fillColor=none;fontSize=13;fontColor=inherit;');
@@ -1108,11 +1108,11 @@
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Simple menu');
 			}),
-		    
+
 			this.addEntry('simple menu multi line', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 280, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Title goes here', new mxGeometry(0, 0, 280, 68),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=19;fontColor=inherit;fontStyle=1;');
@@ -1137,11 +1137,11 @@
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Simple menu (multi-line)');
 			}),
-		    
+
 			this.addEntry('menu items', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 320, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('', new mxGeometry(0, 0, 320, 15),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1151,29 +1151,29 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field2.vertex = true;
 				cell.insert(field2);
-			   	var marker1 = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-27, -5);
-			   	marker1.vertex = true;
-			   	field2.insert(marker1);
+				var marker1 = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-27, -5);
+				marker1.vertex = true;
+				field2.insert(marker1);
 				var field3 = new mxCell('Menu item two', new mxGeometry(0, 0, 320, 32),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field3.vertex = true;
 				cell.insert(field3);
-			   	var marker2 = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(-27, -5);
-			   	marker2.vertex = true;
-			   	field3.insert(marker2);
+				var marker2 = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(-27, -5);
+				marker2.vertex = true;
+				field3.insert(marker2);
 				var field4 = new mxCell('Menu item three', new mxGeometry(0, 0, 320, 32),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field4.vertex = true;
 				cell.insert(field4);
-			   	var marker3 = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
-			   	marker3.geometry.relative = true;
-			   	marker3.geometry.offset = new mxPoint(-27, -5);
-			   	marker3.vertex = true;
-			   	field4.insert(marker3);
+				var marker3 = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
+				marker3.geometry.relative = true;
+				marker3.geometry.offset = new mxPoint(-27, -5);
+				marker3.vertex = true;
+				field4.insert(marker3);
 				var field5 = new mxCell('', new mxGeometry(0, 0, 320, 15),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field5.vertex = true;
@@ -1181,93 +1181,93 @@
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Menu items');
 			}),
-		    
+
 			this.addEntry('menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 320, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Open', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('Cmnd+O', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-200, -21);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
+				var marker1 = new mxCell('Cmnd+O', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-200, -21);
+				marker1.vertex = true;
+				field1.insert(marker1);
 				var field2 = new mxCell('Paste in place', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field2.vertex = true;
 				cell.insert(field2);
-			   	var marker2 = new mxCell('Shift + V', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(-200, -21);
-			   	marker2.vertex = true;
-			   	field2.insert(marker2);
+				var marker2 = new mxCell('Shift + V', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(-200, -21);
+				marker2.vertex = true;
+				field2.insert(marker2);
 				var field3 = new mxCell('Research', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field3.vertex = true;
 				cell.insert(field3);
-			   	var marker3 = new mxCell('Opt + Shift + Cmnd + I', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;');
-			   	marker3.geometry.relative = true;
-			   	marker3.geometry.offset = new mxPoint(-200, -21);
-			   	marker3.vertex = true;
-			   	field3.insert(marker3);
+				var marker3 = new mxCell('Opt + Shift + Cmnd + I', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;');
+				marker3.geometry.relative = true;
+				marker3.geometry.offset = new mxPoint(-200, -21);
+				marker3.vertex = true;
+				field3.insert(marker3);
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Menu');
 			}),
-		    
+
 			this.addEntry('menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 320, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Open', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('&#8984;O', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-200, -21);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
+				var marker1 = new mxCell('&#8984;O', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-200, -21);
+				marker1.vertex = true;
+				field1.insert(marker1);
 				var field2 = new mxCell('Paste in place', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field2.vertex = true;
 				cell.insert(field2);
-			   	var marker2 = new mxCell('&#8679;&#8984;V', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(-200, -21);
-			   	marker2.vertex = true;
-			   	field2.insert(marker2);
+				var marker2 = new mxCell('&#8679;&#8984;V', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(-200, -21);
+				marker2.vertex = true;
+				field2.insert(marker2);
 				var field3 = new mxCell('Research', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field3.vertex = true;
 				cell.insert(field3);
-			   	var marker3 = new mxCell('&#8997;&#8679;&#8984;I', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
-			   	marker3.geometry.relative = true;
-			   	marker3.geometry.offset = new mxPoint(-200, -21);
-			   	marker3.vertex = true;
-			   	field3.insert(marker3);
+				var marker3 = new mxCell('&#8997;&#8679;&#8984;I', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
+				marker3.geometry.relative = true;
+				marker3.geometry.offset = new mxPoint(-200, -21);
+				marker3.vertex = true;
+				field3.insert(marker3);
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Menu');
 			}),
-		    
+
 			this.addEntry('cascading menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 320, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Bold', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('&#8984;B', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-200, -21);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
+				var marker1 = new mxCell('&#8984;B', new mxGeometry(1, 0.5, 200, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-200, -21);
+				marker1.vertex = true;
+				field1.insert(marker1);
 				var field2 = new mxCell('Italic', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field2.vertex = true;
@@ -1298,11 +1298,11 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field7.vertex = true;
 				cell.insert(field7);
-			   	var markerTriangle = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
-			   	markerTriangle.geometry.relative = true;
-			   	markerTriangle.geometry.offset = new mxPoint(-27, -5);
-			   	markerTriangle.vertex = true;
-			   	field7.insert(markerTriangle);
+				var markerTriangle = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
+				markerTriangle.geometry.relative = true;
+				markerTriangle.geometry.offset = new mxPoint(-27, -5);
+				markerTriangle.vertex = true;
+				field7.insert(markerTriangle);
 				var field8 = new mxCell('Align', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field8.vertex = true;
@@ -1331,7 +1331,7 @@
 				field12.insert(sb.cloneCell(marker1, '&#8984;/'));
 
 				var cell1 = new mxCell('', new mxGeometry(320, 344, 320, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell1.vertex = true;
 				var field13 = new mxCell('Single', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;spacingLeft=72;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1350,11 +1350,11 @@
 				field16.vertex = true;
 				cell1.insert(field16);
 				field16.insert(sb.cloneCell(markerTriangle, ''));
-			   	var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.check;fillColor=none;strokeWidth=2;strokeColor=#666666;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(36, -7);
-			   	marker2.vertex = true;
-			   	field16.insert(marker2);
+				var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.check;fillColor=none;strokeWidth=2;strokeColor=#666666;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(36, -7);
+				marker2.vertex = true;
+				field16.insert(marker2);
 				cell1.insert(sb.cloneCell(divider));
 				var field17 = new mxCell('Add space before paragraph', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;spacingLeft=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1369,14 +1369,14 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;spacingLeft=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field19.vertex = true;
 				cell1.insert(field19);
-				
+
 				return sb.createVertexTemplateFromCells([cell, cell1], 640, 654, 'Cascading menu');
 			}),
-		    
+
 			this.addEntry('context menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 192, 146),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Show', new mxGeometry(0, 0, 192, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;spacingLeft=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1386,11 +1386,11 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=2;spacingLeft=72;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field2.vertex = true;
 				cell.insert(field2);
-			   	var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.check;fillColor=none;strokeWidth=2;strokeColor=#666666;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(36, -7);
-			   	marker2.vertex = true;
-			   	field2.insert(marker2);
+				var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.check;fillColor=none;strokeWidth=2;strokeColor=#666666;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(36, -7);
+				marker2.vertex = true;
+				field2.insert(marker2);
 				var field3 = new mxCell('Page breaks', new mxGeometry(0, 0, 192, 32),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=2;spacingLeft=72;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field3.vertex = true;
@@ -1407,11 +1407,11 @@
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Context Menu');
 			}),
-		    
+
 			this.addEntry('menu disabled actions', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 192, 146),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('', new mxGeometry(0, 0, 192, 10),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1449,11 +1449,11 @@
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Menu with disabled actions');
 			}),
-		    
+
 			this.addEntry('scrollable menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(0, 0, 270, 420),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Option item 1', new mxGeometry(0, 0, 270, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1504,21 +1504,21 @@
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Scrollable menu');
 			}),
-		    
+
 			this.addEntry('cascading menu', function()
 			{
 				var cell = new mxCell('', new mxGeometry(120, 0, 320, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('Bold', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('&#8984;B', new mxGeometry(1, 0.5, 90, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-90, -21);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
+				var marker1 = new mxCell('&#8984;B', new mxGeometry(1, 0.5, 90, 42), 'fillColor=none;strokeColor=none;perimeter=none;sketch=0;align=right;spacingRight=16;fontSize=15;html=1;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-90, -21);
+				marker1.vertex = true;
+				field1.insert(marker1);
 				var field2 = new mxCell('Italic', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field2.vertex = true;
@@ -1549,11 +1549,11 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field7.vertex = true;
 				cell.insert(field7);
-			   	var markerTriangle = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
-			   	markerTriangle.geometry.relative = true;
-			   	markerTriangle.geometry.offset = new mxPoint(-27, -5);
-			   	markerTriangle.vertex = true;
-			   	field7.insert(markerTriangle);
+				var markerTriangle = new mxCell('', new mxGeometry(1, 0.5, 5, 10), 'shape=triangle;direction=east;fillColor=#666666;strokeColor=none;perimeter=none;sketch=0;');
+				markerTriangle.geometry.relative = true;
+				markerTriangle.geometry.offset = new mxPoint(-27, -5);
+				markerTriangle.vertex = true;
+				field7.insert(markerTriangle);
 				var field8 = new mxCell('Align', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field8.vertex = true;
@@ -1582,7 +1582,7 @@
 				field12.insert(sb.cloneCell(marker1, '&#8984;/'));
 
 				var cell1 = new mxCell('', new mxGeometry(290, 344, 320, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell1.vertex = true;
 				var field13 = new mxCell('Single', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;spacingLeft=72;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1601,11 +1601,11 @@
 				field16.vertex = true;
 				cell1.insert(field16);
 				field16.insert(sb.cloneCell(markerTriangle, ''));
-			   	var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.check;fillColor=none;strokeWidth=2;strokeColor=#666666;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(36, -7);
-			   	marker2.vertex = true;
-			   	field16.insert(marker2);
+				var marker2 = new mxCell('', new mxGeometry(0, 0.5, 18, 14), 'perimeter=none;dashed=0;shape=mxgraph.gmdl.check;fillColor=none;strokeWidth=2;strokeColor=#666666;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(36, -7);
+				marker2.vertex = true;
+				field16.insert(marker2);
 				cell1.insert(sb.cloneCell(divider));
 				var field17 = new mxCell('Add space before paragraph', new mxGeometry(0, 0, 320, 32),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;spacingLeft=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1620,9 +1620,9 @@
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;spacingLeft=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
 				field19.vertex = true;
 				cell1.insert(field19);
-				
+
 				var cell2 = new mxCell('', new mxGeometry(0, 470, 290, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell2.vertex = true;
 				var field20 = new mxCell('Line Spacing', new mxGeometry(0, 0, 320, 42),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;');
@@ -1639,11 +1639,11 @@
 				field22.vertex = true;
 				cell2.insert(field22);
 				field22.insert(sb.cloneCell(marker1, '1.5'));
-				
+
 				return sb.createVertexTemplateFromCells([cell, cell1, cell2], 610, 634, 'Cascading menu');
 			})
-   		];
-		  
+		];
+
 		this.addPalette('gmdlMenus', 'GMDL / Menus', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -1652,7 +1652,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLMiscPalette = function(expand)
 	{
 		var s = "dashed=0;shape=";
@@ -1660,7 +1660,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library misc ';
 		var sb = this;
-		
+
 		var fns = [
 			this.createVertexTemplateEntry('shape=rect;fillColor=#eeeeee;strokeColor=none;',
 					358, 642, '', 'Background (Light)', null, null, this.getTagsForStencil(gn, 'background', dt).join(' ')),
@@ -1668,7 +1668,7 @@
 					358, 642, '', 'Background (Dark)', null, null, this.getTagsForStencil(gn, 'background', dt).join(' ')),
 			this.addDataEntry(dt + 'keyboard', 358, 224, 'Keyboard',
 				'3dvLbqMwFAbgp2E5Fba5LgOddjWrWcyaggNMuA3QNunTj7m4TXyIShuEhSNVagxO4Qtw/LuyRvz8+FgHVfKrjGimkZ8a8euybIff8qNPs0zDehpp5F7DWGc/Gn64shX1W/UqqGnRzumAhw4vQfZMh5ahoWlP2dgQBU1Cu911jXhNElRde01D9vnePs0yv8zKut+VYItg4nS7tXV5oHxLURasjxc0Vd/rfp8euw/0xr9N65Yerx5/3zQe/CMtc9rWJ7bLaxq1ybAHMZ2hW0LTOBm7YWwMjUEzNMTvfT842C+jyLQOATr/AA879l6iLNoziaf+Nbb/Tt+6ndkREa872zQMsl2WxgVrzNMoynqdsSFkZ07Zp3hJm7PjukcdZxWEaRF7ZduWOWv7Yc3Vw9N6vMP4bZ+42fD23FaHtLztFlkDyL4qJWtYsmRNIEuVknV0WbIWkK2VkkXIkEVrA9pWLVrDkUXrANqTWrSOtCLmAtpnpWgxklbFkA5sU7VsTWl1DCFgW6pl60grZHxEfWZbKWVLkLRKhmAcC5Sy5cOgkdY216OFeaxRitZC0mhhIIuUonVNabQwke2VokV8iCnBFkayWC1bi0izhZksUcvWlVfJYCj7q5QtG4HJssUwlB3UsrWk1TIMQ1mmlq0rrZbxjHJm+6aUrTC6RXyqeg1bGMqOStkKw9tVbWEqC5WyFce3q+LCXPaiFq4wwF0VFyazJ7VwhRHuqrgwmhVK4YpD3FVxYTbL1cK1JBY0GM7QTFy3f13iIv27uEs4YoFxNUUCYxjeqqJpSVOEgYtsVdHVpSnCaGVsVRFhQxojTFHmZhlNRxojDEzWZhldeQUGRiN7q4zvV4AERhiCnM0yWvJKDIw77mYZXXklBgYbfauMBMsrMTDCAMXJFRP5Me5WedzFeZTdNUm676An10kIiyp2aGfv3IWuPyFYEzgJz8/ncjHF7XAGTC3fgHsKwkOXjKkEPIKEZyCBlx2vNud6/N+9N+nBtKKRBzQ7skzNTaCvzU0sIIiESTPbXu2+NWBQ0bB/g94XZ3YW0LOEAaFtrKcH88ndpuzArJetr4cHUwmw4w871jOtmrlPN8P3zJ230NNNF2qqNXFzTjzdeNtNQjBwfKM2hAkND0COMe371/uWP+MJ4blwwxd4/an26dAYTVWFJWoqTBhXr6xxxeacy4r4hm34rL0un4uoR+9npIeblyxUC3TxjoSPM8QvjIvBiPllOPb2Y0ltv+1ixe1/'),
-			
+
 			this.addEntry(dt + 'snackbar', function()
 			{
 				var bg1 = new mxCell('Archived', new mxGeometry(0, 0, 358, 48), 'shape=rect;strokeColor=none;fillColor=#333333;fontColor=#FFFFFF;align=left;spacing=16;fontSize=13;spacingLeft=8;whiteSpace=wrap;html=1;');
@@ -1678,10 +1678,10 @@
 				text1.geometry.offset = new mxPoint(-88, 0);
 				text1.vertex = true;
 				bg1.insert(text1);
-			   	return sb.createVertexTemplateFromCells([bg1], 358, 48, 'Snackbar');
+				return sb.createVertexTemplateFromCells([bg1], 358, 48, 'Snackbar');
 			})
-   		];
-		  
+		];
+
 		this.addPalette('gmdlMisc', 'GMDL / Misc', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -1690,7 +1690,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLPickersPalette = function(expand)
 	{
 		var s = "dashed=0;shape=";
@@ -1698,7 +1698,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library picker ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'date picker portrait', 328, 484, 'Date picker (portrait)',
 				'7Zzfc5pAEMf/Gh/TueMQ4THVJA9tms4kM3mmegpTFAcvMfav752cii4matkz7lQnGdn7hfth0f2y0hLd8dtdEU+T+3wgs5a4aYlukeeqfDV+68osa3ksHbREr+V5TP+1vNs9rXzZyqZxISfqkAFeOeA1zl5kaSkNM7XIrGGWxFPzspB9PeXXYZpl3TzLi2WrGC4f2j5TRf5bVlrk8mFakniQz7WR6w27niyUfNu7z0uT3eE7mY+lKha6yzwdqKTsIbywHJbIdJTYYX7ol8Z4VhpG67EbF+gX1gv1HhHAI0/JS8vT49j1tND/uTjSRYxFQRgaez5RH7tukk+M1+IsHU30ZiaHZs7ZNO6nk5HxYmCnekz/mEWF0NvGoWk/zq7tqF+5UvlYNxRyprs9W88ZAvMkVfJRT2cGz/WRp22JGme22S70lGt7j20MX+2MvavgUIzeaRijoLQVMotV+iq35v8XtD5Aq2l2AE39llSNS8fpYGC67GK8XT52PRe8y4y39bZZ58F0UQtt6rBTaB3EQZwYTgyJQ7vmpBNkav12Tmfh98zzOBYeq0RbXztNFrUkGjrk/SY8bVf4mad6YY8ttgNnNSIfDmdSATLr/ToIVgBg6dNgano0ETynAOOiDtiyg90PjhZKe/jaAewL9wP78VBBrsPrsph36gJ0RDlA1wDDtugAgJcWsyHg93g0uNoAq5AMmXm6DrQqlAgNio5iBCoRoHJPhMr7p7+VMy8GFGeA1BM1Ul64OvNcNCkOSD1TI+V7UUSAFFQayMVUu8M4AVJQAbmlRqrDmU+AFBQ0qHzPq3wfZzWfU5f21Y9DyYM3TmqdW32OVNg5uRCFHNQ/PKLk3GBaK0rNYoKSBZTpaWA6W7KFRA6KFT51cq6TLyRyUNBoUyfnOhnDIedBgSOgTs51coZEDgoex1+D+Yjc1gXr85NznawhkYMCSEg95lynAEjkoCASESXnCFOAggmqISshnxyn8+UAOOhq5BHy+ojzJAAHHdRHVlI/XXTOswAcdFAzeae2UY9NpzMDa195Y20Z48nI19WRu8hdAA585kHArHnAdsWrVUaGCxxKLZy81uI8e8BBB7UWTl5scZ4+oKATUGzhVNUWN5wEQ+EEpZUT6lsvg9PZ8gckdFBb4eTFFdf5AxI6KK5wqurK2fIHJHR1v6ehjs71ZQQkdFBwoV+Q4joTQEJXU5BCXnBxnQkgoYOCC9kqFUecUKr1BNRJ6NekOM8EcNBBnYR+UYrzTAAFnQ91EvpVKc4zARx0UDpBKEv5ZOicZwI46KB0Qr8uxXkmgIMOSidkC1POlwngoIPSiaAqnTjihPLrDx/qJN3rH92b7/tY7d6mYl9lJbjLTh2AzS0R2NGHQRV3szFoByy2tiqQOzWXydsNXSbnwfZ18qvVxM1ShxLLw7f/xPcSjxCJRwjA9ebmDmtl9+oN2P4C'),
@@ -1724,8 +1724,8 @@
 				'7Zhdb5swFIZ/DZed/AEELjPS9mLtOimVds2CE6w5GBm3SfbrdwzOBwGapoWLSjiKZL/2sc372CG2Q6P19l7FefooEyYceuvQSEmpq9x6GzEhHIJ44tCZQwiCr0PuOmpxWYvyWLFMvyeAVAGvsXhhlVIJhd4JKxRpnJusYgvo8vuSCxFJIVVZS5dlAr3QSv5lJzWsTKYmjRO5ARFDwY7HlGbbzjmXkp3wPZNrptUOmmx4otOqhYftRFPGV6kNo8itxLiohNUh9mgBZKwL7Y7QhiPP6YtDIM4X5vn/KMitTG6aQxZheqVjCIV+EBhdZvqyk5nMjImx4KsMioItTZ9FHi94tjKm+rarOf9nBqUUysZfvojF1EZpmR+Dnk1hhl1QNinXbA6yidzAKgQt1WtxDSxyERb2g4FguQ1YAGTSAALT1y2urHmSmCbnJO7KdG6Y/6bt2IOyGefJNNE7kCYIJMUKaPDbmoF78px+zHO3+jFAiolY81dW6/8zHLw2Du7VHPaLfAEPylQTjDsznxbjh3G5Y2XbAPSNksBGnRhPXbdlsfsDGe+3Ge+Nxn/YeDvqL8lhMgTt6t3sI+RyWTDdAHWY67vYTdrY+SO7ntlNyADsgn5ePJfY1f4rWHYk/ALs9ton2WEUDAAvbIMXjBuv542HvSF2HkZt9MKRXt/0giG2HsYt9OwZdaTXH73D0ahfes3rgmj6M7p96OJ36j594/VWO2ihDijHwxe6emnM7dRw73BtwK5WOqE8QU3I3rXnsDPIdugb7KPa6Df7jvul3rwSefoxEu8kHg5IPBwAOBSPF45V89P7yP8='),
 			this.addDataEntry(dt + 'date picker landscape dark', 512, 304, 'Date picker (landscape, dark)',
 				'7Zhbj6MgGIZ/jZez4aDWXnacw8UeZpNOstdupZUsikFm2u6v3w+lrVbtTGf0YhNpmsALH+D7gAYcGqa7RxXlyXcZM+HQe4eGSkpd5dJdyIRwCOKxQ+8cQhD8HfLQU4vLWpRHimX6PQGkCniNxAurlEoo9F5YoUii3GQVW0GXt2suRCiFVGUtdYn5gV5oJf+wWg0rk6lJolhuQcRQsOMxpdmud86lZCf8yGTKtNpDky2PdVK18LCdaML4JrFhFLmVGBWVsDnGniyAjHWh2xHacuQ5eXEIxPnCPP9vBbmNyS1yyCJMr3TMK5PRZaZr+rpMLSczmRkTI8E3GRQFW5s+izxa8WxjTPVtV0v+1wxKKZSNv3wViYWN0jI/BT2bwh12QdkmXLMlyCZyC6sQtESn4hpY5E1Y2A9GguW2YAGQWQsITF93uJLyODZNzkk8lOncMP+i7dgQNeM8mSZ6D9IMgaRYAQ1+WTPwQJ7Tj3nuVi8DpJiINH9ljf4/w8Hr4uBezeGwyFfwoExd2CLnxo/jcs/KtgHoCyWBjaoZT123Y7H7IxnvdxnvTcZ/2Hg76k/JYTIE7ZvdHCLkel0w3QJ1nOu72M262PkTu4HZzcgI7IJhPjxvsQtQeBu6TXZk/h+wO2ifZIdRMAK8eRe8YNp4A2887I2x8zDqojef6A1NLxhj62HcQc+eUSd6w9E7Ho2Gpde+LggXP8L7b3386u7TC5+3xkEL9UA5Hb7Q1UtjaaeGB4drA/aNUo3yDLUhe9eew84g26FvsI8ao98cOh6WevtK5OnrRLyX+HxE4vMRgEPxdOFYNa/fR/4D')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlPickers', 'GMDL / Pickers', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -1742,7 +1742,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library selection control ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addEntry(dt + 'checkbox on hover light dark', function()
 			{
@@ -1958,22 +1958,22 @@
 			{
 				var bg1 = new mxCell('', new mxGeometry(0, 0, 36, 20), s2 + 'switch;aspect=fixed;switchState=on;strokeColor=none;fillColor=#0E9D57;sketch=0;html=1;');
 				bg1.vertex = true;
-			   	return sb.createVertexTemplateFromCells([bg1], 36, 20, 'Switch (on, light)');
+				return sb.createVertexTemplateFromCells([bg1], 36, 20, 'Switch (on, light)');
 			}),
 			this.addEntry(dt + 'switch on dark', function()
 			{
 				var bg1 = new mxCell('', new mxGeometry(0, 0, 36, 20), s2 + 'switch;aspect=fixed;switchState=on;strokeColor=none;fillColor=#80CBC4;sketch=0;html=1;');
 				bg1.vertex = true;
-			   	return sb.createVertexTemplateFromCells([bg1], 36, 20, 'Switch (on, dark)');
+				return sb.createVertexTemplateFromCells([bg1], 36, 20, 'Switch (on, dark)');
 			}),
 			this.addEntry(dt + 'switch off light dark', function()
 			{
 				var bg1 = new mxCell('', new mxGeometry(0, 0, 36, 20), s2 + 'switch;aspect=fixed;switchState=off;strokeColor=none;fillColor=#0E9D57;sketch=0;html=1;');
 				bg1.vertex = true;
-			   	return sb.createVertexTemplateFromCells([bg1], 36, 20, 'Switch (off)');
+				return sb.createVertexTemplateFromCells([bg1], 36, 20, 'Switch (off)');
 			})
-   		];
-		  
+		];
+
 		this.addPalette('gmdlSelection Controls', 'GMDL / Selection Controls', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -1982,7 +1982,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLSlidersPalette = function(expand)
 	{
 		var s = "dashed=0;shape=";
@@ -1990,7 +1990,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library slider ';
 		var sb = this;
-		
+
 		var fns = [
 			this.createVertexTemplateEntry(s2 + 'slider2;barPos=0;strokeColor=#bbbbbb;opacity=100;strokeWidth=2;handleSize=10;shadow=0;html=1;',
 					200, 10, '', 'Slider (normal)', null, null, this.getTagsForStencil(gn, 'slider normal', dt).join(' ')),
@@ -2048,8 +2048,8 @@
 					200, 45, '', 'Discrete slider (click, dark)', null, null, this.getTagsForStencil(gn, 'discrete slider click dark', dt).join(' ')),
 			this.createVertexTemplateEntry(s2 + 'sliderDiscreteDots;barPos=100;bright=0;strokeColor=#0F9D58;opacity=100;strokeWidth=2;fillColor=#0F9D58;handleSize=10;shadow=0;fontSize=12;fontColor=#ffffff;html=1;',
 					200, 45, '', 'Discrete slider (click, dark)', null, null, this.getTagsForStencil(gn, 'discrete slider click dark', dt).join(' '))
-   		];
-		  
+		];
+
 		this.addPalette('gmdlSliders', 'GMDL / Sliders', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -2066,7 +2066,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library tab ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'stepper', 704, 478, 'Stepper',
 				'7ZjtbpswFIavhv/GhoT8XFlaVWqzSd0uwC2HYNVgZLwmufsZMGmIoWWrkdqqWFHs4w/w+3CObTwS5/srScvsViTAPbL2SCyFUG0u38fAuYcRSzzy3cMY6Z+HL0dq/aYWlVRCoaZ0wG2HJ8r/QGtpDZU6cGOoMlrWWQkPesiLSknxCLHgQmpjIQpdd5EyzjuTh0naXNpuRgepYD/6hI3JPN4ViByUPOgmO5aorG2xREHbLQO2zUy3YBm1Rlq1hu2x7/OEdcbMeXj+xJq/PyqA7snKCiZqEOAovAxquyjUf2uDX9UGD0jT2SRwqthTf2ZDcpk7/BRM3xijfX+YQ7/YDSDStAJlqX18zEkAAgvAhuagLSJtKECp/8aZTH0pjYlyti10kUOqDJo7M6ivy5nKucm6ooPQbHjCxfx4wunxgbNG4oTVTJgoGtVlLcQZHu0E901yJ7M/pPJq4URm4vdkDueQeTFLGL5P6uRO5bBT9FRmf4WcyLxAfZmjGWReWjLHPza/rje/1y7kriN++lLEPwkvu4wpuCvpQ32PnV7+XfoCtikRN75wBgkv8QyUIpvSt028vnHB6MjijFGE6vQpGPkdlFkhrSxI4yHr3zZOK6jTZ9o4kW6ldkqgW/Ne3jq9fSEZ3zqdwKHN9dG3UDOB8i1Q5MtXRnwl6OKIWwT2OXfAV8apfPmK5SszgbIP5KNQ3t2BI3Si89l5g3T767forIvP35Ta5qefnP4C'),
@@ -2090,8 +2090,8 @@
 				'1ZbdcsIgEIWfhvsEYtVLTatXveoTUFkNUxIyBK326bsk+JMhmXFGG62MupxlEb5wRghL8/3S8DJ71wIUYW+EpUZr20T5PgWlCI2kIOyVUBrhm9BFTzaus1HJDRT2mgLaFOy42kJrisoelFeqjJcuxEpZVhjN17qwH/LHiTHFfmWN/oJUK21QKnRRD5JKHSVCWUIno0Xiiy/0df1CnSu5KVBb4dIBk/MdGCtXXM18IpdCuDXNM5sr99MY+uXjSNj3Iqglv/8l6BysOeAQX8AmTcW3FDbzVJJGykBuMtvWeNX0N6eJzngx8IS7abOA9kxgf1tIi18CLJeq6uVvYGVDfolwTV0+EnbNI/HSnVge/AajgGUcRR0wo9thJgHMXnJK1nttM0F2n3W7zzEa+y15EuMQRNwBIr4DiFEAop/EbR6egmtP6OF4Gh68vzLxS7eJK2T5P717LBjR1gke0svj5/LyyUHDm3kSkGCPMvOd/2YTOphFpwHE1AC34KYt3IcY1qgPu9pEyVCWxu751lrnWpfaXw=='),
 			this.addDataEntry(dt + 'stepper alternative label placing optional', 404, 50, 'Stepper with alternative optional label placing',
 				'1ZbNUsMgEMefJkdnEki/jm2qnjzpC2DAhJFAJFRbn94lIW0jzVg1Ri3TBP7LEvjB7hDgpNhea1LmN4oyEeDLACdaKdPUim3ChAhQyGmA1wFCIfwDdNVjjWprWBLNpDnHATUOz0RsWGeIyuyEU6qclLYKnrysoLaqjFaPLFFCadClklZ84EK0UoBwjOaTq9jqSpoj/aH+Of2Wv9qRIwRtIngmoZHC1Bl0Xj0zbXhKxNIZCk6pndMqN4WwXlB104eebNuLoJbc+q+ZKpjRO+jiHPC88Xjh1OSOStxIOeNZbroaqZp2th/ogBcqjvBp2tijvaTQ3khu4EWZIVxUvfw1S43PM6a2iGOa+JwtctJALHdugaHHMgrDEzDD78OMPZi95ASX/rEFdvd1GeYYzdySHImZDyI6ASIaAMTEA9FP4nMxvGC2/IMYjhb+wfupIJ6eDuIKMEDsghXDptpVTUUbrp29mD5tVGu4qGp4S+gQReX2YAQh3fM+iO2JPZKmmX2r0nAliWi/CotoPtyYP8opX8gW73fWqPL85FSSlMvszrqsL+KBzsAEdSJwzFw0+1u5aJ8Bxk9Gc48E/olkdJx0+pLTwNeEGI2WYhYexEQzYpgdVtoHHfeS8GtXszAeK6Shebh117bOpfwN')
-   		];
-		  
+		];
+
 		this.addPalette('gmdlSteppers', 'GMDL / Steppers', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -2108,7 +2108,7 @@
 		var gn = 'mxgraph.gmdl';
 		var dt = 'gmdl google media design library tab ';
 		var sb = this;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'fixed tab bar', 358, 642, 'Fixed tab bar',
 				'3ZnbbqMwEIafhstENianyyZNuittN1VbqZcrFwxYNQEZb5Ps068NJoEALUkgPSBFwsOMMfP59ykGmgWbG44j/zZ0CDPQ3EAzHoYivQs2M8KYYQLqGOjaME0gf4a5qHkKk6cgwpysRJMAMw14xewvSS2pIRZbpg0Ojn2i3IGBprGPI2XnxJb1T13K2CxkIU9ckZtcyk3w8IVkT1bhSsZM9asIF2RT29zEpNt6Q8KACL6VLmvqCD/1QINxGuYT6vk6bGjphuM4NXi72P3XyxudgOpkoFIyoGzLFQJH5QQz6q1UMW3dYY4AuAJTqy5HbrgSOedFcinnCNt05d3rL7b2pscwkgaoYx90G0FWpv9UESJZ5iSWpSedSRXhi4Dp27VPBXmQVSr3teyPTYGZpwEzrdTGCcOCvpJC/edAtE7s0cHGUyrse4HD+iKM/jxjflZPRtWJKQZstUj7g7ScS5s1LGcNHps1/f67kMpm7V7em5iF1/dGxRpC142JKGV99xWNQAxKIO6wR6RFUCFJHCOpaqkc6mo6S3RR7uY5IZjgfZGlippIgyJMbcyutKSFerITOCOu2Ef9SkrXI/NjdQXBmV1kW9Rnq11i2IY2I05cIvNkk7hh19hNS40SP3g38VluCnkftqLMrJqMAuiAwqhE4efj/FZalr/nJR4yU6JiLqmT0KFiAuo4qqqdaGyZZ8IrZVollZySzoG3LQTkUEI4KbO0xq1IqJfV0yq9cR29x6fl5eipipdq4BPqY8egs+VFDdBNNm8iVBBMBeFMQ1+G8KSW8I/7+QUV+mkYD0fvMf5yKobgxKnwiBXRAi6m40UltQuOpe1AQF0wgG0sR2KCue2XkOSXHXkuGlXqnCEx21FKBZKqPUQ7K5XecND9UgWeej5xgEgIuUK/6HKxFsmgOyKZ2DolUj4kaX3gAsl1+sBVs3WqHbgqN1Kfe/po5ZTjGdsvjQeuPJcTRy/49pEI6JvFIaXqVARW7b1aOhUpLjM6ORSB5VOREriMlYykUUw+FaHvD6jBGcWbQ9pH0hl9NzyyuP8vJHXP/1XyHw=='),
@@ -2133,7 +2133,7 @@
 			this.addDataEntry(dt + 'desktop tab bar overflow', 758, 152, 'Desktop tab bar with overflow',
 				'7Zldb5swFIZ/DZetwIZALksS2krrUrXdulsUDFgzGIHbJvv1s/lKCLCS1DBpa6RI4djn2LyPj8EnClxE2+vUTcI76iGiwJUCFymlrPgVbReIEAWo2FPgUgFA5V8FOD2tWt6qJm6KYjbEARQOry55QYWlMGRsR0qD52YhEt1VBdpZ6CbCnqINj2/7mJAFJTTNu0I//4huLKU/UdUS05j72OVQKGVo2zvd3FTO9RrRCLF0x7u8YY+FRQ/TsAq3EOEgrNyMcuJuVhiC2nd/9/xHKUC3GFCqGKp6pdp6nxgpyvAv9FzeljZUHnCePLC8kxQRl+FX1Ij/Ecn0MyWLtoFY85dB5JHLbUskLt+VvXRWs7qlUgoMVQp2K9V0ONBNAx2r6lTZyvHuKebTqAe7AGbhsisDHEWgvp8h1pK9nvUgEsb7JI7W6ymSH67tU9L5ZAqwg4Iqh4Ixb1KAI1CYDadAcC7j31/4eltySet+rjUUP44gRXGzpfi9GyBuYZhxyU/ZwDs36taubi+WeucGXlhuKhmFyacxe+RGwU8trw+COflHjJy4GxwHTzThDXNuEIzxxiVXBAcxtzHRYrvlFUE+23t9ya+WplghbyFm6JHbxZBvfIvltpBFZIJnjAY+mKe75rNK6iqxZDynkhT5iOu0QdnA1VK/EA0S3nxXeNCRq9pMSrJWYapcVUegMG9RuH1a3XHL+uuqxYMrxZopxHfs/hQ6zpgIe54IVSfNhuuMUkk50oNq13A43GTVWZucbkkhN7Ma5C6qsFLRVQ/hNrun5/V07ETgtdj2mLhbS/0HcWqmPgVPrZfnzcNqwmz8D4gCS52CaPssXxJ11t8ePoFKBAqt2RRA2/WICujt988MlQlUn4MpgLarJSXQx9sfnzwl8jTmk7wTDai5vH+qeEm6qgD1ycHD4nSKqUCY0Reh3rmVgR5CTYdeXh20ZNXH9KPsg2McPrQBtZmPVgcczbEtZ9qMkYLg+AwxRm1Ma5dqzkiXDLnpJvxjynQUK8fMmENCXUki53x+YRoNRKMc0DUpdRI+D4bjYNIiSS8SYzwiwJJOhF/u//wruh/+N/gb')
 		];
-		  
+
 		this.addPalette('gmdlTabs', 'GMDL / Tabs', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)
@@ -2142,7 +2142,7 @@
 			}
 		}));
 	};
-	
+
 	Sidebar.prototype.addGMDLTextFieldsPalette = function(expand)
 	{
 		var s = "dashed=0;shape=";
@@ -2153,11 +2153,11 @@
 
 		var divider = new mxCell('', new mxGeometry(0, 0, 40, 8), 'line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;');
 		divider.vertex = true;
-		
+
 		var fns = [
 			this.addDataEntry(dt + 'single line text field', 346, 360, 'Single-line text field',
 				'7ZhbT9swFMc/yx7yCPKlDenj6AUhcZkGGs+mOU2sOnHleLTdp5+dOJDWDbRAJjRI1IuPfXz5/+JjOwEdZqszxRbppYxBBHQc0KGSUlf/stUQhAgI4nFARwEhyHwCMmnJxWUuWjAFud7HgVQOD0z8hspSGQq9Fs4QsyIFWxwF9LRI2cLaFUxN/aczLsRQCqnKonRWXraYVnIOjRwor6qCWC6NEZuEaxyUhlXrAEqT6/0ZyAy0WpsiSx7rtCpBe2HllgJPUudGw2rkiBWVIXn0fdLD/HGS7JaHevKcSjnPmJrbiuMY4m+eXmYsVho7Kj5l4rvgSW5yMh7HolRgwaY8T6wEoZVQ5vqG/7HOBNdpV5tNKyhM7p0brbUsU67hxtRiiyzNo2Nsqc7EIaKS14laa6pAMM0fYKP+twjd84S+Yhm0aeskvICZbsrYeN4iZO9NeTF9cr2VRrVR+NH0pYfq65r4IblpmaB1VSKKNj3kbFaA9ng8dmwvRH0PEUamu2jE1oX5kTPzdW40I2iogGVt7JpAwo3pQNrJ1hMC+aRRef2nIDHud0AyfDno13Fe8Bwe43lT21xesHuopWyP9z6Vt8juHNAx6oWu000SuOeTIO9Eooc6IHHikZhIEYP6CnyvpBSGHVCKWncBNvDds1ZcX7HuEHYD2gG7wcuxbucGN1sldlN+nGSxONaKszwR4EW6XJbhcWsbfILsva/q0bOhDntRDiMfQf9tBFxbR/XKUBPpAkjd/YOJfC1FDgvBXWzvMPa4/BxfXv8a7xPc6I6Dy1bswjSaTMj2QoSeOykxZ5gaFmZN7DTIrYOW6TbYMd0OPgbtBnm0fUR9H5D+mX48Or/9HBg3Hf4p1DqI4ghttN4RZf/VxOj66pNM1g9AedABZJN8evNXFW++GPwL'),
-			
+
 			this.addEntry(dt + 'single line text field normal light dark', function()
 			{
 				var text1 = new mxCell('Hint text', new mxGeometry(0, 0, 346, 30), 'text;fontColor=#808080;fontSize=16;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;html=1;');
@@ -2320,47 +2320,47 @@
 			{
 				var s1 = 'text;strokeColor=none;align=left;verticalAlign=middle;spacing=16;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=15;fontColor=inherit;';
 				var cell = new mxCell('', new mxGeometry(0, 0, 360, 298),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('a', new mxGeometry(0, 0, 360, 50),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=66;overflow=visible;;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=22;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('', new mxGeometry(1, 0.5, 14, 14), 'dashed=0;shape=mxgraph.gmdl.x;strokeWidth=2;strokeColor=#666666;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-40, -7);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
-			   	var marker2 = new mxCell('', new mxGeometry(0, 0.5, 16, 16), 'dashed=0;shape=mxgraph.gmdl.left;strokeWidth=2;strokeColor=#666666;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(22, -8);
-			   	marker2.vertex = true;
-			   	field1.insert(marker2);
+				var marker1 = new mxCell('', new mxGeometry(1, 0.5, 14, 14), 'dashed=0;shape=mxgraph.gmdl.x;strokeWidth=2;strokeColor=#666666;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-40, -7);
+				marker1.vertex = true;
+				field1.insert(marker1);
+				var marker2 = new mxCell('', new mxGeometry(0, 0.5, 16, 16), 'dashed=0;shape=mxgraph.gmdl.left;strokeWidth=2;strokeColor=#666666;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(22, -8);
+				marker2.vertex = true;
+				field1.insert(marker2);
 				cell.insert(sb.cloneCell(divider));
 				var field2 = new mxCell('Aaron Bennett', new mxGeometry(0, 0, 360, 60), s1);
 				field2.vertex = true;
 				cell.insert(field2);
-			   	var marker3 = new mxCell('', new mxGeometry(1, 0.5, 40, 40), 'dashed=0;shape=mxgraph.gmdl.user;strokeColor=none;fillColor=#666666;');
-			   	marker3.geometry.relative = true;
-			   	marker3.geometry.offset = new mxPoint(-60, -20);
-			   	marker3.vertex = true;
-			   	field2.insert(marker3);
+				var marker3 = new mxCell('', new mxGeometry(1, 0.5, 40, 40), 'dashed=0;shape=mxgraph.gmdl.user;strokeColor=none;fillColor=#666666;');
+				marker3.geometry.relative = true;
+				marker3.geometry.offset = new mxPoint(-60, -20);
+				marker3.vertex = true;
+				field2.insert(marker3);
 				var field3 = new mxCell('Abbey Christensen', new mxGeometry(0, 0, 360, 60), s1);
 				field3.vertex = true;
 				cell.insert(field3);
-			   	field3.insert(sb.cloneCell(marker3));
+				field3.insert(sb.cloneCell(marker3));
 				var field4 = new mxCell('Alli Connors', new mxGeometry(0, 0, 360, 60), s1);
 				field4.vertex = true;
 				cell.insert(field4);
-			   	field4.insert(sb.cloneCell(marker3));
+				field4.insert(sb.cloneCell(marker3));
 				var field5 = new mxCell('Alex Nelson', new mxGeometry(0, 0, 360, 60), s1);
 				field5.vertex = true;
 				cell.insert(field5);
-			   	field5.insert(sb.cloneCell(marker3));
+				field5.insert(sb.cloneCell(marker3));
 
 				return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Full text field');
 			}),
-			
+
 			this.addDataEntry(dt + 'inset text field', 362, 56, 'Inset text field',
 				'rVRRb4MgEP41PLZRqGbPs1tftmRJH/ZM9BQyFIOs2v36IdBWq21M2ktMvO/uuOP7AESSstspWrNPmYFA5A2RREmp3V/ZJSAEwgHPENkijAPzIfx+IxraaFBTBZVeUoBdwYGKX3DIHqhKmYMbfRQezmjDoC8KEHltGK17XEGqnZvJ1vhh72glfyCRQipbScDaOfLNM818bs6FGGTm1npcVnrP//oWZg7nD/ISawangheVwQTkdo6aprwqPqy3jSMDtYxr2Bu8X6s1NBuM6VL4AfzuQWnobjJoIU/fDmQJWh1NSus3YqIk9jwy4AXzZVHsMNo4vziXXvQwP16SeXnIRJ5lwpRd0R+pdVFmYt04Ra8FwHNixdaWMoPnmTn6k7eOXMmAqTCeEnXCFAiq+QFG7ebY8x2/JDeD4MDPd+LGd1+9jBeQed6AnpB/HnuRHptn6HGQPJ3eh/tyXN2Up8g0Lrgn2szp9u/Ko6KtyGasWhg8LptxLy+oSx8+sP8='),
 
@@ -2368,22 +2368,22 @@
 			{
 				var s1 = 'text;strokeColor=none;align=left;verticalAlign=middle;spacing=2;spacingLeft=65;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=16;fontColor=#999999;';
 				var cell = new mxCell('', new mxGeometry(0, 0, 360, 160),
-			    	'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
+				'swimlane;shape=rect;strokeColor=#EEEEEE;fillColor=#ffffff;fontColor=#000000;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;shadow=1;');
 				cell.vertex = true;
 				var field1 = new mxCell('dessert', new mxGeometry(0, 0, 360, 50),
 					'text;strokeColor=none;align=left;verticalAlign=middle;spacing=66;overflow=visible;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fillColor=none;fontSize=22;fontColor=inherit;');
 				field1.vertex = true;
 				cell.insert(field1);
-			   	var marker1 = new mxCell('', new mxGeometry(1, 0.5, 14, 14), 'dashed=0;shape=mxgraph.gmdl.x;strokeWidth=2;strokeColor=#666666;');
-			   	marker1.geometry.relative = true;
-			   	marker1.geometry.offset = new mxPoint(-40, -7);
-			   	marker1.vertex = true;
-			   	field1.insert(marker1);
-			   	var marker2 = new mxCell('', new mxGeometry(0, 0.5, 16, 16), 'dashed=0;shape=mxgraph.gmdl.left;strokeWidth=2;strokeColor=#666666;html=1;');
-			   	marker2.geometry.relative = true;
-			   	marker2.geometry.offset = new mxPoint(22, -8);
-			   	marker2.vertex = true;
-			   	field1.insert(marker2);
+				var marker1 = new mxCell('', new mxGeometry(1, 0.5, 14, 14), 'dashed=0;shape=mxgraph.gmdl.x;strokeWidth=2;strokeColor=#666666;');
+				marker1.geometry.relative = true;
+				marker1.geometry.offset = new mxPoint(-40, -7);
+				marker1.vertex = true;
+				field1.insert(marker1);
+				var marker2 = new mxCell('', new mxGeometry(0, 0.5, 16, 16), 'dashed=0;shape=mxgraph.gmdl.left;strokeWidth=2;strokeColor=#666666;html=1;');
+				marker2.geometry.relative = true;
+				marker2.geometry.offset = new mxPoint(22, -8);
+				marker2.vertex = true;
+				field1.insert(marker2);
 				cell.insert(sb.cloneCell(divider));
 				var field2 = new mxCell('dessert', new mxGeometry(0, 0, 360, 48), s1);
 				field2.vertex = true;
@@ -2400,8 +2400,8 @@
 
 				return sb.createVertexTemplateFromCells([cell], 360, 250, 'Focus card suggestions');
 			})
-   		];
-		  
+		];
+
 		this.addPalette('gmdlText Fields', 'GMDL / Text Fields', expand || false, mxUtils.bind(this, function(content)
 		{
 			for (var i = 0; i < fns.length; i++)

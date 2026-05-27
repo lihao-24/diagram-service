@@ -18,7 +18,7 @@ Editor.themes.push('atlas');
 	{
 		var node = (mxUtils.isAncestorNode(document.body, this.container)) ?
 			this.container : this.editor.graph.container;
-		
+
 		if (node != null)
 		{
 			if (value == 'kennedy')
@@ -45,7 +45,7 @@ Editor.themes.push('atlas');
 			}
 		}
 	};
-	
+
 	/**
 	 *
 	 */
@@ -95,9 +95,9 @@ Editor.themes.push('atlas');
 		else
 		{
 			editorUiCreateMainMenuForTheme.apply(this, arguments);
-		}		
+		}
 	};
-	
+
 	/**
 	 *
 	 */
@@ -118,7 +118,7 @@ Editor.themes.push('atlas');
 				var zoomInElt = this.createMenuItem('zoomIn', Editor.zoomInImage);
 				var fullscreenElt = this.createMenuItem('fullscreen', Editor.fullscreenImage);
 				var exitElt = this.createMenuItem('exit', Editor.closeImage);
-	
+
 				this.dependsOnLanguage(mxUtils.bind(this, function()
 				{
 					pagesElt.setAttribute('title', mxResources.get('pages'));
@@ -130,7 +130,7 @@ Editor.themes.push('atlas');
 					fullscreenElt.setAttribute('title', mxResources.get('fullscreen'));
 					exitElt.setAttribute('title', mxResources.get('exit'));
 				}));
-				
+
 				this.sketchFooterMenuElt = document.createElement('div');
 				this.sketchFooterMenuElt.className = 'geToolbarContainer geFooterToolbar';
 				var footer = this.sketchFooterMenuElt;
@@ -144,7 +144,7 @@ Editor.themes.push('atlas');
 					var pageName = document.createElement('span');
 					pageMenu.innerText = '';
 					pageMenu.appendChild(pageName);
-					
+
 					var updatePageName = mxUtils.bind(this, function()
 					{
 						pageName.innerText = '';
@@ -179,7 +179,7 @@ Editor.themes.push('atlas');
 						pagesVisibleChanged();
 						updatePageName();
 					}));
-					
+
 					this.addListener('fileDescriptorChanged', pagesVisibleChanged);
 					this.addListener('pagesVisibleChanged', pagesVisibleChanged);
 					this.editor.addListener('pagesPatched', pagesVisibleChanged);
@@ -240,7 +240,7 @@ Editor.themes.push('atlas');
 						fullscreenElt.style.backgroundImage = 'url(' + ((!Editor.inlineFullscreen) ?
 							Editor.fullscreenImage : Editor.fullscreenExitImage) + ')';
 					}));
-					
+
 					this.addListener('inlineFullscreenChanged', inlineFullscreenChanged);
 					footer.appendChild(exitElt);
 				}
@@ -291,7 +291,7 @@ Editor.themes.push('atlas');
 				foldImg.style.opacity = '0.4';
 				foldImg.style.backgroundImage = 'url(' + Editor.expandMoreImage + ')';
 				foldImg.setAttribute('title', mxResources.get('collapseExpand'));
-				
+
 				var freehandElt = this.createMenuItem('insertFreehand', (value == 'simple') ?
 					Editor.thinGestureImage : Editor.freehandImage, true);
 				var generateElt = this.createMenuItem('generate', (value == 'simple') ?
@@ -307,7 +307,7 @@ Editor.themes.push('atlas');
 				var collapsed = false;
 				var tw = 28;
 				var th = 28;
-	
+
 				var initPicker = mxUtils.bind(this, function(force)
 				{
 					if (force || (document.body != null &&
@@ -344,14 +344,14 @@ Editor.themes.push('atlas');
 								}
 							}
 						};
-						
+
 						function addElt(elt, title, cursor, key, kx, ky)
 						{
 							if (title != null)
 							{
 								elt.setAttribute('title', title);
 							}
-							
+
 							picker.appendChild(elt);
 
 							if (value != 'simple' && key != null)
@@ -363,12 +363,12 @@ Editor.themes.push('atlas');
 							{
 								elt.classList.add('mxDisabled');
 							}
-							
+
 							return elt;
 						};
 
 						picker.innerText = '';
-						
+
 						if (!collapsed)
 						{
 							var iw = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
@@ -438,23 +438,23 @@ Editor.themes.push('atlas');
 								cell.geometry.points = [];
 								cell.geometry.relative = true;
 								cell.edge = true;
-								
+
 								addElt(this.sidebar.createEdgeTemplateFromCells([cell],
 									cell.geometry.width, cell.geometry.height, mxResources.get('line') + ' (C)',
 									true, null, value != 'simple', false, null, tw, th),
 									mxResources.get('line') + ' (C)', null, 'C');
-								
+
 								cell = cell.clone();
 								cell.style = edgeStyle + 'shape=flexArrow;rounded=1;startSize=8;endSize=8;';
 								cell.geometry.width = this.editor.graph.defaultEdgeLength + 20;
 								cell.geometry.setTerminalPoint(new mxPoint(0, 20), true);
 								cell.geometry.setTerminalPoint(new mxPoint(cell.geometry.width, 20), false);
-				
+
 								addElt(this.sidebar.createEdgeTemplateFromCells([cell],
 									cell.geometry.width, 40, mxResources.get('arrow'),
 									true, null, true, false, null, tw, th),
 									mxResources.get('arrow'));
-								
+
 								addElt(freehandElt, mxResources.get('freehand') + ' (X)', null, 'X');
 
 								if (this.actions.get('generate') != null)
@@ -464,7 +464,7 @@ Editor.themes.push('atlas');
 
 								this.sketchPickerMenuElt.appendChild(shapesElt);
 							}
-							
+
 							if (value != 'simple' || iw > 320)
 							{
 								this.sketchPickerMenuElt.appendChild(insertElt);
@@ -479,7 +479,7 @@ Editor.themes.push('atlas');
 						this.sidebar.graph.cellRenderer.minSvgStrokeWidth = this.sidebar.minThumbStrokeWidth;
 					}
 				});
-				
+
 				mxEvent.addListener(foldImg, 'click', mxUtils.bind(this, function()
 				{
 					if (collapsed)
@@ -490,7 +490,7 @@ Editor.themes.push('atlas');
 						initPicker();
 					}
 					else
-					{				
+					{
 						picker.innerText = '';
 						picker.appendChild(foldImg);
 						picker.classList.add('geCollapsedToolbar');
@@ -498,10 +498,10 @@ Editor.themes.push('atlas');
 						collapsed = true;
 					}
 				}));
-				
+
 				var lastWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
 				var currentThread = null;
-				
+
 				mxEvent.addListener(window, 'resize', function()
 				{
 					var currentWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
@@ -591,7 +591,7 @@ Editor.themes.push('atlas');
 						this.shareElt = this.createMenu('share', Editor.thinUserAddImage);
 						this.shareElt.style.backgroundSize = '24px';
 						this.shareElt.style.flexShrink = '0';
-						
+
 						if (this.isStandaloneApp())
 						{
 							this.shareElt.style.backgroundImage = 'url(' +
@@ -621,7 +621,7 @@ Editor.themes.push('atlas');
 							mxEvent.addListener(window, 'online', networkListener);
 							networkListener();
 						}
-					}	
+					}
 				}
 				else
 				{
@@ -641,7 +641,7 @@ Editor.themes.push('atlas');
 							var overflow = (this.sketchPickerMenuElt.offsetTop -
 								this.sketchPickerMenuElt.offsetHeight / 2 < 58);
 							this.sketchMainMenuElt.style.left = (overflow) ? '70px' : '10px';
-							this.sketchMenubarElt.style.maxWidth = (overflow) ? 
+							this.sketchMenubarElt.style.maxWidth = (overflow) ?
 								'calc(100% - 230px)' : 'calc(100% - 170px)';
 						}
 						else if (Editor.currentTheme == 'simple')
@@ -712,12 +712,12 @@ Editor.themes.push('atlas');
 				{
 					this.sketchMenubarElt.appendChild(this.buttonContainer);
 				}
-				
+
 				if (this.shareElt != null)
 				{
 					this.sketchMenubarElt.appendChild(this.shareElt);
 				}
-				
+
 				if (this.mainMenuElt == null)
 				{
 					this.mainMenuElt = this.createMenu('diagram', Editor.thinMenuImage);
@@ -771,7 +771,7 @@ Editor.themes.push('atlas');
 					}
 				}
 			}
-			
+
 			if (value == 'simple')
 			{
 				if (this.overflowMenuElt == null)

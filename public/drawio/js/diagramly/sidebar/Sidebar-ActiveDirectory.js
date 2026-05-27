@@ -12,7 +12,7 @@
 		var s = 'image;aspect=fixed;perimeter=ellipsePerimeter;html=1;align=center;shadow=0;dashed=0;spacingTop=3;image=img/lib/active_directory/';
 		var gn = 'ms active directory ';
 		this.setCurrentSearchEntryLibrary('active_directory');
-		
+
 		var fns = [
 			 this.createVertexTemplateEntry(s + 'active_directory.svg;',
 					 d, d * 0.85, '', 'Active Directory', false, null, this.getTagsForStencil(gn, 'active directory', dt).join(' ')),
@@ -153,15 +153,15 @@
 			 this.createVertexTemplateEntry(s + 'writing.svg;',
 					 d * 0.98, d, '', 'Writing', false, null, this.getTagsForStencil(gn, 'writing', dt).join(' '))
 		];
-			   	
-   		this.addPalette('active_directory', 'Active Directory', false, mxUtils.bind(this, function(content)
+
+		this.addPalette('active_directory', 'Active Directory', false, mxUtils.bind(this, function(content)
 	    {
 			for (var i = 0; i < fns.length; i++)
 			{
 				content.appendChild(fns[i](content));
 			}
 		}));
-   		
-   		this.setCurrentSearchEntryLibrary();
+
+		this.setCurrentSearchEntryLibrary();
 	};
 })();

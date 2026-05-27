@@ -28,17 +28,17 @@ mxShapeGCP2DoubleRect.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeGCP2DoubleRect.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var dx = 8;
 	var dy = 8;
-	
+
 	w = w - dx;
 	h = h - dy;
-	
+
 	c.translate(x, y);
 	c.begin();
 	c.roundrect(dx, dy, w , h, 1, 1);
@@ -76,20 +76,20 @@ mxShapeGCP2HexIcon.prototype.cst = {
 
 mxShapeGCP2HexIcon.prototype.customProperties = [
 	{name: 'instNum', dispName: 'Number of instances', type: 'int', min: 0, defVal: 0},
-	{name: 'prType', dispName: 'Instance Type', defVal: 'standard', type: 'enum', 
-		enumList: [{val: 'standard', dispName: 'Standard'}, 
-				   {val: 'dynamic', dispName: 'Dynamic'}, 
-				   {val: 'multiple', dispName: 'Multiple'}, 
-				   {val: 'shared', dispName: 'Shared'}, 
-				   {val: 'replica', dispName: 'Replica'}, 
-				   {val: 'dynamic2', dispName: 'Dynamic 2'}, 
-				   {val: 'dynamic3', dispName: 'Dynamic 3'}, 
-				   {val: 'highmem', dispName: 'High-Mem'}, 
+	{name: 'prType', dispName: 'Instance Type', defVal: 'standard', type: 'enum',
+		enumList: [{val: 'standard', dispName: 'Standard'},
+				   {val: 'dynamic', dispName: 'Dynamic'},
+				   {val: 'multiple', dispName: 'Multiple'},
+				   {val: 'shared', dispName: 'Shared'},
+				   {val: 'replica', dispName: 'Replica'},
+				   {val: 'dynamic2', dispName: 'Dynamic 2'},
+				   {val: 'dynamic3', dispName: 'Dynamic 3'},
+				   {val: 'highmem', dispName: 'High-Mem'},
 				   {val: 'highcomp', dispName: 'High-Comp'},
 				   {val: 'backend', dispName: 'Backend'},
 				   {val: 'input', dispName: 'Input'}]},
-	{name: 'prIcon', dispName: 'Instance Icon', defVal: 'compute_engine', type: 'enum', 
-			enumList: [{val: 'compute_engine', dispName: 'Compute Engine'}, 
+	{name: 'prIcon', dispName: 'Instance Icon', defVal: 'compute_engine', type: 'enum',
+			enumList: [{val: 'compute_engine', dispName: 'Compute Engine'},
 				       {val: 'gpu', dispName: 'GPU'},
 				       {val: 'app_engine', dispName: 'App Engine'},
 				       {val: 'cloud_functions', dispName: 'Cloud Functions'},
@@ -198,13 +198,13 @@ mxShapeGCP2HexIcon.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeGCP2HexIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	var prIcon = mxUtils.getValue(this.state.style, 'prIcon', 'compute_engine');
 	var prType = mxUtils.getValue(this.state.style, 'prType', '');
 	var instNum = parseInt(mxUtils.getValue(this.state.style, 'instNum', 0));
@@ -213,7 +213,7 @@ mxShapeGCP2HexIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 	var strokeColor = mxUtils.getValue(this.state.style, 'strokeColor', 'none');
 	var strokeWidth = mxUtils.getValue(this.state.style, 'strokeWidth', 1);
 	var iconSize = Math.min(w, h);
-	
+
 	switch(prType)
 	{
 		case 'dynamic':
@@ -312,10 +312,10 @@ mxShapeGCP2HexIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 		default:
 			break;
 	}
-	
+
 	c.setAlpha(opacity / 100);
 	var stencil = mxStencilRegistry.getStencil('mxgraph.gcp2.' + prIcon);
-	
+
 	if (stencil != null)
 	{
 		c.setFillColor(fillColor);
@@ -340,7 +340,7 @@ mxShapeGCP2HexIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.setFontColor('#4E6B89');
 		c.setFontStyle(1);
 		c.setFontSize(Math.min(w, h) * 0.1);
-		
+
 		c.text(w * 0.29, h * 0.11 + 1, 0, 0, instNum.toString(), mxConstants.ALIGN_CENTER, mxConstants.ALIGN_MIDDLE, 0, null, 0, 0, 0);
 	}
 };

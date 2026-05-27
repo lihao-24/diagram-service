@@ -28,7 +28,7 @@ mxSAPIconShape.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxSAPIconShape.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -49,7 +49,7 @@ mxSAPIconShape.prototype.foreground = function(c, x, y, w, h)
 {
 	var sapIcon = mxUtils.getValue(this.style, 'SAPIcon', '');
 
-	c.image(w * 0.2, h * 0.2, w * 0.6, h * 0.6, GRAPH_IMAGE_PATH + '/lib/sap/' + sapIcon + '.svg');	
+	c.image(w * 0.2, h * 0.2, w * 0.6, h * 0.6, GRAPH_IMAGE_PATH + '/lib/sap/' + sapIcon + '.svg');
 };
 
 mxCellRenderer.registerShape(mxSAPIconShape.prototype.cst.ICON, mxSAPIconShape);

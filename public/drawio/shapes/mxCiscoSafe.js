@@ -33,7 +33,7 @@ mxShapeCiscoSafeCompositeIcon.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -44,9 +44,9 @@ mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, 
 	var fillColor = mxUtils.getValue(this.state.style, 'fillColor', 'none');
 	var shadow = mxUtils.getValue(this.state.style, 'shadow', false);
 	var opacity = parseFloat(mxUtils.getValue(this.state.style, 'opacity', false));
-	
+
 	c.translate(x, y);
-	
+
 	var bgIcon = mxUtils.getValue(this.state.style, 'bgIcon', '');
 	var prIcon = mxUtils.getValue(this.state.style, 'resIcon', '');
 	stencil = mxStencilRegistry.getStencil(prIcon);
@@ -55,18 +55,18 @@ mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, 
 	{
 		stencil.drawShape(c, this, 0, 0, w, h);
 	}
-	
+
 	c.setFillColor(strokeColor);
 	c.setStrokeColor('none');
 	c.setShadow(false);
-	
-	
+
+
 	if (bgIcon == 'ellipse')
 	{
 		c.begin();
-		
+
 		(w < 100) ? c.ellipse(w * 0.01, h * 0.01, w * 0.98, h * 0.98) : c.ellipse(1, 1, w - 2, h - 2);
-		
+
 		c.fill();
 	}
 	else if (bgIcon == 'threat1')
@@ -103,7 +103,7 @@ mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, 
 	{
 		c.setShadow(shadow);
 		c.setFillColor(bgColor);
-		
+
 		c.begin();
 		c.moveTo(0, h * 0.3);
 		c.arcTo(w * 0.3, h * 0.3, 0, 0, 1, w * 0.3, 0);
@@ -115,21 +115,21 @@ mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, 
 		c.arcTo(w * 0.3, h * 0.3, 0, 0, 1, 0, h * 0.7);
 		c.close();
 		c.fill();
-		
+
 		c.setShadow(false);
 
 		c.setFillColor(strokeColor);
 
 		var stencil = mxStencilRegistry.getStencil(bgIcon);
-		
+
 		if (stencil != null)
 		{
 			stencil.drawShape(c, this, w * 0.26, h * 0.26, w * 0.48, h * 0.48)
 		}
-		
+
 		c.setAlpha(0.5);
 		c.setFillColor(bgDotColor);
-		
+
 		c.ellipse(w * 0.105, h * 0.48, w * 0.04, h * 0.04);
 		c.fill();
 		c.ellipse(w * 0.855, h * 0.48, w * 0.04, h * 0.04);
@@ -138,7 +138,7 @@ mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, 
 		c.fill();
 		c.ellipse(w * 0.48, h * 0.855, w * 0.04, h * 0.04);
 		c.fill();
-		
+
 		c.ellipse(w * 0.17, h * 0.17, w * 0.04, h * 0.04);
 		c.fill();
 		c.ellipse(w * 0.79, h * 0.17, w * 0.04, h * 0.04);
@@ -147,14 +147,14 @@ mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, 
 		c.fill();
 		c.ellipse(w * 0.17, h * 0.79, w * 0.04, h * 0.04);
 		c.fill();
-		
+
 		c.setAlpha(opacity / 100);
 
 	}
 	else
 	{
 		var stencil = mxStencilRegistry.getStencil(bgIcon);
-		
+
 		if (stencil != null)
 		{
 			(w < 100) ? stencil.drawShape(c, this, w * 0.01, h * 0.01, w * 0.98, h * 0.98) : stencil.drawShape(c, this, 1, 1, w - 2, h - 2);
@@ -166,7 +166,7 @@ mxShapeCiscoSafeCompositeIcon.prototype.paintVertexShape = function(c, x, y, w, 
 	if (stencil != null )
 	{
 		c.setFillColor(fillColor);
-		
+
 		if (bgIcon == 'mxgraph.cisco_safe.architecture.generic_appliance')
 		{
 			stencil.drawShape(c, this, w * 0.25, h * 0.25, w * 0.5, h * 0.5)

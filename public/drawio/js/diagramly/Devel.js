@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2006-2020, JGraph Holdings Ltd
- * 
+ *
  * This provides an indirection to make sure the mxClient.js
  * loads before the dependent classes below are loaded. This
  * is used for development mode where the JS is in separate
@@ -27,7 +27,7 @@ if (!mxIsElectron)
 			'base-uri \'none\'; ' +
 			'child-src \'self\'; ' +
 			'object-src \'none\';';
-			
+
 		var csp = hashes + directives;
 		var devCsp = csp.
 			// Adds script tags and loads shapes with eval
@@ -70,7 +70,7 @@ if (!mxIsElectron)
 				.replace(/  /g, ' ') +
 				" frame-ancestors 'self' https://teams.microsoft.com https://*.cloud.microsoft;" +
 				" worker-src https://app.diagrams.net/service-worker.js;";
-				
+
 			console.log('teams.diagrams.net:', teams_diagrams_net);
 
 			var ac_draw_io = csp.replace(/%script-src%/g, 'https://aui-cdn.atlassian.com https://connect-cdn.atl-paas.net').
@@ -254,7 +254,7 @@ if (!window.DRAWIO_PUBLIC_BUILD)
 	mxscript(drawDevUrl + 'js/diagramly/vsdx/VsdxExport.js');
 }
 
-mxscript(drawDevUrl + 'js/mermaid/mermaid2drawio.js');	
+mxscript(drawDevUrl + 'js/mermaid/mermaid2drawio.js');
 
 // Vsdx/vssx support
 mxscript(drawDevUrl + 'js/diagramly/emf/emf-svg.js');

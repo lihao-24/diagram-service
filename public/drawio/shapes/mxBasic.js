@@ -26,7 +26,7 @@ mxShapeBasicCross.prototype.cst = {CROSS : 'mxgraph.basic.cross2'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicCross.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -67,7 +67,7 @@ Graph.handleFactory[mxShapeBasicCross.prototype.cst.CROSS] = function(state)
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, pt.x - bounds.x - bounds.width / 2))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -102,7 +102,7 @@ mxShapeBasicRectCallout.prototype.cst = {RECT_CALLOUT : 'mxgraph.basic.rectCallo
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicRectCallout.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -130,7 +130,7 @@ mxShapeBasicRectCallout.prototype.getLabelMargins = function()
 	{
 		return new mxRectangle(0, 0, 0, parseFloat(mxUtils.getValue(this.style, 'dy', this.dy)) * this.scale);
 	}
-	
+
 	return null;
 };
 
@@ -150,7 +150,7 @@ Graph.handleFactory[mxShapeBasicRectCallout.prototype.cst.RECT_CALLOUT] = functi
 		this.state.style['dx'] = Math.round(100 * Math.max(y, Math.min(bounds.width - y, pt.x - bounds.x))) / 100;
 		this.state.style['dy'] = Math.round(Math.max(0, Math.min(bounds.height, bounds.y + bounds.height - pt.y)));
 	})];
-			
+
 	return handles;
 };
 
@@ -209,7 +209,7 @@ mxShapeBasicRoundRectCallout.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicRoundRectCallout.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -223,7 +223,7 @@ mxShapeBasicRoundRectCallout.prototype.paintVertexShape = function(c, x, y, w, h
 	r = Math.min((h - dy) / 2, w / 2, r);
 	dx = Math.max(r + dy * 0.5, dx);
 	dx = Math.min(w - r - dy * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(dx - dy * 0.5, h - dy);
 	c.lineTo(r, h - dy);
@@ -280,13 +280,13 @@ mxShapeBasicRoundRectCallout.prototype.getConstraints = function(style, w, h)
 	r = Math.min((h - dy) / 2, w / 2, r);
 	dx = Math.max(r + dy * 0.5, dx);
 	dx = Math.min(w - r - dy * 0.5, dx);
-	
+
 	if (r < w * 0.25)
 	{
 		constr.push(new mxConnectionConstraint(new mxPoint(0.25, 0), false));
 		constr.push(new mxConnectionConstraint(new mxPoint(0.75, 0), false));
 	}
-	
+
 	if (r < (h - dy) * 0.25)
 	{
 		constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w, (h - dy) * 0.25));
@@ -336,7 +336,7 @@ mxShapeBasicWave.prototype.cst = {WAVE : 'mxgraph.basic.wave2'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicWave.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -345,7 +345,7 @@ mxShapeBasicWave.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	var dy = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy', this.dy))));
 	var fy = 1.4
-	
+
 	c.begin();
 	c.moveTo(0, dy / 2);
 	c.quadTo(w / 6, dy * (1 - fy), w / 3, dy / 2);
@@ -383,7 +383,7 @@ mxShapeBasicWave.prototype.getConstraints = function(style, w, h)
 	var constr = [];
 	var dy = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy', this.dy))));
 	var fy = 1.4
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, 0, dy * 0.5));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w / 6, h * 0.015));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w / 3, dy * 0.5));
@@ -433,7 +433,7 @@ mxShapeBasicOctagon.prototype.cst = {OCTAGON : 'mxgraph.basic.octagon2'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicOctagon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -443,7 +443,7 @@ mxShapeBasicOctagon.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx)))) * 2;
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(dx, 0);
 	c.lineTo(w - dx, 0);
@@ -472,7 +472,7 @@ Graph.handleFactory[mxShapeBasicOctagon.prototype.cst.OCTAGON] = function(state)
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -482,7 +482,7 @@ mxShapeBasicOctagon.prototype.getConstraints = function(style, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx)))) * 2;
 
 	dx = Math.min(w * 0.5, h * 0.5, dx) * 0.5;
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 1), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.5), false));
@@ -524,7 +524,7 @@ mxShapeBasicIsoCube.prototype.cst = {ISO_CUBE : 'mxgraph.basic.isocube'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicIsoCube.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -533,7 +533,7 @@ mxShapeBasicIsoCube.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	var isoAngle = Math.max(0.01, Math.min(94, parseFloat(mxUtils.getValue(this.style, 'isoAngle', this.isoAngle)))) * Math.PI / 200 ;
 	var isoH = Math.min(w * Math.tan(isoAngle), h * 0.5);
-	
+
 	c.begin();
 	c.moveTo(w * 0.5, 0);
 	c.lineTo(w, isoH);
@@ -545,7 +545,7 @@ mxShapeBasicIsoCube.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.fillAndStroke();
 
 	c.setShadow(false);
-	
+
 	c.begin();
 	c.moveTo(0, isoH);
 	c.lineTo(w * 0.5, 2 * isoH);
@@ -571,7 +571,7 @@ Graph.handleFactory[mxShapeBasicIsoCube.prototype.cst.ISO_CUBE] = function(state
 	{
 		this.state.style['isoAngle'] = Math.round(100 * Math.max(0, Math.min(100, pt.y - bounds.y))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -580,7 +580,7 @@ mxShapeBasicIsoCube.prototype.getConstraints = function(style, w, h)
 	var constr = [];
 	var isoAngle = Math.max(0.01, Math.min(94, parseFloat(mxUtils.getValue(this.style, 'isoAngle', this.isoAngle)))) * Math.PI / 200 ;
 	var isoH = Math.min(w * Math.tan(isoAngle), h * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w, isoH));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0.5), false));
@@ -622,7 +622,7 @@ mxShapeBasicTriangleAcute.prototype.cst = {ACUTE_TRIANGLE : 'mxgraph.basic.acute
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicTriangleAcute.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -630,7 +630,7 @@ mxShapeBasicTriangleAcute.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.translate(x, y);
 
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.begin();
 	c.moveTo(0, h);
 	c.lineTo(dx, 0);
@@ -662,7 +662,7 @@ mxShapeBasicTriangleAcute.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 1), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 1), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 1), false));
@@ -702,7 +702,7 @@ mxShapeBasicTriangleObtuse.prototype.cst = {OBTUSE_TRIANGLE : 'mxgraph.basic.obt
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicTriangleObtuse.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -710,7 +710,7 @@ mxShapeBasicTriangleObtuse.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.translate(x, y);
 
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.begin();
 	c.moveTo(dx, h);
 	c.lineTo(0, 0);
@@ -742,7 +742,7 @@ mxShapeBasicTriangleObtuse.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 1), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w * 0.5, h * 0.5));
@@ -777,7 +777,7 @@ mxShapeBasicDrop.prototype.cst = {DROP : 'mxgraph.basic.drop'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicDrop.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -787,12 +787,12 @@ mxShapeBasicDrop.prototype.paintVertexShape = function(c, x, y, w, h)
 	var r = Math.min(h, w) * 0.5;
 	var d = h - r;
 	var a = Math.sqrt(d * d - r * r);
-	
+
 	var angle = Math.atan(a / r);
-	
+
 	var x1 = r * Math.sin(angle);
 	var y1 = r * Math.cos(angle);
-	
+
 	c.begin();
 	c.moveTo(w * 0.5, 0);
 	c.lineTo(w * 0.5 + x1, h - r - y1);
@@ -839,7 +839,7 @@ mxShapeBasicCone2.prototype.cst = {CONE2 : 'mxgraph.basic.cone2'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicCone2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -848,12 +848,12 @@ mxShapeBasicCone2.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 	var dy = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy', this.dy))));
-	
+
 	var ry = h - dy;
-	
+
 	c.begin();
 	c.moveTo(dx, 0);
-	
+
 	if (ry > 0)
 	{
 		c.lineTo(w, h - ry);
@@ -865,7 +865,7 @@ mxShapeBasicCone2.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.lineTo(w, h);
 		c.lineTo(0, h);
 	}
-	
+
 	c.close();
 	c.fillAndStroke();
 };
@@ -895,9 +895,9 @@ Graph.handleFactory[mxShapeBasicCone2.prototype.cst.CONE2] = function(state)
 	{
 		this.state.style['dy'] = Math.round(100 * Math.max(0, Math.min(1, (pt.y - bounds.y) / bounds.height))) / 100;
 	});
-	
+
 	handles.push(handle2);
-	
+
 	return handles;
 };
 
@@ -907,7 +907,7 @@ mxShapeBasicCone2.prototype.getConstraints = function(style, w, h)
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 	var dy = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy', this.dy))));
 	var ry = h - dy;
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, dx, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w, h - ry));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w * 0.5, h));
@@ -951,7 +951,7 @@ mxShapeBasicPyramid.prototype.cst = {PYRAMID : 'mxgraph.basic.pyramid'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicPyramid.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -962,7 +962,7 @@ mxShapeBasicPyramid.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx2 = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx2', this.dx2))));
 	var dy1 = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy1', this.dy1))));
 	var dy2 = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy2', this.dy2))));
-	
+
 	c.begin();
 	c.moveTo(dx1, 0);
 	c.lineTo(w, dy2);
@@ -970,9 +970,9 @@ mxShapeBasicPyramid.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, dy1);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
-	
+
 	c.begin();
 	c.moveTo(dx1, 0);
 	c.lineTo(dx2, h);
@@ -1004,9 +1004,9 @@ Graph.handleFactory[mxShapeBasicPyramid.prototype.cst.PYRAMID] = function(state)
 	{
 		this.state.style['dx2'] = Math.round(100 * Math.max(0, Math.min(1, (pt.x - bounds.x) / bounds.width))) / 100;
 	});
-	
+
 	handles.push(handle2);
-	
+
 	var handle3 = Graph.createHandle(state, ['dy1'], function(bounds)
 	{
 		var dy1 = Math.max(0, Math.min(1, parseFloat(mxUtils.getValue(this.state.style, 'dy1', this.dy1))));
@@ -1016,9 +1016,9 @@ Graph.handleFactory[mxShapeBasicPyramid.prototype.cst.PYRAMID] = function(state)
 	{
 		this.state.style['dy1'] = Math.round(100 * Math.max(0, Math.min(1, (pt.y - bounds.y) / bounds.height))) / 100;
 	});
-	
+
 	handles.push(handle3);
-	
+
 	var handle4 = Graph.createHandle(state, ['dy2'], function(bounds)
 	{
 		var dy2 = Math.max(0, Math.min(1, parseFloat(mxUtils.getValue(this.state.style, 'dy2', this.dy2))));
@@ -1028,9 +1028,9 @@ Graph.handleFactory[mxShapeBasicPyramid.prototype.cst.PYRAMID] = function(state)
 	{
 		this.state.style['dy2'] = Math.round(100 * Math.max(0, Math.min(1, (pt.y - bounds.y) / bounds.height))) / 100;
 	});
-	
+
 	handles.push(handle4);
-	
+
 	return handles;
 };
 
@@ -1041,7 +1041,7 @@ mxShapeBasicPyramid.prototype.getConstraints = function(style, w, h)
 	var dx2 = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx2', this.dx2))));
 	var dy1 = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy1', this.dy1))));
 	var dy2 = h * Math.max(0, Math.min(h, parseFloat(mxUtils.getValue(this.style, 'dy2', this.dy2))));
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, dx1, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, (w + dx1) * 0.5, dy2 * 0.5));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, w, dy2));
@@ -1083,7 +1083,7 @@ mxShapeBasic4PointStar2.prototype.cst = {FOUR_POINT_STAR_2 : 'mxgraph.basic.4_po
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasic4PointStar2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1170,7 +1170,7 @@ mxShapeBasicDiagSnipRect.prototype.cst = {DIAG_SNIP_RECT : 'mxgraph.basic.diag_s
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicDiagSnipRect.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1180,7 +1180,7 @@ mxShapeBasicDiagSnipRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx)))) * 2;
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(dx, 0);
 	c.lineTo(w, 0);
@@ -1207,7 +1207,7 @@ Graph.handleFactory[mxShapeBasicDiagSnipRect.prototype.cst.DIAG_SNIP_RECT] = fun
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1259,7 +1259,7 @@ mxShapeBasicDiagRoundRect.prototype.cst = {DIAG_ROUND_RECT : 'mxgraph.basic.diag
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicDiagRoundRect.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1269,7 +1269,7 @@ mxShapeBasicDiagRoundRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx)))) * 2;
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(dx, 0);
 	c.lineTo(w, 0);
@@ -1297,7 +1297,7 @@ Graph.handleFactory[mxShapeBasicDiagRoundRect.prototype.cst.DIAG_ROUND_RECT] = f
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1344,7 +1344,7 @@ mxShapeBasicCornerRoundRect.prototype.cst = {CORNER_ROUND_RECT : 'mxgraph.basic.
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicCornerRoundRect.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1354,7 +1354,7 @@ mxShapeBasicCornerRoundRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx)))) * 2;
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(dx, 0);
 	c.lineTo(w, 0);
@@ -1381,7 +1381,7 @@ Graph.handleFactory[mxShapeBasicCornerRoundRect.prototype.cst.CORNER_ROUND_RECT]
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1429,7 +1429,7 @@ mxShapeBasicPlaque.prototype.cst = {PLAQUE : 'mxgraph.basic.plaque'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicPlaque.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1439,7 +1439,7 @@ mxShapeBasicPlaque.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx)))) * 2;
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(w - dx, 0);
 	c.arcTo(dx, dx, 0, 0, 0, w, dx);
@@ -1468,7 +1468,7 @@ Graph.handleFactory[mxShapeBasicPlaque.prototype.cst.PLAQUE] = function(state)
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1513,7 +1513,7 @@ mxShapeBasicFrame.prototype.cst = {FRAME : 'mxgraph.basic.frame'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicFrame.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1523,7 +1523,7 @@ mxShapeBasicFrame.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(w, 0);
 	c.lineTo(w, h);
@@ -1553,7 +1553,7 @@ Graph.handleFactory[mxShapeBasicFrame.prototype.cst.FRAME] = function(state)
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1627,7 +1627,7 @@ mxShapeBasicPlaqueFrame.prototype.cst = {PLAQUE_FRAME : 'mxgraph.basic.plaque_fr
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicPlaqueFrame.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1637,7 +1637,7 @@ mxShapeBasicPlaqueFrame.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.25, h * 0.25, dx);
-	
+
 	c.begin();
 	c.moveTo(w - dx, 0);
 	c.arcTo(dx, dx, 0, 0, 0, w, dx);
@@ -1648,7 +1648,7 @@ mxShapeBasicPlaqueFrame.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, dx);
 	c.arcTo(dx, dx, 0, 0, 0, dx, 0);
 	c.close();
-	
+
 	c.moveTo(dx * 2, dx);
 	c.arcTo(dx * 2, dx * 2, 0, 0, 1, dx, dx * 2);
 	c.lineTo(dx, h - 2 * dx);
@@ -1678,7 +1678,7 @@ Graph.handleFactory[mxShapeBasicPlaqueFrame.prototype.cst.PLAQUE_FRAME] = functi
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1729,7 +1729,7 @@ mxShapeBasicRoundedFrame.prototype.cst = {ROUNDED_FRAME : 'mxgraph.basic.rounded
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicRoundedFrame.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1739,7 +1739,7 @@ mxShapeBasicRoundedFrame.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.25, h * 0.25, dx);
-	
+
 	c.begin();
 	c.moveTo(w - 2 * dx, 0);
 	c.arcTo(dx * 2, dx * 2, 0, 0, 1, w, 2 * dx);
@@ -1750,7 +1750,7 @@ mxShapeBasicRoundedFrame.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, 2 * dx);
 	c.arcTo(dx * 2, dx * 2, 0, 0, 1, 2 * dx, 0);
 	c.close();
-	
+
 	c.moveTo(dx * 2, dx);
 	c.arcTo(dx, dx, 0, 0, 0, dx, dx * 2);
 	c.lineTo(dx, h - 2 * dx);
@@ -1780,7 +1780,7 @@ Graph.handleFactory[mxShapeBasicRoundedFrame.prototype.cst.ROUNDED_FRAME] = func
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1831,7 +1831,7 @@ mxShapeBasicFrameCorner.prototype.cst = {FRAME_CORNER : 'mxgraph.basic.frame_cor
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicFrameCorner.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1841,7 +1841,7 @@ mxShapeBasicFrameCorner.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w, 0);
@@ -1868,7 +1868,7 @@ Graph.handleFactory[mxShapeBasicFrameCorner.prototype.cst.FRAME_CORNER] = functi
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1878,7 +1878,7 @@ mxShapeBasicFrameCorner.prototype.getConstraints = function(style, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0), false));
@@ -1922,7 +1922,7 @@ mxShapeBasicDiagStripe.prototype.cst = {DIAG_STRIPE : 'mxgraph.basic.diag_stripe
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicDiagStripe.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1932,7 +1932,7 @@ mxShapeBasicDiagStripe.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w, h, dx);
-	
+
 	c.begin();
 	c.moveTo(0, h);
 	c.lineTo(w, 0);
@@ -1957,7 +1957,7 @@ Graph.handleFactory[mxShapeBasicDiagStripe.prototype.cst.DIAG_STRIPE] = function
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -1966,7 +1966,7 @@ mxShapeBasicDiagStripe.prototype.getConstraints = function(style, w, h)
 	var constr = [];
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 	dx = Math.min(w, h, dx);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 1), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0.5, 0.5), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(1, 0), false));
@@ -2008,7 +2008,7 @@ mxShapeBasicDonut.prototype.cst = {DONUT : 'mxgraph.basic.donut'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicDonut.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2018,7 +2018,7 @@ mxShapeBasicDonut.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.arcTo(w * 0.5, h * 0.5, 0, 0, 1, w * 0.5, 0);
@@ -2050,7 +2050,7 @@ Graph.handleFactory[mxShapeBasicDonut.prototype.cst.DONUT] = function(state)
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -2083,7 +2083,7 @@ mxShapeBasicLayeredRect.prototype.cst = {LAYERED_RECT : 'mxgraph.basic.layered_r
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicLayeredRect.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2093,7 +2093,7 @@ mxShapeBasicLayeredRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(dx, dx);
 	c.lineTo(w, dx);
@@ -2101,7 +2101,7 @@ mxShapeBasicLayeredRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(dx, h);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(dx * 0.5, dx * 0.5);
 	c.lineTo(w - dx * 0.5, dx * 0.5);
@@ -2109,7 +2109,7 @@ mxShapeBasicLayeredRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(dx * 0.5, h - dx * 0.5);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w - dx, 0);
@@ -2134,7 +2134,7 @@ Graph.handleFactory[mxShapeBasicLayeredRect.prototype.cst.LAYERED_RECT] = functi
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, - pt.x + bounds.width + bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -2143,7 +2143,7 @@ mxShapeBasicLayeredRect.prototype.getConstraints = function(style, w, h)
 	var constr = [];
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, (w - dx) * 0.25, 0));
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0), false, null, (w - dx) * 0.5, 0));
@@ -2197,7 +2197,7 @@ mxShapeBasicButton.prototype.cst = {BUTTON : 'mxgraph.basic.button'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2207,7 +2207,7 @@ mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w, 0);
@@ -2215,10 +2215,10 @@ mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, h);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
 	c.setLineJoin('round');
-	
+
 	c.begin();
 	c.moveTo(0, h);
 	c.lineTo(0, 0);
@@ -2226,7 +2226,7 @@ mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(dx, h - dx);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w, 0);
@@ -2234,7 +2234,7 @@ mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(dx, dx);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(w, 0);
 	c.lineTo(w, h);
@@ -2242,7 +2242,7 @@ mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(w - dx, dx);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, h);
 	c.lineTo(dx, h - dx);
@@ -2250,7 +2250,7 @@ mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(w, h);
 	c.close();
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, h);
 	c.lineTo(0, 0);
@@ -2258,8 +2258,8 @@ mxShapeBasicButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(dx, h - dx);
 	c.close();
 	c.fillAndStroke();
-	
-	
+
+
 };
 
 mxCellRenderer.registerShape(mxShapeBasicButton.prototype.cst.BUTTON, mxShapeBasicButton);
@@ -2277,7 +2277,7 @@ Graph.handleFactory[mxShapeBasicButton.prototype.cst.BUTTON] = function(state)
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -2310,19 +2310,19 @@ mxShapeBasicShadedButton.prototype.cst = {SHADED_BUTTON : 'mxgraph.basic.shaded_
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicShadedButton.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	c.setShadow(false);
 
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w, 0);
@@ -2330,7 +2330,7 @@ mxShapeBasicShadedButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(0, h);
 	c.close();
 	c.fill();
-	
+
 	c.setFillColor('#ffffff');
 	c.setAlpha(0.25);
 	c.begin();
@@ -2340,7 +2340,7 @@ mxShapeBasicShadedButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(dx, h - dx);
 	c.close();
 	c.fill();
-	
+
 	c.setAlpha(0.5);
 	c.begin();
 	c.moveTo(0, 0);
@@ -2349,7 +2349,7 @@ mxShapeBasicShadedButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(dx, dx);
 	c.close();
 	c.fill();
-	
+
 	c.setFillColor('#000000');
 	c.setAlpha(0.25);
 	c.begin();
@@ -2359,7 +2359,7 @@ mxShapeBasicShadedButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(w - dx, dx);
 	c.close();
 	c.fill();
-	
+
 	c.setAlpha(0.5);
 	c.begin();
 	c.moveTo(0, h);
@@ -2368,8 +2368,8 @@ mxShapeBasicShadedButton.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(w, h);
 	c.close();
 	c.fill();
-	
-	
+
+
 };
 
 mxCellRenderer.registerShape(mxShapeBasicShadedButton.prototype.cst.SHADED_BUTTON, mxShapeBasicShadedButton);
@@ -2387,7 +2387,7 @@ Graph.handleFactory[mxShapeBasicShadedButton.prototype.cst.SHADED_BUTTON] = func
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -2422,7 +2422,7 @@ mxShapeBasicPie.prototype.cst = {PIE : 'mxgraph.basic.pie'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicPie.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2434,30 +2434,30 @@ mxShapeBasicPie.prototype.paintVertexShape = function(c, x, y, w, h)
 	var endAngle = 2 * Math.PI * endAngleSource;
 	var rx = w * 0.5;
 	var ry = h * 0.5;
-	
+
 	var startX = rx + Math.sin(startAngle) * rx;
 	var startY = ry - Math.cos(startAngle) * ry;
 	var endX = rx + Math.sin(endAngle) * rx;
 	var endY = ry - Math.cos(endAngle) * ry;
-	
+
 	var angDiff = endAngle - startAngle;
-	
+
 	if (angDiff < 0)
 	{
 		angDiff = angDiff + Math.PI * 2;
 	}
-		
+
 	var bigArc = 0;
-	
+
 	if (angDiff >= Math.PI)
 	{
 		bigArc = 1;
 	}
-		
+
 	c.begin();
 	var startAngleDiff = startAngleSource % 1;
 	var endAngleDiff = endAngleSource % 1;
-	
+
 	if (startAngleDiff == 0 && endAngleDiff == 0.5)
 	{
 		c.moveTo(rx, ry);
@@ -2478,7 +2478,7 @@ mxShapeBasicPie.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.lineTo(startX, startY);
 		c.arcTo(rx, ry, 0, bigArc, 1, endX, endY);
 	}
-	
+
 	c.close();
 	c.fillAndStroke();
 };
@@ -2498,16 +2498,16 @@ Graph.handleFactory[mxShapeBasicPie.prototype.cst.PIE] = function(state)
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
 
 		this.state.style['startAngle'] = res;
-		
+
 	})];
 
 	var handle2 = Graph.createHandle(state, ['endAngle'], function(bounds)
@@ -2519,19 +2519,19 @@ Graph.handleFactory[mxShapeBasicPie.prototype.cst.PIE] = function(state)
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
-		
+
 		this.state.style['endAngle'] = res;
 	});
-	
+
 	handles.push(handle2);
-	
+
 	return handles;
 };
 
@@ -2582,7 +2582,7 @@ mxShapeBasicArc.prototype.cst = {ARC : 'mxgraph.basic.arc'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicArc.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2745,16 +2745,16 @@ Graph.handleFactory[mxShapeBasicArc.prototype.cst.ARC] = function(state)
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
 
 		this.state.style['startAngle'] = res;
-		
+
 	})];
 
 	var handle2 = Graph.createHandle(state, ['endAngle'], function(bounds)
@@ -2766,19 +2766,19 @@ Graph.handleFactory[mxShapeBasicArc.prototype.cst.ARC] = function(state)
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
-		
+
 		this.state.style['endAngle'] = res;
 	});
-	
+
 	handles.push(handle2);
-	
+
 	return handles;
 };
 
@@ -2815,7 +2815,7 @@ mxShapeBasicPartConcEllipse.prototype.cst = {PART_CONC_ELLIPSE : 'mxgraph.basic.
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicPartConcEllipse.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2829,9 +2829,9 @@ mxShapeBasicPartConcEllipse.prototype.paintVertexShape = function(c, x, y, w, h)
 	var ry = h * 0.5;
 	var rx2 = rx * arcWidth;
 	var ry2 = ry * arcWidth;
-	
+
 	var angDiff = endAngle - startAngle;
-	
+
 	if (angDiff < 0)
 	{
 		angDiff = angDiff + Math.PI * 2;
@@ -2840,7 +2840,7 @@ mxShapeBasicPartConcEllipse.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		endAngle = endAngle + 0.00001;
 	}
-	
+
 	var startX = rx + Math.sin(startAngle) * rx;
 	var startY = ry - Math.cos(startAngle) * ry;
 	var innerStartX = rx + Math.sin(startAngle) * rx2;
@@ -2849,15 +2849,15 @@ mxShapeBasicPartConcEllipse.prototype.paintVertexShape = function(c, x, y, w, h)
 	var endY = ry - Math.cos(endAngle) * ry;
 	var innerEndX = rx + Math.sin(endAngle) * rx2;
 	var innerEndY = ry - Math.cos(endAngle) * ry2;
-	
-		
+
+
 	var bigArc = 0;
-	
+
 	if (angDiff >= Math.PI)
 	{
 		bigArc = 1;
 	}
-		
+
 	c.begin();
 	c.moveTo(startX, startY);
 	c.arcTo(rx, ry, 0, bigArc, 1, endX, endY);
@@ -2882,16 +2882,16 @@ Graph.handleFactory[mxShapeBasicPartConcEllipse.prototype.cst.PART_CONC_ELLIPSE]
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
 
 		this.state.style['startAngle'] = res;
-		
+
 	})];
 
 	var handle2 = Graph.createHandle(state, ['endAngle'], function(bounds)
@@ -2903,19 +2903,19 @@ Graph.handleFactory[mxShapeBasicPartConcEllipse.prototype.cst.PART_CONC_ELLIPSE]
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
-		
+
 		this.state.style['endAngle'] = res;
 	});
-	
+
 	handles.push(handle2);
-	
+
 	var handle3 = Graph.createHandle(state, ['arcWidth'], function(bounds)
 	{
 		var arcWidth = Math.max(0, Math.min(1, parseFloat(mxUtils.getValue(this.state.style, 'arcWidth', this.arcWidth))));
@@ -2925,9 +2925,9 @@ Graph.handleFactory[mxShapeBasicPartConcEllipse.prototype.cst.PART_CONC_ELLIPSE]
 	{
 		this.state.style['arcWidth'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, (pt.y - bounds.y) / (bounds.height * 0.5)))) / 100;
 	});
-			
+
 	handles.push(handle3);
-	
+
 	return handles;
 };
 
@@ -2956,7 +2956,7 @@ mxShapeBasicNumEntryVert.prototype.cst = {NUM_ENTRY_VERT : 'mxgraph.basic.number
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicNumEntryVert.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2968,10 +2968,10 @@ mxShapeBasicNumEntryVert.prototype.paintVertexShape = function(c, x, y, w, h)
 	var inset = 5;
 
 	var d = Math.min(dy, w - 2 * inset, h - inset);
-	
+
 	c.ellipse(w * 0.5 - d * 0.5, 0, d, d);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, d * 0.5);
 	c.lineTo(w * 0.5 - d * 0.5 - inset, d * 0.5);
@@ -2998,7 +2998,7 @@ Graph.handleFactory[mxShapeBasicNumEntryVert.prototype.cst.NUM_ENTRY_VERT] = fun
 	{
 		this.state.style['dy'] = Math.round(100 * Math.max(0, Math.min(bounds.height, bounds.width, pt.y - bounds.y))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -3029,7 +3029,7 @@ mxShapeBasicBendingArch.prototype.cst = {BENDING_ARCH : 'mxgraph.basic.bendingAr
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicBendingArch.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3043,7 +3043,7 @@ mxShapeBasicBendingArch.prototype.paintVertexShape = function(c, x, y, w, h)
 	var ry = h * 0.5;
 	var rx2 = rx * arcWidth;
 	var ry2 = ry * arcWidth;
-	
+
 	var startX = rx + Math.sin(startAngle) * rx;
 	var startY = ry - Math.cos(startAngle) * ry;
 	var innerStartX = rx + Math.sin(startAngle) * rx2;
@@ -3052,16 +3052,16 @@ mxShapeBasicBendingArch.prototype.paintVertexShape = function(c, x, y, w, h)
 	var endY = ry - Math.cos(endAngle) * ry;
 	var innerEndX = rx + Math.sin(endAngle) * rx2;
 	var innerEndY = ry - Math.cos(endAngle) * ry2;
-	
+
 	var angDiff = endAngle - startAngle;
-	
+
 	if (angDiff < 0)
 	{
 		angDiff = angDiff + Math.PI * 2;
 	}
-		
+
 	var bigArc = 0;
-	
+
 	if (angDiff > Math.PI)
 	{
 		bigArc = 1;
@@ -3072,7 +3072,7 @@ mxShapeBasicBendingArch.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.ellipse(w * 0.5 - rx3, h * 0.5 - ry3, 2 * rx3, 2 * ry3);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(startX, startY);
 	c.arcTo(rx, ry, 0, bigArc, 1, endX, endY);
@@ -3097,16 +3097,16 @@ Graph.handleFactory[mxShapeBasicBendingArch.prototype.cst.BENDING_ARCH] = functi
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
 
 		this.state.style['startAngle'] = res;
-		
+
 	})];
 
 	var handle2 = Graph.createHandle(state, ['endAngle'], function(bounds)
@@ -3118,19 +3118,19 @@ Graph.handleFactory[mxShapeBasicBendingArch.prototype.cst.BENDING_ARCH] = functi
 	{
 		var handleX = Math.round(100 * Math.max(-1, Math.min(1, (pt.x - bounds.x - bounds.width * 0.5) / (bounds.width * 0.5)))) / 100;
 		var handleY = -Math.round(100 * Math.max(-1, Math.min(1, (pt.y - bounds.y - bounds.height * 0.5) / (bounds.height * 0.5)))) / 100;
-		
+
 		var res =  0.5 * Math.atan2(handleX, handleY) / Math.PI;
-		
+
 		if (res < 0)
 		{
 			res = 1 + res;
 		}
-		
+
 		this.state.style['endAngle'] = res;
 	});
-	
+
 	handles.push(handle2);
-	
+
 	var handle3 = Graph.createHandle(state, ['arcWidth'], function(bounds)
 	{
 		var arcWidth = Math.max(0, Math.min(1, parseFloat(mxUtils.getValue(this.state.style, 'arcWidth', this.arcWidth))));
@@ -3140,9 +3140,9 @@ Graph.handleFactory[mxShapeBasicBendingArch.prototype.cst.BENDING_ARCH] = functi
 	{
 		this.state.style['arcWidth'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 2, bounds.width / 2, (pt.y - bounds.y) / (bounds.height * 0.5)))) / 100;
 	});
-			
+
 	handles.push(handle3);
-	
+
 	return handles;
 };
 
@@ -3175,7 +3175,7 @@ mxShapeBasicThreeCornerRoundRect.prototype.cst = {THREE_CORNER_ROUND_RECT : 'mxg
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicThreeCornerRoundRect.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3185,7 +3185,7 @@ mxShapeBasicThreeCornerRoundRect.prototype.paintVertexShape = function(c, x, y, 
 	var dx = Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx)))) * 2;
 
 	dx = Math.min(w * 0.5, h * 0.5, dx);
-	
+
 	c.begin();
 	c.moveTo(dx, 0);
 	c.lineTo(w - dx, 0);
@@ -3214,7 +3214,7 @@ Graph.handleFactory[mxShapeBasicThreeCornerRoundRect.prototype.cst.THREE_CORNER_
 	{
 		this.state.style['dx'] = Math.round(100 * Math.max(0, Math.min(bounds.height / 4, bounds.width / 4, pt.x - bounds.x))) / 100;
 	})];
-			
+
 	return handles;
 };
 
@@ -3262,7 +3262,7 @@ mxShapeBasicPolygon.prototype.cst = {POLYGON : 'mxgraph.basic.polygon'};
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicPolygon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -3314,7 +3314,7 @@ mxShapeBasicPolygon.prototype.paintVertexShape = function(c, x, y, w, h)
         // ignore
     }
 };
- 
+
 mxCellRenderer.registerShape(mxShapeBasicPolygon.prototype.cst.POLYGON, mxShapeBasicPolygon);
 
 mxShapeBasicPolygon.prototype.constraints = null;
@@ -3512,25 +3512,25 @@ mxShapeBasicPatternFillRect.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	var strokeColor = mxUtils.getValue(this.style, 'strokeColor', '#000000');
 	var strokeWidth = mxUtils.getValue(this.style, 'strokeWidth', '1');
-	
+
 	c.rect(0, 0, w, h);
 	c.fill();
 
 	var fillStrokeColor = mxUtils.getValue(this.style, 'fillStrokeColor', '#cccccc');
 	var fillStrokeWidth = parseFloat(mxUtils.getValue(this.style, 'fillStrokeWidth', 1));
-	
+
 	c.setStrokeColor(fillStrokeColor);
 	c.setStrokeWidth(fillStrokeWidth);
-	
+
 	var step = parseFloat(mxUtils.getValue(this.style, 'step', 5));
 	var fillStyle = mxUtils.getValue(this.style, 'fillStyle', 'none');
 
@@ -3538,18 +3538,18 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		step = step * 1.41;
 		var i = 0;
-		
+
 		c.begin();
-		
+
 		while (i < (h + w))
 		{
 			var cx = 0;
 			var cy = 0;
-			
+
 			if (i <= h)
 			{
 				c.moveTo(0, i);
-				
+
 				if(i <= w)
 				{
 					c.lineTo(i, 0);
@@ -3562,7 +3562,7 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 			else
 			{
 				c.moveTo(i - h, h);
-				
+
 				if(i <= w)
 				{
 					c.lineTo(i, 0);
@@ -3572,31 +3572,31 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 					c.lineTo(w, i - w);
 				}
 			}
-			
+
 			i = i + step;
 		}
-		
+
 		c.stroke();
 	}
 	else if (fillStyle == 'vert' || fillStyle == 'grid')
 	{
 		c.begin();
 		var i = 0;
-		
+
 		while (i <= w)
 		{
 			var cx = 0;
 			var cy = 0;
-			
+
 			c.moveTo(i, 0);
 			c.lineTo(i, h);
-			
+
 			i = i + step;
 		}
-		
+
 		c.stroke();
 	}
-	
+
 	if (fillStyle == 'diagRev' || fillStyle == 'diagGrid')
 	{
 		if (fillStyle == 'diagRev')
@@ -3605,18 +3605,18 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 		}
 
 		var i = 0;
-		
+
 		c.begin();
-		
+
 		while (i < (h + w))
 		{
 			var cx = 0;
 			var cy = 0;
-			
+
 			if (i <= h)
 			{
 				c.moveTo(w, i);
-				
+
 				if(i <= w)
 				{
 					c.lineTo(w - i, 0);
@@ -3629,7 +3629,7 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 			else
 			{
 				c.moveTo(w - i + h, h);
-				
+
 				if(i <= w)
 				{
 					c.lineTo(w - i, 0);
@@ -3639,37 +3639,37 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 					c.lineTo(0, i - w);
 				}
 			}
-			
+
 			i = i + step;
 		}
-		
+
 		c.stroke();
 	}
 	else if (fillStyle == 'hor' || fillStyle == 'grid')
 	{
 		c.begin();
 		var i = 0;
-		
+
 		while (i <= h)
 		{
 			var cx = 0;
 			var cy = 0;
-			
+
 			c.moveTo(0, i);
 			c.lineTo(w, i);
-			
+
 			i = i + step;
 		}
-		
+
 		c.stroke();
 	}
 
 	c.setStrokeColor(strokeColor);
 	c.setStrokeWidth(strokeWidth);
-	
+
 	c.begin();
 	c.moveTo(0, 0);
-	
+
 	if (mxUtils.getValue(this.style, 'top', '1') == '1')
 	{
 		c.lineTo(w, 0);
@@ -3678,7 +3678,7 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		c.moveTo(w, 0);
 	}
-	
+
 	if (mxUtils.getValue(this.style, 'right', '1') == '1')
 	{
 		c.lineTo(w, h);
@@ -3687,7 +3687,7 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		c.moveTo(w, h);
 	}
-	
+
 	if (mxUtils.getValue(this.style, 'bottom', '1') == '1')
 	{
 		c.lineTo(0, h);
@@ -3696,12 +3696,12 @@ mxShapeBasicPatternFillRect.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		c.moveTo(0, h);
 	}
-	
+
 	if (mxUtils.getValue(this.style, 'left', '1') == '1')
 	{
 		c.lineTo(0, 0);
 	}
-				
+
 	c.end();
 	c.stroke();
 };

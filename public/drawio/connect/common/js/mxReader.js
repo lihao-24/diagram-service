@@ -38,7 +38,7 @@ function DrawioViewer(diagramName, attachmentId, ceoId, readerOpts, lightbox, gr
 
 	// Overrides browser language with Confluence user language
 	var lang = null;
-	
+
 	// Language is in the readOpts in Server and in the URL in Connect
 	if (!connect && readerOpts.language != null)
 	{
@@ -48,13 +48,13 @@ function DrawioViewer(diagramName, attachmentId, ceoId, readerOpts, lightbox, gr
 	{
 		lang = urlParams['loc'];
 		var dash = lang.indexOf('-');
-		
+
 		if (dash >= 0)
 		{
 			lang = lang.substring(0, dash);
 		}
 	}
-	
+
 	// Only german and english supported currently. English is default.
 	if (lang == 'de')
 	{
@@ -67,20 +67,20 @@ function DrawioViewer(diagramName, attachmentId, ceoId, readerOpts, lightbox, gr
 	var prevExtension = mxResources.extension;
 	var prevIsLangSupported = mxResources.isLanguageSupported;
 	mxResources.extension = '.txt';
-	
+
 	mxResources.isLanguageSupported = function(lan)
 	{
 		return lan == 'de';
 	};
-	
+
 	mxResources.add(this.options.resourcePath);
-	
+
 	// Restores previous settings
 	mxResources.extension = prevExtension;
 	mxResources.isLanguageSupported = prevIsLangSupported;
-	
+
 	this.buttons = this.createButtons();
-	
+
 	this.transparentImage = Editor.prototype.transparentImage;
 	this.extractGraphModel = Editor.prototype.extractGraphModel;
 	this.setGraphXml = Editor.prototype.setGraphXml;
@@ -92,7 +92,7 @@ function DrawioViewer(diagramName, attachmentId, ceoId, readerOpts, lightbox, gr
 	this.addListener = Editor.prototype.addListener;
 	this.originalNoForeignObject = Editor.prototype.originalNoForeignObject;
 	this.gridImage = '';
-	
+
 	this.addListener('resetGraphView', this.resetGraphView);
 }
 
@@ -117,7 +117,7 @@ DrawioViewer.prototype.installToolbar = function()
 	toolbar.id = 'diagramly-reader-toolbar-' + this.id;
 	toolbar.className = 'diagramly-reader-toolbar';
 	toolbar.style.position = 'absolute';
-	
+
 	container.parentNode.appendChild(toolbar);
 
 	toolbar.style.height = '30px';
@@ -126,7 +126,7 @@ DrawioViewer.prototype.installToolbar = function()
 	// Makes sure the toolbar is always visible and
 	// disables toolbar for all overflow content
 	container.parentNode.style.overflow = 'visible';
-	
+
 	if (this.lightbox)
 	{
 		toolbar.style.bottom = '4px';
@@ -141,19 +141,19 @@ DrawioViewer.prototype.installToolbar = function()
 		var bs = this.graph.getBorderSizes();
 		toolbar.style.bottom = (container.offsetTop + bs.y + 4) + 'px';
 		toolbar.style.left = (container.offsetLeft + bs.x) + 'px';
-	
-		if (!mxClient.IS_TOUCH) 
+
+		if (!mxClient.IS_TOUCH)
 		{
 			toolbar.style.display = 'none';
-			
-			$(container.parentNode).hover(function() 
+
+			$(container.parentNode).hover(function()
 			{
 				toolbar.style.bottom = (container.offsetTop + bs.y + 4) + 'px';
 				toolbar.style.left = (container.offsetLeft + bs.x) + 'px';
-				
+
 				$(toolbar).fadeIn(100);
 			},
-			function() 
+			function()
 			{
 				$(toolbar).fadeOut(100);
 			});
@@ -161,27 +161,27 @@ DrawioViewer.prototype.installToolbar = function()
 	}
 }
 
-DrawioViewer.prototype.countVisibleButtons = function() 
+DrawioViewer.prototype.countVisibleButtons = function()
 {
 	var counter = 0;
-	
-	for(var key in this.buttons) 
+
+	for(var key in this.buttons)
 	{
 		var button = this.buttons[key];
-		
+
 		if (button.visible)
 		{
 			counter++;
 		}
 	}
-	
+
 	return counter;
 }
 
 DrawioViewer.prototype.init = function()
 {
 	this.loadStylesheet();
-	
+
 	// Makes the shadow brighter
 	mxConstants.SHADOWCOLOR = '#000000';
 	mxConstants.SHADOW_OPACITY = 0.25;
@@ -189,15 +189,15 @@ DrawioViewer.prototype.init = function()
 	this.graph.autoScroll = false;
 	this.graph.container.style.overflow = 'hidden';
 	this.graph.container.style.cursor = 'move';
-	
+
 	// Panning only enabled in lightbox to allow text selection in viewer
 	this.graph.setPanning(true);
-	
+
 	// Workaround for context trigger starting panning if ignoreCell is true
 	this.graph.panningHandler.useLeftButtonForPanning = true;
 	this.graph.panningHandler.usePopupTrigger = false;
 	this.graph.panningHandler.ignoreCell = true;
-	
+
 	this.graph.panningHandler.isForcePanningEvent = function(me)
 	{
 		return mxEvent.isLeftMouseButton(me.getEvent());
@@ -205,14 +205,14 @@ DrawioViewer.prototype.init = function()
 
 	// Folding only enabled in lightbox
 	this.graph.foldingEnabled = this.lightbox;
-	
+
 	// Overrides click handler to ignore graph enabled state
 	if (this.graph.foldingEnabled)
 	{
 		this.graph.cellRenderer.createControlClickHandler = function(state)
 		{
 			var graph = state.view.graph;
-			
+
 			return function (evt)
 			{
 				var collapse = !graph.isCellCollapsed(state.cell);
@@ -234,7 +234,7 @@ DrawioViewer.prototype.init = function()
 	this.graph.cellRenderer.getLabelValue = function(state)
 	{
 		var result = mxCellRenderer.prototype.getLabelValue.apply(this, arguments);
-		
+
 		if (state.view.graph.isHtmlLabel(state.cell))
 		{
 			if (state.style['html'] != 1)
@@ -246,7 +246,7 @@ DrawioViewer.prototype.init = function()
 				result = Graph.sanitizeHtml(result);
 			}
 		}
-		
+
 		return result;
 	};
 
@@ -254,12 +254,12 @@ DrawioViewer.prototype.init = function()
 	this.graph.click = function(me)
 	{
 		var cell = me.getCell();
-		
+
 		if (cell != null && !me.isConsumed() && (mxEvent.isTouchEvent(me.getEvent()) ||
 			mxEvent.isLeftMouseButton(me.getEvent())))
 		{
 			var href = this.getLinkForCell(cell);
-			
+
 			// Test cases:
 			// 1) the relative link without the Conf base path, with a leading slash, e.g. /download/attachment/....
 			// 2) the relative link with the Conf base path, with a leading slash, e.g. /confluence/download/attachmentss/...
@@ -270,7 +270,7 @@ DrawioViewer.prototype.init = function()
 			if (href != null)
 			{
 				var r = new RegExp('^(?:[a-z]+:)?//', 'i'); // https://stackoverflow.com/questions/10687099/how-to-test-if-a-url-string-is-absolute-or-relative
-				
+
 				if (!r.test(href))
 				{
 					// relative link
@@ -282,7 +282,7 @@ DrawioViewer.prototype.init = function()
 					}
 
 					// var cp = AJS.Confluence.getContextPath(); // TODO confluence call in a common module
-					
+
 					// Originally, links included the base path (but not the host), so there might be cases of the base path
 					// already being prepended. If the base path has changed, we can't recover those cases
 					// window.location.href = href.substring(0, cp.length) === cp ? href : cp + href; // prepends the context path if it's not already there
@@ -298,7 +298,7 @@ DrawioViewer.prototype.init = function()
 					var link = document.createElement('a');
 					link.href = href;
 					link.href = link.href; // hack to populate 'host' under IE
-				
+
 					if (link.host === location.host)
 					{
 						window.location.href = href;
@@ -309,19 +309,19 @@ DrawioViewer.prototype.init = function()
 					}
 				}
 			}
-			
+
 			me.consume();
 		}
 	};
 
 	this.graph.setTooltips(!mxClient.IS_TOUCH);
 
-	if (this.options.width != null) 
+	if (this.options.width != null)
 	{
 		this.graph.container.style.width = this.options.width + 'px';
 	}
-	
-	if (this.options.height != null) 
+
+	if (this.options.height != null)
 	{
 		this.graph.container.style.height = this.options.height + 'px';
 	}
@@ -331,7 +331,7 @@ DrawioViewer.prototype.init = function()
 	var graph = this.graph;
 	graph.updateZoomTimeout = null;
 	graph.cumulativeZoomFactor = 1;
-	
+
 	graph.lazyZoom = function(zoomIn)
 	{
 		if (this.updateZoomTimeout != null)
@@ -347,17 +347,17 @@ DrawioViewer.prototype.init = function()
 		{
 			this.cumulativeZoomFactor /= this.zoomFactor;
 		}
-		
+
 		this.cumulativeZoomFactor = Math.round(this.view.scale * this.cumulativeZoomFactor * 100) / 100 / this.view.scale;
-		
+
 		this.updateZoomTimeout = window.setTimeout(mxUtils.bind(this, function()
 		{
-			this.zoom(this.cumulativeZoomFactor);					
+			this.zoom(this.cumulativeZoomFactor);
 			this.cumulativeZoomFactor = 1;
 			this.updateZoomTimeout = null;
 		}), 20);
 	};
-	
+
 	if (this.lightbox)
 	{
 		mxEvent.addMouseWheelListener(mxUtils.bind(this, function(evt, up)
@@ -365,17 +365,17 @@ DrawioViewer.prototype.init = function()
 			if (!mxClient.IS_MAC || !mxEvent.isControlDown(evt))
 			{
 				var source = mxEvent.getSource(evt);
-				
+
 				while (source != null)
 				{
 					if (source == graph.container)
 					{
 						graph.lazyZoom(up);
 						mxEvent.consume(evt);
-						
+
 						return;
 					}
-					
+
 					source = source.parentNode;
 				}
 			}
@@ -388,30 +388,30 @@ DrawioViewer.prototype.resetGraphView = function()
 	this.graph.pageBreaksVisible = false;
 	this.graph.preferPageSize = false;
 	this.graph.pageVisible = false;
-	
+
 	if (!this.lightbox)
 	{
 		var update = mxUtils.bind(this, function()
 		{
 			this.graph.centerZoom = this.graph.panningHandler.panningEnabled;
-			
+
 			// If width and height are specified the height is overridden to match the diagram size
 			var autoSizeWidth = this.options.width == null;
 			var autoSizeHeight = this.options.height == null;
 			var bounds = this.graph.getGraphBounds();
 			var ratio = bounds.width / bounds.height;
-			
+
 			var width = autoSizeWidth ? bounds.width + 2 : this.options.width;
 			var height = autoSizeHeight ? (width / ratio) + 1 : this.options.height;
-	
+
 			this.graph.container.style.width = Math.ceil(width) + 'px';
 			this.graph.container.style.height = Math.ceil(height) + 'px';
 			this.graph.container.style.maxWidth = '100%';
-			
+
 			if (autoSizeWidth && autoSizeHeight)
 			{
 				this.translateOrigin();
-				
+
 				// Used for fast restore of initial position in zoom to fit button
 				this.initialX = this.graph.view.translate.x;
 				this.initialY = this.graph.view.translate.y;
@@ -420,13 +420,13 @@ DrawioViewer.prototype.resetGraphView = function()
 			{
 				this.graph.fit();
 			}
-	
+
 			//set the border after calling updateGraphComponnets() because the call sets it to ''
 			this.graph.container.style.border = this.options.border ? '1px solid #DDDDDD' : 'none';
 			this.graph.container.style.backgroundColor = (this.graph.background == null ||
 					this.graph.background == 'none') ? '#ffffff' : this.graph.background;
 		});
-		
+
 		// Workaround for invisible container is to move the container to the document body for rendering
 		if (!this.connect && (this.graph.container.clientWidth == 0 || this.graph.container.clientHeight == 0))
 		{
@@ -434,17 +434,17 @@ DrawioViewer.prototype.resetGraphView = function()
 			var nextSibling = this.graph.container.nextSibling;
 			var prevPosition = this.graph.container.style.position;
 			var prevVisible = this.graph.container.style.visible;
-			
+
 			// Moves to document body for rendering (needed for text measuring)
 			this.graph.container.style.position = 'absolute';
 			this.graph.container.style.visible = 'hidden';
-			
+
 			document.body.appendChild(this.graph.container);
-			
+
 			// Refresh required in visible DOM to update text bounding boxes
 			this.graph.refresh();
 			update();
-			
+
 			// Move it back into DOM tree position
 			if (nextSibling != null)
 			{
@@ -454,7 +454,7 @@ DrawioViewer.prototype.resetGraphView = function()
 			{
 				previousParent.appendChild(this.graph.container);
 			}
-			
+
 			// Restore position CSS
 			this.graph.container.style.visible = prevVisible;
 			this.graph.container.style.position = prevPosition;
@@ -486,7 +486,7 @@ DrawioViewer.prototype.loadGraph = function(diagramName, ceoId)
 		mxUtils.get(this.options.loadUrl, mxUtils.bind(this, function(req)
 		{
 			spinner.stop();
-			
+
 			if (req.getStatus() < 200 || req.getStatus() > 299)
 			{
 				this.showWarning(mxResources.get('error') + ' ' + req.getStatus());
@@ -525,11 +525,11 @@ DrawioViewer.prototype.loadStylesheet = function()
 
 DrawioViewer.prototype.renderButtons = function()
 {
-	for (var key in this.buttons) 
+	for (var key in this.buttons)
 	{
 		var button = this.buttons[key];
-		
-		if (button.visible) 
+
+		if (button.visible)
 		{
 			this.addToolbarButton(this.toolbar, button);
 		}
@@ -558,11 +558,11 @@ DrawioViewer.prototype.addToolbarButton = function(toolbar, drawioButton)
 
 	} else
 	{
-		if(drawioButton.linkButton) 
+		if(drawioButton.linkButton)
 		{
 			button.href = drawioButton.url;
 		}
-		else 
+		else
 		{
 			mxEvent.addListener(button, 'click', function(evt)
 			{
@@ -604,7 +604,7 @@ DrawioViewer.prototype.createSpinner = function(container)
 	return new Spinner(opts).spin(container);
 };
 
-DrawioViewer.prototype.show = function(container) 
+DrawioViewer.prototype.show = function(container)
 {
 	this.graph = new Graph(container);
 	this.graph.id = this.id;
@@ -619,38 +619,38 @@ DrawioViewer.prototype.show = function(container)
 	{
 		this.loadGraph(this.diagramName, this.ceoId);
 	}
-	
-	if (this.options.viewerToolbar) 
+
+	if (this.options.viewerToolbar)
 	{
 		this.installToolbar();
 		this.renderButtons();
 	}
-	
-	if (this.options.licenseStatus == 'NO_LICENSE') 
+
+	if (this.options.licenseStatus == 'NO_LICENSE')
 	{
 		this.showWarning(mxResources.get('drawio.reader.noLicense'));
-	} 
-	else if (this.options.licenseStatus == 'EVAL_LICENSE') 
+	}
+	else if (this.options.licenseStatus == 'EVAL_LICENSE')
 	{
 		this.showWarning(mxResources.get('drawio.reader.evaluation'));
-	} 
-	else if (this.options.licenseStatus == 'EVAL_EXPIRED') 
+	}
+	else if (this.options.licenseStatus == 'EVAL_EXPIRED')
 	{
 		this.showWarning(mxResources.get('drawio.reader.evaluationExpired'));
-	} 
-	else if (this.options.licenseStatus == 'VERSION_MISMATCH') 
+	}
+	else if (this.options.licenseStatus == 'VERSION_MISMATCH')
 	{
 		this.showWarning(mxResources.get('drawio.reader.versionMismatch', ['https://support.draw.io/pages/viewpage.action?pageId=11829320']));
 	}
-	else if (this.options.licenseStatus == 'USER_MISMATCH') 
+	else if (this.options.licenseStatus == 'USER_MISMATCH')
 	{
 		this.showWarning(mxResources.get('drawio.reader.userMismatch', ['https://support.draw.io/pages/viewpage.action?pageId=11829323']));
 	}
-	
-	
+
+
 };
 
-DrawioViewer.prototype.showWarning = function(msg) 
+DrawioViewer.prototype.showWarning = function(msg)
 {
 	var div = document.createElement('div');
 	div.style.position = 'absolute';
@@ -666,42 +666,42 @@ DrawioViewer.prototype.showWarning = function(msg)
 	div.style.whiteSpace = 'nowrap';
 	span = document.createElement('span');
 	span.innerHTML = msg;
-	
+
 	div.appendChild(span);
-	
+
 	this.graph.container.parentNode.appendChild(div);
 };
 
-DrawioViewer.prototype.showLightbox = function() 
+DrawioViewer.prototype.showLightbox = function()
 {
 	console.log('Lightbox feature not implemented.');
 };
 
-DrawioViewer.prototype.createButtons = function() 
+DrawioViewer.prototype.createButtons = function()
 {
 	var viewer = this;
-	var buttons = {}; 
-	
+	var buttons = {};
+
 	var enableButton = typeof this.options.disableButtons === 'undefined' ? true : !this.options.disableButtons;
 	var canEdit = this.options.userCanEdit && enableButton;
 	var canRemove = this.options.userCanRemove && enableButton;
 
 	var autoSizeWidth = this.options.width == null;
 	var autoSizeHeight = this.options.height == null;
-	
+
 	buttons[DrawioViewerActions.EDIT] = new DrawioViewerButton(
 	{
 		label : mxResources.get('diagramly.reader.edit'),
-		icon : viewer.options.imagePath + '/edit.png', 
+		icon : viewer.options.imagePath + '/edit.png',
 		url : viewer.options.editUrl,
 		enabled : canEdit,
 		linkButton : true
 	});
-	
+
 	buttons[DrawioViewerActions.REMOVE] = new DrawioViewerButton(
 	{
 		label : mxResources.get('diagramly.reader.remove'),
-		icon : viewer.options.imagePath + '/remove.png', 
+		icon : viewer.options.imagePath + '/remove.png',
 		clickHandler : function()
 		{
 			if (confirm(mxResources.get('diagramly.reader.confirmDelete')))
@@ -711,11 +711,11 @@ DrawioViewer.prototype.createButtons = function()
 		},
 		enabled : canRemove
 	});
-	
+
 	buttons[DrawioViewerActions.ACTUAL_SIZE] = new DrawioViewerButton(
 	{
 		label : mxResources.get('diagramly.reader.zoomActual'),
-		icon : viewer.options.imagePath + '/zoomActual.png', 
+		icon : viewer.options.imagePath + '/zoomActual.png',
 		clickHandler : function()
 		{
 			viewer.graph.zoomActual();
@@ -723,11 +723,11 @@ DrawioViewer.prototype.createButtons = function()
 		},
 		enabled : enableButton
 	});
-	
+
 	buttons[DrawioViewerActions.ZOOM_TO_FIT] = new DrawioViewerButton(
 	{
 		label : (this.lightbox) ? mxResources.get('diagramly.reader.zoomActual') : mxResources.get('diagramly.reader.fit'),
-		icon : (this.lightbox) ? viewer.options.imagePath + '/zoomActual.png' : viewer.options.imagePath + '/zoomFit.gif', 
+		icon : (this.lightbox) ? viewer.options.imagePath + '/zoomActual.png' : viewer.options.imagePath + '/zoomFit.gif',
 		clickHandler : mxUtils.bind(this, function()
 		{
 			if (this.lightbox)
@@ -750,44 +750,44 @@ DrawioViewer.prototype.createButtons = function()
 		}),
 		enabled : enableButton
 	});
-	
+
 	buttons[DrawioViewerActions.ZOOM_OUT] = new DrawioViewerButton(
 	{
 		label : mxResources.get('diagramly.reader.zoomOut'),
-		icon : viewer.options.imagePath + '/zoomOut.gif', 
+		icon : viewer.options.imagePath + '/zoomOut.gif',
 		clickHandler : function()
 		{
 			viewer.graph.zoomOut();
 		},
 		enabled : enableButton
 	});
-	
+
 	buttons[DrawioViewerActions.ZOOM_IN] = new DrawioViewerButton(
 	{
 		label : mxResources.get('diagramly.reader.zoomIn'),
-		icon : viewer.options.imagePath + '/zoomIn.gif', 
+		icon : viewer.options.imagePath + '/zoomIn.gif',
 		clickHandler : function()
 		{
 			viewer.graph.zoomIn();
 		},
 		enabled : enableButton
 	});
-	
+
 	buttons[DrawioViewerActions.EXPAND] = new DrawioViewerButton(
 	{
 		label : mxResources.get('diagramly.reader.fullScreen'),
-		icon : viewer.options.imagePath + '/largeView.png', 
+		icon : viewer.options.imagePath + '/largeView.png',
 		clickHandler : mxUtils.bind(this, function()
 		{
 			this.showLightbox();
 		}),
 		enabled : enableButton
 	});
-	
+
 	buttons[DrawioViewerActions.CLOSE] = new DrawioViewerButton(
 	{
 		label : mxResources.get('diagramly.reader.closeFullScreen'),
-		icon : viewer.options.imagePath + '/closeLargeView.gif', 
+		icon : viewer.options.imagePath + '/closeLargeView.gif',
 		clickHandler : function()
 		{
 			viewer.popupWindow.remove();
@@ -795,11 +795,11 @@ DrawioViewer.prototype.createButtons = function()
 		enabled : enableButton,
 		visible : false
 	});
-	
+
 	return buttons;
 };
 
-DrawioViewerActions = 
+DrawioViewerActions =
 {
 	EDIT : 'edit',
 	REMOVE : 'remove',
@@ -811,7 +811,7 @@ DrawioViewerActions =
 	CLOSE : 'close'
 };
 
-function DrawioViewerButton(options) 
+function DrawioViewerButton(options)
 {
 	this.label = options.label;
 	this.clickHandler = options.clickHandler;

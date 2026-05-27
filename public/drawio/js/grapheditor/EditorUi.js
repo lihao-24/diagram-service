@@ -7,11 +7,11 @@
 EditorUi = function(editor, container, lightbox)
 {
 	mxEventSource.call(this);
-	
+
 	this.destroyFunctions = [];
 	this.editor = editor || new Editor();
 	this.container = container || document.body;
-	
+
 	var ui = this;
 	var graph = this.editor.graph;
 	graph.lightbox = lightbox;
@@ -23,7 +23,7 @@ EditorUi = function(editor, container, lightbox)
 	{
 		var bounds = graphGetGraphBounds.apply(this, arguments);
 		var img = this.backgroundImage;
-		
+
 		if (img != null && img.width != null && img.height != null)
 		{
 			var t = this.view.translate;
@@ -43,13 +43,13 @@ EditorUi = function(editor, container, lightbox)
 	{
 		this.lazyZoomDelay = 0;
 	}
-	
+
 	// Installs selection state listener
 	this.selectionStateListener = mxUtils.bind(this, function(sender, evt)
 	{
 		this.clearSelectionState();
 	});
-	
+
 	graph.getSelectionModel().addListener(mxEvent.CHANGE, this.selectionStateListener);
 	graph.getModel().addListener(mxEvent.CHANGE, this.selectionStateListener);
 	graph.addListener(mxEvent.EDITING_STARTED, this.selectionStateListener);
@@ -89,16 +89,16 @@ EditorUi = function(editor, container, lightbox)
 			mxUtils.clearSelection();
 		};
 	}
-	
+
     // Creates the user interface
 	this.actions = new Actions(this);
 	this.menus = this.createMenus();
-	
+
 	if (!graph.standalone)
 	{
 		var vertexStyleIgnored = false;
 		var edgeStyleIgnored = false;
-		
+
 		// Note: Everything that is not in styles is ignored (styles is augmented below)
 		this.setDefaultStyle = function(cell)
 		{
@@ -133,11 +133,11 @@ EditorUi = function(editor, container, lightbox)
 				{
 					graph.currentVertexStyle = {}
 				}
-	
+
 				this.fireEvent(new mxEventObject('styleChanged',
 					'keys', keys, 'values', values,
 					'cells', [cell], 'force', true));
-				
+
 				// Blocks update of default style with style changes
 				// and allows change of edge style if default style
 				// was changed using this function via app UI
@@ -164,21 +164,21 @@ EditorUi = function(editor, container, lightbox)
 			graph.pasteEdgeStyle = false;
 			edgeStyleIgnored = false;
 			vertexStyleIgnored = false;
-			
+
 			// Updates UI
 			this.fireEvent(new mxEventObject('styleChanged', 'keys', [], 'values', [], 'cells', []));
 		};
-		
+
 		graph.addListener('cellsInserted', function(sender, evt)
 		{
 			graph.pasteCellStyles(graph.includeDescendants(evt.getProperty('cells')));
 		});
-		
+
 		graph.addListener('textInserted', function(sender, evt)
 		{
 			graph.pasteCellStyles(evt.getProperty('cells'));
 		});
-		
+
 		this.createDivs();
 		this.createUi();
 		this.refresh();
@@ -190,10 +190,10 @@ EditorUi = function(editor, container, lightbox)
 			{
 				evt = window.event;
 			}
-			
+
 			return graph.isEditing() || (evt != null && this.isSelectionAllowed(evt));
 		});
-		
+
 		// Disables text selection while not editing and no dialog visible
 		if (this.container == document.body && (!this.editor.chromeless ||
 			this.editor.editable))
@@ -208,7 +208,7 @@ EditorUi = function(editor, container, lightbox)
 			this.sidebarContainer.onmousedown = textEditing;
 			this.formatContainer.onselectstart = textEditing;
 			this.formatContainer.onmousedown = textEditing;
-			
+
 			if (this.tabContainer != null)
 			{
 				// Mouse down is needed for drag and drop
@@ -240,9 +240,9 @@ EditorUi = function(editor, container, lightbox)
 
 					return result;
 				};
-				
+
 				var ver = iOSversion();
-				
+
 				if (ver != null && ver[0] >= 16)
 				{
 					mxUtils.setPrefixedStyle(this.menubarContainer.style, 'userSelect', 'none');
@@ -257,7 +257,7 @@ EditorUi = function(editor, container, lightbox)
 				}
 			}
 		}
-		
+
 		// And uses built-in context menu while editing
 		if (!this.editor.chromeless || this.editor.editable)
 		{
@@ -267,7 +267,7 @@ EditorUi = function(editor, container, lightbox)
 				if (evt != null)
 				{
 					var source = mxEvent.getSource(evt);
-					
+
 					if (source.nodeName == 'A')
 					{
 						while (source != null)
@@ -276,15 +276,15 @@ EditorUi = function(editor, container, lightbox)
 							{
 								return true;
 							}
-							
+
 							source = source.parentNode;
 						}
 					}
 				}
-				
+
 				return textEditing(evt);
 			};
-			
+
 			// Allows browser context menu outside of diagram and sidebar
 			this.diagramContainer.oncontextmenu = linkHandler;
 		}
@@ -292,21 +292,21 @@ EditorUi = function(editor, container, lightbox)
 		{
 			graph.panningHandler.usePopupTrigger = false;
 		}
-	
+
 		// Contains the main graph instance inside the given panel
 		graph.init(this.diagramContainer);
-		
+
 	    // Improves line wrapping for in-place editor
 	    if (mxClient.IS_SVG && graph.view.getDrawPane() != null)
 	    {
 	        var root = graph.view.getDrawPane().ownerSVGElement;
-	        
+
 	        if (root != null)
 	        {
 	            root.style.position = 'absolute';
 	        }
 	    }
-	    
+
 		// Creates hover icons
 		this.hoverIcons = this.createHoverIcons();
 
@@ -423,7 +423,7 @@ EditorUi = function(editor, container, lightbox)
 		mxEvent.addListener(this.diagramContainer, 'mousemove', mxUtils.bind(this, function(evt)
 		{
 			var off = mxUtils.getOffset(this.diagramContainer);
-			
+
 			if (mxEvent.getClientX(evt) - off.x - this.diagramContainer.clientWidth > 0 ||
 				mxEvent.getClientY(evt) - off.y - this.diagramContainer.clientHeight > 0)
 			{
@@ -434,15 +434,15 @@ EditorUi = function(editor, container, lightbox)
 				this.diagramContainer.removeAttribute('title');
 			}
 		}));
-		
+
 		// Overrides hovericons to disable while space key is pressed
 		var hoverIconsIsResetEvent = this.hoverIcons.isResetEvent;
-		
+
 		this.hoverIcons.isResetEvent = function(evt, allowShift)
 		{
 			return ui.isSpaceDown() || hoverIconsIsResetEvent.apply(this, arguments);
 		};
-		
+
 		this.keydownHandler = mxUtils.bind(this, function(evt)
 		{
 			// In passive scroll mode, only handle keyboard events when the
@@ -486,9 +486,9 @@ EditorUi = function(editor, container, lightbox)
 				this.hideDialog(null, true);
 			}
 		});
-	   	
+
 		mxEvent.addListener(document, 'keydown', this.keydownHandler);
-		
+
 		this.keyupHandler = mxUtils.bind(this, function(evt)
 		{
 			if (graph.container != null)
@@ -499,9 +499,9 @@ EditorUi = function(editor, container, lightbox)
 			this.spaceDown = false;
 			this.shiftDown = false;
 		});
-	
+
 		mxEvent.addListener(document, 'keyup', this.keyupHandler);
-	    
+
 	    // Forces panning for middle and right mouse buttons
 		var panningHandlerIsForcePanningEvent = graph.panningHandler.isForcePanningEvent;
 		graph.panningHandler.isForcePanningEvent = function(me)
@@ -519,7 +519,7 @@ EditorUi = function(editor, container, lightbox)
 				mxEvent.isRightMouseButton(me.getEvent())) ||
 				mxEvent.isMiddleMouseButton(me.getEvent())));
 		};
-	
+
 		// Ctrl/Cmd+Enter applies editing value except in Safari where Ctrl+Enter creates
 		// a new line (while Enter creates a new paragraph and Shift+Enter stops)
 		var cellEditorIsStopEditingEvent = graph.cellEditor.isStopEditingEvent;
@@ -530,15 +530,15 @@ EditorUi = function(editor, container, lightbox)
 				(mxClient.IS_MAC && mxEvent.isMetaDown(evt)) ||
 				(mxClient.IS_SF && mxEvent.isShiftDown(evt))));
 		};
-				
+
 		// Adds space+wheel for zoom
 		var graphIsZoomWheelEvent = graph.isZoomWheelEvent;
-		
+
 		graph.isZoomWheelEvent = function()
 		{
 			return ui.isSpaceDown() || graphIsZoomWheelEvent.apply(this, arguments);
 		};
-		
+
 		// Hides elements based on width
 		var hideToolbarElements = mxUtils.bind(this, function()
 		{
@@ -548,7 +548,7 @@ EditorUi = function(editor, container, lightbox)
 					document.documentElement.clientWidth ||
 					document.body.clientWidth;
 				var temp = this.toolbar.container.firstChild;
-				
+
 				while (temp != null)
 				{
 					var minWidth = temp.getAttribute('data-min-width');
@@ -566,20 +566,20 @@ EditorUi = function(editor, container, lightbox)
 				}
 			}
 		});
-		
+
 		// Switches toolbar for text editing
 		var textMode = false;
 		var fontMenu = null;
 		var sizeMenu = null;
 		var nodes = null;
-		
+
 		var updateToolbar = mxUtils.bind(this, function()
 		{
 			if (this.toolbar != null && textMode != graph.cellEditor.isContentEditing())
 			{
 				var node = this.toolbar.container.firstChild;
 				var newNodes = [];
-				
+
 				while (node != null)
 				{
 					var tmp = node.nextSibling;
@@ -587,11 +587,11 @@ EditorUi = function(editor, container, lightbox)
 					newNodes.push(node);
 					node = tmp;
 				}
-				
+
 				// Saves references to special items
 				var tmp1 = this.toolbar.fontMenu;
 				var tmp2 = this.toolbar.sizeMenu;
-				
+
 				if (nodes == null)
 				{
 					this.toolbar.createTextToolbar();
@@ -602,12 +602,12 @@ EditorUi = function(editor, container, lightbox)
 					{
 						this.toolbar.container.appendChild(nodes[i]);
 					}
-					
+
 					// Restores references to special items
 					this.toolbar.fontMenu = fontMenu;
 					this.toolbar.sizeMenu = sizeMenu;
 				}
-				
+
 				textMode = graph.cellEditor.isContentEditing();
 				fontMenu = tmp1;
 				sizeMenu = tmp2;
@@ -634,24 +634,24 @@ EditorUi = function(editor, container, lightbox)
 		{
 			return ui.dialog == null;
 		};
-		
+
 		// Overrides cell editor to update toolbar
 		var cellEditorStartEditing = graph.cellEditor.startEditing;
 		graph.cellEditor.startEditing = function()
 		{
 			cellEditorStartEditing.apply(this, arguments);
 			updateToolbar();
-			
+
 			if (graph.cellEditor.isContentEditing())
 			{
 				var updating = false;
-				
+
 				var updateCssHandler = function()
 				{
 					if (!updating)
 					{
 						updating = true;
-					
+
 						window.setTimeout(function()
 						{
 							var node = graph.getSelectedEditingElement();
@@ -659,19 +659,19 @@ EditorUi = function(editor, container, lightbox)
 							if (node != null)
 							{
 								var css = mxUtils.getCurrentStyle(node);
-		
+
 								if (css != null && ui.toolbar != null)
 								{
 									ui.toolbar.setFontName(mxUtils.getCssFontFamily(css.fontFamily));
 									ui.toolbar.setFontSize(parseInt(css.fontSize));
 								}
 							}
-							
+
 							updating = false;
 						}, 0);
 					}
 				};
-				
+
 				mxEvent.addListener(graph.cellEditor.textarea, 'input', updateCssHandler)
 				mxEvent.addListener(graph.cellEditor.textarea, 'touchend', updateCssHandler);
 				mxEvent.addListener(graph.cellEditor.textarea, 'mouseup', updateCssHandler);
@@ -679,7 +679,7 @@ EditorUi = function(editor, container, lightbox)
 				updateCssHandler();
 			}
 		};
-		
+
 		// Updates toolbar and handles possible errors
 		var cellEditorStopEditing = graph.cellEditor.stopEditing;
 		graph.cellEditor.stopEditing = function(cell, trigger)
@@ -694,10 +694,10 @@ EditorUi = function(editor, container, lightbox)
 				ui.handleError(e);
 			}
 		};
-		
+
 	    // Enables scrollbars and sets cursor style for the container
 		graph.container.setAttribute('tabindex', '0');
-	   	graph.container.style.cursor = 'default';
+		graph.container.style.cursor = 'default';
 
 		// Workaround for page scroll if embedded via iframe
 		if (window.self === window.top && graph.container.parentNode != null)
@@ -711,25 +711,25 @@ EditorUi = function(editor, container, lightbox)
 				// ignores error in old versions of IE
 			}
 		}
-	
-	   	// Keeps graph container focused on mouse down
-	   	var graphFireMouseEvent = graph.fireMouseEvent;
-	   	graph.fireMouseEvent = function(evtName, me, sender)
-	   	{
+
+		// Keeps graph container focused on mouse down
+		var graphFireMouseEvent = graph.fireMouseEvent;
+		graph.fireMouseEvent = function(evtName, me, sender)
+		{
 			try
 			{
 				if (evtName == mxEvent.MOUSE_DOWN)
 				{
 					this.container.focus();
 				}
-				
+
 				graphFireMouseEvent.apply(this, arguments);
 			}
 			catch (e)
 			{
 				ui.handleError(e);
 			}
-	   	};
+		};
 
 		// Adds error handling for foldCells
 		var graphFoldCells = graph.foldCells;
@@ -744,10 +744,10 @@ EditorUi = function(editor, container, lightbox)
 				ui.handleError(e);
 			}
 		};
-	
-	   	// Configures automatic expand on mouseover
+
+		// Configures automatic expand on mouseover
 		graph.popupMenuHandler.autoExpand = true;
-	
+
 	    // Installs context menu
 		if (this.menus != null)
 		{
@@ -756,16 +756,16 @@ EditorUi = function(editor, container, lightbox)
 				this.menus.createPopupMenu(menu, cell, evt);
 			});
 		}
-		
+
 		// Hides context menu
 		mxEvent.addGestureListeners(document, mxUtils.bind(this, function(evt)
 		{
 			graph.popupMenuHandler.hideMenu();
 		}));
-	
+
 	    // Create handler for key events
 		this.keyHandler = this.createKeyHandler(editor);
-	    
+
 		// Getter for key handler
 		this.getKeyHandler = function()
 		{
@@ -775,7 +775,7 @@ EditorUi = function(editor, container, lightbox)
 		graph.connectionHandler.addListener(mxEvent.CONNECT, function(sender, evt)
 		{
 			var cells = [evt.getProperty('cell')];
-			
+
 			if (evt.getProperty('terminalInserted'))
 			{
 				cells.push(evt.getProperty('terminal'));
@@ -788,7 +788,7 @@ EditorUi = function(editor, container, lightbox)
 					}
 				}, 0);
 			}
-			
+
 			graph.pasteCellStyles(cells);
 		});
 
@@ -844,7 +844,7 @@ EditorUi = function(editor, container, lightbox)
 		this.addListener('styleChanged', mxUtils.bind(this, function(sender, evt)
 		{
 			var force = evt.getProperty('force');
-			
+
 			// Checks if edges and/or vertices were modified
 			if (this.updateDefaultStyle || force)
 			{
@@ -861,7 +861,7 @@ EditorUi = function(editor, container, lightbox)
 				this.toolbar.setFontSize(graph.currentVertexStyle['fontSize'] ||
 					Menus.prototype.defaultFontSize);
 				var ss = this.getSelectionState();
-				
+
 				if (this.toolbar.edgeStyleMenu != null)
 				{
 					edgeStyleImage = this.getImageForEdgeStyle(graph.currentEdgeStyle);
@@ -871,7 +871,7 @@ EditorUi = function(editor, container, lightbox)
 						this.toolbar.edgeStyleMenu.style.backgroundImage = 'url(' + edgeStyleImage + ')';
 					}
 				}
-				
+
 				if (this.toolbar.edgeShapeMenu != null)
 				{
 					edgeShapeImage = this.getImageForEdgeShape(graph.currentEdgeStyle);
@@ -883,7 +883,7 @@ EditorUi = function(editor, container, lightbox)
 				}
 			}
 		}));
-		
+
 		// Update font size and font family labels
 		if (this.toolbar != null)
 		{
@@ -891,33 +891,33 @@ EditorUi = function(editor, container, lightbox)
 			{
 				var ff = graph.currentVertexStyle['fontFamily'] || 'Helvetica';
 				var fs = String(graph.currentVertexStyle['fontSize'] || '12');
-			    	var state = graph.getView().getState(graph.getSelectionCell());
-			    	
-			    	if (state != null)
-			    	{
-			    		ff = state.style[mxConstants.STYLE_FONTFAMILY] || ff;
-			    		fs = state.style[mxConstants.STYLE_FONTSIZE] || fs;
-			    		
-			    		if (ff.length > 10)
-			    		{
-			    			ff = ff.substring(0, 8) + '...';
-			    		}
-			    	}
-			    	
-			    	this.toolbar.setFontName(ff);
-			    	this.toolbar.setFontSize(fs);
+				var state = graph.getView().getState(graph.getSelectionCell());
+
+				if (state != null)
+				{
+					ff = state.style[mxConstants.STYLE_FONTFAMILY] || ff;
+					fs = state.style[mxConstants.STYLE_FONTSIZE] || fs;
+
+					if (ff.length > 10)
+					{
+						ff = ff.substring(0, 8) + '...';
+					}
+				}
+
+				this.toolbar.setFontName(ff);
+				this.toolbar.setFontSize(fs);
 			});
-			
+
 		    graph.getSelectionModel().addListener(mxEvent.CHANGE, update);
 		    graph.getModel().addListener(mxEvent.CHANGE, update);
 		}
-		
+
 		// Makes sure the current layer is visible when cells are added
 		graph.addListener(mxEvent.CELLS_ADDED, function(sender, evt)
 		{
 			var cells = evt.getProperty('cells');
 			var parent = evt.getProperty('parent');
-			
+
 			if (parent != null && graph.getModel().isLayer(parent) &&
 				!graph.isCellVisible(parent) && cells != null &&
 				cells.length > 0)
@@ -925,7 +925,7 @@ EditorUi = function(editor, container, lightbox)
 				graph.getModel().setVisible(parent, true);
 			}
 		});
-		
+
 		// Selects parent layer for current selection
 		if (Graph.selectParentLayer)
 		{
@@ -951,15 +951,15 @@ EditorUi = function(editor, container, lightbox)
 				this.hideCurrentMenu();
 			}
 		});
-		
+
 		mxEvent.addGestureListeners(document, this.gestureHandler);
-	
+
 		// Updates the editor UI after the window has been resized or the orientation changes
 		// Timeout is workaround for old IE versions which have a delay for DOM client sizes.
 		var resizeThread = null;
 
 		this.resizeHandler = mxUtils.bind(this, function()
-	   	{
+		{
 			if (resizeThread != null)
 			{
 				window.clearTimeout(resizeThread);
@@ -970,29 +970,29 @@ EditorUi = function(editor, container, lightbox)
 				resizeThread = null;
 				this.windowResized();
 			}), 100);
-	   	});
-		
-	   	mxEvent.addListener(window, 'resize', this.resizeHandler);
-	   	
-	   	this.orientationChangeHandler = mxUtils.bind(this, function()
-	   	{
-	   		this.refresh();
-	   	});
-	   	
-	   	mxEvent.addListener(window, 'orientationchange', this.orientationChangeHandler);
-	   	
+		});
+
+		mxEvent.addListener(window, 'resize', this.resizeHandler);
+
+		this.orientationChangeHandler = mxUtils.bind(this, function()
+		{
+			this.refresh();
+		});
+
+		mxEvent.addListener(window, 'orientationchange', this.orientationChangeHandler);
+
 		// Workaround for bug on iOS see
 		// http://stackoverflow.com/questions/19012135/ios-7-ipad-safari-landscape-innerheight-outerheight-layout-issue
 		if (mxClient.IS_IOS && !window.navigator.standalone && typeof Menus !== 'undefined')
 		{
 			this.scrollHandler = mxUtils.bind(this, function()
-		   	{
-		   		window.scrollTo(0, 0);
-		   	});
-			
-		   	mxEvent.addListener(window, 'scroll', this.scrollHandler);
+			{
+				window.scrollTo(0, 0);
+			});
+
+			mxEvent.addListener(window, 'scroll', this.scrollHandler);
 		}
-	
+
 		/**
 		 * Sets the initial scrollbar locations after a file was loaded.
 		 */
@@ -1000,7 +1000,7 @@ EditorUi = function(editor, container, lightbox)
 		{
 			this.resetScrollbars();
 		}));
-		
+
 		/**
 		 * Repaints the grid.
 		 */
@@ -1008,12 +1008,12 @@ EditorUi = function(editor, container, lightbox)
 		{
 			graph.view.validateBackground();
 		}));
-		
+
 		this.addListener('backgroundColorChanged', mxUtils.bind(this, function()
 		{
 			graph.view.validateBackground();
 		}));
-	
+
 		/**
 		 * Repaints the grid.
 		 */
@@ -1024,13 +1024,13 @@ EditorUi = function(editor, container, lightbox)
 				graph.view.validateBackground();
 			}
 		}));
-		
-	   	// Resets UI, updates action and menu states
-	   	this.editor.resetGraph();
+
+		// Resets UI, updates action and menu states
+		this.editor.resetGraph();
 	}
 
 	this.init();
-	
+
 	if (!graph.standalone)
 	{
 		this.open();
@@ -1048,24 +1048,24 @@ EditorUi = function(editor, container, lightbox)
  EditorUi.parsePng = function(f, fn, error)
  {
 	 var pos = 0;
-	 
+
 	 function fread(d, count)
 	 {
 		 var start = pos;
 		 pos += count;
-		 
+
 		 return d.substring(start, pos);
 	 };
-	 
+
 	 // Reads unsigned long 32 bit big endian
 	 function _freadint(d)
 	 {
 		 var bytes = fread(d, 4);
-		 
+
 		 return bytes.charCodeAt(3) + (bytes.charCodeAt(2) << 8) +
 			 (bytes.charCodeAt(1) << 16) + (bytes.charCodeAt(0) << 24);
 	 };
-	 
+
 	 // Checks signature
 	 if (fread(f,8) != String.fromCharCode(137) + 'PNG' + String.fromCharCode(13, 10, 26, 10))
 	 {
@@ -1073,30 +1073,30 @@ EditorUi = function(editor, container, lightbox)
 		 {
 			 error();
 		 }
-		 
+
 		 return;
 	 }
-	 
+
 	 // Reads header chunk
 	 fread(f,4);
-	 
+
 	 if (fread(f,4) != 'IHDR')
 	 {
 		 if (error != null)
 		 {
 			 error();
 		 }
-		 
+
 		 return;
 	 }
-	 
+
 	 fread(f, 17);
-	 
+
 	 do
 	 {
 		 var n = _freadint(f);
 		 var type = fread(f,4);
-		 
+
 		 if (fn != null)
 		 {
 			 if (fn(pos - 8, type, n))
@@ -1104,10 +1104,10 @@ EditorUi = function(editor, container, lightbox)
 				 break;
 			 }
 		 }
-		 
+
 		 value = fread(f,n);
 		 fread(f,4);
-		 
+
 		 if (type == 'IEND')
 		 {
 			 break;
@@ -1115,7 +1115,7 @@ EditorUi = function(editor, container, lightbox)
 	 }
 	 while (n);
  };
- 
+
 // Extends mxEventSource
 mxUtils.extend(EditorUi, mxEventSource);
 
@@ -1187,14 +1187,14 @@ EditorUi.prototype.shiftDown = false;
 EditorUi.prototype.init = function()
 {
 	var graph = this.editor.graph;
-	
+
 	if (!graph.standalone)
 	{
 		if (urlParams['shape-picker'] != '0')
 		{
 			this.installShapePicker();
 		}
-		
+
 		// Hides tooltips and connection points when scrolling
 		mxEvent.addListener(graph.container, 'scroll', mxUtils.bind(this, function()
 		{
@@ -1205,19 +1205,19 @@ EditorUi.prototype.init = function()
 				graph.connectionHandler.constraintHandler.reset();
 			}
 		}));
-		
+
 		// Hides tooltip on escape
 		graph.addListener(mxEvent.ESCAPE, mxUtils.bind(this, function()
 		{
 			graph.tooltipHandler.hide();
 			var rb = graph.getRubberband();
-			
+
 			if (rb != null)
 			{
 				rb.cancel();
 			}
 		}));
-		
+
 		mxEvent.addListener(graph.container, 'keydown', mxUtils.bind(this, function(evt)
 		{
 			this.onKeyDown(evt);
@@ -1232,31 +1232,31 @@ EditorUi.prototype.init = function()
 		// Updates action states
 		this.addUndoListener();
 		this.addBeforeUnloadListener();
-		
+
 		graph.getSelectionModel().addListener(mxEvent.CHANGE, mxUtils.bind(this, function()
 		{
 			this.updateActionStates();
 		}));
-		
+
 		graph.getModel().addListener(mxEvent.CHANGE, mxUtils.bind(this, function()
 		{
 			this.updateActionStates();
 		}));
-		
+
 		// Changes action states after change of default parent
 		var graphSetDefaultParent = graph.setDefaultParent;
 		var ui = this;
-		
+
 		this.editor.graph.setDefaultParent = function()
 		{
 			graphSetDefaultParent.apply(this, arguments);
 			ui.updateActionStates();
 		};
-		
+
 		// Hack to make showLinkDialog and editLink available in vertex handler
 		graph.showLinkDialog = mxUtils.bind(ui, ui.showLinkDialog);
 		graph.editLink = ui.actions.get('editLink').funct;
-		
+
 		this.updateActionStates();
 
 		// Clipboard overrides mxClipboard globally and must not be installed
@@ -1269,7 +1269,7 @@ EditorUi.prototype.init = function()
 		}
 
 		this.initCanvas();
-		
+
 		if (this.format != null)
 		{
 			this.format.init();
@@ -1294,7 +1294,7 @@ EditorUi.prototype.getSelectionState = function()
 	{
 		this.selectionState = this.createSelectionState();
 	}
-	
+
 	return this.selectionState;
 };
 
@@ -1307,11 +1307,11 @@ EditorUi.prototype.createSelectionState = function()
 	var cells = graph.getSelectionCells();
 	var result = this.initSelectionState();
 	var initial = true;
-	
+
 	for (var i = 0; i < cells.length; i++)
 	{
 		var style = graph.getCurrentCellStyle(cells[i]);
-	
+
 		if (mxUtils.getValue(style, mxConstants.STYLE_EDITABLE, '1') != '0')
 		{
 			this.updateSelectionStateForCell(result, cells[i], cells, initial);
@@ -1326,21 +1326,21 @@ EditorUi.prototype.createSelectionState = function()
 		result.customProperties = {};
 		var vertices = result.vertices;
 		var edges = result.edges;
-		
-		for (var i = 0; i < vertices.length; i++) 
+
+		for (var i = 0; i < vertices.length; i++)
 		{
 			this.findCommonProperties(vertices[i],
 				result.customProperties,
 				i == 0, result);
 		}
-		
-		for (var i = 0; i < edges.length; i++) 
+
+		for (var i = 0; i < edges.length; i++)
 		{
 			this.findCommonProperties(edges[i], result.customProperties,
 				vertices.length == 0 && i == 0, result);
 		}
 	}
-	
+
 	return result;
 };
 
@@ -1367,7 +1367,7 @@ EditorUi.prototype.findCommonProperties = function(cell, properties, addAll, sst
 					if (key != null)
 					{
 						var found = false;
-						
+
 						for (var i = 0; i < custProperties.length; i++)
 						{
 							if (custProperties[i].name == key &&
@@ -1377,7 +1377,7 @@ EditorUi.prototype.findCommonProperties = function(cell, properties, addAll, sst
 								break;
 							}
 						}
-						
+
 						if (!found)
 						{
 							delete properties[key];
@@ -1387,11 +1387,11 @@ EditorUi.prototype.findCommonProperties = function(cell, properties, addAll, sst
 			}
 		}
 	});
-	
+
 	var graph = this.editor.graph;
 	var view = graph.view;
 	var state = view.getState(cell);
-	
+
 	if (state != null && state.shape != null)
 	{
 		// Adds common properties to all shapes
@@ -1399,14 +1399,14 @@ EditorUi.prototype.findCommonProperties = function(cell, properties, addAll, sst
 		{
 			state.shape.commonCustomPropAdded = true;
 			state.shape.customProperties = state.shape.customProperties || [];
-			
+
 			// Adds custom colors from stencils
 			if (state.shape != null && state.shape.stencil != null &&
 				state.shape.stencil.desc != null)
 			{
 				var stencil = state.shape.stencil
 				var handledKeys = [];
-				
+
 				var getStencilColors = mxUtils.bind(this, function(nodeName)
 				{
 					var nodes = stencil.desc.getElementsByTagName(nodeName);
@@ -1441,7 +1441,7 @@ EditorUi.prototype.findCommonProperties = function(cell, properties, addAll, sst
 								undefinedColor: undefinedValue, dispName: label});
 						}
 					}
-					
+
 					return props;
 				});
 
@@ -1457,7 +1457,7 @@ EditorUi.prototype.findCommonProperties = function(cell, properties, addAll, sst
 			if (state.cell.vertex)
 			{
 				Array.prototype.push.apply(state.shape.customProperties,
-					Editor.commonVertexProperties);					
+					Editor.commonVertexProperties);
 			}
 			else
 			{
@@ -1468,10 +1468,10 @@ EditorUi.prototype.findCommonProperties = function(cell, properties, addAll, sst
 
 		addProperties(state.shape.customProperties);
 	}
-	
+
 	//This currently is not needed but let's keep it in case we needed in the future
 	var userCustomProp = cell.getAttribute('customProperties');
-	
+
 	if (userCustomProp != null)
 	{
 		try
@@ -1521,11 +1521,11 @@ EditorUi.prototype.updateSelectionStateForTableCells = function(result)
 			var nextRowCell = (row < table.getChildCount() - 1) ?
 				model.getChildAt(model.getChildAt(
 					table, row + 1), col) : null;
-			
+
 			while (index < cells.length - 1)
 			{
 				var next = cells[++index];
-				
+
 				if (nextRowCell != null && nextRowCell == next &&
 					(lastspan == null || colspan == lastspan))
 				{
@@ -1606,7 +1606,7 @@ EditorUi.prototype.createTimeout = function(timeout, fn, error)
 			}
 		}
 	});
-	
+
 	var timeoutThread = window.setTimeout(handleError,
 		(timeout != null) ? timeout : this.timeout);
 
@@ -1667,7 +1667,7 @@ EditorUi.prototype.removeUserDefinedDarkColors = function(cells, includeLabels, 
 
 	// Element for parsing HTML labels and implementing dark mode colors
 	var tempDiv = document.createElement('div');
-	
+
 	graph.model.beginUpdate();
 	try
 	{
@@ -1704,7 +1704,7 @@ EditorUi.prototype.removeUserDefinedDarkColors = function(cells, includeLabels, 
 					mxUtils.getValue(style, 'html', '0') != '0')
 				{
 					tempDiv.innerHTML = Graph.sanitizeHtml(graph.getLabel(cells[i]));
-					
+
 					if (Graph.addLightDarkColors(tempDiv, null, null, function(elt, key, value)
 					{
 						if (mxUtils.isLightDarkColor(value))
@@ -1725,7 +1725,7 @@ EditorUi.prototype.removeUserDefinedDarkColors = function(cells, includeLabels, 
 				}
 			}
 		}
-		
+
 		// Removes user-defined dark background color
 		if (background && mxUtils.isLightDarkColor(graph.background))
 		{
@@ -1751,7 +1751,7 @@ EditorUi.prototype.updateSelectionStateForCell = function(result, cell, cells, i
 {
 	var graph = this.editor.graph;
 	result.cells.push(cell);
-	
+
 	if (graph.getModel().isVertex(cell))
 	{
 		result.connections = graph.model.getEdgeCount(cell) > 0;
@@ -1766,7 +1766,7 @@ EditorUi.prototype.updateSelectionStateForCell = function(result, cell, cells, i
 		result.row = result.row || graph.isTableRow(cell);
 		result.vertices.push(cell);
 		var geo = graph.getCellGeometry(cell);
-		
+
 		if (geo != null)
 		{
 			if (geo.width > 0)
@@ -1784,7 +1784,7 @@ EditorUi.prototype.updateSelectionStateForCell = function(result, cell, cells, i
 			{
 				result.containsLabel = true;
 			}
-			
+
 			if (geo.height > 0)
 			{
 				if (result.height == null)
@@ -1800,12 +1800,12 @@ EditorUi.prototype.updateSelectionStateForCell = function(result, cell, cells, i
 			{
 				result.containsLabel = true;
 			}
-			
+
 			if (!geo.relative || geo.offset != null)
 			{
 				var x = (geo.relative) ? geo.offset.x : geo.x;
 				var y = (geo.relative) ? geo.offset.y : geo.y;
-				
+
 				if (result.x == null)
 				{
 					result.x = x;
@@ -1814,7 +1814,7 @@ EditorUi.prototype.updateSelectionStateForCell = function(result, cell, cells, i
 				{
 					result.x = '';
 				}
-				
+
 				if (result.y == null)
 				{
 					result.y = y;
@@ -1836,7 +1836,7 @@ EditorUi.prototype.updateSelectionStateForCell = function(result, cell, cells, i
 	}
 
 	var state = graph.view.getState(cell);
-	
+
 	if (state != null)
 	{
 		result.html = result.html && graph.isHtmlLabel(cell);
@@ -1849,7 +1849,7 @@ EditorUi.prototype.updateSelectionStateForCell = function(result, cell, cells, i
 		result.fill = result.fill && graph.isFillState(state);
 		result.gradient = result.fill && graph.isGradientState(state);
 		result.stroke = result.stroke && graph.isStrokeState(state);
-		
+
 		var shape = mxUtils.getValue(state.style, mxConstants.STYLE_SHAPE, null);
 		result.containsImage = result.containsImage || shape == 'image';
 		graph.mergeStyle(state.style, result.style, initial);
@@ -1877,25 +1877,25 @@ EditorUi.prototype.installShapePicker = function()
 	{
 		ui.hideShapePicker(true);
 	});
-	
+
 	graph.addListener('wheel', hidePicker);
 	graph.addListener(mxEvent.ESCAPE, hidePicker);
 	graph.view.addListener(mxEvent.SCALE, hidePicker);
 	graph.view.addListener(mxEvent.SCALE_AND_TRANSLATE, hidePicker);
 	graph.getSelectionModel().addListener(mxEvent.CHANGE, hidePicker);
-	
+
 	// Counts as popup menu
 	var popupMenuHandlerIsMenuShowing = graph.popupMenuHandler.isMenuShowing;
-	 
+
 	graph.popupMenuHandler.isMenuShowing = function()
 	{
 		return popupMenuHandlerIsMenuShowing.apply(this, arguments) ||
 			ui.shapePicker != null || ui.currentMenu != null;
 	};
-	
+
 	// Adds dbl click dialog for inserting shapes
 	var graphDblClick = graph.dblClick;
-	
+
 	graph.dblClick = function(evt, cell)
 	{
 		if (this.isEnabled())
@@ -1930,19 +1930,19 @@ EditorUi.prototype.installShapePicker = function()
 			}
 		}));
 		var hoverIconsDrag = this.hoverIcons.drag;
-		
+
 		this.hoverIcons.drag = function()
 		{
 			ui.hideShapePicker();
 			hoverIconsDrag.apply(this, arguments);
 		};
-		
+
 		var hoverIconsExecute = this.hoverIcons.execute;
-		
+
 		this.hoverIcons.execute = function(state, dir, me)
 		{
 			var evt = me.getEvent();
-			
+
 			if (!this.graph.isCloneEvent(evt) && !mxEvent.isShiftDown(evt))
 			{
 				this.graph.connectVertex(state.cell, dir, this.graph.defaultEdgeLength, evt, null, null, mxUtils.bind(this, function(x, y, execute)
@@ -1950,14 +1950,14 @@ EditorUi.prototype.installShapePicker = function()
 					var temp = graph.getCompositeParent(state.cell);
 					var geo = graph.getCellGeometry(temp);
 					me.consume();
-					
+
 					while (temp != null && graph.model.isVertex(temp) && geo != null && geo.relative)
 					{
 						cell = temp;
 						temp = graph.model.getParent(cell)
 						geo = graph.getCellGeometry(temp);
 					}
-					
+
 					// Asynchronous to avoid direct insert after double tap
 					window.setTimeout(mxUtils.bind(this, function()
 					{
@@ -1965,7 +1965,7 @@ EditorUi.prototype.installShapePicker = function()
 							me.getGraphX(), me.getGraphY(), temp, mxUtils.bind(this, function(cell)
 							{
 								execute(cell);
-								
+
 								if (ui.hoverIcons != null)
 								{
 									ui.hoverIcons.update(graph.view.getState(cell));
@@ -2012,7 +2012,7 @@ EditorUi.prototype.installShapePicker = function()
 						graph.connectVertex(temp, dir, graph.defaultEdgeLength, mouseEvent, true, false, function(x, y, execute)
 						{
 							execute(cell);
-								
+
 							if (ui.hoverIcons != null)
 							{
 								ui.hoverIcons.update(graph.view.getState(cell));
@@ -2172,24 +2172,24 @@ EditorUi.prototype.showShapePicker = function(x, y, source, callback, direction,
 		showEdges = showEdges || source == null;
 
 		div = this.createShapePicker(x, y, source, callback, direction, mxUtils.bind(this, function()
-		{	
+		{
 			this.hideShapePicker();
 		}), this.getCellsForShapePicker(source, hovering, showEdges), hovering,
 			getInsertLocationFn, showEdges, startEditing);
-		
+
 		if (div != null)
 		{
 			if (this.hoverIcons != null && !hovering)
 			{
 				this.hoverIcons.reset();
 			}
-			
+
 			var graph = this.editor.graph;
 			graph.popupMenuHandler.hideMenu();
 			graph.tooltipHandler.hideTooltip();
 			this.hideCurrentMenu();
 			this.hideShapePicker();
-			
+
 			this.shapePickerCallback = callback;
 			this.shapePicker = div;
 		}
@@ -2216,7 +2216,7 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 		var geo = cell.geometry;
 
 		if (geo != null)
-		{	
+		{
 			if (graph.model.isEdge(cell))
 			{
 				var pt = geo.getTerminalPoint(false);
@@ -2230,7 +2230,7 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 		return new mxPoint(graph.snap(Math.round(x / graph.view.scale) - graph.view.translate.x - w),
 			graph.snap(Math.round(y / graph.view.scale) - graph.view.translate.y - h));
 	};
-	
+
 	if (cells != null && cells.length > 0)
 	{
 		var ui = this;
@@ -2240,7 +2240,7 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 		var style = (source != null && (sourceState == null ||
 			!graph.isTransparentState(sourceState))) ?
 			graph.copyStyle(source) : null;
-		
+
 		// Do not place entry under pointer for touch devices
 		div.className = 'geShapePicker';
 		div.setAttribute('title', mxResources.get('sidebarTooltip'));
@@ -2257,9 +2257,9 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 		{
 			mxUtils.setPrefixedStyle(div.style, 'transform', 'translate(-22px,-22px)');
 		}
-		
+
 		graph.container.appendChild(div);
-		
+
 		var addCell = mxUtils.bind(this, function(cell)
 		{
 			// Wrapper needed to catch events
@@ -2284,13 +2284,13 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 			}
 
 			var geo = cell.geometry;
-			
+
 			if (graph.model.isEdge(cell))
 			{
 				var pt = geo.getTerminalPoint(false);
 				geo = new mxRectangle(0, 0, pt.x, pt.y);
 			}
-			
+
 			if (geo != null)
 			{
 				var temp = this.sidebar.createVertexTemplateFromCells([cell],
@@ -2327,7 +2327,7 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 									clone.geometry.x = pt.x;
 									clone.geometry.y = pt.y;
 								}
-								
+
 								graph.model.beginUpdate();
 								try
 								{
@@ -2343,22 +2343,22 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 								{
 									graph.model.endUpdate();
 								}
-								
+
 								graph.setSelectionCell(clone);
 								graph.scrollCellToVisible(clone);
-								
+
 								if (startEditing)
 								{
 									graph.startEditing(clone);
 								}
-								
+
 								if (ui.hoverIcons != null)
 								{
 									ui.hoverIcons.update(graph.view.getState(clone));
 								}
 							}
 						}
-						
+
 						if (afterClick != null)
 						{
 							afterClick(evt);
@@ -2373,29 +2373,29 @@ EditorUi.prototype.createShapePicker = function(x, y, source, callback, directio
 				node.appendChild(temp);
 			}
 		});
-		
+
 		for (var i = 0; i < (hovering ? Math.min(cells.length, 4) : cells.length); i++)
 		{
 			addCell(cells[i]);
 		}
-		
+
 		var b = graph.container.scrollTop + graph.container.offsetHeight;
 		var dy = div.offsetTop + div.clientHeight - b;
-		
+
 		if (dy > 0)
 		{
 			div.style.top = Math.max(graph.container.scrollTop + 22, y - dy) + 'px';
 		}
-		
+
 		var r = graph.container.scrollLeft + graph.container.offsetWidth;
 		var dx = div.offsetLeft + div.clientWidth - r;
-		
+
 		if (dx > 0)
 		{
 			div.style.left = Math.max(graph.container.scrollLeft + 22, x - dx) + 'px';
 		}
 	}
-	
+
 	return div;
 };
 
@@ -2581,12 +2581,12 @@ EditorUi.prototype.hideShapePicker = function(cancel)
 		{
 			this.hoverIcons.shapePickerHoverDiv = null;
 		}
-				
+
 		if (!cancel && this.shapePickerCallback != null)
 		{
 			this.shapePickerCallback();
 		}
-		
+
 		this.shapePickerCallback = null;
 	}
 };
@@ -2613,7 +2613,7 @@ EditorUi.prototype.isShiftDown = function()
 EditorUi.prototype.onKeyDown = function(evt)
 {
 	var graph = this.editor.graph;
-	
+
 	// Alt+tab for task switcher in Windows, ctrl+tab for tab control in Chrome
 	if (evt.which == 9 && graph.isEnabled() && !mxEvent.isControlDown(evt))
 	{
@@ -2668,7 +2668,7 @@ EditorUi.prototype.onKeyDown = function(evt)
 		{
 			graph.selectCell(!mxEvent.isShiftDown(evt));
 		}
-			
+
 		mxEvent.consume(evt);
 	}
 };
@@ -3164,7 +3164,7 @@ EditorUi.prototype.getImageForEdgeStyle = function(style)
 {
 	var result = Format.orthogonalImage.src;
 	var es = mxUtils.getValue(style, mxConstants.STYLE_EDGE, null);
-	
+
 	if (mxUtils.getValue(style, mxConstants.STYLE_NOEDGESTYLE, null) == '1')
 	{
 		es = null;
@@ -3213,7 +3213,7 @@ EditorUi.prototype.updatePasteActionStates = function()
 	var graph = this.editor.graph;
 	var paste = this.actions.get('paste');
 	var pasteHere = this.actions.get('pasteHere');
-	
+
 	paste.setEnabled(this.editor.graph.cellEditor.isContentEditing() ||
 		((navigator.clipboard != null || !mxClipboard.isEmpty()) &&
 		graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent())));
@@ -3238,14 +3238,14 @@ EditorUi.prototype.initClipboard = function()
 		{
 			mxClipboardCut.apply(this, arguments);
 		}
-		
+
 		ui.updatePasteActionStates();
 	};
-	
+
 	mxClipboard.copy = function(graph)
 	{
 		var result = null;
-		
+
 		if (graph.cellEditor.isContentEditing())
 		{
 			document.execCommand('copy', false, null);
@@ -3254,28 +3254,28 @@ EditorUi.prototype.initClipboard = function()
 		{
 			result = result || graph.getSelectionCells();
 			result = graph.getExportableCells(graph.model.getTopmostCells(result));
-			
+
 			var cloneMap = new Object();
 			var lookup = graph.createCellLookup(result);
 			var clones = graph.cloneCells(result, null, cloneMap);
-			
+
 			// Uses temporary model to force new IDs to be assigned
 			// to avoid having to carry over the mapping from object
 			// ID to cell ID to the paste operation
 			var model = new mxGraphModel();
 			var parent = model.getChildAt(model.getRoot(), 0);
-			
+
 			for (var i = 0; i < clones.length; i++)
 			{
 				model.add(parent, clones[i]);
-				
-				// Checks for orphaned relative children and makes absolute				
+
+				// Checks for orphaned relative children and makes absolute
 				var state = graph.view.getState(result[i]);
-				
+
 				if (state != null)
 				{
 					var geo = graph.getCellGeometry(clones[i]);
-				
+
 					if (geo != null && geo.relative && !model.isEdge(result[i]) &&
 						lookup[mxObjectIdentity.get(model.getParent(result[i]))] == null)
 					{
@@ -3286,15 +3286,15 @@ EditorUi.prototype.initClipboard = function()
 					}
 				}
 			}
-			
+
 			graph.updateCustomLinks(graph.createCellMapping(cloneMap, lookup), clones);
 
 			mxClipboard.insertCount = 1;
 			mxClipboard.setCells(clones);
 		}
-		
+
 		ui.updatePasteActionStates();
-		
+
 		return result;
 	};
 
@@ -3302,7 +3302,7 @@ EditorUi.prototype.initClipboard = function()
 	mxClipboard.paste = function(graph)
 	{
 		var result = null;
-		
+
 		if (graph.cellEditor.isContentEditing())
 		{
 			document.execCommand('paste', false, null);
@@ -3311,29 +3311,29 @@ EditorUi.prototype.initClipboard = function()
 		{
 			result = mxClipboardPaste.apply(this, arguments);
 		}
-		
+
 		ui.updatePasteActionStates();
-		
+
 		return result;
 	};
 
 	// Overrides cell editor to update paste action state
 	var cellEditorStartEditing = this.editor.graph.cellEditor.startEditing;
-	
+
 	this.editor.graph.cellEditor.startEditing = function()
 	{
 		cellEditorStartEditing.apply(this, arguments);
 		ui.updatePasteActionStates();
 	};
-	
+
 	var cellEditorStopEditing = this.editor.graph.cellEditor.stopEditing;
-	
+
 	this.editor.graph.cellEditor.stopEditing = function(cell, trigger)
 	{
 		cellEditorStopEditing.apply(this, arguments);
 		ui.updatePasteActionStates();
 	};
-	
+
 	this.updatePasteActionStates();
 };
 
@@ -3375,7 +3375,7 @@ EditorUi.prototype.initCanvas = function()
 	{
 		var layout = this.graph.getPageLayout();
 		var page = this.graph.getPageSize();
-		
+
 		return new mxRectangle(this.scale * (this.translate.x + layout.x * page.width),
 				this.scale * (this.translate.y + layout.y * page.height),
 				this.scale * layout.width * page.width,
@@ -3386,14 +3386,14 @@ EditorUi.prototype.initCanvas = function()
 	{
 		var pages = this.getPageLayout();
 		var size = this.getPageSize();
-		
+
 		return new mxRectangle(0, 0, pages.width * size.width, pages.height * size.height);
 	};
-	
+
 	// Scales pages/graph to fit available size
 	var resize = null;
 	var ui = this;
-	
+
 	if (this.editor.isChromelessView())
 	{
         resize = mxUtils.bind(this, function(autoscale, maxScale, cx, cy)
@@ -3402,37 +3402,37 @@ EditorUi.prototype.initCanvas = function()
             {
                 cx = (cx != null) ? cx : 0;
                 cy = (cy != null) ? cy : 0;
-                
+
                 var bds = (graph.pageVisible) ?
 					graph.view.getBackgroundPageBounds() :
 					graph.getGraphBounds();
                 var scroll = mxUtils.hasScrollbars(graph.container);
                 var tr = graph.view.translate;
                 var s = graph.view.scale;
-                
+
                 // Normalizes the bounds
                 var b = mxRectangle.fromRectangle(bds);
                 b.x = b.x / s - tr.x;
                 b.y = b.y / s - tr.y;
                 b.width /= s;
                 b.height /= s;
-                
+
                 var st = graph.container.scrollTop;
                 var sl = graph.container.scrollLeft;
                 var sb = (document.documentMode >= 8) ? 20 : 14;
-                
+
                 if (document.documentMode == 8 || document.documentMode == 9)
                 {
                     sb += 3;
                 }
-                
+
                 var cw = graph.container.offsetWidth - sb;
                 var ch = graph.container.offsetHeight - sb;
-                
+
                 var ns = (autoscale) ? Math.max(0.3, Math.min(maxScale || 1, cw / b.width)) : s;
                 var dx = ((cw - ns * b.width) / 2) / ns;
                 var dy = (this.lightboxVerticalDivider == 0) ? 0 : ((ch - ns * b.height) / this.lightboxVerticalDivider) / ns;
-                
+
                 if (scroll)
                 {
                     dx = Math.max(dx, 0);
@@ -3452,29 +3452,29 @@ EditorUi.prototype.initCanvas = function()
                 }
             }
         });
-		
+
 		// Hack to make function available to subclassers
 		this.chromelessResize = resize;
 
 		// Hook for subclassers for override
 		this.chromelessWindowResize = mxUtils.bind(this, function()
-	   	{
+		{
 			this.chromelessResize(false);
-	   	});
+		});
 
 		// Removable resize listener
 		var autoscaleResize = mxUtils.bind(this, function()
-	   	{
+		{
 			this.chromelessWindowResize(false);
-	   	});
-		
-	   	mxEvent.addListener(window, 'resize', autoscaleResize);
-	   	
-	   	this.destroyFunctions.push(function()
-	   	{
-	   		mxEvent.removeListener(window, 'resize', autoscaleResize);
-	   	});
-	   	
+		});
+
+		mxEvent.addListener(window, 'resize', autoscaleResize);
+
+		this.destroyFunctions.push(function()
+		{
+			mxEvent.removeListener(window, 'resize', autoscaleResize);
+		});
+
 		this.editor.addListener('resetGraphView', mxUtils.bind(this, function()
 		{
 			this.chromelessResize(true);
@@ -3490,13 +3490,13 @@ EditorUi.prototype.initCanvas = function()
 			graph.zoomOut();
 			this.chromelessResize(false);
 		});
-		
+
 		// Creates toolbar for viewer - do not use CSS here
 		// as this may be used in a viewer that has no CSS
 		if (urlParams['toolbar'] != '0')
 		{
 			var toolbarConfig = JSON.parse(decodeURIComponent(urlParams['toolbar-config'] || '{}'));
-			
+
 			this.chromelessToolbar = document.createElement('div');
 			this.chromelessToolbar.style.position = 'fixed';
 			this.chromelessToolbar.style.overflow = 'hidden';
@@ -3506,57 +3506,57 @@ EditorUi.prototype.initCanvas = function()
 			this.chromelessToolbar.style.left = (graph.isViewer()) ? '0' : '50%';
 
 			this.chromelessToolbar.style.backgroundColor = '#000000';
-			
+
 			mxUtils.setPrefixedStyle(this.chromelessToolbar.style, 'borderRadius', '16px');
 			mxUtils.setPrefixedStyle(this.chromelessToolbar.style, 'transition', 'opacity 600ms ease-in-out');
-			
+
 			var updateChromelessToolbarPosition = mxUtils.bind(this, function()
 			{
 				var css = mxUtils.getCurrentStyle(graph.container);
-				
+
 				if (graph.isViewer())
 				{
 					this.chromelessToolbar.style.top = '0';
 				}
 				else
 				{
-				 	this.chromelessToolbar.style.bottom = ((css != null) ? parseInt(css['margin-bottom'] || 0) : 0) +
-				 		((this.tabContainer != null) ? (20 + parseInt(this.tabContainer.style.height)) : 20) + 'px';
-				} 
+					this.chromelessToolbar.style.bottom = ((css != null) ? parseInt(css['margin-bottom'] || 0) : 0) +
+						((this.tabContainer != null) ? (20 + parseInt(this.tabContainer.style.height)) : 20) + 'px';
+				}
 			});
-			
+
 			this.editor.addListener('resetGraphView', updateChromelessToolbarPosition);
 			updateChromelessToolbarPosition();
-			
+
 			var btnCount = 0;
-	
+
 			var addButton = mxUtils.bind(this, function(fn, imgSrc, tip)
 			{
 				btnCount++;
-				
+
 				var a = document.createElement('span');
 				a.style.paddingLeft = '8px';
 				a.style.paddingRight = '8px';
 				a.style.cursor = 'pointer';
 				mxEvent.addListener(a, 'click', fn);
-				
+
 				if (tip != null)
 				{
 					a.setAttribute('title', tip);
 				}
-				
+
 				var img = document.createElement('img');
 				img.setAttribute('border', '0');
 				img.setAttribute('src', imgSrc);
 				img.style.width = '36px';
 				img.style.filter = 'invert(100%)';
-				
+
 				a.appendChild(img);
 				this.chromelessToolbar.appendChild(a);
-				
+
 				return a;
 			});
-			
+
 			if (toolbarConfig.backBtn != null)
 			{
 				var backUrl = Graph.sanitizeLink(toolbarConfig.backBtn.url);
@@ -3570,7 +3570,7 @@ EditorUi.prototype.initCanvas = function()
 					}), Editor.backImage, mxResources.get('back', null, 'Back'));
 				}
 			}
-			
+
 			if (this.isPagesEnabled())
 			{
 				var prevButton = addButton(mxUtils.bind(this, function(evt)
@@ -3578,7 +3578,7 @@ EditorUi.prototype.initCanvas = function()
 					this.actions.get('previousPage').funct();
 					mxEvent.consume(evt);
 				}), Editor.chevronLeftImage, mxResources.get('previousPage'));
-				
+
 				var pageInfo = document.createElement('div');
 				pageInfo.style.fontFamily = Editor.defaultHtmlFont;
 				pageInfo.style.display = 'inline-block';
@@ -3591,13 +3591,13 @@ EditorUi.prototype.initCanvas = function()
 				pageInfo.style.color = '#ffffff';
 
 				this.chromelessToolbar.appendChild(pageInfo);
-				
+
 				var nextButton = addButton(mxUtils.bind(this, function(evt)
 				{
 					this.actions.get('nextPage').funct();
 					mxEvent.consume(evt);
 				}), Editor.chevronRightImage, mxResources.get('nextPage'));
-				
+
 				var updatePageInfo = mxUtils.bind(this, function()
 				{
 					if (this.pages != null && this.pages.length > 1 && this.currentPage != null)
@@ -3613,12 +3613,12 @@ EditorUi.prototype.initCanvas = function()
 							this.pages[mxUtils.mod(index + 1, this.pages.length)].getName());
 					}
 				});
-				
+
 				prevButton.style.paddingLeft = '0px';
 				prevButton.style.paddingRight = '4px';
 				nextButton.style.paddingLeft = '4px';
 				nextButton.style.paddingRight = '0px';
-				
+
 				var updatePageButtons = mxUtils.bind(this, function()
 				{
 					if (this.pages != null && this.pages.length > 1 && this.currentPage != null)
@@ -3633,7 +3633,7 @@ EditorUi.prototype.initCanvas = function()
 						prevButton.style.display = 'none';
 						pageInfo.style.display = 'none';
 					}
-					
+
 					updatePageInfo();
 				});
 
@@ -3649,14 +3649,14 @@ EditorUi.prototype.initCanvas = function()
 							menu.smartSeparators = true;
 							menu.showDisabled = true;
 							menu.autoExpand = true;
-							
+
 							// Disables autoexpand and destroys menu when hidden
 							menu.hideMenu = mxUtils.bind(this, function()
 							{
 								mxPopupMenu.prototype.hideMenu.apply(menu, arguments);
 								menu.destroy();
 							});
-			
+
 							var offset = mxUtils.getOffset(pageInfo);
 							menu.popup(offset.x, offset.y + pageInfo.offsetHeight, null, evt);
 
@@ -3667,33 +3667,33 @@ EditorUi.prototype.initCanvas = function()
 						}));
 					}
 				}
-				
+
 				this.editor.addListener('resetGraphView', updatePageButtons);
 				this.editor.addListener('pageSelected', updatePageInfo);
 			}
-		
+
 			addButton(mxUtils.bind(this, function(evt)
 			{
 				this.actions.get('zoomOut').funct();
 				mxEvent.consume(evt);
 			}), Editor.zoomOutImage, mxResources.get('zoomOut') + ' (Alt+Mousewheel)');
-			
+
 			addButton(mxUtils.bind(this, function(evt)
 			{
 				this.actions.get('zoomIn').funct();
 				mxEvent.consume(evt);
 			}), Editor.zoomInImage, mxResources.get('zoomIn') + ' (Alt+Mousewheel)');
-			
+
 			addButton(mxUtils.bind(this, function(evt)
 			{
 				this.actions.get('smartFit').funct();
 				mxEvent.consume(evt);
 			}), Editor.zoomFitImage, mxResources.get('fit'));
-	
+
 			// Changes toolbar opacity on hover
 			var fadeThread = null;
 			var fadeThread2 = null;
-			
+
 			var fadeOut = mxUtils.bind(this, function(delay)
 			{
 				if (fadeThread != null)
@@ -3701,18 +3701,18 @@ EditorUi.prototype.initCanvas = function()
 					window.clearTimeout(fadeThread);
 					fadeThread = null;
 				}
-				
+
 				if (fadeThread2 != null)
 				{
 					window.clearTimeout(fadeThread2);
 					fadeThread2 = null;
 				}
-				
+
 				fadeThread = window.setTimeout(mxUtils.bind(this, function()
 				{
-				 	mxUtils.setOpacity(this.chromelessToolbar, 0);
+					mxUtils.setOpacity(this.chromelessToolbar, 0);
 					fadeThread = null;
-				 	
+
 					fadeThread2 = window.setTimeout(mxUtils.bind(this, function()
 					{
 						this.chromelessToolbar.style.display = 'none';
@@ -3720,7 +3720,7 @@ EditorUi.prototype.initCanvas = function()
 					}), 600);
 				}), delay || 200);
 			});
-			
+
 			var fadeIn = mxUtils.bind(this, function(opacity)
 			{
 				if (fadeThread != null)
@@ -3728,21 +3728,21 @@ EditorUi.prototype.initCanvas = function()
 					window.clearTimeout(fadeThread);
 					fadeThread = null;
 				}
-				
+
 				if (fadeThread2 != null)
 				{
 					window.clearTimeout(fadeThread2);
 					fadeThread2 = null;
 				}
-				
+
 				this.chromelessToolbar.style.display = '';
 				mxUtils.setOpacity(this.chromelessToolbar, opacity || 30);
 			});
-	
+
 			if (urlParams['layers'] == '1')
 			{
 				this.layersDialog = null;
-				
+
 				var layersButton = addButton(mxUtils.bind(this, function(evt)
 				{
 					if (this.layersDialog != null)
@@ -3759,15 +3759,15 @@ EditorUi.prototype.initCanvas = function()
 								this.chromelessResize();
 							}
 						}), true);
-						
+
 						mxEvent.addListener(this.layersDialog, 'mouseleave', mxUtils.bind(this, function()
 						{
 							this.layersDialog.parentNode.removeChild(this.layersDialog);
 							this.layersDialog = null;
 						}));
-						
+
 						var r = layersButton.getBoundingClientRect();
-						
+
 						mxUtils.setPrefixedStyle(this.layersDialog.style, 'borderRadius', '5px');
 						this.layersDialog.style.position = 'fixed';
 						this.layersDialog.style.fontFamily = Editor.defaultHtmlFont;
@@ -3784,36 +3784,36 @@ EditorUi.prototype.initCanvas = function()
 						// Puts the dialog on top of the container z-index
 						var style = mxUtils.getCurrentStyle(this.editor.graph.container);
 						this.layersDialog.style.zIndex = style.zIndex;
-						
+
 						document.body.appendChild(this.layersDialog);
 						this.editor.fireEvent(new mxEventObject('layersDialogShown'));
 					}
-					
+
 					mxEvent.consume(evt);
 				}), Editor.layersImage, mxResources.get('layers'));
-				
+
 				// Shows/hides layers button depending on content
 				var model = graph.getModel();
-	
+
 				model.addListener(mxEvent.CHANGE, function()
 				{
 					layersButton.style.display = (model.getChildCount(model.root) > 1) ? '' : 'none';
 				});
 			}
-	
+
 			if (urlParams['openInSameWin'] != '1' || navigator.standalone)
 			{
 				this.addChromelessToolbarItems(addButton);
 			}
-	
+
 			if (this.editor.editButtonLink != null || this.editor.editButtonFunc != null)
 			{
 				addButton(mxUtils.bind(this, function(evt)
 				{
-					if (this.editor.editButtonFunc != null) 
+					if (this.editor.editButtonFunc != null)
 					{
 						this.editor.editButtonFunc();
-					} 
+					}
 					else if (this.editor.editButtonLink == '_blank')
 					{
 						var pageId = (this.currentPage != null) ?
@@ -3825,11 +3825,11 @@ EditorUi.prototype.initCanvas = function()
 					{
 						graph.openLink(this.editor.editButtonLink, 'editWindow');
 					}
-					
+
 					mxEvent.consume(evt);
 				}), Editor.editImage, mxResources.get('edit'));
 			}
-			
+
 			if (this.lightboxToolbarActions != null)
 			{
 				for (var i = 0; i < this.lightboxToolbarActions.length; i++)
@@ -3854,7 +3854,7 @@ EditorUi.prototype.initCanvas = function()
 					{
 						window.location.reload();
 					}
-					
+
 					mxEvent.consume(evt);
 				}), Editor.refreshImage, mxResources.get('refresh', null, 'Refresh'));
 			}
@@ -3871,11 +3871,11 @@ EditorUi.prototype.initCanvas = function()
 					{
 						graph.openLink(window.location.href);
 					}
-					
+
 					mxEvent.consume(evt);
 				}), Editor.fullscreenImage, mxResources.get('openInNewWindow', null, 'Open in New Window'));
 			}
-			
+
 			if (!toolbarConfig.noCloseBtn && ((toolbarConfig.closeBtn && window.self === window.top) ||
 				(graph.lightbox && (urlParams['close'] == '1' || this.container != document.body))))
 			{
@@ -3892,17 +3892,17 @@ EditorUi.prototype.initCanvas = function()
 					}
 				}), Editor.closeImage, mxResources.get('close') + ' (Escape)');
 			}
-	
+
 			// Initial state invisible
 			this.chromelessToolbar.style.display = 'none';
-			
+
 			if (!graph.isViewer())
 			{
 				mxUtils.setPrefixedStyle(this.chromelessToolbar.style, 'transform', 'translate(-50%,0)');
 			}
-			
+
 			graph.container.appendChild(this.chromelessToolbar);
-			
+
 			mxEvent.addListener(graph.container, (mxClient.IS_POINTER) ? 'pointermove' : 'mousemove', mxUtils.bind(this, function(evt)
 			{
 				if (!mxEvent.isTouchEvent(evt))
@@ -3911,16 +3911,16 @@ EditorUi.prototype.initCanvas = function()
 					{
 						fadeIn(30);
 					}
-					
+
 					fadeOut();
 				}
 			}));
-			
+
 			mxEvent.addListener(this.chromelessToolbar, (mxClient.IS_POINTER) ? 'pointermove' : 'mousemove', function(evt)
 			{
 				mxEvent.consume(evt);
 			});
-			
+
 			mxEvent.addListener(this.chromelessToolbar, 'mouseenter', mxUtils.bind(this, function(evt)
 			{
 				graph.tooltipHandler.resetTimer();
@@ -3946,7 +3946,7 @@ EditorUi.prototype.initCanvas = function()
 				{
 					fadeOut();
 				}
-				
+
 				mxEvent.consume(evt);
 			}));
 
@@ -3969,31 +3969,31 @@ EditorUi.prototype.initCanvas = function()
 			    scrollTop: 0,
 			    mouseDown: function(sender, me)
 			    {
-			    	this.startX = me.getGraphX();
-			    	this.startY = me.getGraphY();
+				this.startX = me.getGraphX();
+				this.startY = me.getGraphY();
 				    this.scrollLeft = graph.container.scrollLeft;
 				    this.scrollTop = graph.container.scrollTop;
 			    },
 			    mouseMove: function(sender, me) {},
 			    mouseUp: function(sender, me)
 			    {
-			    	if (mxEvent.isTouchEvent(me.getEvent()))
-			    	{
-				    	if ((Math.abs(this.scrollLeft - graph.container.scrollLeft) < tol &&
-				    		Math.abs(this.scrollTop - graph.container.scrollTop) < tol) &&
-				    		(Math.abs(this.startX - me.getGraphX()) < tol &&
-				    		Math.abs(this.startY - me.getGraphY()) < tol))
-				    	{
-				    		if (parseFloat(ui.chromelessToolbar.style.opacity || 0) > 0)
-				    		{
-				    			fadeOut();
-				    		}
-				    		else
-				    		{
-				    			fadeIn(30);
-				    		}
+				if (mxEvent.isTouchEvent(me.getEvent()))
+				{
+					if ((Math.abs(this.scrollLeft - graph.container.scrollLeft) < tol &&
+						Math.abs(this.scrollTop - graph.container.scrollTop) < tol) &&
+						(Math.abs(this.startX - me.getGraphX()) < tol &&
+						Math.abs(this.startY - me.getGraphY()) < tol))
+					{
+						if (parseFloat(ui.chromelessToolbar.style.opacity || 0) > 0)
+						{
+							fadeOut();
 						}
-			    	}
+						else
+						{
+							fadeIn(30);
+						}
+						}
+				}
 			    }
 			});
 		} // end if toolbar
@@ -4033,7 +4033,7 @@ EditorUi.prototype.initCanvas = function()
 					// to avoid revalidation in sizeDidChange
 					var bbox = graph.getBoundingBoxFromGeometry(
 						graph.model.getCells(), true, null, true);
-					
+
 					// Handles blank diagrams
 					if (bbox == null)
 					{
@@ -4046,7 +4046,7 @@ EditorUi.prototype.initCanvas = function()
 					var tr = graph.getDefaultTranslate(pageLayout);
 					this.x0 = pageLayout.x;
 					this.y0 = pageLayout.y;
-					
+
 					if (tr.x != this.translate.x ||
 						tr.y != this.translate.y)
 					{
@@ -4055,7 +4055,7 @@ EditorUi.prototype.initCanvas = function()
 						this.translate.y = tr.y;
 					}
 				}
-				
+
 				var pad = graph.getPagePadding();
 				var size = graph.getPageSize();
 				var tx = pad.x - (this.x0 || 0) * size.width;
@@ -4063,15 +4063,15 @@ EditorUi.prototype.initCanvas = function()
 
 				if (this.translate.x != tx || this.translate.y != ty)
 				{
-					this.invalidate();	
+					this.invalidate();
 					this.translate.x = tx
 					this.translate.y = ty
 				}
 			}
-			
+
 			graphViewValidate.apply(this, arguments);
 		};
-		
+
 		if (!graph.isViewer())
 		{
 			var graphSizeDidChange = graph.sizeDidChange;
@@ -4092,7 +4092,7 @@ EditorUi.prototype.initCanvas = function()
 						var tr = this.getDefaultTranslate(pageLayout);
 						var tx = this.view.translate.x;
 						var ty = this.view.translate.y;
-						
+
 						if (tr.x != tx || tr.y != ty)
 						{
 							this.view.x0 = pageLayout.x;
@@ -4113,7 +4113,7 @@ EditorUi.prototype.initCanvas = function()
 							return;
 						}
 					}
-					
+
 					graphSizeDidChange.apply(this, arguments);
 				}
 				else
@@ -4125,7 +4125,7 @@ EditorUi.prototype.initCanvas = function()
 			};
 		}
 	}
-	
+
 	// Accumulates the zoom factor while the rendering is taking place
 	// so that not the complete sequence of zoom steps must be painted
 	var bgGroup = graph.view.getBackgroundPane();
@@ -4137,7 +4137,7 @@ EditorUi.prototype.initCanvas = function()
 	var forcedZoom = null;
 	var filter = null;
 	var mult = 20;
-	
+
 	var scheduleZoom = function(delay)
 	{
 		if (updateZoomTimeout != null)
@@ -4161,7 +4161,7 @@ EditorUi.prototype.initCanvas = function()
 								mxUtils.setPrefixedStyle(graph.view.backgroundPageShape.node.style, 'transform-origin', null);
 								mxUtils.setPrefixedStyle(graph.view.backgroundPageShape.node.style, 'transform', null);
 							}
-							
+
 							// Transforms graph and background image
 							mainGroup.style.transformOrigin = '';
 							bgGroup.style.transformOrigin = '';
@@ -4171,7 +4171,7 @@ EditorUi.prototype.initCanvas = function()
 							{
 								mainGroup.style.transform = 'scale(1)';
 								bgGroup.style.transform = 'scale(1)';
-								
+
 								window.setTimeout(function()
 								{
 									mainGroup.style.transform = '';
@@ -4183,7 +4183,7 @@ EditorUi.prototype.initCanvas = function()
 								mainGroup.style.transform = '';
 								bgGroup.style.transform = '';
 							}
-							
+
 							// Shows interactive elements
 							graph.view.getDecoratorPane().style.opacity = '';
 							graph.view.getOverlayPane().style.opacity = '';
@@ -4195,13 +4195,13 @@ EditorUi.prototype.initCanvas = function()
 								hints[i].style.opacity = '';
 							}
 						}
-						
+
 						var sp = new mxPoint(graph.container.scrollLeft, graph.container.scrollTop);
 						var offset = mxUtils.getOffset(graph.container);
 						var prev = graph.view.scale;
 						var dx = 0;
 						var dy = 0;
-						
+
 						if (cursorPosition != null)
 						{
 							dx = graph.container.offsetWidth / 2 - cursorPosition.x + offset.x;
@@ -4211,7 +4211,7 @@ EditorUi.prototype.initCanvas = function()
 						graph.zoom(graph.cumulativeZoomFactor, null,
 							graph.isFastZoomEnabled() ? mult : null);
 						var s = graph.view.scale;
-						
+
 						if (s != prev)
 						{
 							if (scrollPosition != null)
@@ -4219,25 +4219,25 @@ EditorUi.prototype.initCanvas = function()
 								dx += sp.x - scrollPosition.x;
 								dy += sp.y - scrollPosition.y;
 							}
-							
+
 							if (resize != null)
 							{
 								ui.chromelessResize(false, null, dx * (graph.cumulativeZoomFactor - 1),
 									dy * (graph.cumulativeZoomFactor - 1));
 							}
-							
+
 							if (mxUtils.hasScrollbars(graph.container) && (dx != 0 || dy != 0))
 							{
 								graph.container.scrollLeft -= dx * (graph.cumulativeZoomFactor - 1);
 								graph.container.scrollTop -= dy * (graph.cumulativeZoomFactor - 1);
 							}
 						}
-						
+
 						if (filter != null)
 						{
 							mainGroup.setAttribute('filter', filter);
 						}
-						
+
 						graph.fireEvent(new mxEventObject('zoomPreviewComplete'));
 						graph.cumulativeZoomFactor = 1;
 						updateZoomTimeout = null;
@@ -4250,21 +4250,21 @@ EditorUi.prototype.initCanvas = function()
 			}, 0);
 		}
 	};
-	
+
 	graph.lazyZoom = function(zoomIn, ignoreCursorPosition, delay, factor)
 	{
 		factor = (factor != null) ? factor : this.zoomFactor;
 
 		// TODO: Fix ignored cursor position if scrollbars are disabled
 		ignoreCursorPosition = ignoreCursorPosition || !graph.scrollbars;
-		
+
 		if (ignoreCursorPosition)
 		{
 			cursorPosition = new mxPoint(
 				graph.container.offsetLeft + graph.container.clientWidth / 2,
 				graph.container.offsetTop + graph.container.clientHeight / 2);
 		}
-		
+
 		// Switches to 5% zoom steps below 15%
 		if (zoomIn)
 		{
@@ -4306,7 +4306,7 @@ EditorUi.prototype.initCanvas = function()
 			// Applies final rounding to preview
 			var f = Math.round((Math.round(this.view.scale * this.cumulativeZoomFactor *
 				100) / 100) * mult) / (mult * this.view.scale);
-			
+
 			var cx = (ignoreCursorPosition || cursorPosition == null) ?
 				graph.container.scrollLeft + graph.container.clientWidth / 2 :
 				cursorPosition.x + graph.container.scrollLeft - graph.container.offsetLeft;
@@ -4317,11 +4317,11 @@ EditorUi.prototype.initCanvas = function()
 			mainGroup.style.transform = 'scale(' + f + ')';
 			bgGroup.style.transformOrigin = cx + 'px ' + cy + 'px';
 			bgGroup.style.transform = 'scale(' + f + ')';
-			
+
 			if (graph.view.backgroundPageShape != null && graph.view.backgroundPageShape.node != null)
 			{
 				var page = graph.view.backgroundPageShape.node;
-				
+
 				mxUtils.setPrefixedStyle(page.style, 'transform-origin',
 					((ignoreCursorPosition || cursorPosition == null) ?
 						((graph.container.clientWidth / 2 + graph.container.scrollLeft -
@@ -4350,10 +4350,10 @@ EditorUi.prototype.initCanvas = function()
 
 			graph.fireEvent(new mxEventObject('zoomPreview', 'factor', f));
 		}
-		
+
 		scheduleZoom(graph.isFastZoomEnabled() ? delay : 0);
 	};
-	
+
 	// Holds back repaint until after mouse gestures
 	mxEvent.addGestureListeners(graph.container, function(evt)
 	{
@@ -4368,7 +4368,7 @@ EditorUi.prototype.initCanvas = function()
 			scheduleZoom(0);
 		}
 	});
-	
+
 	// Holds back repaint until scroll ends
 	mxEvent.addListener(graph.container, 'scroll', function(evt)
 	{
@@ -4377,7 +4377,7 @@ EditorUi.prototype.initCanvas = function()
 			scheduleZoom(0);
 		}
 	});
-	
+
 	mxEvent.addMouseWheelListener(mxUtils.bind(this, function(evt, up, force, cx, cy)
 	{
 		graph.fireEvent(new mxEventObject('wheel'));
@@ -4418,7 +4418,7 @@ EditorUi.prototype.initCanvas = function()
             {
                 var t = graph.view.getTranslate();
                 var step = 40 / graph.view.scale;
-				
+
                 if (!mxEvent.isShiftDown(evt))
                 {
                     graph.view.setTranslate(t.x, t.y + ((up) ? step : -step));
@@ -4517,13 +4517,13 @@ EditorUi.prototype.initCanvas = function()
 
 						return false;
 					}
-					
+
 					source = source.parentNode;
 				}
 			}
 		}
 	}), graph.container);
-	
+
 	// Uses fast zoom for pinch gestures on iOS
 	graph.panningHandler.zoomGraph = function(evt)
 	{
@@ -4565,12 +4565,12 @@ EditorUi.prototype.createTemporaryGraph = function(stylesheet)
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.addChromelessClickHandler = function()
 {
 	var hl = urlParams['highlight'];
-	
+
 	// Adds leading # for highlight color code
 	if (hl != null && hl.length > 0)
 	{
@@ -4581,7 +4581,7 @@ EditorUi.prototype.addChromelessClickHandler = function()
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.toggleFormatPanel = function(visible)
 {
@@ -4610,7 +4610,7 @@ EditorUi.prototype.toggleFormatPanel = function(visible)
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.isFormatPanelVisible = function()
 {
@@ -4630,12 +4630,12 @@ EditorUi.prototype.lightboxFit = function(maxHeight)
 	{
 		var p = urlParams['border'];
 		var border = 60;
-		
+
 		if (p != null)
 		{
 			border = parseInt(p);
 		}
-		
+
 		// LATER: Use initial graph bounds to avoid rounding errors
 		this.editor.graph.maxFitScale = this.lightboxMaxFitScale;
 		this.editor.graph.fit(border, null, null, null, null, null, maxHeight);
@@ -4645,14 +4645,14 @@ EditorUi.prototype.lightboxFit = function(maxHeight)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 EditorUi.prototype.isDiagramEmpty = function()
 {
 	var model = this.editor.graph.getModel();
-	
+
 	return model.getChildCount(model.root) == 1 && model.getChildCount(model.getChildAt(model.root, 0)) == 0;
 };
 
@@ -4708,17 +4708,17 @@ EditorUi.prototype.open = function()
 			{
 				try
 				{
-					var doc = mxUtils.parseXml(xml); 
+					var doc = mxUtils.parseXml(xml);
 					this.editor.setGraphXml(doc.documentElement);
 					this.editor.setModified(false);
 					this.editor.undoManager.clear();
-					
+
 					if (filename != null)
 					{
 						this.editor.setFilename(filename);
 						this.updateDocumentTitle();
 					}
-					
+
 					return;
 				}
 				catch (e)
@@ -4732,10 +4732,10 @@ EditorUi.prototype.open = function()
 	{
 		// ignore
 	}
-	
+
 	// Fires as the last step if no file was loaded
 	this.editor.graph.view.validate();
-	
+
 	// Required only in special cases where an initial file is opened
 	// and the minimumGraphSize changes and CSS must be updated.
 	this.editor.graph.sizeDidChange();
@@ -4743,7 +4743,7 @@ EditorUi.prototype.open = function()
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.showPrintDialog = function(title, fn)
 {
@@ -4756,12 +4756,12 @@ EditorUi.prototype.showPrintDialog = function(title, fn)
 EditorUi.prototype.showPopupMenu = function(fn, x, y, evt)
 {
 	this.editor.graph.popupMenuHandler.hideMenu();
-	
+
 	var menu = new mxPopupMenu(fn);
 	menu.smartSeparators = true;
 	menu.showDisabled = true;
 	menu.autoExpand = true;
-	
+
 	// Disables autoexpand and destroys menu when hidden
 	menu.hideMenu = mxUtils.bind(this, function()
 	{
@@ -4770,9 +4770,9 @@ EditorUi.prototype.showPopupMenu = function(fn, x, y, evt)
 	});
 
 	menu.popup(x, y, null, evt);
-	
+
 	// Allows hiding by clicking on document
-	this.setCurrentMenu(menu);	
+	this.setCurrentMenu(menu);
 };
 
 /**
@@ -4848,12 +4848,12 @@ EditorUi.prototype.hideCurrentMenu = function()
 EditorUi.prototype.updateDocumentTitle = function()
 {
 	var title = this.editor.getOrCreateFilename();
-	
+
 	if (this.editor.appName != null)
 	{
 		title += ' - ' + this.editor.appName;
 	}
-	
+
 	document.title = title;
 };
 
@@ -4881,7 +4881,7 @@ EditorUi.prototype.redo = function()
 	try
 	{
 		var graph = this.editor.graph;
-		
+
 		if (graph.isEditing())
 		{
 			document.execCommand('redo', false, null);
@@ -4905,14 +4905,14 @@ EditorUi.prototype.undo = function()
 	try
 	{
 		var graph = this.editor.graph;
-	
+
 		if (graph.isEditing())
 		{
 			// Stops editing and executes undo on graph if native undo
 			// does not affect current editing value
 			var value = graph.cellEditor.textarea.innerHTML;
 			document.execCommand('undo', false, null);
-	
+
 			if (value == graph.cellEditor.textarea.innerHTML)
 			{
 				graph.stopEditing(true);
@@ -4955,7 +4955,7 @@ EditorUi.prototype.getDiagramSnapshot = function()
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.updateDiagramData = function(snapshot, node)
 {
@@ -4963,7 +4963,7 @@ EditorUi.prototype.updateDiagramData = function(snapshot, node)
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.replaceDiagramData = function(data)
 {
@@ -4974,12 +4974,12 @@ EditorUi.prototype.replaceDiagramData = function(data)
 	}
 	finally
 	{
-		this.editor.graph.model.endUpdate();				
+		this.editor.graph.model.endUpdate();
 	}
 };
 
 /**
- * 
+ *
  */
 EditorUi.prototype.getEditBlankXml = function()
 {
@@ -4993,7 +4993,7 @@ EditorUi.prototype.getUrl = function(pathname)
 {
 	var href = (pathname != null) ? pathname : window.location.pathname;
 	var parms = (href.indexOf('?') > 0) ? 1 : 0;
-	
+
 	// Removes template URL parameter for new blank diagram
 	for (var key in urlParams)
 	{
@@ -5005,11 +5005,11 @@ EditorUi.prototype.getUrl = function(pathname)
 		{
 			href += '&';
 		}
-	
+
 		href += key + '=' + urlParams[key];
 		parms++;
 	}
-	
+
 	return href;
 };
 
@@ -5030,13 +5030,13 @@ EditorUi.prototype.setScrollbars = function(value)
 		graph.view.scaleAndTranslate(1, 0, 0);
 		this.resetScrollbars();
 	}
-	
+
 	this.fireEvent(new mxEventObject('scrollbarsChanged'));
 };
 
 /**
  * Function: initialFitDiagram
- * 
+ *
  * Zooms the diagram to fit into the window.
  */
 EditorUi.prototype.initialFitDiagram = function(maxScale)
@@ -5050,7 +5050,7 @@ EditorUi.prototype.initialFitDiagram = function(maxScale)
 
 /**
  * Function: fitDiagramOrPages
- * 
+ *
  * Zooms the diagram to fit into the window.
  */
 EditorUi.prototype.fitDiagramOrPages = function(maxScale, borders, ignorePages)
@@ -5069,7 +5069,7 @@ EditorUi.prototype.fitDiagramOrPages = function(maxScale, borders, ignorePages)
 
 /**
  * Function: fitDiagramToWindow
- * 
+ *
  * Zooms the diagram to fit into the window.
  */
 EditorUi.prototype.fitDiagramToWindow = function(maxScale, borders, zoomOutOnly)
@@ -5108,7 +5108,7 @@ EditorUi.prototype.fitDiagramToWindow = function(maxScale, borders, zoomOutOnly)
 	{
 		var b = (borders != null) ? borders :
 			Editor.fitWindowBorders;
-		
+
 		if (b != null)
 		{
 			bounds.x -= b.x;
@@ -5116,7 +5116,7 @@ EditorUi.prototype.fitDiagramToWindow = function(maxScale, borders, zoomOutOnly)
 			bounds.width += b.width + b.x;
 			bounds.height += b.height + b.y;
 		}
-		
+
 		graph.fitWindow(bounds, null, maxScale, zoomOutOnly, zoomOutOnly);
 	}
 };
@@ -5141,7 +5141,7 @@ EditorUi.prototype.resetScrollbars = function()
 	{
 		c.scrollTop = 0;
 		c.scrollLeft = 0;
-	
+
 		if (!mxUtils.hasScrollbars(c))
 		{
 			graph.view.setTranslate(0, 0);
@@ -5160,14 +5160,14 @@ EditorUi.prototype.resetScrollbars = function()
 
 				// Scrolls graph to visible area
 				var bounds = graph.getGraphBounds();
-				
+
 				if (bounds.width > 0 && bounds.height > 0)
 				{
 					if (bounds.x > c.scrollLeft + c.clientWidth * 0.9)
 					{
 						c.scrollLeft = Math.min(bounds.x + bounds.width - c.clientWidth, bounds.x - 10);
 					}
-					
+
 					if (bounds.y > c.scrollTop + c.clientHeight * 0.9)
 					{
 						c.scrollTop = Math.min(bounds.y + bounds.height - c.clientHeight, bounds.y - 10);
@@ -5231,15 +5231,15 @@ EditorUi.prototype.setPageVisible = function(value)
 	var hasScrollbars = mxUtils.hasScrollbars(graph.container);
 	var tx = 0;
 	var ty = 0;
-	
+
 	if (hasScrollbars)
 	{
 		tx = graph.view.translate.x * graph.view.scale - graph.container.scrollLeft;
 		ty = graph.view.translate.y * graph.view.scale - graph.container.scrollTop;
 	}
-	
+
 	graph.pageVisible = value;
-	graph.pageBreaksVisible = value; 
+	graph.pageBreaksVisible = value;
 	graph.preferPageSize = value;
 	graph.view.validateBackground();
 
@@ -5250,16 +5250,16 @@ EditorUi.prototype.setPageVisible = function(value)
 		graph.clearSelection();
 		graph.setSelectionCells(cells);
 	}
-	
+
 	// Calls updatePageBreaks
 	graph.sizeDidChange();
-	
+
 	if (hasScrollbars)
 	{
 		graph.container.scrollLeft = graph.view.translate.x * graph.view.scale - tx;
 		graph.container.scrollTop = graph.view.translate.y * graph.view.scale - ty;
 	}
-	
+
 	graph.defaultPageVisible = value;
 	this.fireEvent(new mxEventObject('pageViewChanged'));
 };
@@ -5296,7 +5296,7 @@ EditorUi.prototype.installResizeHandler = function(dialog, resizable, destroy)
 
 			mxWindow.prototype.setSize.apply(this, arguments);
 		};
-	}	
+	}
 
 	dialog.window.setLocation = function(x, y)
 	{
@@ -5329,15 +5329,15 @@ EditorUi.prototype.installResizeHandler = function(dialog, resizable, destroy)
 			}
 		}
 	};
-	
+
 	var resizeListener = mxUtils.bind(this, function()
 	{
 		var x = dialog.window.getX();
 		var y = dialog.window.getY();
-		
+
 		dialog.window.setLocation(x, y);
 	});
-	
+
 	mxEvent.addListener(window, 'resize', resizeListener);
 
 	dialog.destroy = function()
@@ -5387,7 +5387,7 @@ function ChangePageSetup(ui, color, image, format, pageScale)
 	this.previousFormat = format;
 	this.pageScale = pageScale;
 	this.previousPageScale = pageScale;
-	
+
 	// Needed since null are valid values for color and image
 	this.ignoreColor = false;
 	this.ignoreImage = false;
@@ -5399,7 +5399,7 @@ function ChangePageSetup(ui, color, image, format, pageScale)
 ChangePageSetup.prototype.execute = function()
 {
 	var graph = this.ui.editor.graph;
-	
+
 	if (!this.ignoreColor)
 	{
 		this.color = this.previousColor;
@@ -5407,7 +5407,7 @@ ChangePageSetup.prototype.execute = function()
 		this.ui.setBackgroundColor(this.previousColor);
 		this.previousColor = tmp;
 	}
-	
+
 	if (!this.ignoreImage)
 	{
 		this.image = this.previousImage;
@@ -5422,12 +5422,12 @@ ChangePageSetup.prototype.execute = function()
 		this.ui.setBackgroundImage(img);
 		this.previousImage = tmp;
 	}
-	
+
 	if (this.previousFormat != null)
 	{
 		this.format = this.previousFormat;
 		var tmp = graph.pageFormat;
-		
+
 		if (this.previousFormat.width != tmp.width ||
 			this.previousFormat.height != tmp.height)
 		{
@@ -5438,17 +5438,17 @@ ChangePageSetup.prototype.execute = function()
 
     if (this.foldingEnabled != null && this.foldingEnabled != this.ui.editor.graph.foldingEnabled)
     {
-    	this.ui.setFoldingEnabled(this.foldingEnabled);
+	this.ui.setFoldingEnabled(this.foldingEnabled);
         this.foldingEnabled = !this.foldingEnabled;
     }
 
     if (this.previousPageScale != null)
     {
 	    var currentPageScale = this.ui.editor.graph.pageScale;
-	    
+
 	    if (this.previousPageScale != currentPageScale)
 	    {
-	    	this.ui.setPageScale(this.previousPageScale);
+		this.ui.setPageScale(this.previousPageScale);
 	        this.previousPageScale = currentPageScale;
 	    }
     }
@@ -5472,7 +5472,7 @@ EditorUi.prototype.setFoldingEnabled = function(value)
 {
 	this.editor.graph.foldingEnabled = value;
 	this.editor.graph.view.revalidate();
-	
+
 	this.fireEvent(new mxEventObject('foldingEnabledChanged'));
 };
 
@@ -5483,7 +5483,7 @@ EditorUi.prototype.setPageFormat = function(value, ignorePageVisible)
 {
 	ignorePageVisible = (ignorePageVisible != null) ? ignorePageVisible : urlParams['sketch'] == '1';
 	this.editor.graph.pageFormat = value;
-	
+
 	if (!ignorePageVisible)
 	{
 		if (!this.editor.graph.pageVisible)
@@ -5506,7 +5506,7 @@ EditorUi.prototype.setPageFormat = function(value, ignorePageVisible)
 EditorUi.prototype.setPageScale = function(value)
 {
 	this.editor.graph.pageScale = value;
-	
+
 	if (!this.editor.graph.pageVisible)
 	{
 		this.actions.get('pageView').funct();
@@ -5550,7 +5550,7 @@ EditorUi.prototype.setGridColor = function(value, darkMode)
 EditorUi.prototype.addUndoListener = function()
 {
 	var undoMgr = this.editor.undoManager;
-	
+
     var undoListener = mxUtils.bind(this, function()
     {
 		this.updateActionStates();
@@ -5560,24 +5560,24 @@ EditorUi.prototype.addUndoListener = function()
     undoMgr.addListener(mxEvent.UNDO, undoListener);
     undoMgr.addListener(mxEvent.REDO, undoListener);
     undoMgr.addListener(mxEvent.CLEAR, undoListener);
-	
+
 	// Overrides cell editor to update action states
 	var cellEditorStartEditing = this.editor.graph.cellEditor.startEditing;
-	
+
 	this.editor.graph.cellEditor.startEditing = function()
 	{
 		cellEditorStartEditing.apply(this, arguments);
 		undoListener();
 	};
-	
+
 	var cellEditorStopEditing = this.editor.graph.cellEditor.stopEditing;
-	
+
 	this.editor.graph.cellEditor.stopEditing = function(cell, trigger)
 	{
 		cellEditorStopEditing.apply(this, arguments);
 		undoListener();
 	};
-	
+
 	// Updates the button states once
     undoListener();
 };
@@ -5599,7 +5599,7 @@ EditorUi.prototype.updateActionStates = function()
 	               'dotted', 'fillColor', 'gradientColor', 'shadow', 'fontColor',
 	               'formattedText', 'rounded', 'toggleRounded', 'strokeColor',
 				   'sharp', 'snapToGrid'];
-	
+
 	for (var i = 0; i < actions.length; i++)
 	{
 		this.actions.get(actions[i]).setEnabled(ss.cells.length > 0);
@@ -5629,8 +5629,8 @@ EditorUi.prototype.updateActionStates = function()
 	this.actions.get('ungroup').setEnabled(!ss.row && !ss.cell && !ss.table &&
 		ss.vertices.length > 0 && (graph.isContainer(ss.vertices[0]) ||
 		graph.getModel().getChildCount(ss.vertices[0]) > 0));
-   	this.actions.get('removeFromGroup').setEnabled(ss.cells.length == 1 &&
-   		graph.getModel().isVertex(graph.getModel().getParent(ss.cells[0])));
+	this.actions.get('removeFromGroup').setEnabled(ss.cells.length == 1 &&
+		graph.getModel().isVertex(graph.getModel().getParent(ss.cells[0])));
 	this.actions.get('collapsible').setEnabled(ss.vertices.length == 1 &&
 		(graph.model.getChildCount(ss.vertices[0]) > 0 ||
 		graph.isContainer(ss.vertices[0])));
@@ -5650,7 +5650,7 @@ EditorUi.prototype.updateActionStates = function()
     this.actions.get('selectEdges').setEnabled(unlocked);
     this.actions.get('selectAll').setEnabled(unlocked);
     this.actions.get('selectNone').setEnabled(unlocked);
-	
+
 	var foldable = false;
 
 	for (var i = 0; i < ss.vertices.length; i++)
@@ -5683,7 +5683,7 @@ EditorUi.prototype.updateActionStates = function()
 EditorUi.prototype.zeroOffset = new mxPoint(0, 0);
 
 /**
- * 
+ *
  */
 EditorUi.prototype.getDiagramContainerOffset = function()
 {
@@ -5701,7 +5701,7 @@ EditorUi.prototype.refresh = function(sizeDidChange)
 	this.sidebarContainer.style.width = this.hsplitPosition + 'px';
 	this.formatContainer.style.width = (this.format != null &&
 		this.formatWidth > 0) ? '' : '0';
-	
+
 	if (sizeDidChange ||
 		sw != this.sidebarContainer.style.width ||
 		fw != this.formatContainer.style.width)
@@ -5755,12 +5755,12 @@ EditorUi.prototype.createUi = function()
 	// Creates menubar
 	this.statusContainer = this.createStatusContainer();
 	this.menubar = (this.editor.chromeless) ? null : this.menus.createMenubar(this.createDiv('geMenubar'));
-	
+
 	if (this.menubar != null)
 	{
 		this.menubarContainer.appendChild(this.menubar.container);
 	}
-	
+
 	// Adds status bar in menubar
 	if (this.menubar != null)
 	{
@@ -5769,22 +5769,22 @@ EditorUi.prototype.createUi = function()
 		{
 			this.setStatusText(this.editor.getStatus());
 		}));
-	
+
 		this.setStatusText(this.editor.getStatus());
 		this.menubar.container.appendChild(this.statusContainer);
-		
+
 		// Inserts into DOM
 		this.container.appendChild(this.menubarContainer);
 	}
 
 	// Creates the sidebar
 	this.sidebar = (this.editor.chromeless) ? null : this.createSidebar(this.sidebarContainer);
-	
+
 	if (this.sidebar != null)
 	{
 		this.container.appendChild(this.sidebarContainer);
 	}
-	
+
 	// Creates the format sidebar
 	this.format = (this.editor.chromeless) ?
 		null : this.createFormat(this.formatContainer);
@@ -5793,7 +5793,7 @@ EditorUi.prototype.createUi = function()
 	{
 		this.container.appendChild(this.formatContainer);
 	}
-	
+
 	this.container.appendChild(this.diagramContainer);
 
 	if (this.container != null && this.tabContainer != null)
@@ -5803,7 +5803,7 @@ EditorUi.prototype.createUi = function()
 
 	// Creates toolbar
 	this.toolbar = (this.editor.chromeless) ? null : this.createToolbar(this.createDiv('geToolbar'));
-	
+
 	if (this.toolbar != null)
 	{
 		this.toolbarContainer.appendChild(this.toolbar.container);
@@ -5814,7 +5814,7 @@ EditorUi.prototype.createUi = function()
 	if (this.sidebar != null)
 	{
 		this.container.appendChild(this.hsplit);
-		
+
 		this.addSplitHandler(this.hsplit, true, 0, mxUtils.bind(this, function(value)
 		{
 			this.hsplitPosition = value;
@@ -5844,7 +5844,7 @@ EditorUi.prototype.createStatusContainer = function()
 				elt = elt.parentNode;
 			}
 		}
-		
+
 		if (elt.nodeName != 'A')
 		{
 			var name = elt.getAttribute('data-action');
@@ -5918,18 +5918,18 @@ EditorUi.prototype.setStatusText = function(value)
 				mxUtils.setOpacity(temp, 0);
 				mxUtils.setPrefixedStyle(temp.style, 'transform', 'scaleX(0)');
 				mxUtils.setPrefixedStyle(temp.style, 'transition', 'all 0.2s ease');
-				
+
 				window.setTimeout(mxUtils.bind(this, function()
 				{
 					mxUtils.setOpacity(temp, 100);
 					mxUtils.setPrefixedStyle(temp.style, 'transform', 'scaleX(1)');
 					mxUtils.setPrefixedStyle(temp.style, 'transition', 'all 1s ease');
-					
+
 					window.setTimeout(mxUtils.bind(this, function()
 					{
 						mxUtils.setPrefixedStyle(temp.style, 'transform', 'scaleX(0)');
 						mxUtils.setOpacity(temp, 0);
-		
+
 						window.setTimeout(mxUtils.bind(this, function()
 						{
 							if (temp.parentNode != null)
@@ -5941,7 +5941,7 @@ EditorUi.prototype.setStatusText = function(value)
 				}), 0);
 			})(spans[i]);
 		}
-	}		
+	}
 };
 
 /**
@@ -5965,7 +5965,7 @@ EditorUi.prototype.updateStatus = function(fn)
 	{
 		fn();
 	}
-	
+
 	this.lastStatusUpdate = fn;
 };
 
@@ -5989,7 +5989,7 @@ EditorUi.prototype.createStatusDiv = function(value)
 	div.className = 'geStatusDiv';
 	div.setAttribute('title', value);
 	div.innerText = value;
-	
+
 	return div;
 };
 
@@ -6032,7 +6032,7 @@ EditorUi.prototype.createDiv = function(classname)
 {
 	var elt = document.createElement('div');
 	elt.className = classname;
-	
+
 	return elt;
 };
 
@@ -6051,18 +6051,18 @@ EditorUi.prototype.addSplitHandler = function(elt, horizontal, dx, onChange)
 	{
 		elt.style.touchAction = 'none';
 	}
-	
+
 	var getValue = mxUtils.bind(this, function()
 	{
 		var result = parseInt(((horizontal) ?
 			elt.offsetLeft : elt.offsetTop));
-		
+
 		// Takes into account hidden footer
 		if (!horizontal)
 		{
 			result = result + dx;
 		}
-		
+
 		return result;
 	});
 
@@ -6073,7 +6073,7 @@ EditorUi.prototype.addSplitHandler = function(elt, horizontal, dx, onChange)
 			var pt = new mxPoint(mxEvent.getClientX(evt), mxEvent.getClientY(evt));
 			onChange(Math.max(0, initial + ((horizontal) ? (pt.x - start.x) : (start.y - pt.y)) - dx));
 			mxEvent.consume(evt);
-			
+
 			if (initial != getValue())
 			{
 				ignoreClick = true;
@@ -6081,14 +6081,14 @@ EditorUi.prototype.addSplitHandler = function(elt, horizontal, dx, onChange)
 			}
 		}
 	};
-	
+
 	function dropHandler(evt)
 	{
 		moveHandler(evt);
 		initial = null;
 		start = null;
 	};
-	
+
 	mxEvent.addGestureListeners(elt, function(evt)
 	{
 		start = new mxPoint(mxEvent.getClientX(evt), mxEvent.getClientY(evt));
@@ -6096,7 +6096,7 @@ EditorUi.prototype.addSplitHandler = function(elt, horizontal, dx, onChange)
 		ignoreClick = false;
 		mxEvent.consume(evt);
 	});
-	
+
 	mxEvent.addListener(elt, 'click', mxUtils.bind(this, function(evt)
 	{
 		if (!ignoreClick && this.hsplitClickEnabled)
@@ -6109,16 +6109,16 @@ EditorUi.prototype.addSplitHandler = function(elt, horizontal, dx, onChange)
 	}));
 
 	mxEvent.addGestureListeners(document, null, moveHandler, dropHandler);
-	
+
 	this.destroyFunctions.push(function()
 	{
 		mxEvent.removeGestureListeners(document, null, moveHandler, dropHandler);
-	});	
+	});
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -6136,7 +6136,7 @@ EditorUi.prototype.prompt = function(title, defaultValue, fn, asText)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -6149,7 +6149,7 @@ EditorUi.prototype.handleError = function(resp, title, fn, invokeFnOnClose, notF
 		var msg = mxUtils.htmlEntities(mxResources.get('unknownError'));
 		var btn = mxResources.get('ok');
 		title = (title != null) ? title : mxResources.get('error');
-		
+
 		if (e != null && e.message != null)
 		{
 			msg = mxUtils.htmlEntities(e.message);
@@ -6166,7 +6166,7 @@ EditorUi.prototype.handleError = function(resp, title, fn, invokeFnOnClose, notF
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -6236,17 +6236,17 @@ EditorUi.prototype.hideDialog = function(cancel, isEsc, matchContainer)
 			}
 		}
 	}
-	
+
 	if (dlg != null)
 	{
 		if (matchContainer != null && matchContainer != this.dialog.container.firstChild)
 		{
 			return;
 		}
-		
+
 		dlg.closing = true;
-		
-		if (dlg.close(cancel, isEsc) == false) 
+
+		if (dlg.close(cancel, isEsc) == false)
 		{
 			delete dlg.closing;
 
@@ -6262,12 +6262,12 @@ EditorUi.prototype.hideDialog = function(cancel, isEsc, matchContainer)
 		{
 			this.dialogs.splice(index, 1);
 		}
-		
+
 		this.dialog = (this.dialogs.length > 0) ? this.dialogs[this.dialogs.length - 1] : null;
 
 		// Restores existing dialogs and adds new dialogs
 		this.editor.fireEvent(new mxEventObject('hideDialog', 'dialog', dlg));
-		
+
 		if (this.dialog == null && this.editor.graph.container != null &&
 			this.editor.graph.container.style.visibility != 'hidden')
 		{
@@ -6307,16 +6307,16 @@ EditorUi.prototype.ctrlEnter = function()
 
 		    for (var i = 0; i < cells.length; i++)
 		    {
-		    	// Clones table rows instead of cells
-		    	var cell = (graph.isTableCell(cells[i])) ? graph.model.getParent(cells[i]) : cells[i];
-		    	
-		    	if (cell != null && !lookup.get(cell))
-		    	{
-		    		lookup.put(cell, true);
+			// Clones table rows instead of cells
+			var cell = (graph.isTableCell(cells[i])) ? graph.model.getParent(cells[i]) : cells[i];
+
+			if (cell != null && !lookup.get(cell))
+			{
+				lookup.put(cell, true);
 		            newCells.push(cell);
 		        }
 		    }
-		    
+
 			graph.setSelectionCells(graph.duplicateCells(newCells, false));
 		}
 		catch (e)
@@ -6402,7 +6402,7 @@ EditorUi.prototype.openFile = function()
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -6421,12 +6421,12 @@ EditorUi.prototype.base64ToBlob = function(base64Data, contentType)
 		var end = Math.min(begin + sliceSize, bytesLength);
 
 		var bytes = new Array(end - begin);
-		
+
 		for (var offset = begin, i = 0 ; offset < end; ++i, ++offset)
 		{
 			bytes[i] = byteCharacters[offset].charCodeAt(0);
 		}
-		
+
 		byteArrays[sliceIndex] = new Uint8Array(bytes);
 	}
 
@@ -6439,27 +6439,27 @@ EditorUi.prototype.base64ToBlob = function(base64Data, contentType)
 EditorUi.prototype.extractGraphModelFromHtml = function(data)
 {
 	var result = null;
-	
+
 	try
 	{
-    	var idx = data.indexOf('&lt;mxGraphModel ');
-    	
-    	if (idx >= 0)
-    	{
-    		var idx2 = data.lastIndexOf('&lt;/mxGraphModel&gt;');
-    		
-    		if (idx2 > idx)
-    		{
-    			result = data.substring(idx, idx2 + 21).replace(/&gt;/g, '>').
-    				replace(/&lt;/g, '<').replace(/\\&quot;/g, '"').replace(/\n/g, '');
-    		}
-    	}
+	var idx = data.indexOf('&lt;mxGraphModel ');
+
+	if (idx >= 0)
+	{
+		var idx2 = data.lastIndexOf('&lt;/mxGraphModel&gt;');
+
+		if (idx2 > idx)
+		{
+			result = data.substring(idx, idx2 + 21).replace(/&gt;/g, '>').
+				replace(/&lt;/g, '<').replace(/\\&quot;/g, '"').replace(/\n/g, '');
+		}
+	}
 	}
 	catch (e)
 	{
 		// ignore
 	}
-	
+
 	return result;
 };
 
@@ -6470,43 +6470,43 @@ EditorUi.prototype.extractGraphModelFromEvent = function(evt)
 {
 	var result = null;
 	var data = null;
-	
+
 	if (evt != null)
 	{
 		var provider = (evt.dataTransfer != null) ?
 			evt.dataTransfer : evt.clipboardData;
-		
+
 		if (provider != null)
 		{
 			data = (mxUtils.indexOf(provider.types, 'text/html') >= 0) ?
 				provider.getData('text/html') : null;
-		
+
 			if (mxUtils.indexOf(provider.types, 'text/plain') >= 0 &&
 				(data == null || data.length == 0))
 			{
 				data = provider.getData('text/plain');
 			}
-			
+
 			if (data != null)
 			{
 				data = Graph.zapGremlins(mxUtils.trim(data));
-				
+
 				// Tries parsing as HTML document with embedded XML
 				var xml =  this.extractGraphModelFromHtml(data);
-				
+
 				if (xml != null)
 				{
 					data = xml;
 				}
-			}		
+			}
 		}
 	}
-	
+
 	if (data != null && this.isCompatibleString(data))
 	{
 		result = data;
 	}
-	
+
 	return result;
 };
 
@@ -6540,9 +6540,9 @@ EditorUi.prototype.saveFile = function(forceDialog)
 			{
 				return true;
 			}
-			
+
 			mxUtils.confirm(mxResources.get('invalidName'));
-			
+
 			return false;
 		}));
 		this.showDialog(dlg.container, 340, 96, true, true);
@@ -6561,9 +6561,9 @@ EditorUi.prototype.save = function(name)
 		{
 			this.editor.graph.stopEditing();
 		}
-		
+
 		var xml = mxUtils.getXml(this.editor.getGraphXml());
-		
+
 		try
 		{
 			if (Editor.useLocalStorage)
@@ -6593,7 +6593,7 @@ EditorUi.prototype.save = function(name)
 				{
 					mxUtils.alert(mxResources.get('drawingTooLarge'));
 					mxUtils.popup(xml);
-					
+
 					return;
 				}
 			}
@@ -6654,19 +6654,19 @@ EditorUi.prototype.executeLayout = function(exec, animate, post)
 			morph.addListener(mxEvent.DONE, mxUtils.bind(this, function()
 			{
 				graph.getModel().endUpdate();
-				
+
 				if (post != null)
 				{
 					post();
 				}
 			}));
-			
+
 			morph.startAnimation();
 		}
 		else
 		{
 			graph.getModel().endUpdate();
-			
+
 			if (post != null)
 			{
 				post();
@@ -6684,11 +6684,11 @@ EditorUi.prototype.showImageDialog = function(title, value, fn, ignoreExisting)
 	var selState = cellEditor.saveSelection();
 	var newValue = mxUtils.prompt(title, value);
 	cellEditor.restoreSelection(selState);
-	
+
 	if (newValue != null && newValue.length > 0)
 	{
 		var img = new Image();
-		
+
 		img.onload = function()
 		{
 			fn(newValue, img.width, img.height);
@@ -6698,7 +6698,7 @@ EditorUi.prototype.showImageDialog = function(title, value, fn, ignoreExisting)
 			fn(null);
 			mxUtils.alert(mxResources.get('fileNotFound'));
 		};
-		
+
 		img.src = newValue;
 	}
 	else
@@ -6740,16 +6740,16 @@ EditorUi.prototype.showBackgroundImageDialog = function(apply, img)
 	{
 		var change = new ChangePageSetup(this, null, image);
 		change.ignoreColor = true;
-		
+
 		this.editor.graph.model.execute(change);
 	});
-	
+
 	var newValue = mxUtils.prompt(mxResources.get('backgroundImage'), (img != null) ? img.src : '');
-	
+
 	if (newValue != null && newValue.length > 0)
 	{
 		var img = new Image();
-		
+
 		img.onload = function()
 		{
 			apply(new mxImage(newValue, img.width, img.height), false);
@@ -6759,7 +6759,7 @@ EditorUi.prototype.showBackgroundImageDialog = function(apply, img)
 			apply(null, true);
 			mxUtils.alert(mxResources.get('fileNotFound'));
 		};
-		
+
 		img.src = newValue;
 	}
 	else
@@ -6808,7 +6808,7 @@ EditorUi.prototype.createOutline = function(wnd)
 	{
 		outline.update(false);
 	});
-	
+
 	return outline;
 };
 
@@ -6875,14 +6875,14 @@ EditorUi.prototype.createKeyHandler = function(editor)
 			!mxClient.IS_FF && !mxClient.IS_SF)) &&
 			isEventIgnored.apply(this, arguments));
 	};
-	
+
 	// Ignores graph enabled state but not chromeless state
 	keyHandler.isEnabledForEvent = function(evt)
 	{
 		return (!mxEvent.isConsumed(evt) && this.isGraphEvent(evt) && this.isEnabled() &&
 			(editorUi.dialogs == null || editorUi.dialogs.length == 0));
 	};
-	
+
 	// Routes command-key to control-key on Mac
 	keyHandler.isControlDown = function(evt)
 	{
@@ -6890,7 +6890,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 	};
 
 	var thread = null;
-	
+
 	// Helper function to move cells with the cursor keys
 	function nudge(keyCode, stepSize, resize)
 	{
@@ -6914,11 +6914,11 @@ EditorUi.prototype.createKeyHandler = function(editor)
 							if (graph.getModel().isVertex(cells[i]) && graph.isCellResizable(cells[i]))
 							{
 								var geo = graph.getCellGeometry(cells[i]);
-								
+
 								if (geo != null)
 								{
 									geo = geo.clone();
-									
+
 									if (keyCode == 37)
 									{
 										geo.width = Math.max(0, geo.width - stepSize);
@@ -6935,7 +6935,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 									{
 										geo.height += stepSize;
 									}
-									
+
 									graph.getModel().setGeometry(cells[i], geo);
 								}
 							}
@@ -6958,11 +6958,11 @@ EditorUi.prototype.createKeyHandler = function(editor)
 					{
 						layout = graph.layoutManager.getLayout(parent);
 					}
-					
+
 					if (layout != null && layout.constructor == mxStackLayout)
 					{
 						var index = parent.getIndex(cell);
-						
+
 						if (keyCode == 37 || keyCode == 38)
 						{
 							graph.model.add(parent, cell, Math.max(0, index - 1));
@@ -6987,7 +6987,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 							{
 								var dx = 0;
 								var dy = 0;
-								
+
 								if (keyCode == 37)
 								{
 									dx = -stepSize;
@@ -7016,7 +7016,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 							{
 								window.clearTimeout(thread);
 							}
-							
+
 							thread = window.setTimeout(function()
 							{
 								if (handler.first != null)
@@ -7033,7 +7033,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 			}
 		}
 	};
-	
+
 	// Overridden to handle special alt+shift+cursor keyboard shortcuts
 	var directions = {37: mxConstants.DIRECTION_WEST, 38: mxConstants.DIRECTION_NORTH,
 		39: mxConstants.DIRECTION_EAST, 40: mxConstants.DIRECTION_SOUTH};
@@ -7070,7 +7070,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 				return function()
 				{
 					var omniSearch = document.getElementById('geOmniSearch');
-					
+
 					if (omniSearch != null && omniSearch.clientWidth > 30)
 					{
 						omniSearch.focus();
@@ -7088,7 +7088,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 						{
 							var cells = graph.connectVertex(graph.getSelectionCell(), directions[evt.keyCode],
 								graph.defaultEdgeLength, evt, true);
-			
+
 							if (cells != null && cells.length > 0)
 							{
 								if (cells.length == 1 && graph.model.isEdge(cells[0]))
@@ -7101,7 +7101,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 								}
 
 								graph.scrollCellToVisible(graph.getSelectionCell());
-								
+
 								if (editorUi.hoverIcons != null)
 								{
 									editorUi.hoverIcons.update(graph.view.getState(graph.getSelectionCell()));
@@ -7139,7 +7139,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 	keyHandler.bindAction = mxUtils.bind(this, function(code, control, key, shift)
 	{
 		var action = this.actions.get(key);
-		
+
 		if (action != null)
 		{
 			var f = function()
@@ -7149,7 +7149,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 					action.funct.apply(this, arguments);
 				}
 			};
-    		
+
 			if (control)
 			{
 				if (shift)
@@ -7185,13 +7185,13 @@ EditorUi.prototype.createKeyHandler = function(editor)
 	// Ignores enter keystroke. Remove this line if you want the
 	// enter keystroke to stop editing. N, W, T are reserved.
 	keyHandler.enter = function() {};
-	
+
 	keyHandler.bindControlShiftKey(36, function() { graph.exitGroup(); }); // Ctrl+Shift+Home
 	keyHandler.bindControlShiftKey(35, function() { graph.enterGroup(); }); // Ctrl+Shift+End
 	keyHandler.bindShiftKey(36, function() { graph.home(); }); // Ctrl+Shift+Home
 	keyHandler.bindKey(35, function() { graph.refresh(); }); // End
 	keyHandler.bindAction(80, true, 'print'); // Ctrl+P
-	
+
 	// Zoom keys are best effort for international keyboards, the actual
 	// US keycodes for + is 61 and - is 173. Keypad + is 107 and - is 109.
 	keyHandler.bindAction(107, true, 'zoomIn'); // Ctrl+Plus (Numpad)
@@ -7201,7 +7201,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 	keyHandler.bindAction(222, true, 'zoomIn'); // Ctrl Minus (CH: '/?)  tested by GA, CH keyboard
 	keyHandler.bindAction(173, true, 'zoomOut'); // Ctrl - (US)   tested by DB, firefox only.
 	keyHandler.bindAction(189, true, 'zoomOut'); // Ctrl Slash (CH: -/_)   tested by DB, chrome and desktop
-	
+
 	if (!this.editor.chromeless || this.editor.editable)
 	{
 		keyHandler.bindAction(79, true, 'outline', true); // Ctrl+Shift+O
@@ -7235,7 +7235,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 		keyHandler.bindAction(66, true, 'toBack', true); // Ctrl+Shift+B
 		keyHandler.bindAction(70, true, 'toFront', true); // Ctrl+Shift+F
 		keyHandler.bindAction(68, true, 'duplicate'); // Ctrl+D
-		keyHandler.bindAction(68, true, 'setAsDefaultStyle', true); // Ctrl+Shift+D   
+		keyHandler.bindAction(68, true, 'setAsDefaultStyle', true); // Ctrl+Shift+D
 		keyHandler.bindAction(90, true, 'undo'); // Ctrl+Z
 		keyHandler.bindAction(90, true, 'redo', true); // Ctrl+Shift+Z
 		keyHandler.bindAction(89, true, 'redo'); // Ctrl+Y
@@ -7261,7 +7261,7 @@ EditorUi.prototype.createKeyHandler = function(editor)
 		keyHandler.bindAction(13, false, 'keyPressEnter'); // Enter
 		keyHandler.bindKey(113, function() { if (graph.isEnabled()) { graph.startEditingAtCell(); }}); // F2
 	}
-	
+
 	return keyHandler;
 };
 
@@ -7274,7 +7274,7 @@ EditorUi.prototype.createMenuElement = function(label, funct, clickFn)
 	this.addMenuHandler(elt, funct, clickFn);
 	mxUtils.write(elt, label);
 	elt.className = 'geItem';
-	
+
 	return elt;
 };
 
@@ -7287,7 +7287,7 @@ EditorUi.prototype.addMenuHandler = function(elt, funct, clickFn, handleKeyUp)
 	{
 		var showingMenu = null;
 		var show = true;
-		
+
 		var clickHandler = mxUtils.bind(this, function(evt)
 		{
 			if (clickFn != null)
@@ -7303,7 +7303,7 @@ EditorUi.prototype.addMenuHandler = function(elt, funct, clickFn, handleKeyUp)
 				menu.smartSeparators = true;
 				menu.showDisabled = true;
 				menu.autoExpand = true;
-				
+
 				// Disables autoexpand and destroys menu when hidden
 				menu.hideMenu = mxUtils.bind(this, function()
 				{
@@ -7324,13 +7324,13 @@ EditorUi.prototype.addMenuHandler = function(elt, funct, clickFn, handleKeyUp)
 				this.setCurrentMenu(menu, elt);
 				showingMenu = menu
 			}
-			
+
 			if (!handleKeyUp)
 			{
 				mxEvent.consume(evt);
 			}
 		});
-		
+
 		// Shows menu automatically while in expanded state
 		mxEvent.addListener(elt, 'mousemove', mxUtils.bind(this, function(evt)
 		{
@@ -7346,10 +7346,10 @@ EditorUi.prototype.addMenuHandler = function(elt, funct, clickFn, handleKeyUp)
 				}
 			}
 		}));
-		
+
 		// Hides menu if already showing and prevents focus
         mxEvent.addListener(elt, (mxClient.IS_POINTER) ? 'pointerdown' : 'mousedown',
-        	mxUtils.bind(this, function(evt)
+	mxUtils.bind(this, function(evt)
 		{
 			if (!this.menus.autoPopup && this.currentMenu != null &&
 				this.currentMenuElt != elt && mxEvent.isMouseEvent(evt))
@@ -7428,7 +7428,7 @@ EditorUi.prototype.addShapePicker = function(elt, vertical)
 		else
 		{
 			var off = mxUtils.getOffset(elt);
-			
+
 			if (Editor.inlineFullscreen || this.embedViewport == null)
 			{
 				if (vertical)
@@ -7473,7 +7473,7 @@ EditorUi.prototype.createZoomInput = function(readOnly)
 	zoomInput.setAttribute('type', 'text')
 	zoomInput.setAttribute('value', '100%')
 	var zoomMenu = this.menus.get('viewZoom');
-	
+
 	this.dependsOnLanguage(mxUtils.bind(this, function()
 	{
 		zoomInput.setAttribute('title',
@@ -7485,7 +7485,7 @@ EditorUi.prototype.createZoomInput = function(readOnly)
 	{
 		zoomInput.setAttribute('readonly', 'true');
 	}
-	
+
 	var consumeEvent = false;
 
 	mxEvent.addGestureListeners(zoomInput, mxUtils.bind(this, function(evt)
@@ -7587,7 +7587,7 @@ EditorUi.prototype.createZoomInput = function(readOnly)
 			updateZoom(sender, evt, evt.getProperty('factor'));
 		}));
 	}))(zoomInput);
-	
+
 	return zoomInput;
 };
 
@@ -7600,14 +7600,14 @@ EditorUi.prototype.createHelpIcon = function(href, noCssClass)
 	link.setAttribute('src', Editor.helpImage);
 	link.setAttribute('title', mxResources.get('help') + ' (' + href + ')');
 	link.className = 'geHelpIcon';
-	
+
 	mxEvent.addGestureListeners(link, mxUtils.bind(this, function(evt)
 	{
 		this.hideCurrentMenu();
 		this.openLink(href);
 		mxEvent.consume(evt);
 	}));
-	
+
 	return link;
 };
 
@@ -7626,7 +7626,7 @@ EditorUi.prototype.destroy = function()
 		graph.removeListener(this.selectionStateListener);
 		this.selectionStateListener = null;
 	}
-	
+
 	if (this.inlineToolbar != null)
 	{
 		this.inlineToolbar.destroy();
@@ -7656,43 +7656,43 @@ EditorUi.prototype.destroy = function()
 		this.toolbar.destroy();
 		this.toolbar = null;
 	}
-	
+
 	if (this.keyHandler != null)
 	{
 		this.keyHandler.destroy();
 		this.keyHandler = null;
 	}
-	
+
 	if (this.keydownHandler != null)
 	{
 		mxEvent.removeListener(document, 'keydown', this.keydownHandler);
 		this.keydownHandler = null;
 	}
-		
+
 	if (this.keyupHandler != null)
 	{
 		mxEvent.removeListener(document, 'keyup', this.keyupHandler);
 		this.keyupHandler = null;
 	}
-	
+
 	if (this.resizeHandler != null)
 	{
 		mxEvent.removeListener(window, 'resize', this.resizeHandler);
 		this.resizeHandler = null;
 	}
-	
+
 	if (this.gestureHandler != null)
 	{
 		mxEvent.removeGestureListeners(document, this.gestureHandler);
 		this.gestureHandler = null;
 	}
-	
+
 	if (this.orientationChangeHandler != null)
 	{
 		mxEvent.removeListener(window, 'orientationchange', this.orientationChangeHandler);
 		this.orientationChangeHandler = null;
 	}
-	
+
 	if (this.scrollHandler != null)
 	{
 		mxEvent.removeListener(window, 'scroll', this.scrollHandler);
@@ -7705,14 +7705,14 @@ EditorUi.prototype.destroy = function()
 		{
 			this.destroyFunctions[i]();
 		}
-		
+
 		this.destroyFunctions = null;
 	}
-	
+
 	var c = [this.menubarContainer, this.toolbarContainer, this.sidebarContainer,
 	         this.formatContainer, this.diagramContainer, this.hsplit,
 	         this.chromelessToolbar, this.layersDialog];
-	
+
 	for (var i = 0; i < c.length; i++)
 	{
 		if (c[i] != null && c[i].parentNode != null)

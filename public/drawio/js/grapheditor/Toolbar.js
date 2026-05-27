@@ -28,7 +28,7 @@ function Toolbar(editorUi, container)
 Toolbar.prototype.init = function()
 {
 	var minWidth = (urlParams['embed'] == '1') ? 1050 : 720;
-	
+
 	var viewMenu = this.addMenu(this.editorUi.menus.get('viewPanels'), null, Editor.dockRightImage);
 	this.addSeparator();
 
@@ -69,19 +69,19 @@ Toolbar.prototype.init = function()
 	this.addSeparator(null, minWidth - 120);
 	this.addItems(['insertFreehand', 'generate'], null, null,
 		[Editor.freehandImage, Editor.sparklesImage], minWidth - 120);
-	
+
 	this.editorUi.dependsOnLanguage(mxUtils.bind(this, function()
 	{
 		if (this.edgeShapeMenu != null)
 		{
 			this.edgeShapeMenu.setAttribute('title', mxResources.get('connection'));
 		}
-		
+
 		if (this.edgeStyleMenu != null)
 		{
 			this.edgeStyleMenu.setAttribute('title', mxResources.get('waypoints'));
 		}
-		
+
 		viewMenu.setAttribute('title', mxResources.get('view') + ' (' + mxResources.get('panTooltip') + ')');
 		insertMenu.setAttribute('title', mxResources.get('insert') + ' (' + mxResources.get('doubleClickTooltip') + ')');
 		shapesElt.setAttribute('title', mxResources.get('shapes'));
@@ -111,7 +111,7 @@ Toolbar.prototype.addTableDropDown = function()
 
 	// Connects to insert menu enabled state
 	var menu = this.editorUi.menus.get('insert');
-	
+
 	// Workaround for possible not a function
 	// when extending HTML objects
 	if (menu != null && typeof menuElt.setEnabled === 'function')
@@ -121,7 +121,7 @@ Toolbar.prototype.addTableDropDown = function()
 			menuElt.setEnabled(menu.enabled);
 		});
 	}
-	
+
 	return menuElt;
 };
 
@@ -176,7 +176,7 @@ Toolbar.prototype.createTextToolbar = function()
 	this.fontMenu.setAttribute('data-min-width', 240);
 	this.setFontName(Menus.prototype.defaultFont);
 	this.addSeparator(null, 280);
-	
+
 	var sizeMenu = this.addMenu(this.editorUi.menus.get('fontSize'), Menus.prototype.defaultFontSize);
 	this.sizeMenu = sizeMenu;
 	this.sizeMenu.style.width = '36px';
@@ -187,7 +187,7 @@ Toolbar.prototype.createTextToolbar = function()
 		[null, Editor.undoImage, Editor.redoImage], 560);
 	this.addItems(['-', 'bold', 'italic', 'underline'], null, null,
 		[null, Editor.boldImage, Editor.italicImage, Editor.underlineImage], 460);
-	
+
 	// KNOWN: Lost focus after click on submenu with text (not icon) in quirks and IE8. This is because the TD seems
 	// to catch the focus on click in these browsers. NOTE: Workaround in mxPopupMenu for icon items (without text).
 	var alignMenu = this.addMenu(new Menu(mxUtils.bind(this, function(menu)
@@ -227,19 +227,19 @@ Toolbar.prototype.createTextToolbar = function()
 			document.execCommand('justifyfull', false, null);
 		}));
 		elt.setAttribute('title', mxResources.get('justifyfull'));
-		
+
 		elt = menu.addItem('', Editor.orderedListImage, mxUtils.bind(this, function()
 		{
 			document.execCommand('insertorderedlist', false, null);
 		}));
 		elt.setAttribute('title', mxResources.get('numberedList'));
-		
+
 		elt = menu.addItem('', Editor.unorderedListImage, mxUtils.bind(this, function()
 		{
 			document.execCommand('insertunorderedlist', false, null);
 		}));
 		elt.setAttribute('title', mxResources.get('bulletedList'));
-				
+
 		elt = menu.addItem('', Editor.indentImage, mxUtils.bind(this, function()
 		{
 			document.execCommand('indent', false, null);
@@ -254,19 +254,19 @@ Toolbar.prototype.createTextToolbar = function()
 	})), null, Editor.alignLeftImage);
 
 	alignMenu.setAttribute('data-min-width', 600);
-	
+
 	var formatMenu = this.addMenu(new Menu(mxUtils.bind(this, function(menu)
 	{
 		elt = menu.addItem('', Editor.subscriptImage, this.editorUi.actions.get('subscript').funct);
 		elt.setAttribute('title', mxResources.get('subscript') + ' (' + Editor.ctrlKey + '+,)');
-		
+
 		elt = menu.addItem('', Editor.superscriptImage, this.editorUi.actions.get('superscript').funct);
 		elt.setAttribute('title', mxResources.get('superscript') + ' (' + Editor.ctrlKey + '+.)');
 
 		// KNOWN: IE+FF don't return keyboard focus after color dialog (calling focus doesn't help)
 		elt = menu.addItem('', Editor.fontColorImage, this.editorUi.actions.get('fontColor').funct);
 		elt.setAttribute('title', mxResources.get('fontColor'));
-		
+
 		elt = menu.addItem('', Editor.backgroundColorImage, this.editorUi.actions.get('backgroundColor').funct);
 		elt.setAttribute('title', mxResources.get('backgroundColor'));
 
@@ -283,7 +283,7 @@ Toolbar.prototype.createTextToolbar = function()
 	this.editorUi.addButton(Editor.codeImage, mxResources.get('html'), function()
 	{
 		graph.cellEditor.toggleViewMode();
-		
+
 		if (graph.cellEditor.textarea.innerHTML.length > 0 &&
 			(graph.cellEditor.textarea.innerHTML != '&nbsp;' ||
 				!graph.cellEditor.clearOnChange))
@@ -294,30 +294,30 @@ Toolbar.prototype.createTextToolbar = function()
 			});
 		}
 	}, this.container).setAttribute('data-min-width', 780);
-	
+
 	this.addSeparator(null, 740);
-	
+
 	var insertMenu = this.addMenu(new Menu(mxUtils.bind(this, function(menu)
 	{
 		menu.addItem(mxResources.get('insertLink'), null, mxUtils.bind(this, function()
 		{
 			this.editorUi.actions.get('link').funct();
 		}));
-		
+
 		menu.addItem(mxResources.get('insertImage'), null, mxUtils.bind(this, function()
 		{
 			this.editorUi.actions.get('image').funct();
 		}));
-		
+
 		menu.addItem(mxResources.get('insertHorizontalRule'), null, mxUtils.bind(this, function()
 		{
 			document.execCommand('inserthorizontalrule', false, null);
 		}));
 	})), null, Editor.plusImage);
-	
+
 	insertMenu.setAttribute('data-min-width', 700);
 	this.addSeparator(null, 700);
-	
+
 	// Table changes do no work with undo/redo
 	var tableMenu = this.addMenu(new Menu(mxUtils.bind(this, function(menu)
 	{
@@ -326,11 +326,11 @@ Toolbar.prototype.createTextToolbar = function()
 		var row = graph.getParentByName(elt, 'TR', graph.cellEditor.text2);
 
 		if (row == null)
-    	{
+	{
 			this.editorUi.menus.addInsertTableItem(menu);
-    	}
+	}
 		else
-    	{
+	{
 			var table = graph.getParentByName(row, 'TABLE', graph.cellEditor.text2);
 
 			elt = menu.addItem('', Editor.addColumnLeftImage, mxUtils.bind(this, function()
@@ -345,9 +345,9 @@ Toolbar.prototype.createTextToolbar = function()
 				}
 			}));
 			elt.setAttribute('title', mxResources.get('insertColumnBefore'));
-			
+
 			elt = menu.addItem('', Editor.addColumnRightImage, mxUtils.bind(this, function()
-			{	
+			{
 				try
 				{
 					graph.selectNode(graph.insertColumn(table, (cell != null) ? cell.cellIndex + 1 : -1));
@@ -374,7 +374,7 @@ Toolbar.prototype.createTextToolbar = function()
 				}
 			}));
 			elt.setAttribute('title', mxResources.get('deleteColumn'));
-			
+
 			elt = menu.addItem('', Editor.addRowAboveImage, mxUtils.bind(this, function()
 			{
 				try
@@ -413,7 +413,7 @@ Toolbar.prototype.createTextToolbar = function()
 				}
 			}));
 			elt.setAttribute('title', mxResources.get('deleteRow'));
-			
+
 			elt = menu.addItem('', Editor.strokeColorImage, mxUtils.bind(this, function()
 			{
 				// Converts rgb(r,g,b) values
@@ -461,11 +461,11 @@ Toolbar.prototype.createTextToolbar = function()
 				}, null, null, null, mxResources.get('backgroundColor'));
 			}));
 			elt.setAttribute('title', mxResources.get('backgroundColor'));
-			
+
 			elt = menu.addItem('', Editor.spacingImage, mxUtils.bind(this, function()
 			{
 				var value = table.getAttribute('cellPadding') || 0;
-				
+
 				var dlg = new FilenameDialog(this.editorUi, value, mxResources.get('apply'),
 					mxUtils.bind(this, function(newValue)
 				{
@@ -482,7 +482,7 @@ Toolbar.prototype.createTextToolbar = function()
 				dlg.init();
 			}));
 			elt.setAttribute('title', mxResources.get('spacing'));
-			
+
 			elt = menu.addItem('', Editor.alignLeftImage, mxUtils.bind(this, function()
 			{
 				table.setAttribute('align', 'left');
@@ -494,13 +494,13 @@ Toolbar.prototype.createTextToolbar = function()
 				table.setAttribute('align', 'center');
 			}));
 			elt.setAttribute('title', mxResources.get('center'));
-				
+
 			elt = menu.addItem('', Editor.alignRightImage, mxUtils.bind(this, function()
 			{
 				table.setAttribute('align', 'right');
 			}));
 			elt.setAttribute('title', mxResources.get('right'));
-    	}
+	}
 	})), null, Editor.tableImage);
 
 	tableMenu.setAttribute('data-min-width', 740);
@@ -548,7 +548,7 @@ Toolbar.prototype.addMenu = function(menu, label, icon, container)
 {
 	var elt = this.editorUi.createMenuElement('', menu.funct);
 	this.editorUi.menus.menuCreated(menu, elt, 'geButton');
-	
+
 	if (icon != null)
 	{
 		elt.style.backgroundImage = 'url(' + icon + ')';
@@ -580,7 +580,7 @@ Toolbar.prototype.addSeparator = function(c, minWidth)
 	{
 		elt.setAttribute('data-min-width', minWidth);
 	}
-	
+
 	return elt;
 };
 
@@ -590,11 +590,11 @@ Toolbar.prototype.addSeparator = function(c, minWidth)
 Toolbar.prototype.addItems = function(keys, c, noListeners, icons, minWidth)
 {
 	var items = [];
-	
+
 	for (var i = 0; i < keys.length; i++)
 	{
 		var key = keys[i];
-		
+
 		if (key == '-')
 		{
 			items.push(this.addSeparator(c, minWidth));
@@ -615,7 +615,7 @@ Toolbar.prototype.addItems = function(keys, c, noListeners, icons, minWidth)
 			}
 		}
 	}
-	
+
 	return items;
 };
 
@@ -626,7 +626,7 @@ Toolbar.prototype.addItem = function(sprite, key, container, noListeners)
 {
 	var action = this.editorUi.actions.get(key);
 	var elt = null;
-	
+
 	if (action != null)
 	{
 		elt = this.editorUi.addButton(sprite, '', action.funct,
@@ -660,21 +660,21 @@ Toolbar.prototype.addItem = function(sprite, key, container, noListeners)
 			this.editorUi.dependsOnLanguage(mxUtils.bind(this, function()
 			{
 				var tooltip = action.getTitle();
-			
+
 				if (action.shortcut != null)
 				{
 					tooltip += ' (' + action.shortcut + ')';
 				}
-				
+
 				elt.setAttribute('title', tooltip);
 			}));
 
 			action.addListener('stateChanged', stateChangedListener);
 		}
-		
+
 		stateChangedListener();
 	}
-	
+
 	return elt;
 };
 
@@ -684,7 +684,7 @@ Toolbar.prototype.addItem = function(sprite, key, container, noListeners)
 Toolbar.prototype.destroy = function()
 {
 	if (this.gestureHandler != null)
-	{	
+	{
 		mxEvent.removeGestureListeners(document, this.gestureHandler);
 		this.gestureHandler = null;
 	}

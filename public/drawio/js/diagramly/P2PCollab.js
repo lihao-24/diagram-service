@@ -10,14 +10,14 @@ function P2PCollab(ui, sync, channelId)
 	var socket = null;
 	var colors = [
 		//White font
-		'#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4', 
+		'#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4',
 		'#f032e6', '#469990', '#9A6324', '#800000', '#808000',
 		'#000075', '#a9a9a9',
 		//Black font
 		'#ffe119', '#42d4f4', '#bfef45', '#fabed4', '#dcbeff',
 		'#fffac8', '#aaffc3', '#ffd8b1'
 	];
-	var connectedSessions = {}, messageId = 1, clientLastMsgId = {}, clientsToSessions = {}, 
+	var connectedSessions = {}, messageId = 1, clientLastMsgId = {}, clientsToSessions = {},
 		connectedClient = {}, sessionColors = {};
 	var myClientId, newClients = {}, p2pClients = {}, useSocket = true, fileJoined = false, destroyed = false;
 	var INACTIVE_TIMEOUT = 120000; //2 min
@@ -28,9 +28,9 @@ function P2PCollab(ui, sync, channelId)
 	var NO_P2P = urlParams['no-p2p'] != '0';
 	var joinInProgress = false, joinId = 0;
 	var lastError = null;
-	
+
 	var sendReply = mxUtils.bind(this, function(action, msg)
-  	{
+	{
 		if (destroyed) return;
 
 		try
@@ -71,7 +71,7 @@ function P2PCollab(ui, sync, channelId)
 			var user = sync.file.getCurrentUser();
 
 			if (!fileJoined || user == null || user.displayName == null) return;
-			
+
 			//Converting to a string such that webRTC works also
 			var msg = {from: myClientId, id: messageId,
 				type: type, sessionId: sync.clientId, userId: user.id,
@@ -86,7 +86,7 @@ function P2PCollab(ui, sync, channelId)
 			}
 
 			msg = JSON.stringify(msg);
-			
+
 			if (NO_P2P && type != 'cursor')
 			{
 				EditorUi.debug('P2PCollab: sending to socket server', [msg]);
@@ -99,7 +99,7 @@ function P2PCollab(ui, sync, channelId)
 			{
 				sendReply('message', msg);
 			}
-			
+
 			//TODO Currently, we only send cursor & selection messages via P2P
 			if (p2pOnlyMsgs)
 			{
@@ -117,9 +117,9 @@ function P2PCollab(ui, sync, channelId)
 			}
 		}
 	};
-	
+
 	this.sendMessage = sendMessage;
-	
+
 	this.sendDiff = function(msg)
 	{
 		this.sendMessage('diff', (encrypted) ?
@@ -144,15 +144,15 @@ function P2PCollab(ui, sync, channelId)
 		return lastError;
 	};
 
-	function debounce(func, wait) 
+	function debounce(func, wait)
     {
         var timeout, lastInvocation = -1;
 
-        return function() 
+        return function()
 		{
             clearTimeout(timeout);
             var context = this, args = arguments;
-			var later = function() 
+			var later = function()
 			{
                 timeout = null;
 				lastInvocation = Date.now();
@@ -220,14 +220,14 @@ function P2PCollab(ui, sync, channelId)
 	var selectionLimit = mxGraphHandler.prototype.maxCells;
 	var updateThread = null;
 	var lastSelection = {};
-	
+
 	this.selectionChangeListener = function(sender, evt)
 	{
 		var mapToIds = function(c)
 		{
 			return (c != null) ? c.id : null;
 		};
-		
+
 		if (updateThread != null)
 		{
 			window.clearTimeout(updateThread);
@@ -267,7 +267,7 @@ function P2PCollab(ui, sync, channelId)
 					removed.push(id);
 				}
 			}
-			
+
 			lastSelection = newSelection;
 			sendMessage('selectionChange', {pageId: pageId,
 				removed: removed, added: added});
@@ -280,7 +280,7 @@ function P2PCollab(ui, sync, channelId)
 	{
 		var pageId = (ui.currentPage != null) ?
 			ui.currentPage.getId() : null;
-		
+
 		if (entry != null && entry.cursor != null &&
 			entry.lastCursor != null)
 		{
@@ -294,7 +294,7 @@ function P2PCollab(ui, sync, channelId)
 			else
 			{
 				var tr = graph.view.translate;
-				var s = graph.view.scale;	
+				var s = graph.view.scale;
 				var x = ((tr.x + entry.lastCursor.x) * s) + 8;
 				var y = ((tr.y + entry.lastCursor.y) * s) - 12;
 				var img = entry.cursor.getElementsByTagName('img')[0];
@@ -354,7 +354,7 @@ function P2PCollab(ui, sync, channelId)
 			{
 				msg = sync.stringToObject(msg.bytes);
 			}
-			
+
 			if (NO_P2P && msg.type != 'cursor')
 			{
 				EditorUi.debug('P2PCollab: msg received', [msg]);
@@ -369,10 +369,10 @@ function P2PCollab(ui, sync, channelId)
 					EditorUi.debug('P2PCollab: Dropped Message', msg, myClientId, clientLastMsgId[msg.from])
 					return;
 				}
-				
+
 				clientLastMsgId[msg.from] = msg.id;
 			}
-			
+
 			var username = msg.username? msg.username : 'Anonymous';
 			var sessionId = msg.sessionId;
 			var cursor, selection;
@@ -398,10 +398,10 @@ function P2PCollab(ui, sync, channelId)
 						color: clr,
 						selection: {}
 					};
-					
+
 					clientsToSessions[fromCId] = sessionId;
 					cursor = connectedSessions[sessionId].cursor;
-					
+
 					cursor.style.pointerEvents = 'none';
 					cursor.style.position = 'absolute';
 					cursor.style.display = 'none';
@@ -411,7 +411,7 @@ function P2PCollab(ui, sync, channelId)
 					img.setAttribute('src', createCursorImage(clr));
 					img.style.width = '10px';
 					cursor.appendChild(img);
-					
+
 					var name = document.createElement('div');
 					name.style.backgroundColor = clr;
 					name.style.color = lblClr;
@@ -423,7 +423,7 @@ function P2PCollab(ui, sync, channelId)
 					name.style.overflow = 'hidden';
 					name.style.textOverflow = 'ellipsis';
 					name.style.whiteSpace = 'nowrap';
-					
+
 					mxUtils.write(name, username);
 					cursor.appendChild(name);
 
@@ -447,7 +447,7 @@ function P2PCollab(ui, sync, channelId)
 			}
 
 			var msgData = msg.data;
-			
+
 			switch (msg.type)
 			{
 				case 'cursor':
@@ -479,7 +479,7 @@ function P2PCollab(ui, sync, channelId)
 					{
 						var pageId = (ui.currentPage != null) ?
 							ui.currentPage.getId() : null;
-						
+
 						if (pageId == null ||
 							(msgData.pageId != null &&
 							msgData.pageId == pageId))
@@ -494,14 +494,14 @@ function P2PCollab(ui, sync, channelId)
 								{
 									var handler = selection[id];
 									delete selection[id];
-									
+
 									if (handler != null)
 									{
 										handler.destroy();
 									}
 								}
 							}
-							
+
 							for (var i = 0; i < msgData.added.length; i++)
 							{
 								var id = msgData.added[i];
@@ -511,7 +511,7 @@ function P2PCollab(ui, sync, channelId)
 									var cell = graph.model.getCell(id);
 
 									if (cell != null)
-									{	
+									{
 										selection[id] = graph.highlightCell(cell,
 											connectedSessions[sessionId].color, 60000,
 											SELECTION_OPACITY, 3);
@@ -545,14 +545,14 @@ function P2PCollab(ui, sync, channelId)
 			}
 		}
 	};
-	
+
 	function createPeer(id, initiator)
 	{
 		if (NO_P2P || !SimplePeer.WEBRTC_SUPPORT)
 		{
-			return;	
+			return;
 		}
-		
+
 		// TODO: Move URL to Editor.STUN_SERVER_URL, add to Editor.configure
 		var p = new SimplePeer({
 	        initiator: initiator,
@@ -564,7 +564,7 @@ function P2PCollab(ui, sync, channelId)
 			sendReply('sendSignal', {to: id, from: myClientId, signal: data});
         });
 
-		p.on('error', function(err) 
+		p.on('error', function(err)
 		{
 			delete newClients[id];
 			EditorUi.debug('P2PCollab: p2p socket error', err);
@@ -576,7 +576,7 @@ function P2PCollab(ui, sync, channelId)
 				createPeer(id, true);
 			}
 		});
-		
+
 		p.on('connect', function()
 		{
 			delete newClients[id];
@@ -601,7 +601,7 @@ function P2PCollab(ui, sync, channelId)
 				EditorUi.debug('P2PCollab: p2p socket duplicate', id);
 			}
 	    });
-		
+
 		p.on('close', function()
 		{
 			if (!p.noP2PMapDel)
@@ -612,15 +612,15 @@ function P2PCollab(ui, sync, channelId)
 				delete p2pClients[id];
 			}
 		});
-		
+
 		p.on('data', processMsg);
 
 		newClients[id] = p;
-		
+
 		return p;
 	};
-	
-	function clientsList(data) 
+
+	function clientsList(data)
 	{
 		myClientId = data.cId;
 		fileJoined = true;
@@ -630,26 +630,26 @@ function P2PCollab(ui, sync, channelId)
 			createPeer(data.list[i], true);
 		}
 	};
-	
-	function signal(data) 
+
+	function signal(data)
 	{
 		if (NO_P2P) return;
 
 		var p;
-		
+
 		if (newClients[data.from])
 		{
-			p = newClients[data.from];	
+			p = newClients[data.from];
 		}
 		else
 		{
 			p = createPeer(data.from, false);
 			useSocket = true;
 		}
-		
+
 		p.signal(data.signal);
 	};
-	
+
 	function sendSignalFailed(data)
 	{
 		EditorUi.debug('P2PCollab: signal failed (socket not found on server)', data);
@@ -657,11 +657,11 @@ function P2PCollab(ui, sync, channelId)
 		connectedClient[data.to] = false; //TODO Should we call clientLeft?
 	};
 
-	function newClient(clientId) 
+	function newClient(clientId)
 	{
 		useSocket = true;
 	};
-	
+
 	function clientLeft(clientId, sessionId)
 	{
 		removeConnectedUserUi(sessionId || clientsToSessions[clientId]);
@@ -684,9 +684,9 @@ function P2PCollab(ui, sync, channelId)
 				EditorUi.debug('P2PCollab: joinInProgress on', joinInProgress);
 				lastError = 'busy';
 			}
-			
+
 			joinInProgress = ++joinId;
-			
+
 			try
 			{
 				if (socket != null && socket.readyState == 1)
@@ -696,18 +696,18 @@ function P2PCollab(ui, sync, channelId)
 					socket = null;
 				}
 			}
-			catch(e) 
+			catch(e)
 			{
 				EditorUi.debug('P2PCollab: closing socket error', e);
 			} //Ignore
-			
+
 			var ws = new WebSocket(window.RT_WEBSOCKET_URL + '?id=' + channelId);
 
 			if (socket == null)
 			{
 				socket = ws;
 			}
-			
+
 			ws.addEventListener('open', function(event)
 			{
 				socket = ws;
@@ -741,7 +741,7 @@ function P2PCollab(ui, sync, channelId)
 					}
 
 					var data = JSON.parse(event.data);
-					
+
 					if (NO_P2P && data.action != 'message')
 					{
 						EditorUi.debug('P2PCollab: msg received', [event]);
@@ -777,11 +777,11 @@ function P2PCollab(ui, sync, channelId)
 					}
 				}
 			};
-		
+
 			ws.addEventListener('message', messageListener);
 
 			var rejoinCalled = false;
-				
+
 			ws.addEventListener('close', mxUtils.bind(this, function(event)
 			{
 				EditorUi.debug('P2PCollab: WebSocket closed', ws.joinId, 'reconnecting', event.code, event.reason);
@@ -792,9 +792,9 @@ function P2PCollab(ui, sync, channelId)
 					if (joinInProgress == joinId)
 					{
 						EditorUi.debug('P2PCollab: joinInProgress in close on', ws.joinId);
-						joinInProgress = false;	
+						joinInProgress = false;
 					}
-					
+
 					if (!rejoinCalled)
 					{
 						EditorUi.debug('P2PCollab: calling rejoin on', ws.joinId);
@@ -820,9 +820,9 @@ function P2PCollab(ui, sync, channelId)
 					if (joinInProgress == joinId)
 					{
 						EditorUi.debug('P2PCollab: joinInProgress in error on', ws.joinId);
-						joinInProgress = false;	
+						joinInProgress = false;
 					}
-					
+
 					if (!rejoinCalled)
 					{
 						EditorUi.debug('P2PCollab: calling rejoin on', ws.joinId);

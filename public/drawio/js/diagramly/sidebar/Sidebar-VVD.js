@@ -13,11 +13,11 @@
 		var sb = this;
 		var gn = 'mxgraph.vvd';
 		var dt = 'vmware validated design';
-		
+
 		var w = 50;
 		var h = 50;
 		this.setCurrentSearchEntryLibrary('vvd');
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'administrator;',
@@ -215,7 +215,7 @@
 			this.createVertexTemplateEntry(s + 'wi_fi;',
 					w, h, '', 'Wi-Fi', null, null, this.getTagsForStencil(gn, 'wi fi wifi', dt).join(' '))
 		];
-			
+
 		this.addPalette('vvd', 'VMware Validated Design', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -223,7 +223,7 @@
 						content.appendChild(fns[i](content));
 					}
 		}));
-		
+
 		this.setCurrentSearchEntryLibrary();
 	};
 })();

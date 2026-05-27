@@ -26,7 +26,7 @@ mxShapeKubernetesIcon.prototype.cst = {
 };
 
 mxShapeKubernetesIcon.prototype.customProperties = [
-	{name: 'prIcon', dispName: 'Type', defVal: 'api', type: 'enum', 
+	{name: 'prIcon', dispName: 'Type', defVal: 'api', type: 'enum',
 			enumList: [{val: 'c_c_m', dispName: 'C-C-M'},
 					   {val: 'c_m', dispName: 'C-M'},
 					   {val: 'c_role', dispName: 'C-Role'},
@@ -70,28 +70,28 @@ mxShapeKubernetesIcon.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeKubernetesIcon.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var prIcon = mxUtils.getValue(this.state.style, 'prIcon', '');
-	
+
 	var fillColor = mxUtils.getValue(this.state.style, 'fillColor', '#ffffff');
 	var strokeColor = mxUtils.getValue(this.state.style, 'strokeColor', '#ffffff');
 
 	c.translate(x, y);
-	
+
 	var frame = mxStencilRegistry.getStencil('mxgraph.kubernetes.frame');
-	
+
 	c.setFillColor(strokeColor);
 	frame.drawShape(c, this, 0, 0, w, h);
 
 	c.setFillColor(fillColor);
 	frame.drawShape(c, this, w * 0.03, h * 0.03, w * 0.94, h * 0.94);
-	
+
 	var prStencil = mxStencilRegistry.getStencil('mxgraph.kubernetes.' + prIcon);
-	
+
 	if (prStencil != null)
 	{
 		c.setFillColor(strokeColor);
@@ -105,7 +105,7 @@ mxShapeKubernetesIcon.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var r = Math.min(h * 0.5, w * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.5), false));
 
 	return (constr);
@@ -140,7 +140,7 @@ mxShapeKubernetesIcon2.prototype.cst = {
 
 mxShapeKubernetesIcon2.prototype.customProperties = [
 	{name: 'kubernetesLabel', dispName: 'Label', type: 'boolean', defVal:0},
-	{name: 'prIcon', dispName: 'Type', defVal: 'api', type: 'enum', 
+	{name: 'prIcon', dispName: 'Type', defVal: 'api', type: 'enum',
 			enumList: [{val: 'api', dispName: 'API'},
 					   {val: 'c_c_m', dispName: 'C-C-M'},
 					   {val: 'cm', dispName: 'CM'},
@@ -177,41 +177,41 @@ mxShapeKubernetesIcon2.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeKubernetesIcon2.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var prIcon = mxUtils.getValue(this.state.style, 'prIcon', '');
-	
+
 	var fillColor = mxUtils.getValue(this.state.style, 'fillColor', '#ffffff');
 	var strokeColor = mxUtils.getValue(this.state.style, 'strokeColor', '#ffffff');
 	var hasLabel = mxUtils.getValue(this.state.style, 'kubernetesLabel', 0);
 
 	c.translate(x, y);
-	
+
 	var frame = mxStencilRegistry.getStencil('mxgraph.kubernetes.frame');
-	
+
 	c.setFillColor(strokeColor);
 	frame.drawShape(c, this, 0, 0, w, h);
 
 	c.setFillColor(fillColor);
 	frame.drawShape(c, this, w * 0.03, h * 0.03, w * 0.94, h * 0.94);
-	
+
 	var prStencil = mxStencilRegistry.getStencil('mxgraph.kubernetes2.' + prIcon);
 	c.setFillColor(strokeColor);
 	c.setFontColor(strokeColor);
 	c.setFontSize(Math.min(w, h) * 0.2);
-	
+
 	var w2 = Math.min(h, w);
 	var h2 = w2;
-	
+
 	if (hasLabel == 1)
 	{
 		w2 = w2 * 0.8;
 		h2 = w2 * 0.9;
 	}
-	
+
 	if (prIcon == 'api')
 	{
 		prStencil.drawShape(c, this, w * 0.5 - w2 * 0.3, h * 0.2, w2 * 0.6, h2 * 0.6);
@@ -576,7 +576,7 @@ mxShapeKubernetesIcon2.prototype.getConstraints = function(style, w, h)
 {
 	var constr = [];
 	var r = Math.min(h * 0.5, w * 0.5);
-	
+
 	constr.push(new mxConnectionConstraint(new mxPoint(0, 0.5), false));
 
 	return (constr);

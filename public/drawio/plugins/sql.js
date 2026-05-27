@@ -140,7 +140,7 @@ Draw.loadPlugin(function(ui) {
         //Get Referenced Key
         var referencedPropertyName = referencesSQL.substring(referencedTableIndex + 1, referencedPropertyIndex);
 
-        //Get ForeignKey 
+        //Get ForeignKey
         var foreignKey = foreignKeySQL.replace("FOREIGN KEY (", '').replace(")", '').replace(" ", '');
 
         //Create ForeignKey
@@ -189,7 +189,7 @@ Draw.loadPlugin(function(ui) {
             //Parse Name
             referencedPropertyName = ParseSQLServerName(referencedPropertyName);
 
-            //Get ForeignKey 
+            //Get ForeignKey
             var foreignKey = foreignKeySQL.replace("FOREIGN KEY (", '').replace(")", '');
 
             //Parse Name
@@ -385,7 +385,7 @@ Draw.loadPlugin(function(ui) {
                 //Create Table
                 currentTableModel = CreateTable(name);
             }
-            // Parse Properties 
+            // Parse Properties
             else if (tmp !== '(' && currentTableModel != null && propertyRow !== 'alter table ') {
 
                 //Parse the row
@@ -584,7 +584,7 @@ Draw.loadPlugin(function(ui) {
             var graph = ui.editor.graph;
             var view = graph.view;
             var bds = graph.getGraphBounds();
-            
+
             // Computes unscaled, untranslated graph bounds
             var x = Math.ceil(Math.max(0, bds.x / view.scale - view.translate.x) + 4 * graph.gridSize);
             var y = Math.ceil(Math.max(0, (bds.y + bds.height) / view.scale - view.translate.y) + 4 * graph.gridSize);

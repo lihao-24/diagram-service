@@ -33,7 +33,7 @@ mxFloorplanWall.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWall.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -82,7 +82,7 @@ mxFloorplanWallCorner.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWallCorner.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -139,7 +139,7 @@ mxFloorplanWallU.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWallU.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -198,7 +198,7 @@ mxFloorplanRoom.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanRoom.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -258,7 +258,7 @@ mxFloorplanWindow.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWindow.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -272,7 +272,7 @@ mxFloorplanWindow.prototype.background = function(c, x, y, w, h)
 	var wallTh = parseFloat(mxUtils.getValue(this.style, mxFloorplanWindow.prototype.cst.WALL_THICKNESS, '10'));
 	c.rect(0, h * 0.5 - wallTh * 0.5, w, wallTh);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.lineTo(w, h * 0.5);
@@ -311,7 +311,7 @@ mxFloorplanDimension.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDimension.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -366,7 +366,7 @@ mxFloorplanDimensionBottom.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDimensionBottom.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -421,7 +421,7 @@ mxFloorplanStairs.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanStairs.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -435,20 +435,20 @@ mxFloorplanStairs.prototype.background = function(c, x, y, w, h)
 {
 	c.rect(0, 0, w, h);
 	c.fillAndStroke();
-	
+
 	var step = 25;
 	c.setShadow(false);
-	
+
 	c.begin();
-	
+
 	for (var i = 25; i < w; i = i + step)
 	{
 		c.moveTo(i, 0);
 		c.lineTo(i, h);
 	}
-	
+
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.lineTo(w, h * 0.5);
@@ -488,7 +488,7 @@ mxCellRenderer.registerShape(mxFloorplanStairs.prototype.cst.STAIRS, mxFloorplan
 //
 ///**
 //* Function: paintVertexShape
-//* 
+//*
 //* Paints the vertex shape.
 //*/
 //mxFloorplanStairsRest.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -503,31 +503,31 @@ mxCellRenderer.registerShape(mxFloorplanStairs.prototype.cst.STAIRS, mxFloorplan
 //{
 //	c.rect(0, 0, w, h);
 //	c.fillAndStroke();
-//	
+//
 //	var step = 25;
 //	c.setShadow(false);
-//	
+//
 //	c.begin();
-//	
+//
 //	for (var i = 25; i < w - h * 0.5; i = i + step)
 //	{
 //		c.moveTo(i, 0);
 //		c.lineTo(i, h);
 //	}
-//	
+//
 //	c.stroke();
-//	
+//
 //	c.begin();
 //	c.moveTo(0, h * 0.5);
 //	c.lineTo(w, h * 0.5);
-//	
+//
 //	c.moveTo(w, 0);
 //	c.lineTo(w - h * 0.5, h * 0.5);
 //	c.lineTo(w, h);
-//	
+//
 //	c.moveTo(w - h * 0.5, 0);
 //	c.lineTo(w - h * 0.5, h);
-//	
+//
 //	c.moveTo(0, h * 0.5);
 //	c.lineTo(w, h * 0.5);
 //	c.stroke();
@@ -561,7 +561,7 @@ mxFloorplanStairsRest.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanStairsRest.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -576,31 +576,31 @@ mxFloorplanStairsRest.prototype.background = function(c, x, y, w, h)
 {
 	c.rect(0, 0, w, h);
 	c.fillAndStroke();
-	
+
 	var step = 25;
 	c.setShadow(false);
-	
+
 	c.begin();
-	
+
 	for (var i = 25; i < w - h * 0.5; i = i + step)
 	{
 		c.moveTo(i, 0);
 		c.lineTo(i, h);
 	}
-	
+
 	c.stroke();
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.lineTo(w, h * 0.5);
-	
+
 	c.moveTo(w, 0);
 	c.lineTo(w - h * 0.5, h * 0.5);
 	c.lineTo(w, h);
-	
+
 	c.moveTo(w - h * 0.5, 0);
 	c.lineTo(w - h * 0.5, h);
-	
+
 	c.moveTo(0, h * 0.5);
 	c.lineTo(w, h * 0.5);
 	c.stroke();
@@ -634,7 +634,7 @@ mxFloorplanDoorLeft.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorLeft.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -647,7 +647,7 @@ mxFloorplanDoorLeft.prototype.background = function(c, x, y, w, h)
 {
 		c.rect(0, 0, w, 5);
 		c.fillAndStroke();
-		
+
 		c.begin();
 		c.moveTo(w, 5);
 		c.arcTo(w, w, 0, 0, 1, 0, 5 + w);
@@ -683,7 +683,7 @@ mxFloorplanDoorRight.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorRight.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -696,7 +696,7 @@ mxFloorplanDoorRight.prototype.background = function(c, x, y, w, h)
 {
 		c.rect(0, 0, w, 5);
 		c.fillAndStroke();
-		
+
 		c.begin();
 		c.moveTo(0, 5);
 		c.arcTo(w, w, 0, 0, 0, w, 5 + w);
@@ -732,7 +732,7 @@ mxFloorplanDoorDouble.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorDouble.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -743,10 +743,10 @@ mxFloorplanDoorDouble.prototype.paintVertexShape = function(c, x, y, w, h)
 
 mxFloorplanDoorDouble.prototype.background = function(c, x, y, w, h)
 {
-	var halfW = w * 0.5; 
+	var halfW = w * 0.5;
 	c.rect(0, 0, w, 5);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(halfW, 0);
 	c.lineTo(halfW, 5);
@@ -792,7 +792,7 @@ mxFloorplanDoorUneven.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorUneven.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -804,10 +804,10 @@ mxFloorplanDoorUneven.prototype.paintVertexShape = function(c, x, y, w, h)
 mxFloorplanDoorUneven.prototype.background = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.rect(0, 0, w, 5);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(dx, 0);
 	c.lineTo(dx, 5);
@@ -867,7 +867,7 @@ mxFloorplanDoorOpposing.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorOpposing.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -879,10 +879,10 @@ mxFloorplanDoorOpposing.prototype.paintVertexShape = function(c, x, y, w, h)
 mxFloorplanDoorOpposing.prototype.background = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.rect(0, dx, w, 5);
 	c.fillAndStroke();
-	
+
 	c.begin();
 	c.moveTo(dx, dx);
 	c.lineTo(dx, dx + 5);
@@ -937,7 +937,7 @@ mxFloorplanDoorRevolving.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorRevolving.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -954,7 +954,7 @@ mxFloorplanDoorRevolving.prototype.background = function(c, x, y, w, h)
 
 		c.rect(w * 0.5 - 2.5, (h - d) * 0.5, 5, d);
 		c.fillAndStroke();
-		
+
 		c.begin();
 		c.ellipse((w - d) * 0.5, (h - d) * 0.5, d, d);
 		c.stroke();
@@ -993,13 +993,13 @@ mxFloorplanDoorPocket.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorPocket.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.translate(x, y);
 
 	c.rect(dx, h * 0.5 - 5, 5, 10);
@@ -1007,7 +1007,7 @@ mxFloorplanDoorPocket.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - 5, h * 0.5 - 5, 5, 10);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.5 - 2.5, w - dx, 5);
 	c.fillAndStroke();
 };
@@ -1060,13 +1060,13 @@ mxFloorplanDoorDoublePocket.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorDoublePocket.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.translate(x, y);
 
 	c.rect(dx, h * 0.5 - 5, 5, 10);
@@ -1074,10 +1074,10 @@ mxFloorplanDoorDoublePocket.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - dx - 5, h * 0.5 - 5, 5, 10);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.5 - 2.5, w * 0.5 - dx, 5);
 	c.fillAndStroke();
-	
+
 	c.rect(w * 0.5 + dx, h * 0.5 - 2.5, w * 0.5 - dx, 5);
 	c.fillAndStroke();
 };
@@ -1130,13 +1130,13 @@ mxFloorplanDoorBypass.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorBypass.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.translate(x, y);
 
 	c.rect(0, h * 0.5 - 5, 5, 10);
@@ -1144,7 +1144,7 @@ mxFloorplanDoorBypass.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - 5, h * 0.5 - 5, 5, 10);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.5, w * 0.5, 5);
 	c.fillAndStroke();
 
@@ -1200,14 +1200,14 @@ mxFloorplanDoorBifold.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorBifold.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 	var strokeWidth = parseFloat(mxUtils.getValue(this.style, 'strokeWidth', this.dx));
-	
+
 	c.translate(x, y);
 
 	c.rect(0, h - 10, 5, 10);
@@ -1215,9 +1215,9 @@ mxFloorplanDoorBifold.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - 5, h - 10, 5, 10);
 	c.fillAndStroke();
-	
+
 	c.setStrokeWidth(strokeWidth * 3);
-	
+
 	c.begin();
 	c.moveTo(5, h - 10);
 	c.lineTo(Math.max((dx - 10) * 0.5 + 5, 5), 0);
@@ -1276,13 +1276,13 @@ mxFloorplanDoorSlidingGlass.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorSlidingGlass.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.translate(x, y);
 
 	c.rect(0, h * 0.5 - 5, 5, 10);
@@ -1290,7 +1290,7 @@ mxFloorplanDoorSlidingGlass.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - 5, h * 0.5 - 5, 5, 10);
 	c.fillAndStroke();
-	
+
 	c.rect(0, h * 0.5, w * 0.5, 2);
 	c.fillAndStroke();
 
@@ -1342,7 +1342,7 @@ mxFloorplanOverhead.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanOverhead.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1354,7 +1354,7 @@ mxFloorplanOverhead.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - 5, h - 10, 5, 10);
 	c.fillAndStroke();
-	
+
 	c.rect(5, 0, w - 10, h - 5);
 	c.fillAndStroke();
 
@@ -1389,7 +1389,7 @@ mxFloorplanOpening.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanOpening.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1401,7 +1401,7 @@ mxFloorplanOpening.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - 5, 0, 5, h);
 	c.fillAndStroke();
-	
+
 };
 
 mxCellRenderer.registerShape(mxFloorplanOpening.prototype.cst.OPENING, mxFloorplanOpening);
@@ -1437,13 +1437,13 @@ mxFloorplanWindowGlider.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWindowGlider.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
-	
+
 	c.translate(x, y);
 
 	c.rect(0, h * 0.5 - 5, w, 10);
@@ -1504,13 +1504,13 @@ mxFloorplanWindowGarden.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWindowGarden.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var windowPanes = Math.min(mxUtils.getValue(this.style, 'windowPanes', this.windowPanes), 20);
-	
+
 	var d = 2;
 	var paneW = (w - 14 - (windowPanes - 1) * d) / windowPanes;
 	c.translate(x, y);
@@ -1527,7 +1527,7 @@ mxFloorplanWindowGarden.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.lineTo(w - 5, h);
 	c.lineTo(w - 5 - d, h);
 	c.lineTo(w - 5 - d, d);
-	
+
 	for (var i = 1; i < windowPanes; i++)
 	{
 		c.lineTo(w - 5 - d - i * paneW - (i - 1) * d, d);
@@ -1535,7 +1535,7 @@ mxFloorplanWindowGarden.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.lineTo(w - 5 - 2 * d - (i - 1) * d - i * paneW, h);
 		c.lineTo(w - 5 - 2 * d - (i - 1) * d - i * paneW, d);
 	}
-	
+
 	c.lineTo(5 + d, d);
 	c.lineTo(5 + d, h);
 	c.close();
@@ -1571,7 +1571,7 @@ mxFloorplanWindowBow.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWindowBow.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1579,7 +1579,7 @@ mxFloorplanWindowBow.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.translate(x, y);
 
 	var d = Math.min(w * 0.5, h);
-	
+
 	c.begin();
 	c.moveTo(0, (h - d) * 0.5);
 	c.lineTo(d, (h + d) * 0.5);
@@ -1617,7 +1617,7 @@ mxFloorplanWindowBay.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanWindowBay.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1625,7 +1625,7 @@ mxFloorplanWindowBay.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.translate(x, y);
 
 	var d = Math.min(w * 0.5, h);
-	
+
 	c.begin();
 	c.moveTo(0, 0);
 	c.lineTo(w * 0.15, h * 0.6);
@@ -1669,7 +1669,7 @@ mxFloorplanDoorAccordion.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorAccordion.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1677,9 +1677,9 @@ mxFloorplanDoorAccordion.prototype.paintVertexShape = function(c, x, y, w, h)
 	var dx = w * Math.max(0, Math.min(w, parseFloat(mxUtils.getValue(this.style, 'dx', this.dx))));
 	var dx = Math.max(5, dx);
 	var dx = Math.min(w - 5, dx);
-	
+
 	var strokeWidth = parseFloat(mxUtils.getValue(this.style, 'strokeWidth', this.dx));
-	
+
 	c.translate(x, y);
 
 	c.rect(0, h * 0.5 - 5, 5, 10);
@@ -1687,11 +1687,11 @@ mxFloorplanDoorAccordion.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(w - 5, h * 0.5 - 5, 5, 10);
 	c.fillAndStroke();
-	
+
 	c.setStrokeWidth(strokeWidth * 3);
-	
+
 	var l = dx - 5;
-	
+
 	c.begin();
 	c.moveTo(5, h * 0.5);
 	c.lineTo(5 + l * 0.1, 0);
@@ -1746,7 +1746,7 @@ mxFloorplanDoorDoubleAction.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxFloorplanDoorDoubleAction.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1759,7 +1759,7 @@ mxFloorplanDoorDoubleAction.prototype.background = function(c, x, y, w, h)
 {
 		c.rect(0, h * 0.5 - 2.5, w, 5);
 		c.fillAndStroke();
-		
+
 		c.begin();
 		c.moveTo(w, h * 0.5 + 2.5);
 		c.arcTo(w, w, 0, 0, 1, 0, h * 0.5 + 2.5 + w);
@@ -1767,7 +1767,7 @@ mxFloorplanDoorDoubleAction.prototype.background = function(c, x, y, w, h)
 		c.stroke();
 
 		c.setDashed(true);
-		
+
 		c.begin();
 		c.moveTo(w, h * 0.5 - 2.5);
 		c.arcTo(w, w, 0, 0, 0, 0, h * 0.5 - 2.5 - w);

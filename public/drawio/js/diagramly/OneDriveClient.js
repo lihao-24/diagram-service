@@ -26,25 +26,25 @@ window.OneDriveClient = function(editorUi, isExtAuth, inlinePicker, noLogout, sh
 	{
 		isExtAuth = true;
 	}
-	
+
 	if (inlinePicker == null) //Use inline picker as default
 	{
 		inlinePicker = window.Editor != null? Editor.oneDriveInlinePicker : true;
 	}
-	
+
 	if (noLogout == null && window.urlParams != null && window.urlParams['noLogoutOD'] == '1')
 	{
 		noLogout = true;
 	}
-	
-	DrawioClient.call(this, editorUi, isExtAuth? 'oneDriveExtAuthInfo' : 
+
+	DrawioClient.call(this, editorUi, isExtAuth? 'oneDriveExtAuthInfo' :
 		(this.sharepointMode? 'ms365AuthInfo': 'oneDriveAuthInfo'));
-	
+
 	this.isExtAuth = isExtAuth;
 	this.inlinePicker = inlinePicker;
 	this.noLogout = noLogout;
 	var authInfo = JSON.parse(this.token);
-	
+
 	if (authInfo != null)
 	{
 		this.endpointHint = authInfo.endpointHint != null ? authInfo.endpointHint.replace('/Documents', '/_layouts/15/onedrive.aspx') : authInfo.endpointHint;
@@ -87,7 +87,7 @@ OneDriveClient.prototype.pickerRedirectUri = window.DRAWIO_SERVER_URL + 'onedriv
 /**
  * This is the default endpoint for personal accounts
  */
-OneDriveClient.prototype.defEndpointHint = 'api.onedrive.com'; 
+OneDriveClient.prototype.defEndpointHint = 'api.onedrive.com';
 OneDriveClient.prototype.endpointHint = OneDriveClient.prototype.defEndpointHint;
 
 /**
@@ -138,12 +138,12 @@ OneDriveClient.prototype.invalidFilenameRegExs = [
 OneDriveClient.prototype.isValidFilename = function(filename)
 {
 	if (filename == null || filename === '') return false;
-	
+
 	for (var i = 0; i < this.invalidFilenameRegExs.length; i++)
 	{
 		if (this.invalidFilenameRegExs[i].test(filename)) return false;
 	}
-	
+
 	return true;
 };
 
@@ -154,14 +154,14 @@ OneDriveClient.prototype.isValidFilename = function(filename)
 OneDriveClient.prototype.get = function(url, onload, onerror)
 {
 	var req = new mxXmlRequest(url, null, 'GET');
-	
+
 	req.setRequestHeaders = mxUtils.bind(this, function(request, params)
 	{
 		request.setRequestHeader('Authorization', 'Bearer ' + _token);
 	});
-	
+
 	req.send(onload, onerror);
-	
+
 	return req;
 };
 
@@ -171,17 +171,17 @@ OneDriveClient.prototype.get = function(url, onload, onerror)
 OneDriveClient.prototype.updateUser = function(success, error, failOnAuth)
 {
 	var acceptResponse = true;
-	
+
 	var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 	{
 		acceptResponse = false;
 		error({code: App.ERROR_TIMEOUT});
 	}), this.ui.timeout);
-	
+
 	this.get(this.baseUrl + '/me', mxUtils.bind(this, function(req)
 	{
 		window.clearTimeout(timeoutThread);
-		
+
 		if (acceptResponse)
 		{
 			if (req.getStatus() < 200 || req.getStatus() >= 300)
@@ -189,7 +189,7 @@ OneDriveClient.prototype.updateUser = function(success, error, failOnAuth)
 				if (!failOnAuth)
 				{
 					this.logout();
-					
+
 					this.authenticate(mxUtils.bind(this, function()
 					{
 						this.updateUser(success, error, true);
@@ -217,7 +217,7 @@ OneDriveClient.prototype.updateUser = function(success, error, failOnAuth)
 	}), mxUtils.bind(this, function(err)
 	{
 		window.clearTimeout(timeoutThread);
-			    	
+
 		if (acceptResponse)
 		{
 			error(err);
@@ -240,7 +240,7 @@ OneDriveClient.prototype.resetTokenRefresh = function(expires_in)
 	if (expires_in > 0)
 	{
 		this.tokenRefreshInterval = expires_in * 1000;
-		
+
 		this.tokenRefreshThread = window.setTimeout(mxUtils.bind(this, function()
 		{
 			//Get a new fresh accessToken
@@ -263,9 +263,9 @@ OneDriveClient.prototype.authenticate = function(success, error, failOnAuth, isS
 		}), error, window.urlParams != null && urlParams['odAuthCancellable'] == '1');
 		return;
 	}
-	
+
 	var req = new mxXmlRequest(this.redirectUri + '?getState=1', null, 'GET');
-	
+
 	req.send(mxUtils.bind(this, function(req)
 	{
 		if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -288,7 +288,7 @@ OneDriveClient.prototype.updateAuthInfo = function(newAuthInfo, remember, forceU
 	{
 		this.setUser(null);
 	}
-	
+
 	if (isSP)
 	{
 		_pickerToken = newAuthInfo.access_token;
@@ -317,7 +317,7 @@ OneDriveClient.prototype.updateAuthInfo = function(newAuthInfo, remember, forceU
 		this.getAccountTypeAndEndpoint(mxUtils.bind(this, function()
 		{
 			success();
-		}), error);	
+		}), error);
 	}
 	else
 	{
@@ -335,16 +335,16 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 		var auth = mxUtils.bind(this, function()
 		{
 			var acceptAuthResponse = true;
-			
+
 			//Retry request with refreshed token
 			var authInfo = JSON.parse(this.getPersistentToken(true));
-			
+
 			if (authInfo != null)
 			{
 				var req = new mxXmlRequest(this.redirectUri + '?state=' + encodeURIComponent('cId=' + this.clientId +
 					'&domain=' + window.location.host + '&token=' + state) +
 					'&scopes=' + encodeURIComponent(isSP? this.scopesSP : this.scopes), null, 'GET'); // To identify which app/domain is used
-				
+
 				req.send(mxUtils.bind(this, function(req)
 				{
 					if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -368,7 +368,7 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 							error({message: mxResources.get('authFailed'), retry: auth});
 						}
 					}
-					else 
+					else
 					{
 						this.clearPersistentToken();
 						this.setUser(null);
@@ -379,7 +379,7 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 							_tokenSP = null;
 						}
 
- 						// (Unauthorized) [e.g, invalid refresh token] or bad request
+						// (Unauthorized) [e.g, invalid refresh token] or bad request
 						if ((req.getStatus() == 401 || req.getStatus() == 400) && !failOnAuth)
 						{
 							auth();
@@ -400,24 +400,24 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 						'&redirect_uri=' + encodeURIComponent(this.redirectUri) +
 						'&scope=' + encodeURIComponent((isSP? this.scopesSP : this.scopes) + (remember? ' offline_access' : '')) +
 						'&state=' + encodeURIComponent('cId=' + this.clientId + '&domain=' + window.location.host + '&token=' + state); //To identify which app/domain is used
-	
+
 					var width = 525,
 						height = 525,
 						screenX = window.screenX,
 						screenY = window.screenY,
 						outerWidth = window.outerWidth,
 						outerHeight = window.outerHeight;
-					
+
 					var left = screenX + Math.max(outerWidth - width, 0) / 2;
 					var top = screenY + Math.max(outerHeight - height, 0) / 2;
-					
+
 					var features = ['width=' + width, 'height=' + height,
 					                'top=' + top, 'left=' + left,
 					                'status=no', 'resizable=yes',
 					                'toolbar=no', 'menubar=no',
 					                'scrollbars=yes'];
 					var popup = window.open(url, 'odauth', features.join(','));
-					
+
 					if (popup != null)
 					{
 						window.onOneDriveCallback = mxUtils.bind(this, function(authInfo, authWindow)
@@ -426,7 +426,7 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 							{
 								window.onOneDriveCallback = null;
 								acceptAuthResponse = false;
-								
+
 								try
 								{
 									if (authInfo == null)
@@ -439,7 +439,7 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 										{
 											authSuccess();
 										}
-										
+
 										this.updateAuthInfo(authInfo, remember, !isSP, mxUtils.bind(this, function()
 										{
 											if (isSP)
@@ -470,7 +470,7 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 								authWindow.close();
 							}
 						});
-					
+
 						popup.focus();
 					}
 				}), mxUtils.bind(this, function()
@@ -484,7 +484,7 @@ OneDriveClient.prototype.authenticateStep2 = function(state, success, error, fai
 				}));
 			}
 		});
-		
+
 		auth();
 	}
 	else
@@ -505,9 +505,9 @@ OneDriveClient.prototype.getAccountTypeAndEndpoint = function(success, error)
 			if (req.getStatus() >= 200 && req.getStatus() <= 299)
 			{
 				var resp = JSON.parse(req.getText());
-				
-				if (resp.webUrl.indexOf('.sharepoint.com') > 0) 
-			 	{
+
+				if (resp.webUrl.indexOf('.sharepoint.com') > 0)
+				{
 					//TODO Confirm this works with all sharepoint sites
 					this.endpointHint = resp.webUrl.replace('/Documents', '/_layouts/15/onedrive.aspx');
 				}
@@ -515,16 +515,16 @@ OneDriveClient.prototype.getAccountTypeAndEndpoint = function(success, error)
 				{
 					this.endpointHint = this.defEndpointHint;
 				}
-				
-			 	//Update authInfo with endpointHint
-			 	var authInfo = JSON.parse(this.getPersistentToken(true));
-			 	
-			 	if (authInfo != null)
-		 		{
-				 	authInfo.endpointHint = this.endpointHint;
-				 	this.setPersistentToken(JSON.stringify(authInfo), !authInfo.remember);
-		 		}
-			 	
+
+				//Update authInfo with endpointHint
+				var authInfo = JSON.parse(this.getPersistentToken(true));
+
+				if (authInfo != null)
+				{
+					authInfo.endpointHint = this.endpointHint;
+					this.setPersistentToken(JSON.stringify(authInfo), !authInfo.remember);
+				}
+
 				success();
 				return;
 			}
@@ -532,7 +532,7 @@ OneDriveClient.prototype.getAccountTypeAndEndpoint = function(success, error)
 		catch(e) {}
 		//It is expected to work as this call immediately follows getting a fresh access token
 		error({message: mxResources.get('unknownError') + ' (Code: ' + req.getStatus() + ')'});
-		
+
 	}), error);
 };
 
@@ -549,7 +549,7 @@ OneDriveClient.prototype.executeRequest = function(url, success, error)
 	var doExecute = mxUtils.bind(this, function(failOnAuth)
 	{
 		var acceptResponse = true;
-		
+
 		var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 		{
 			acceptResponse = false;
@@ -559,7 +559,7 @@ OneDriveClient.prototype.executeRequest = function(url, success, error)
 		this.get(url, mxUtils.bind(this, function(req)
 		{
 			window.clearTimeout(timeoutThread);
-			
+
 			if (acceptResponse)
 			{
 				// 404 (file not found) is a valid response for checkExists
@@ -569,7 +569,7 @@ OneDriveClient.prototype.executeRequest = function(url, success, error)
 					{
 						this.updateUser(this.emptyFn, this.emptyFn, true);
 					}
-					
+
 					success(req);
 				}
 				// 400 is returns if wrong user for this file
@@ -589,14 +589,14 @@ OneDriveClient.prototype.executeRequest = function(url, success, error)
 		}), mxUtils.bind(this, function(err)
 		{
 			window.clearTimeout(timeoutThread);
-				    	
+
 			if (acceptResponse)
 			{
 				error(err);
 			}
 		}));
 	});
-	
+
 	if (_token == null || this.tokenExpiresOn - Date.now() < 60000) //60 sec tolerance window
 	{
 		this.authenticate(function()
@@ -636,7 +636,7 @@ OneDriveClient.prototype.checkToken = function(fn, error)
 OneDriveClient.prototype.getItemRef = function(id)
 {
 	var idParts = id.split('/');
-	
+
 	if (idParts.length > 1)
 	{
 		return {driveId: idParts[0], id: idParts[1]};
@@ -653,7 +653,7 @@ OneDriveClient.prototype.getItemRef = function(id)
 OneDriveClient.prototype.getItemURL = function(id, relative)
 {
 	var idParts = id.split('/');
-	
+
 	if (idParts.length > 1)
 	{
 		var driveId = idParts[0];
@@ -685,7 +685,7 @@ OneDriveClient.prototype.removeExtraHtmlContent = function(data)
 	{
 		data = data.substring(0, idx);
 	}
-	
+
 	return data;
 };
 
@@ -702,7 +702,7 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 		{
 			var meta = JSON.parse(req.getText());
 			var binary = /\.png$/i.test(meta.name);
-			
+
 			// Handles .vsdx, Gliffy and PNG+XML files by creating a temporary file
 			if (/\.v(dx|sdx?)$/i.test(meta.name) || /\.gliffy$/i.test(meta.name) ||
 				/\.pdf$/i.test(meta.name) || (!Editor.useCanvasForExport && binary))
@@ -714,33 +714,33 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 			else
 			{
 				var acceptResponse = true;
-				
+
 				var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 				{
 					acceptResponse = false;
 					error({code: App.ERROR_TIMEOUT})
 				}), this.ui.timeout);
-				
+
 				this.ui.editor.loadUrl(meta['@microsoft.graph.downloadUrl'], mxUtils.bind(this, function(data)
 				{
 					try
 					{
 						window.clearTimeout(timeoutThread);
-			    	
-				    	if (acceptResponse)
-				    	{
-				    		if (/\.html$/i.test(meta.name))
-				    		{
-				    			data = this.removeExtraHtmlContent(data);
-				    		}
-				    		
+
+					if (acceptResponse)
+					{
+						if (/\.html$/i.test(meta.name))
+						{
+							data = this.removeExtraHtmlContent(data);
+						}
+
 							var index = (binary) ? data.lastIndexOf(',') : -1;
 							var file = null;
-	
+
 							if (index > 0)
 							{
 								var xml = this.ui.extractGraphModelFromPng(data);
-								
+
 								if (xml != null && xml.length > 0)
 								{
 									data = xml;
@@ -757,7 +757,7 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 								var temp = data.substring(22);
 								data = (window.atob && !mxClient.IS_SF) ? atob(temp) : Base64.decode(temp);
 							}
-							
+
 							if (Graph.fileSupport && new XMLHttpRequest().upload && this.ui.isRemoteFileFormat(data, meta['@microsoft.graph.downloadUrl']))
 							{
 								this.ui.parseFileData(data, mxUtils.bind(this, function(xhr)
@@ -804,7 +804,7 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 									success(new OneDriveFile(this.ui, data, meta, this.sharepointMode));
 								}
 							}
-				    	}
+					}
 					}
 					catch (e)
 					{
@@ -817,14 +817,14 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 							throw e;
 						}
 					}
-    			}), mxUtils.bind(this, function(req)
+			}), mxUtils.bind(this, function(req)
 				{
 					window.clearTimeout(timeoutThread);
-			    	
-			    	if (acceptResponse)
-			    	{
-			    		error(this.parseRequestText(req));
-			    	}
+
+				if (acceptResponse)
+				{
+					error(this.parseRequestText(req));
+				}
 				}), binary || (meta.file != null && meta.file.mimeType != null &&
 					((meta.file.mimeType.substring(0, 6) == 'image/' &&
 					meta.file.mimeType.substring(0, 9) != 'image/svg') ||
@@ -840,7 +840,7 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 			}
 			else
 			{
-				error(this.parseRequestText(req));				
+				error(this.parseRequestText(req));
 			}
 		}
 	}), function(err)
@@ -853,7 +853,7 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 			{
 				err.error.message = mxResources.get('fileNotFoundOrDenied');
 			}
-			
+
 			error(err);
 		}
 	});
@@ -861,7 +861,7 @@ OneDriveClient.prototype.getFile = function(id, success, error, denyConvert, asL
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -875,7 +875,7 @@ OneDriveClient.prototype.renameFile = function(file, filename, success, error)
 					mxResources.get('oneDriveCharsNotAllowed') : mxResources.get('oneDriveInvalidDeviceName')});
 			return;
 		}
-		
+
 		// TODO: How to force overwrite file with same name?
 		this.checkExists(file.getParentId(), filename, false, mxUtils.bind(this, function(checked)
 		{
@@ -893,7 +893,7 @@ OneDriveClient.prototype.renameFile = function(file, filename, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -902,12 +902,12 @@ OneDriveClient.prototype.moveFile = function(id, folderId, success, error)
 	//check that the source and destination are on the same drive
 	var folderInfo = this.getItemRef(folderId);
 	var fileInfo = this.getItemRef(id);
-	
+
 	if (folderInfo.driveId != fileInfo.driveId)
 	{
 		error({message: mxResources.get('cannotMoveOneDrive', null, 'Moving a file between accounts is not supported yet.')});
 	}
-	else 
+	else
 	{
 		this.writeFile(this.getItemURL(id), JSON.stringify({parentReference: folderInfo}), 'PATCH', 'application/json', success, error);
 	}
@@ -915,7 +915,7 @@ OneDriveClient.prototype.moveFile = function(id, folderId, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -926,7 +926,7 @@ OneDriveClient.prototype.insertLibrary = function(filename, data, success, error
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -940,18 +940,18 @@ OneDriveClient.prototype.insertFile = function(filename, data, success, error, a
 	}
 
 	asLibrary = (asLibrary != null) ? asLibrary : false;
-	
+
 	this.checkExists(folderId, filename, true, mxUtils.bind(this, function(checked)
 	{
 		if (checked)
 		{
 			var folder = '/me/drive/root';
-			
+
 			if (folderId != null)
 			{
 				folder = this.getItemURL(folderId, true);
 			}
-			
+
 			var insertSuccess = mxUtils.bind(this, function(meta)
 			{
 				if (asLibrary)
@@ -965,7 +965,7 @@ OneDriveClient.prototype.insertFile = function(filename, data, success, error, a
 			});
 
 			var url = this.baseUrl + folder + '/children/' + encodeURIComponent(filename) + '/content';
-			
+
 			//OneDrive has a limit on PUT API of 4MB, larger files needs to use the upload session method
 			if (data.length >= 4000000 /*4MB*/)
 			{
@@ -989,19 +989,19 @@ OneDriveClient.prototype.insertFile = function(filename, data, success, error, a
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 OneDriveClient.prototype.checkExists = function(parentId, filename, askReplace, fn)
 {
 	var folder = '/me/drive/root';
-	
-	if (parentId != null) 
+
+	if (parentId != null)
 	{
 		folder = this.getItemURL(parentId, true);
 	}
-	
+
 	this.executeRequest(this.baseUrl + folder + '/children/' + encodeURIComponent(filename), mxUtils.bind(this, function(req)
 	{
 		if (req.getStatus() == 404)
@@ -1013,7 +1013,7 @@ OneDriveClient.prototype.checkExists = function(parentId, filename, askReplace, 
 			if (askReplace)
 			{
 				this.ui.spinner.stop();
-				
+
 				this.ui.confirm(mxResources.get('replaceIt', [filename]), function()
 				{
 					fn(true);
@@ -1025,10 +1025,10 @@ OneDriveClient.prototype.checkExists = function(parentId, filename, askReplace, 
 			else
 			{
 				this.ui.spinner.stop();
-				
+
 				this.ui.showError(mxResources.get('error'), mxResources.get('fileExists'), mxResources.get('ok'), function()
 				{
-					fn(false);						
+					fn(false);
 				});
 			}
 		}
@@ -1040,7 +1040,7 @@ OneDriveClient.prototype.checkExists = function(parentId, filename, askReplace, 
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -1049,7 +1049,7 @@ OneDriveClient.prototype.saveFile = function(file, success, error, etag)
 	try
 	{
 		var savedData = file.getData();
-		
+
 		var fn = mxUtils.bind(this, function(data)
 		{
 			var saveSuccess = mxUtils.bind(this, function(resp)
@@ -1058,7 +1058,7 @@ OneDriveClient.prototype.saveFile = function(file, success, error, etag)
 			});
 
 			var url = this.getItemURL(file.getId());
-			
+
 			//OneDrive has a limit on PUT API of 4MB, larger files needs to use the upload session method
 			if (data.length >= 4000000 /*4MB*/)
 			{
@@ -1069,11 +1069,11 @@ OneDriveClient.prototype.saveFile = function(file, success, error, etag)
 				this.writeFile(url + '/content/', data, 'PUT', null, saveSuccess, error, etag);
 			}
 		});
-		
+
 		if (Editor.useCanvasForExport && /(\.png)$/i.test(file.meta.name))
 		{
 			var p = this.ui.getPngFileProperties(this.ui.fileNode);
-			
+
 			this.ui.getEmbeddedPng(mxUtils.bind(this, function(data)
 			{
 				fn(this.ui.base64ToBlob(data, 'image/png'));
@@ -1101,7 +1101,7 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 	try
 	{
 		var chunkSize = 4 * 1024 * 1024; //4MB chunk;
-		
+
 		if (data != null)
 		{
 			var dataByteLength = (new TextEncoder().encode(data)).length;
@@ -1113,34 +1113,34 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 					retryCount = retryCount || 0;
 					var acceptResponse = true;
 					var timeoutThread = null;
-						
+
 					timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 					{
 						acceptResponse = false;
 						error({code: App.ERROR_TIMEOUT});
 					}), this.ui.timeout);
-	
+
 					var part = data.substr(index, chunkSize);
 					var partByteLength = (new TextEncoder().encode(part)).length;
 					var req = new mxXmlRequest(uploadUrl, part, 'PUT');
 
 					req.setRequestHeaders = mxUtils.bind(this, function(request, params)
 					{
-						request.setRequestHeader('Content-Range', 'bytes ' + byteIndex + '-' + 
+						request.setRequestHeader('Content-Range', 'bytes ' + byteIndex + '-' +
 							(byteIndex + partByteLength - 1) + '/' + dataByteLength);
 					});
 
 					req.send(mxUtils.bind(this, function(req)
 					{
-				    	window.clearTimeout(timeoutThread);
-				    	
-				    	if (acceptResponse)
-				    	{
+					window.clearTimeout(timeoutThread);
+
+					if (acceptResponse)
+					{
 							var status = req.getStatus();
-					    	if (status >= 200 && status <= 299)
+						if (status >= 200 && status <= 299)
 							{
 								var nextByte = index + part.length;
-								
+
 								if (nextByte == data.length)
 								{
 									success(JSON.parse(req.getText()));
@@ -1159,15 +1159,15 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 							{
 								error(this.parseRequestText(req), req);
 							}
-				    	}
+					}
 					}), mxUtils.bind(this, function(req)
 					{
-				    	window.clearTimeout(timeoutThread);
-				    	
-				    	if (acceptResponse)
-				    	{
+					window.clearTimeout(timeoutThread);
+
+					if (acceptResponse)
+					{
 							error(this.parseRequestText(req));
-				    	}
+					}
 					}));
 				}
 				catch (e)
@@ -1175,14 +1175,14 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 					error(e);
 				}
 			});
-			
+
 			var doExecute = mxUtils.bind(this, function(failOnAuth)
 			{
 				try
 				{
 					var acceptResponse = true;
 					var timeoutThread = null;
-					
+
 					try
 					{
 						timeoutThread = window.setTimeout(mxUtils.bind(this, function()
@@ -1195,30 +1195,30 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 					{
 						// Ignore window closed
 					}
-					
+
 					var req = new mxXmlRequest(url + '/createUploadSession', '{}', 'POST');
-					
+
 					req.setRequestHeaders = mxUtils.bind(this, function(request, params)
 					{
 						request.setRequestHeader('Content-Type', 'application/json');
 						request.setRequestHeader('Authorization', 'Bearer ' + _token);
-						
+
 						if (etag != null)
 						{
 							request.setRequestHeader('If-Match', etag);
 						}
 					});
-					
+
 					req.send(mxUtils.bind(this, function(req)
 					{
-				    	window.clearTimeout(timeoutThread);
-				    	
-				    	if (acceptResponse)
-				    	{
-					    	if (req.getStatus() >= 200 && req.getStatus() <= 299)
+					window.clearTimeout(timeoutThread);
+
+					if (acceptResponse)
+					{
+						if (req.getStatus() >= 200 && req.getStatus() <= 299)
 							{
 								var resp = JSON.parse(req.getText());
-					    		uploadPart(resp.uploadUrl, 0, 0);
+							uploadPart(resp.uploadUrl, 0, 0);
 							}
 							else if (!failOnAuth && req.getStatus() === 401)
 							{
@@ -1231,15 +1231,15 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 							{
 								error(this.parseRequestText(req), req);
 							}
-				    	}
+					}
 					}), mxUtils.bind(this, function(req)
 					{
-				    	window.clearTimeout(timeoutThread);
-				    	
-				    	if (acceptResponse)
-				    	{
+					window.clearTimeout(timeoutThread);
+
+					if (acceptResponse)
+					{
 							error(this.parseRequestText(req));
-				    	}
+					}
 					}));
 				}
 				catch (e)
@@ -1247,7 +1247,7 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 					error(e);
 				}
 			});
-			
+
 			if (_token == null || this.tokenExpiresOn - Date.now() < 60000) //60 sec tolerance window
 			{
 				this.authenticate(function()
@@ -1273,7 +1273,7 @@ OneDriveClient.prototype.writeLargeFile = function(url, data, success, error, et
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -1294,7 +1294,7 @@ OneDriveClient.prototype.writeFile = function(url, data, method, contentType, su
 				{
 					var acceptResponse = true;
 					var timeoutThread = null;
-					
+
 					try
 					{
 						timeoutThread = window.setTimeout(mxUtils.bind(this, function()
@@ -1307,38 +1307,38 @@ OneDriveClient.prototype.writeFile = function(url, data, method, contentType, su
 					{
 						// Ignore window closed
 					}
-					
+
 					var req = new mxXmlRequest(url, data, method);
-					
+
 					req.setRequestHeaders = mxUtils.bind(this, function(request, params)
 					{
 						// Space deletes content type header. Specification says "text/plain"
 						// should work but returns an 415 Unsupported Media Type error
 						request.setRequestHeader('Content-Type', contentType || ' ');
-						//TODO This header is needed for moving a file between two different drives. 
-						//		Note: the response is empty when this header is used, also the server may take some time to really execute the request (i.e. async) 
+						//TODO This header is needed for moving a file between two different drives.
+						//		Note: the response is empty when this header is used, also the server may take some time to really execute the request (i.e. async)
 						//request.setRequestHeader('Prefer', 'respond-async');
 						request.setRequestHeader('Authorization', 'Bearer ' + _token);
-						
+
 						if (etag != null)
 						{
 							request.setRequestHeader('If-Match', etag);
 						}
 					});
-					
+
 					req.send(mxUtils.bind(this, function(req)
 					{
-				    	window.clearTimeout(timeoutThread);
-				    	
-				    	if (acceptResponse)
-				    	{
-					    	if (req.getStatus() >= 200 && req.getStatus() <= 299)
+					window.clearTimeout(timeoutThread);
+
+					if (acceptResponse)
+					{
+						if (req.getStatus() >= 200 && req.getStatus() <= 299)
 							{
-					    		if (this.user == null)
+							if (this.user == null)
 								{
 									this.updateUser(this.emptyFn, this.emptyFn, true);
 								}
-					    		
+
 								success(JSON.parse(req.getText()));
 							}
 							else if (!failOnAuth && req.getStatus() === 401)
@@ -1352,15 +1352,15 @@ OneDriveClient.prototype.writeFile = function(url, data, method, contentType, su
 							{
 								error(this.parseRequestText(req), req);
 							}
-				    	}
+					}
 					}), mxUtils.bind(this, function(req)
 					{
-				    	window.clearTimeout(timeoutThread);
-				    	
-				    	if (acceptResponse)
-				    	{
+					window.clearTimeout(timeoutThread);
+
+					if (acceptResponse)
+					{
 							error(this.parseRequestText(req));
-				    	}
+					}
 					}));
 				}
 				catch (e)
@@ -1368,7 +1368,7 @@ OneDriveClient.prototype.writeFile = function(url, data, method, contentType, su
 					error(e);
 				}
 			});
-			
+
 			if (_token == null || this.tokenExpiresOn - Date.now() < 60000) //60 sec tolerance window
 			{
 				this.authenticate(function()
@@ -1398,12 +1398,12 @@ OneDriveClient.prototype.writeFile = function(url, data, method, contentType, su
 OneDriveClient.prototype.parseRequestText = function(req)
 {
 	var result = {message: mxResources.get('unknownError')};
-	
+
 	try
 	{
 		result = JSON.parse(req.getText());
 		result.status = req.getStatus();
-		
+
 		if (result.error)
 		{
 			result.error.status = result.status;
@@ -1414,7 +1414,7 @@ OneDriveClient.prototype.parseRequestText = function(req)
 	{
 		// ignore
 	}
-	
+
 	return result;
 };
 
@@ -1440,11 +1440,11 @@ OneDriveClient.prototype.createInlinePicker = function(fn, foldersOnly, acceptAl
 		var odPicker = null;
 		var div = document.createElement('div');
 		div.style.position = 'relative';
-		
+
 		var dlg = new CustomDialog(this.ui, div, mxUtils.bind(this, function()
 		{
 			var item = odPicker.getSelectedItem();
-			
+
 			if (item != null)
 			{
 				if (foldersOnly && typeof item.folder == 'object')
@@ -1477,15 +1477,15 @@ OneDriveClient.prototype.createInlinePicker = function(fn, foldersOnly, acceptAl
 
 				return;
 			}
-			
+
 			return mxResources.get('invalidSel', null, 'Invalid selection');
 		}), null, mxResources.get(foldersOnly? 'select' :'open'), null, null, null, null, true);
-		
+
 		this.ui.showDialog(dlg.container, 550, 500, true, true);
 		//Set width/height of the picker container
 		div.style.width = (parseInt(dlg.container.parentNode.style.width) - 60) + 'px';
 		div.style.height = (parseInt(dlg.container.parentNode.style.height) - 120) + 'px';
-		
+
 		odPicker = new mxODPicker(div, null, mxUtils.bind(this, function(url, success, error, isAbsUrl)
 		{
 			this.executeRequest(isAbsUrl? url : this.baseUrl + url, function(req)
@@ -1514,7 +1514,7 @@ OneDriveClient.prototype.createInlinePicker = function(fn, foldersOnly, acceptAl
 		mxUtils.bind(this, function(err)
 		{
 			this.ui.showError(mxResources.get('error'), err);
-		}), foldersOnly, null, null, null, null, acceptAllFiles); 
+		}), foldersOnly, null, null, null, null, acceptAllFiles);
 	});
 };
 
@@ -1708,13 +1708,13 @@ OneDriveClient.prototype.handleFilePickerMessage = async (message) => {
 	}
 };
 
-OneDriveClient.prototype.pickFile = function (fn, acceptAllFiles) 
+OneDriveClient.prototype.pickFile = function (fn, acceptAllFiles)
 {
 	this.sharepointMode? this.pickFileSP(fn, acceptAllFiles) :
 								this.pickFileOD(fn, acceptAllFiles)
 };
 
-OneDriveClient.prototype.pickFolder = async function (fn, direct) 
+OneDriveClient.prototype.pickFolder = async function (fn, direct)
 {
 	this.sharepointMode? this.pickFolderSP(fn, direct) :
 								this.pickFolderOD(fn, direct);
@@ -1817,7 +1817,7 @@ OneDriveClient.prototype.pickFolderOD = function(fn, direct)
 	{
 		this.ui.showError(mxResources.get('error'), e && e.message? e.message : e);
 	});
-	
+
 	var odSaveDlg = mxUtils.bind(this, function(direct)
 	{
 		var openSaveDlg = this.inlinePicker ?
@@ -1848,7 +1848,7 @@ OneDriveClient.prototype.pickFolderOD = function(fn, direct)
 				error: errorFn
 			});
 		});
-		
+
 		if (direct)
 		{
 			openSaveDlg();
@@ -1858,16 +1858,16 @@ OneDriveClient.prototype.pickFolderOD = function(fn, direct)
 			this.ui.confirm(mxResources.get('useRootFolder'), mxUtils.bind(this, function()
 			{
 				fn({value: [this.rootId]});
-				
+
 			}), openSaveDlg, mxResources.get('yes'), mxResources.get('noPickFolder') + '...', true);
 		}
-		
+
 		if (this.user == null)
 		{
 			this.updateUser(this.emptyFn, this.emptyFn, true);
 		}
 	});
-	
+
 	if (_token == null || this.tokenExpiresOn - Date.now() < 60000) //60 sec tolerance window
 	{
 		this.authenticate(mxUtils.bind(this, function()
@@ -1891,12 +1891,12 @@ OneDriveClient.prototype.pickFileOD = function(fn, acceptAllFiles)
 	{
 		this.ui.loadFile('W' + encodeURIComponent(id));
 	});
-	
+
 	var errorFn = mxUtils.bind(this, function(e)
 	{
 		this.ui.showError(mxResources.get('authFailed'), e && e.message? e.message : e);
 	});
-	
+
 	var odOpenDlg = this.inlinePicker? this.createInlinePicker(fn, null, acceptAllFiles) :
 							mxUtils.bind(this, function()
 	{
@@ -1926,13 +1926,13 @@ OneDriveClient.prototype.pickFileOD = function(fn, acceptAllFiles)
 			}),
 			error: errorFn
 		});
-		
+
 		if (this.user == null)
 		{
 			this.updateUser(this.emptyFn, this.emptyFn, true);
 		}
 	});
-	
+
 	if (_token == null || this.tokenExpiresOn - Date.now() < 60000) //60 sec tolerance window
 	{
 		this.authenticate(mxUtils.bind(this, function()
@@ -1946,7 +1946,7 @@ OneDriveClient.prototype.pickFileOD = function(fn, acceptAllFiles)
 				this.ui.showDialog(new BtnDialog(this.ui, this, mxResources.get('open'), mxUtils.bind(this, function()
 				{
 					this.ui.hideDialog();
-					odOpenDlg();							
+					odOpenDlg();
 				})).container, 300, 140, true, true);
 			}
 		}), errorFn)
@@ -1965,10 +1965,10 @@ OneDriveClient.prototype.logout = function()
 	if (isLocalStorage)
 	{
 		var check = localStorage.getItem('odpickerv7cache');
-		
+
 		if (check != null && check.substring(0, 19) == '{"odsdkLoginHint":{')
 		{
-			localStorage.removeItem('odpickerv7cache');	
+			localStorage.removeItem('odpickerv7cache');
 		}
 	}
 
@@ -1978,7 +1978,7 @@ OneDriveClient.prototype.logout = function()
 	this.clearPersistentToken();
 	this.setUser(null);
 	_token = null;
-	
+
 	if (this.sharepointMode)
 	{
 		_pickerToken = null;

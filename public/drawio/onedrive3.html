@@ -14,17 +14,17 @@
 						var result = new Object();
 						var authResponse = window.location.hash.substring(1);
 						var params = authResponse.split('&');
-						
+
 						for (var i = 0; i < params.length; i++)
 						{
 							idx = params[i].indexOf('=');
-							
+
 							if (idx > 0)
 							{
 								result[params[i].substring(0, idx)] = params[i].substring(idx + 1);
 							}
 						}
-						
+
 						return result;
 					}
 					catch (e)
@@ -42,7 +42,7 @@
 				try
 				{
 					var authInfo = getAuthInfoFromUrl();
-					var token = authInfo['access_token'];		
+					var token = authInfo['access_token'];
 					window.opener.onOneDriveCallback(token, window);
 				}
 				catch (e)

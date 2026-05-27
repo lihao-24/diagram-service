@@ -15,17 +15,17 @@ Draw.loadPlugin(function(ui)
 	{
 		var graph = ui.editor.graph;
 		var pages = ui.pages;
-		
+
 		if (pages.length > 1)
 		{
 
 			var counter = 0;
 			var max = parseInt(prompt('Cycles', '100'));
-			
+
 			function schedule()
 			{
 				var jitter = 1 + 0.3 * (Math.random() - 0.5);
-				
+
 				window.setTimeout(function()
 				{
 					graph.getModel().beginUpdate();
@@ -36,7 +36,7 @@ Draw.loadPlugin(function(ui)
 
 						var passes = Math.floor(Math.random() * number) + 1;
 						console.log(counter + " - page reordering in " + passes + " passes");
-						
+
 						for (var i = 0; i < passes; i++)
 						{
 							var k = Math.floor(Math.random() * number);
@@ -55,7 +55,7 @@ Draw.loadPlugin(function(ui)
 					}
 				}, 15000 * jitter);
 			}
-			
+
 			schedule();
 		}
 		else
@@ -63,7 +63,7 @@ Draw.loadPlugin(function(ui)
 			ui.alert(mxResources.get('nothingIsSelected'));
 		}
 	});
-	
+
 	// Adds resource for action
 	mxResources.parse('place=Place pages...');
 
@@ -72,17 +72,17 @@ Draw.loadPlugin(function(ui)
 	{
 		var graph = ui.editor.graph;
 		var pages = ui.pages;
-		
+
 		if (pages.length > 1)
 		{
 
 			var counter = 0;
 			var max = parseInt(prompt('Cycles', '100'));
-			
+
 			function schedule()
 			{
 				var jitter = 1 + 0.3 * (Math.random() - 0.5);
-				
+
 				window.setTimeout(function()
 				{
 					graph.getModel().beginUpdate();
@@ -98,7 +98,7 @@ Draw.loadPlugin(function(ui)
 							var change = new ChangePage(ui, page, page, ui.pages.length);
 							graph.model.execute(change);
 						}
-						
+
 						// next delete some pages (at most 3 at a time)
 						n = Math.floor(Math.random() * 4); // how many to delete? at least 1 should remain
 						n = Math.min(n, ui.pages.length - 1);
@@ -109,14 +109,14 @@ Draw.loadPlugin(function(ui)
 							var k = Math.floor(Math.random() * number); // which one to delete?
 							ui.removePage(ui.pages[k]);
 						}
-						
+
 						// permute remaining pages
 						pages = ui.pages;
 						var number = pages.length;
 
 						var passes = Math.floor(Math.random() * number) + 1;
 						console.log(counter + " - moving " + passes + " pages");
-						
+
 						for (var i = 0; i < passes; i++)
 						{
 							var k = Math.floor(Math.random() * number);
@@ -135,7 +135,7 @@ Draw.loadPlugin(function(ui)
 					}
 				}, 15000 * jitter);
 			}
-			
+
 			schedule();
 		}
 		else
@@ -143,14 +143,14 @@ Draw.loadPlugin(function(ui)
 			ui.alert(mxResources.get('nothingIsSelected'));
 		}
 	});
-	
+
 	var menu = ui.menus.get('extras');
 	var oldFunct = menu.funct;
-	
+
 	menu.funct = function(menu, parent)
 	{
 		oldFunct.apply(this, arguments);
-		
+
 		ui.menus.addMenuItems(menu, ['-', 'page', 'place'], parent);
 	};
 });

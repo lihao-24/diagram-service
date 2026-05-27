@@ -26,17 +26,17 @@ var urlParams = (function()
 {
     var result = new Object();
     var params = window.location.search.slice(1).split('&');
-    
+
     for (var i = 0; i < params.length; i++)
     {
         var idx = params[i].indexOf('=');
-        
+
         if (idx > 0)
         {
             result[params[i].substring(0, idx)] = params[i].substring(idx + 1);
         }
     }
-    
+
     return result;
 })();
 
@@ -47,7 +47,7 @@ if (window.location.hash != null && window.location.hash.substring(0, 2) == '#P'
     {
         var params = urlParams;
         urlParams = JSON.parse(decodeURIComponent(window.location.hash.substring(2)));
-        
+
         if (urlParams.hash != null)
         {
             window.location.hash = urlParams.hash;
@@ -69,7 +69,7 @@ if (window.location.hash != null && window.location.hash.substring(0, 2) == '#P'
 }
 
 // Global variable for desktop
-var mxIsElectron = navigator.userAgent != null && navigator.userAgent.toLowerCase().indexOf(' electron/') > -1 && 
+var mxIsElectron = navigator.userAgent != null && navigator.userAgent.toLowerCase().indexOf(' electron/') > -1 &&
                     navigator.userAgent.indexOf(' draw.io/') > -1;
 
 // Redirects page if required
@@ -78,7 +78,7 @@ if (urlParams['dev'] != '1')
     (function()
     {
         var proto = window.location.protocol;
-        
+
         if (!mxIsElectron)
         {
             var host = window.location.host;
@@ -88,7 +88,7 @@ if (urlParams['dev'] != '1')
             {
                 host = 'app.diagrams.net';
             }
-            
+
             var href = proto + '//' + host + window.location.href.substring(
                     window.location.protocol.length +
                     window.location.host.length + 2);
@@ -110,15 +110,15 @@ function mxmeta(name, content, httpEquiv)
     try
     {
         var s = document.createElement('meta');
-        
-        if (name != null) 
+
+        if (name != null)
         {
             s.setAttribute('name', name);
         }
 
         s.setAttribute('content', content);
-        
-        if (httpEquiv != null) 
+
+        if (httpEquiv != null)
         {
             s.setAttribute('http-equiv', httpEquiv);
         }
@@ -149,16 +149,16 @@ function mxscript(src, onLoad, id, dataAppKey, noWrite, onError)
         {
             s.setAttribute('id', id);
         }
-        
+
         if (dataAppKey != null)
         {
             s.setAttribute('data-app-key', dataAppKey);
         }
-        
+
         if (onLoad != null)
         {
             var r = false;
-        
+
             s.onload = s.onreadystatechange = function()
             {
                 if (!r && (!this.readyState || this.readyState == 'complete'))
@@ -176,9 +176,9 @@ function mxscript(src, onLoad, id, dataAppKey, noWrite, onError)
                 onError('Failed to load ' + src, e);
             };
         }
-        
+
         var t = document.getElementsByTagName('script')[0];
-        
+
         if (t != null)
         {
             t.parentNode.insertBefore(s, t);
@@ -200,7 +200,7 @@ function mxinclude(src)
     g.type = 'text/javascript';
     g.async = true;
     g.src = src;
-    
+
     var s = document.getElementsByTagName('script')[0];
     s.parentNode.insertBefore(g, s);
 };
@@ -242,7 +242,7 @@ function checkAllLoaded()
 {
     if (mxScriptsLoaded && mxWinLoaded)
     {
-        App.main();				
+        App.main();
     }
 };
 
@@ -253,12 +253,12 @@ if (urlParams['dev'] == '1')
 {
     // Used to request grapheditor/mxgraph sources in dev mode
     var mxDevUrl = '';
-    
+
     // Used to request draw.io sources in dev mode
     var drawDevUrl = '';
     var geBasePath = 'js/grapheditor';
     var mxBasePath = 'mxgraph/src';
-    
+
     if (document.location.protocol == 'file:')
     {
         // Forces includes for dev environment in node.js
@@ -271,19 +271,19 @@ if (urlParams['dev'] == '1')
     mxscript(drawDevUrl + 'js/diagramly/Init.js');
     mxscript(geBasePath + '/Init.js');
     mxscript(mxBasePath + '/mxClient.js');
-    
+
     // Adds all JS code that depends on mxClient. This indirection via Devel.js is
     // required in some browsers to make sure mxClient.js (and the files that it
     // loads asynchronously) are available when the code loaded in Devel.js runs.
     mxscript(drawDevUrl + 'js/diagramly/Devel.js');
-    
+
     // Electron
     if (mxIsElectron)
     {
         mxscript('js/desktop/DesktopLibrary.js');
         mxscript('js/desktop/ElectronApp.js');
     }
-    
+
     mxscript(drawDevUrl + 'js/PostConfig.js');
 }
 else
@@ -291,18 +291,18 @@ else
     (function()
     {
         var hostName = window.location.hostname;
-        
+
         // Supported domains are *.draw.io and the packaged version in Quip
         var supportedDomain = (hostName.substring(hostName.length - 8, hostName.length) === '.draw.io') ||
             (hostName.substring(hostName.length - 13, hostName.length) === '.diagrams.net');
-        
+
         function loadAppJS()
         {
             mxscript('js/app.min.js', function()
             {
                 mxScriptsLoaded = true;
                 checkAllLoaded();
-                
+
                 // Electron
                 if (mxIsElectron)
                 {
@@ -329,7 +329,7 @@ else
                 }
             });
         };
-        
+
         if (!supportedDomain || mxIsElectron)
         {
             mxscript('js/PreConfig.js', loadAppJS);
@@ -345,7 +345,7 @@ else
 window.onerror = function()
 {
     var status = document.getElementById('geStatus');
-    
+
     if (status != null)
     {
         status.innerHTML = 'Page could not be loaded. Please try refreshing.';

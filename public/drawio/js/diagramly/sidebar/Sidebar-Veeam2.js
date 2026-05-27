@@ -26,17 +26,17 @@
 		this.addVeeam23DPalette();
 		this.setCurrentSearchEntryLibrary();
 	};
-	
+
 	Sidebar.prototype.addVeeam2AuxiliaryPalette = function()
 	{
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vmware virtual machine auxiliary';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#13B24B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.veeam_logo;',
@@ -55,22 +55,22 @@
 					w * 1.5, h * 1.1, '', 'Frame (grey 2)', null, null, this.getTagsForStencil(gn, 'grey frame', dt).join(' ')),
 			this.createVertexTemplateEntry('rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#00B336;strokeWidth=2;',
 					w * 1.5, h * 1.1, '', 'Frame (topaz)', null, null, this.getTagsForStencil(gn, 'topaz frame', dt).join(' ')),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=block;startFill=1;', w, 0, 
-		 			'',	'Connector (topaz)', null, dt + 'connector topaz'),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#404040;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=block;startFill=1;', w, 0, 
-		 			'',	'Connector (grey 3)', null, dt + 'connector grey'),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#D9D9D9;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=oval;endFill=1;startArrow=oval;startFill=1;', w, 0, 
-		 			'',	'Connector (grey 2)', null, dt + 'connector grey'),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=oval;endFill=1;startArrow=oval;startFill=1;', w, 0, 
-		 			'',	'Connector #2 (topaz)', null, dt + 'connector topaz'),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#404040;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=none;', w, 0, 
-		 			'',	'Arrow (grey 3)', null, dt + 'arrow grey'),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=none;', w, 0, 
-		 			'',	'Arrow (topaz)', null, dt + 'arrow topaz'),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=none;endFill=0;startArrow=none;dashed=1;', w, 0, 
-		 			'',	'Dotted line (topaz)', null, dt + 'dotted line topaz'),
-		 	this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#404040;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=none;endFill=0;startArrow=none;dashed=1;', w, 0, 
-		 			'',	'Dotted line (grey 3)', null, dt + 'dotted line grey'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=block;startFill=1;', w, 0,
+					'',	'Connector (topaz)', null, dt + 'connector topaz'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#404040;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=block;startFill=1;', w, 0,
+					'',	'Connector (grey 3)', null, dt + 'connector grey'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#D9D9D9;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=oval;endFill=1;startArrow=oval;startFill=1;', w, 0,
+					'',	'Connector (grey 2)', null, dt + 'connector grey'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=oval;endFill=1;startArrow=oval;startFill=1;', w, 0,
+					'',	'Connector #2 (topaz)', null, dt + 'connector topaz'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#404040;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=none;', w, 0,
+					'',	'Arrow (grey 3)', null, dt + 'arrow grey'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=block;endFill=1;startArrow=none;', w, 0,
+					'',	'Arrow (topaz)', null, dt + 'arrow topaz'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#00B336;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=none;endFill=0;startArrow=none;dashed=1;', w, 0,
+					'',	'Dotted line (topaz)', null, dt + 'dotted line topaz'),
+			this.createEdgeTemplateEntry('edgeStyle=none;rounded=0;html=1;entryX=0;entryY=0.5;jettySize=auto;orthogonalLoop=1;strokeColor=#404040;strokeWidth=2;fontColor=#000000;jumpStyle=none;endArrow=none;endFill=0;startArrow=none;dashed=1;', w, 0,
+					'',	'Dotted line (grey 3)', null, dt + 'dotted line grey'),
 			this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fontFamily=Tahoma;spacingBottom=4;spacingRight=2;strokeColor=#d3d3d3;',
 					w * 0.2, h * 0.2, '1', 'Number one', null, null, this.getTagsForStencil(gn, 'number one', dt).join(' ')),
 			this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fontFamily=Tahoma;spacingBottom=4;spacingRight=2;strokeColor=#d3d3d3;',
@@ -90,7 +90,7 @@
 			this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fontFamily=Tahoma;spacingBottom=4;spacingRight=2;strokeColor=#d3d3d3;',
 					w * 0.2, h * 0.2, '9', 'Number nine', null, null, this.getTagsForStencil(gn, 'number nine', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2Auxiliary', 'Veeam / Auxiliary', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -104,15 +104,15 @@
 	{
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#DF8C42;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
-		
+
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vm vmware virtual machine data center';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'datacenter;',
@@ -196,7 +196,7 @@
 			this.createVertexTemplateEntry(s + 'vapp_running;',
 					w * 0.36, h * 0.36, '', 'vApp Running', null, null, this.getTagsForStencil(gn, 'vapp running', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2Data Center', 'Veeam / Data Center', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -209,15 +209,15 @@
 	Sidebar.prototype.addVeeam2FeaturesPalette = function()
 	{
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#DF8C42;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
-		
+
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vm vmware virtual machine features';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#13B24B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.veeam_logo;',
@@ -261,7 +261,7 @@
 			this.createVertexTemplateEntry(s2 + 'universal_storage_api;',
 					w * 0.34, h * 0.34, '', 'Universal Storage API', null, null, this.getTagsForStencil(gn, 'universal storage api application programming interface', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2Features', 'Veeam / Features', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -274,15 +274,15 @@
 	Sidebar.prototype.addVeeam2GeneralPalette = function()
 	{
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
-		
+
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vm vmware virtual machine general';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'enterprise_business;',
@@ -376,7 +376,7 @@
 			this.createVertexTemplateEntry(s + 'user_group;',
 					w * 0.28, h * 0.28, '', 'User Group', null, null, this.getTagsForStencil(gn, 'user group', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2General', 'Veeam / General', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -390,15 +390,15 @@
 	{
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#DF8C42;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
-		
+
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vm vmware virtual machine products and components';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry('pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#13B24B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.veeam_logo;',
@@ -512,7 +512,7 @@
 			this.createVertexTemplateEntry(s + 'vbr_repository;',
 					w * 0.37, h * 0.38, '', 'VBR Repository', null, null, this.getTagsForStencil(gn, 'vbr repository', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2Products and Components', 'Veeam / Products and Components', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -526,15 +526,15 @@
 	{
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#DF8C42;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
-		
+
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vm vmware virtual machine software';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s2 + 'antivirus;',
@@ -614,7 +614,7 @@
 			this.createVertexTemplateEntry(s2 + 'wireguard;',
 					w * 0.34, h * 0.34, '', 'WireGuard', null, null, this.getTagsForStencil(gn, 'wireguard', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2Software', 'Veeam / Software', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -627,15 +627,15 @@
 	Sidebar.prototype.addVeeam2StatesPalette = function()
 	{
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#DF8C42;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
-		
+
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vm vmware virtual machine states';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s2 + 'turn_on_off;',
@@ -671,7 +671,7 @@
 			this.createVertexTemplateEntry(s2 + 'instant;',
 					w * 0.21, h * 0.21, '', 'Instant', null, null, this.getTagsForStencil(gn, 'instant', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2States', 'Veeam / States', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -685,15 +685,15 @@
 	{
 		var s = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
 		var s2 = 'sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#DF8C42;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.';
-		
+
 		// Space savers
 		var sb = this;
 		var gn = 'mxgraph.veeam2';
 		var dt = 'veeam vm vmware virtual machine storage';
-		
+
 		var w = 100;
 		var h = 100;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'object_storage;',
@@ -773,7 +773,7 @@
 			this.createVertexTemplateEntry(s + 'tape_writing_device;',
 					w * 0.38, h * 0.14, '', 'Tape Writing Device', null, null, this.getTagsForStencil(gn, 'tape writing device', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam2Storage', 'Veeam / Storage', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -791,10 +791,10 @@
 		var sb = this;
 		var gn = 'mxgraph.veeam.3d';
 		var dt = 'veeam 3d vmware virtual machine ';
-		
+
 		var w = 2.0;
 		var h = 2.0;
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(sn + '1ftvm;',
@@ -930,7 +930,7 @@
 			this.createVertexTemplateEntry(sn + 'workstation;',
 					w * 38, h * 31, '', 'Workstation', null, null, this.getTagsForStencil(gn, 'workstation', dt).join(' '))
 		];
-			
+
 		this.addPalette('veeam23D', 'Veeam / 3D', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)

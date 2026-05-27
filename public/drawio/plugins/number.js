@@ -21,32 +21,32 @@ Draw.loadPlugin(function(ui) {
 	var graph = ui.editor.graph;
 	var enabled = true;
 	var counter = 0;
-	
+
 	var graphViewResetValidationState = graph.view.resetValidationState;
-	
+
 	graph.view.resetValidationState = function()
 	{
 		graphViewResetValidationState.apply(this, arguments);
 		this.numberCounter = 0;
 	};
-	
+
 	var graphViewValidateCellState = graph.view.validateCellState;
-	
+
 	graph.view.validateCellState = function(cell, recurse)
 	{
 		var state = graphViewValidateCellState.apply(this, arguments);
 		recurse = (recurse != null) ? recurse : true;
-		
+
 		if (recurse && state != null && graph.model.isVertex(state.cell) &&
 			mxUtils.getValue(state.style, 'numbered', 1) == 1)
 		{
 			this.numberCounter++;
 			this.redrawNumberShape(state);
 		}
-		
+
 		return state;
 	};
-	
+
 	graph.view.redrawNumberShape = function(state)
 	{
 		var numbered = mxUtils.getValue(state.style, 'numbered', 1) == 1;
@@ -64,7 +64,7 @@ Draw.loadPlugin(function(ui) {
 			state.secondLabel.dialect = mxConstants.DIALECT_STRICTHTML;
 			graph.cellRenderer.initializeLabel(state, state.secondLabel);
 		}
-		
+
 		if (state.secondLabel != null)
 		{
 			if (!numbered)
@@ -90,19 +90,19 @@ Draw.loadPlugin(function(ui) {
 	graph.cellRenderer.destroy = function(state)
 	{
 		destroy.apply(this, arguments);
-		
+
 		if (state.secondLabel != null)
 		{
 			state.secondLabel.destroy();
 			state.secondLabel = null;
 		}
 	};
-	
+
 	graph.cellRenderer.getShapesForState = function(state)
 	{
 		return [state.shape, state.text, state.secondLabel, state.control];
 	};
-	
+
 	// Extends View menu
 	mxResources.parse('number=Number');
 
@@ -112,20 +112,20 @@ Draw.loadPlugin(function(ui) {
 		enabled = !enabled;
 		graph.refresh();
     });
-	
+
     action.setToggleAction(true);
 	action.setSelectedCallback(function() { return enabled; });
-    
+
 	var menu = ui.menus.get((urlParams['sketch'] == '1') ? 'extras' : 'view');
 	var oldFunct = menu.funct;
-	
+
 	menu.funct = function(menu, parent)
 	{
 		oldFunct.apply(this, arguments);
-		
+
 		ui.menus.addMenuItems(menu, ['-', 'number'], parent);
 	};
-	
+
 	// Forces refresh if file was loaded before plugin
 	if (ui.getCurrentFile() != null)
 	{

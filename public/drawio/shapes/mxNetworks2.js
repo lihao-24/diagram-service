@@ -24,8 +24,8 @@ function mxShapeNetworks2Icon(bounds, fill, stroke, strokewidth)
 mxUtils.extend(mxShapeNetworks2Icon, mxShape);
 
 mxShapeNetworks2Icon.prototype.customProperties = [
-	{name: 'network2IconShadow', dispName: 'Long Shadow', type: 'bool', defVal: true, primary: true}, 
-	{name: 'network2bgFillColor', dispName: 'Background Color', type: 'color', defVal: "#9DA6A8", primary: true}, 
+	{name: 'network2IconShadow', dispName: 'Long Shadow', type: 'bool', defVal: true, primary: true},
+	{name: 'network2bgFillColor', dispName: 'Background Color', type: 'color', defVal: "#9DA6A8", primary: true},
 ];
 
 mxShapeNetworks2Icon.prototype.cst = {
@@ -34,7 +34,7 @@ mxShapeNetworks2Icon.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeNetworks2Icon.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -134,7 +134,7 @@ mxShapeNetworks2Icon.prototype.longShadow = function(c, x, y, w, h)
 	{
 		stencil = mxStencilRegistry.getStencil(stencilName);
 	}
-		
+
 	if (stencil != null)
 	{
 		stencil.drawShape(c, this, x, y, w, h);
@@ -156,7 +156,7 @@ mxShapeNetworks2Icon.prototype.styleChanged = function(key, value, state)
 			geometry = geometry.clone();
 			var w = geometry.width;
 			var h = geometry.height;
-			
+
 			geometry.width = geometry.width * stencilW / 1.4;
 			geometry.height = geometry.height * stencilH / 1.4;
 			geometry.x = geometry.x + (w - geometry.width) * 0.5;
@@ -177,7 +177,7 @@ mxShapeNetworks2Icon.prototype.styleChanged = function(key, value, state)
 			geometry = geometry.clone();
 			var w = geometry.width;
 			var h = geometry.height;
-			
+
 			geometry.width = geometry.width * 1.4 / stencilW;
 			geometry.height = geometry.height * 1.4 / stencilH;
 			geometry.x = geometry.x + (w - geometry.width) * 0.5;

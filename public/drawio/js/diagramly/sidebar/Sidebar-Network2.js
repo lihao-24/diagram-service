@@ -74,7 +74,7 @@
 		fns.push(this.createVertexTemplateEntry(s + 'vr;network2IconYOffset=-0.015;network2IconW=' + (iw = 1) + ';network2IconH=' + (ih = 0.45) + ';', w * iw, h * ih, '', 'VR', null, null, this.getTagsForStencil(gn, 'vr virtual reality', dt).join(' ')));
 		fns.push(this.createVertexTemplateEntry(s + 'web_hosting;network2IconW=' + (iw = 1) + ';network2IconH=' + (ih = 0.9125) + ';', w * iw, h * ih, '', 'Web Hosting', null, null, this.getTagsForStencil(gn, 'web hosting', dt).join(' ')));
 		fns.push(this.createVertexTemplateEntry(sn + s + 'wireless_hub;network2IconYOffset=-0.1142;network2IconW=' + (iw = 1) + ';network2IconH=' + (ih = 0.5485) + ';', w * iw, h * ih, '', 'Wireless Hub', null, null, this.getTagsForStencil(gn, 'wireless hub', dt).join(' ')));
-	
+
 		this.addPaletteFunctions('network2', 'Network 2025', false, fns);
 
 		this.setCurrentSearchEntryLibrary();

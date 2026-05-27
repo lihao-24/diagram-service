@@ -4,7 +4,7 @@
  */
 /**
  * Handles paste from Lucidchart
- * 
+ *
  * TODO: Move to dynamic loading minimized plugin.
  */
 //This covers version 52 of Lucidchart ("BCUVersion": 52 or "BackwardsCompatibilityStateVersion": 52)
@@ -17,14 +17,14 @@ LucidImporter = {};
 	var scale = 0.75;
 	var dx = 0;
 	var dy = 0;
-	
+
 	var arcSize = 6;
 	var edgeStyle = 'html=1;jettySize=18;';
 	var vertexStyle = 'html=1;overflow=block;blockSpacing=1;whiteSpace=wrap;';
 	var labelStyle = 'text;html=1;resizable=0;labelBackgroundColor=default;align=center;verticalAlign=middle;';
 	var containerStyle = 'container=1;pointerEvents=0;collapsible=0;recursiveResize=0;';
 	var groupStyle = 'group;dropTarget=0;pointerEvents=0;';
-	
+
 	var c = 'verticalLabelPosition=bottom;verticalAlign=top;fillColor=#036897;strokeColor=#ffffff';
 	var s = 'shape=mxgraph.';
 	var ss = 'strokeColor=none;shape=mxgraph.';
@@ -33,24 +33,24 @@ LucidImporter = {};
 	var azur19 = 'image;aspect=fixed;html=1;points=[];align=center;verticalAlign=top;image=img/lib/mscae/';
 	var gcpIcon = 'html=1;verticalLabelPosition=bottom;verticalAlign=top;strokeColor=none;shape=mxgraph.gcp2.';
 	var kupIcon = 'html=1;verticalLabelPosition=bottom;verticalAlign=top;strokeColor=none;shape=mxgraph.kubernetes.icon;prIcon=';
-	
+
 	//Instead of doing a massive code refactoring, thees ugly global variables are used
 	var isLastLblHTML = false;
 	var gFontFamilyStyle = '';
-	
+
 	//stencils to rotate counter clockwise 90 degrees
 	var rccw = [
-		'AEUSBBlock', 
-		'AGSCutandpasteBlock', 
-		'iOSDeviceiPadLandscape', 
+		'AEUSBBlock',
+		'AGSCutandpasteBlock',
+		'iOSDeviceiPadLandscape',
 		'iOSDeviceiPadProLandscape'
 	];
-	
+
 	//stencils to rotate clockwise 180 degrees
 	var rcw2 = [
 		'fpDoor'
 	];
-	
+
 	var edgeStyleMap = {
 			'None': 'none;',
 			'Arrow': 'block;xyzFill=1;',
@@ -190,7 +190,7 @@ LucidImporter = {};
 //			'AndroidIconPaste' NA
 			'AndroidIconTrash': s + 'ios7.icons.trashcan',
 			'AndroidIconEmail': s + 'mockup.misc.mail2',
-			'AndroidIconNew': s + 'ios7.misc.flagged', 
+			'AndroidIconNew': s + 'ios7.misc.flagged',
 //			'AndroidIconImage' NA
 //			'AndroidIconUndo' NA
 //			'AndroidIconSharing' NA
@@ -213,7 +213,7 @@ LucidImporter = {};
 			'iOSSlider': cs,
 			'iOSProgressBar': cs,
 			'iOSPageControls': cs,
-			'iOSStatusBar' : cs, 
+			'iOSStatusBar' : cs,
 			'iOSSearchBar' : cs,
 			'iOSNavBar' : cs,
 			'iOSTabs' : cs,
@@ -258,7 +258,7 @@ LucidImporter = {};
 			'UMLUseCaseBlock': 'ellipse',
 			'UMLCircleContainerBlock': 'ellipse;' + containerStyle,
 			'UMLRectangleContainerBlock': containerStyle,
-//UML State/Activity			
+//UML State/Activity
 			'UMLOptionLoopBlock' : s + 'sysml.package2;xSize=90;overflow=fill',
 			'UMLAlternativeBlock2' : s + 'sysml.package2;xSize=90;overflow=fill',
 			'UMLStartBlock' : 'ellipse;fillColor=#000000',
@@ -318,7 +318,7 @@ LucidImporter = {};
 			'BPMNConversation' : cs,
 			'BPMNGateway' : cs,
 			'BPMNData' : cs,
-			'BPMNDataStore' : 'shape=datastore', 
+			'BPMNDataStore' : 'shape=datastore',
 			'BPMNAdvancedPoolBlock' : cs,
 			'BPMNAdvancedPoolBlockRotated' : cs,
 			'BPMNBlackPool' : cs,
@@ -336,7 +336,7 @@ LucidImporter = {};
 			'OrgBlock' : cs,
 //Tables
 			'DefaultTableBlock' : cs,
-//Value Stream Mapping			
+//Value Stream Mapping
 //Processes
 			'VSMCustomerSupplierBlock' : s + 'lean_mapping.outside_sources',
 			'VSMDedicatedProcessBlock' : cs,
@@ -417,7 +417,7 @@ LucidImporter = {};
 			'AWSAmazonVPC(flowlogs)' : ss + 'aws3.flow_logs;verticalLabelPosition=bottom;align=center;verticalAlign=top',
 			'AWSAmazonVPC(VPCNATgateway)' : ss + 'aws3.vpc_nat_gateway;verticalLabelPosition=bottom;align=center;verticalAlign=top',
 			'AWSVPCPeering3' : ss + 'aws3.vpc_peering;verticalLabelPosition=bottom;align=center;verticalAlign=top',
-			
+
 //S3
 			'AWSSimpleStorageBlock2' : ss + 'aws3.s3;verticalLabelPosition=bottom;align=center;verticalAlign=top',
 			'AWSBucketBlock2' : ss + 'aws3.bucket;fontStyle=1;fontColor=#ffffff',
@@ -618,8 +618,8 @@ LucidImporter = {};
 			'AWSAWSIoT(thingutility)' : ss + 'aws3.utility;verticalLabelPosition=bottom;align=center;verticalAlign=top',
 			'AWSAWSIoT(thingwindfarm)' : ss + 'aws3.windfarm;verticalLabelPosition=bottom;align=center;verticalAlign=top',
 			'AWSAWSIoT(topic)' : ss + 'aws3.topic;verticalLabelPosition=bottom;align=center;verticalAlign=top',
-			
-//AWS General			
+
+//AWS General
 			'AWSCloudBlock2' : ss + 'aws3.cloud;verticalLabelPosition=bottom;align=center;verticalAlign=top',
 			'AWSVPCloudBlock3' : ss + 'aws3.virtual_private_cloud;verticalLabelPosition=bottom;align=center;verticalAlign=top',
 			'AWSUserBlock2' : ss + 'aws3.user;verticalLabelPosition=bottom;align=center;verticalAlign=top',
@@ -848,7 +848,7 @@ LucidImporter = {};
 			'AGSTunnelBlock' : ssAzure + 'mscae.general.tunnel',
 			'AGSUserBlock' : ssAzure + 'azure.user',
 			'AGSVideoBlock' : ssAzure + 'mscae.general.video',
-// Azure VMS			
+// Azure VMS
 			'AVMActiveDirectoryVMBlock' : 'shape=mxgraph.mscae.vm.active_directory;verticalLabelPosition=bottom;verticalAlign=top;strokeColor=none',
 			'AVMActiveDirectoryVMmultiBlock' : 'shape=mxgraph.mscae.vm.active_directory_multi;verticalLabelPosition=bottom;verticalAlign=top;strokeColor=none',
 			'AVMAppServerVMBlock' : 'shape=mxgraph.mscae.vm.application_server;verticalLabelPosition=bottom;verticalAlign=top;strokeColor=none',
@@ -1369,7 +1369,7 @@ LucidImporter = {};
 			//'DataWarehouseAzure2019': azur19 + 'dep/DataWarehouse.svg',
 			'AzureInformationProtectionAzure2019' : 'aspect=fixed;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;shape=mxgraph.mscae.cloud.azure_rights_management_rms;fillColor=#58B4D9;',
 			'IoTCentralApplicationsAzure2019' : 'aspect=fixed;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;shape=mxgraph.mscae.cloud.central;fillColor=#0079D6;pointerEvents=1',
-			
+
 //Cisco Basic
 			'Cisco_cisco_androgenous_person' : s + 'cisco.people.androgenous_person;' + c,
 			'Cisco_cisco_atm_switch' : s + 'cisco.switches.atm_switch;' + c,
@@ -1672,7 +1672,7 @@ LucidImporter = {};
 			'NET_Virtual-PC' : s + 'networks.virtual_pc;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;',
 			'NET_Terminal' : s + 'networks.terminal;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;',
 			'NET_DataPipe' : s + 'networks.bus;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;',
-			'NET_SlateDevice' : s + 'networks.tablet;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;', 
+			'NET_SlateDevice' : s + 'networks.tablet;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;',
 			'NET_TabletDevice' : s + 'networks.tablet;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;',
 			'NET_Laptop' : s + 'networks.laptop;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;',
 			'NET_PDA' : s + 'networks.mobile;fillColor=#29AAE1;strokeColor=#ffffff;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;',
@@ -1820,7 +1820,7 @@ LucidImporter = {};
 			'EE_Vss' : s + 'electrical.signal_sources.vss2;verticalLabelPosition=top;verticalAlign=bottom;fontSize=24',
 			'EE_Vdd' : s + 'electrical.signal_sources.vdd;verticalLabelPosition=bottom;verticalAlign=top',
 //Transistors
-			
+
 			'EE_BJT_NPN1' : s + 'electrical.transistors.pnp_transistor_1',
 			'EE_BJT_NPN1_V2' : s + 'electrical.transistors.npn_transistor_1;',
 			'EE_BJT_PNP1' : s + 'electrical.transistors.npn_transistor_1',
@@ -1889,7 +1889,7 @@ LucidImporter = {};
 			'EICommandMessageBlock' : cs,
 			'EIDocumentMessageBlock' : cs,
 			'EIEventMessageBlock' : cs,
-			'EIRequestReplyBlock' : cs, 
+			'EIRequestReplyBlock' : cs,
 			'EIReturnAddressBlock' : cs,
 			'EICorrelationIDBlock' : cs,
 			'EIMessageSequenceBlock' : cs,
@@ -2090,7 +2090,7 @@ LucidImporter = {};
 			'GCPCloudDataprocProductCard' : cs,
 			'GCPComputeEngineProductCard' : cs,
 			'GCPContainerEngineProductCard' : cs,
-			
+
 //Kubernetes Icons
 			'CronjobLabeledKub19' : kupIcon + 'cronjob',
 			'CronjobKub19' : kupIcon + 'cronjob',
@@ -2175,7 +2175,7 @@ LucidImporter = {};
 			'fpOpening' : 'shape=rect',
 			'fpDoor' : cs,
 			'fpDoubleDoor' : cs,
-//Stairs			
+//Stairs
 			'fpStairs' : s + 'floorplan.stairs;direction=north',
 			'fpStairsDirectional' : s + 'floorplan.stairs;direction=north;verticalAlign=bottom',
 //			'fpStairsCurved' NA
@@ -2212,7 +2212,7 @@ LucidImporter = {};
 			'fpChairBarstool' : 'ellipse',
 //Cubicles - Prebuilt
 //Tables - Prebuilt
-//Cabinets - we don't have corresponding stencils, just rounded rectangles			
+//Cabinets - we don't have corresponding stencils, just rounded rectangles
 			'fpCabinetBasic' : '',
 //			'fpCabinetCornerLarge' NA
 			'fpCabinetDoubleWide' : '',
@@ -2453,7 +2453,7 @@ LucidImporter = {};
 //			'PEButterflyValveBlock' NA
 			'PEButterflyValve2Block' : s + 'pid2valves.valve;flipH=1;valveType=butterfly;verticalLabelPosition=bottom;verticalAlign=top',
 			'PEBallValveBlock' : s + 'pid2valves.valve;valveType=ball;verticalLabelPosition=bottom;verticalAlign=top',
-			'PEDiaphragmBlock' : s + 'pid2valves.valve;valveType=ball;verticalLabelPosition=bottom;verticalAlign=top', 
+			'PEDiaphragmBlock' : s + 'pid2valves.valve;valveType=ball;verticalLabelPosition=bottom;verticalAlign=top',
 			'PEPlugValveBlock' : s + 'pid2valves.valve;valveType=ball;verticalLabelPosition=bottom;verticalAlign=top',
 			'PECheckValveBlock' : s + 'pid2valves.valve;valveType=check;verticalLabelPosition=bottom;verticalAlign=top',
 			'PECheckValve2Block' : s + 'pid2valves.valve;valveType=check;verticalLabelPosition=bottom;verticalAlign=top',
@@ -2514,7 +2514,7 @@ LucidImporter = {};
 //			'iOS7AlertDialog' : cs, //TODO
 			'iOS7ProgressBar' : s + 'ios7ui.downloadBar', //TODO
 			'iOS7Slider' : s + 'ios7ui.searchBox', //TODO
-			'iOS7SearchBar' : s + 'ios7ui.searchBox', 
+			'iOS7SearchBar' : s + 'ios7ui.searchBox',
 			'iOS7Button' : '',
 			'iOS7TextField' : '',
 			'iOS7TextView' : '',
@@ -2620,7 +2620,7 @@ LucidImporter = {};
 //			'iOS7ActivityUse as wallpaper' NA
 //UI Containers
 			'UI2BrowserBlock' : cs,
-			'UI2WindowBlock' : cs, 
+			'UI2WindowBlock' : cs,
 			'UI2DialogBlock' : cs,
 			'UI2AreaBlock' : 'rounded=1;arcSize=3',
 			'UIAreaBlock' : 'rounded=1;arcSize=3;fillColor=none',
@@ -2795,12 +2795,12 @@ LucidImporter = {};
 //			'Image_iphone_checkbox_off' : '', //TODO
 			'Image_iphone_indicator' : 'fillColor=#e8878E;gradientColor=#BD1421;strokeColor=#ffffff',
 			'Image_iphone_thread_count' : '',
-				
+
 //***************************************************************************************************************
 // 2019 mapping
 //***************************************************************************************************************
 
-			
+
 // AWS 17 - Analytics
 			'AmazonAthena2017' : 'shape=mxgraph.aws3.athena;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1;pointerEvents=1',
 			'AmazonCloudSearch2017' : 'shape=mxgraph.aws3.cloudsearch;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1;pointerEvents=1',
@@ -2824,8 +2824,8 @@ LucidImporter = {};
 			'AmazonRedshiftdensestoragenode2017' : 'shape=mxgraph.aws3.dense_storage_node;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSDataPipeline2017' : 'shape=mxgraph.aws3.data_pipeline;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSGlue2017' : 'shape=mxgraph.aws3.glue;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Application Services			
+
+// AWS 17 - Application Services
 			'AmazonAPIGateway2017' : 'shape=mxgraph.aws3.api_gateway;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonAppStream22017' : 'shape=mxgraph.aws3.appstream;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonElasticTranscoder2017' : 'shape=mxgraph.aws3.elastic_transcoder;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -2833,19 +2833,19 @@ LucidImporter = {};
 			'AmazonSWFdecider2017' : 'shape=mxgraph.aws3.decider;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonSWFworker2017' : 'shape=mxgraph.aws3.worker;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSStepFunctions2017' : 'shape=mxgraph.aws3.step_functions;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Artificial Intelligence			
+
+// AWS 17 - Artificial Intelligence
 			'AmazonLex2017' : 'shape=mxgraph.aws3.lex;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonMachineLearning2017' : 'shape=mxgraph.aws3.machine_learning;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonPolly2017' : 'shape=mxgraph.aws3.polly;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonRekognition2017' : 'shape=mxgraph.aws3.rekognition;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Business Productivity			
+
+// AWS 17 - Business Productivity
 			'AmazonChime2017' : 'shape=mxgraph.aws3.chime;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonWorkMail2017' : 'shape=mxgraph.aws3.workmail;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonWorkDocs2017' : 'shape=mxgraph.aws3.workdocs;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Compute			
+
+// AWS 17 - Compute
 			'AmazonEC22017' : 'shape=mxgraph.aws3.ec2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonEC2AMI2017' : 'shape=mxgraph.aws3.ami;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonEC2AutoScaling2017' : 'shape=mxgraph.aws3.auto_scaling;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -2889,10 +2889,10 @@ LucidImporter = {};
 			'ElasticLoadBalancingApplicationLoadBalancer2017' : 'shape=mxgraph.aws3.application_load_balancer;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'ElasticLoadBalancingELLoadBalancer2017' : 'shape=mxgraph.aws3.classic_load_balancer;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 
-// AWS 17 - Contact Center			
+// AWS 17 - Contact Center
 			'AmazonConnect2017' : 'shape=mxgraph.aws3.connect;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Containers			
+
+// AWS 17 - Containers
 			'AutoScalingGroup2017' : 'rounded=1;arcSize=10;dashed=1;dashPattern=8 3 1 3;verticalAlign=bottom',
 			'AvailabilityZone2017' : 'rounded=1;arcSize=10;dashed=1;dashPattern=8 4;verticalAlign=bottom',
 			'Region2017' : 'rounded=1;arcSize=10;dashed=1;dashPattern=1 1;verticalAlign=bottom',
@@ -2904,8 +2904,8 @@ LucidImporter = {};
 			'VirtualPrivateCloudContainer2017' : cs,
 			'AWSCloudContainer2017' : cs,
 			'CorporateDataCenterContainer2017' : cs,
-			
-// AWS 17 - Database			
+
+// AWS 17 - Database
 			'AmazonDynamoDB2017' : 'shape=mxgraph.aws3.dynamo_db;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonDynamoDBAccelerator2017' : 'shape=mxgraph.aws3.db_accelerator;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonDynamoDBattribute2017' : 'shape=mxgraph.aws3.attribute;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -2934,22 +2934,22 @@ LucidImporter = {};
 			'AmazonRDSSQLslave2017' : 'shape=mxgraph.aws3.sql_slave;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSDMS2017' : 'shape=mxgraph.aws3.database_migration_service;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSDMSdatabasemigrationworkflowjob2017' : 'shape=mxgraph.aws3.database_migration_workflow_job;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Desktop App Straning			
+
+// AWS 17 - Desktop App Straning
 			'AmazonWorkSpaces2017' : 'shape=mxgraph.aws3.workspaces;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Developer Tools			
+
+// AWS 17 - Developer Tools
 			'AWSCodeBuild2017' : 'shape=mxgraph.aws3.codebuild;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSCodeCommit2017' : 'shape=mxgraph.aws3.codecommit;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSCodeDeploy2017' : 'shape=mxgraph.aws3.codedeploy;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSCodePipeline2017' : 'shape=mxgraph.aws3.codepipeline;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSCodeStar2017' : 'shape=mxgraph.aws3.codestar;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSXRay2017' : 'shape=mxgraph.aws3.x_ray;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Game Development			
+
+// AWS 17 - Game Development
 			'AmazonGameLift2017' : 'shape=mxgraph.aws3.gamelift;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - General			
+
+// AWS 17 - General
 			'AWScloud2017' : 'shape=mxgraph.aws3.cloud;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSManagementConsole2017' : 'shape=mxgraph.aws3.management_console;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'client2017' : 'shape=mxgraph.aws3.management_console;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -2970,8 +2970,8 @@ LucidImporter = {};
 			'user2017' : 'shape=mxgraph.aws3.user;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'users2017' : 'shape=mxgraph.aws3.users;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'virtualprivatecloud2017' : 'shape=mxgraph.aws3.virtual_private_cloud;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - IoT			
+
+// AWS 17 - IoT
 			'AWSIoTlambdafunction2017' : 'shape=mxgraph.aws3.lambda_function;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSIoTfireTVstick2017' : 'shape=mxgraph.aws3.fire_tv_stick;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSIoTfireTV2017' : 'shape=mxgraph.aws3.fire_tv;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -3015,8 +3015,8 @@ LucidImporter = {};
 			'AWSIoTthinggeneric2017' : 'shape=mxgraph.aws3.generic;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSIoTAWSGreengrass2017' : 'shape=mxgraph.aws3.greengrass;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSIoT2017' : 'shape=mxgraph.aws3.aws_iot;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Management			
+
+// AWS 17 - Management
 			'AmazonCloudWatch2017' : 'shape=mxgraph.aws3.cloudwatch;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonCloudWatchalarm2017' : 'shape=mxgraph.aws3.alarm;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonCloudWatcheventeventbased2017' : 'shape=mxgraph.aws3.event_event_based;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -3054,8 +3054,8 @@ LucidImporter = {};
 			'AWSTrustedAdvisorchecklistfaulttolerance2017' : 'shape=mxgraph.aws3.checklist_fault_tolerance;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSTrustedAdvisorchecklistperformance2017' : 'shape=mxgraph.aws3.checklist_performance;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSTrustedAdvisorchecklistsecurity2017' : 'shape=mxgraph.aws3.checklist_security;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Messaging			
+
+// AWS 17 - Messaging
 			'AmazonPinpoint2017' : 'shape=mxgraph.aws3.pinpoint;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonSES2017' : 'shape=mxgraph.aws3.ses;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonSESemail2017' : 'shape=mxgraph.aws3.email;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -3066,21 +3066,21 @@ LucidImporter = {};
 			'AmazonSQS2017' : 'shape=mxgraph.aws3.sqs;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonSQSmessage2017' : 'shape=mxgraph.aws3.message;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonSQSqueue2017' : 'shape=mxgraph.aws3.queue;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Migration			
+
+// AWS 17 - Migration
 			'AWSApplicationDiscoveryService2017' : 'shape=mxgraph.aws3.application_discovery_service;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSMigrationHub2017' : 'shape=mxgraph.aws3.migration_hub_2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSSMS2017' : 'shape=mxgraph.aws3.server_migration_service;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSSnowball2017' : 'shape=mxgraph.aws3.snowball;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSSnowballimportexport2017' : 'shape=mxgraph.aws3.import_export;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - Mobile Services			
+
+// AWS 17 - Mobile Services
 			'AmazonCognito2017' : 'shape=mxgraph.aws3.cognito;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonMobileAnalytics2017' : 'shape=mxgraph.aws3.mobile_analytics;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSDeviceFarm2017' : 'shape=mxgraph.aws3.device_farm;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSMobileHub2017' : 'shape=mxgraph.aws3.mobile_hub;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#AD688A;gradientColor=#F58435;gradientDirection=west;;pointerEvents=1',
-			
-// AWS 17 - Networking & Content Delivery			
+
+// AWS 17 - Networking & Content Delivery
 			'AmazonCloudFront2017' : 'shape=mxgraph.aws3.cloudfront;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonCloudFrontdownloaddistribution2017' : 'shape=mxgraph.aws3.download_distribution;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonCloudFrontedgelocation2017' : 'shape=mxgraph.aws3.edge_location;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -3091,15 +3091,15 @@ LucidImporter = {};
 			'AmazonVPCinternetgateway2017' : 'shape=mxgraph.aws3.internet_gateway;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSDirectConnect2017' : 'shape=mxgraph.aws3.direct_connect;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'ElasticLoadBalancingClassicLoadBalancer2017' : 'shape=mxgraph.aws3.classic_load_balancer;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - On-Demand Workforce			
+
+// AWS 17 - On-Demand Workforce
 			'AmazonMechanicalTurk2017' : 'shape=mxgraph.aws3.mechanical_turk;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonMechanicalTurkassignmenttask2017' : 'shape=mxgraph.aws3.assignment_task;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonMechanicalTurkhumanintelligencetasks2017' : 'shape=mxgraph.aws3.human_intelligence_tasks_hit;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonMechanicalTurkrequester2017' : 'shape=mxgraph.aws3.requester;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonMechanicalTurkworkers2017' : 'shape=mxgraph.aws3.users;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 17 - SDKs			
+
+// AWS 17 - SDKs
 			'Xamarin2017' : 'shape=mxgraph.aws3.android;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'Ruby2017' : 'shape=mxgraph.aws3.android;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'Python2017' : 'shape=mxgraph.aws3.android;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -3114,7 +3114,7 @@ LucidImporter = {};
 			'AWSToolkitForEclipse2017' : 'shape=mxgraph.aws3.toolkit_for_eclipse;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSCLI2017' : 'shape=mxgraph.aws3.cli;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'Android2017' : 'shape=mxgraph.aws3.android;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
+
 // AWS 17 - Serurity Identity and Compliance
 			'ACMcertificatemanager2017' : 'shape=mxgraph.aws3.certificate_manager_2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonCloudDirectory2017' : 'shape=mxgraph.aws3.clouddirectory;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -3141,8 +3141,8 @@ LucidImporter = {};
 			'IAMpermissions2017' : 'shape=mxgraph.aws3.permissions_2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'IAMrole2017' : 'shape=mxgraph.aws3.role;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'IAMtemporarysecuritycredential2017' : 'shape=mxgraph.aws3.temporary_security_credential;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#ffffff;pointerEvents=1',
-			
-// AWS 17 - Storage			
+
+// AWS 17 - Storage
 			'AmazonEBS2017' : 'shape=mxgraph.aws3.volume;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonEFS2017' : 'shape=mxgraph.aws3.efs;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonEFSEFSfilesystem2017' : 'shape=mxgraph.aws3.efs_share;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
@@ -3159,9 +3159,9 @@ LucidImporter = {};
 			'AWSStorageGatewayvirtualtapelibrary2017' : 'shape=mxgraph.aws3.virtual_tape_library;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'snapshot2017' : 'shape=mxgraph.aws3.snapshot;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'volume2017' : 'shape=mxgraph.aws3.volume;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
-			
-// AWS 19 Analytics			
-			
+
+// AWS 19 Analytics
+
 			'AnalyticsAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.analytics;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonAthenaAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonCloudSearchAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudsearch;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3190,8 +3190,8 @@ LucidImporter = {};
 			'AWSGlue_DataCatalogAWS19' : 'shape=mxgraph.aws4.glue_data_catalog;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AmazonEMR_HDFSClusterAWS19' : 'shape=mxgraph.aws4.cluster;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSDataLake_ResourceAWS19' : 'shape=mxgraph.aws4.data_lake_resource_icon;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
-// AWS 19 - Application Integration			
+
+// AWS 19 - Application Integration
 			'ApplicationIntegrationAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_integration;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonMQAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.mq;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonSimpleNotificationServiceSNSAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3206,24 +3206,24 @@ LucidImporter = {};
 			'AmazonAPIGateway_EndpointAWS19' : 'shape=mxgraph.aws4.endpoint;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AmazonEventBridgeAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSElementalAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - AR & VR			
+
+// AWS 19 - AR & VR
 			'ARVRAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ar_vr;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonSumerianAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sumerian;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Blockchain 			
+
+// AWS 19 - Blockchain
 			'BlockchainAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.blockchain;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonManagedBlockchainAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_blockchain;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonQuantumLedgerDatabaseQLDBAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.quantum_ledger_database;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Business Applications 			
+
+// AWS 19 - Business Applications
 			'BusinessApplicationAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.business_application;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AlexaForBusinessAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.alexa_for_business;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonChimeAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.chime;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonWorkDocsAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.workdocs;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonWorkMailAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.workmail;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Compute			
+
+// AWS 19 - Compute
 			'ComputeAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.compute;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonEC2AWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonEC2AutoScalingAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.auto_scaling2;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3260,23 +3260,23 @@ LucidImporter = {};
 			'AWSThinkboxSequoiaAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.thinkbox_sequoia;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;;pointerEvents=1',
 			'AWSThinkboxStokeAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.thinkbox_stoke;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;;pointerEvents=1',
 			'AWSThinkboxXMeshAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.thinkbox_xmesh;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;;pointerEvents=1',
-			
-			
-// AWS 19 - Cost Management		
+
+
+// AWS 19 - Cost Management
 			'AWSCostManagementAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cost_management;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSBudgetsAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.budgets;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSCostandUsageReportAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cost_and_usage_report;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSCostExplorerAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cost_explorer;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'ReservedInstanceReportingAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.reserved_instance_reporting;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Customer Engagement			
+
+// AWS 19 - Customer Engagement
 			'CustomerEngagementAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.customer_engagement;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonConnectAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.connect;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonPinpointAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.pinpoint;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonSimpleEmailServiceSESAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_email_service;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonSimpleEmailServiceSES_EmailAWS19' : 'shape=mxgraph.aws4.email;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
-// AWS 19 - Database			
+
+// AWS 19 - Database
 			'DatabaseAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.database;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonAuroraAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonDocumentDBwithMongoDBcompatibilityAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.documentdb_with_mongodb_compatibility;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3302,13 +3302,13 @@ LucidImporter = {};
 			'AmazonRedshift_DenseStorageNode_blueAWS19' : 'shape=mxgraph.aws4.dense_storage_node;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSDatabaseMigrationService_DatabaseMigrationWorkflowAWS19' : 'shape=mxgraph.aws4.database_migration_workflow_job;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AmazonDynamoDBDAXAWS19' : 'shape=mxgraph.aws4.dynamodb_dax;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
-// AWS 19 - Desktop App Streaming			
+
+// AWS 19 - Desktop App Streaming
 			'DesktopandAppStreamingAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.desktop_and_app_streaming;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonAppstream2AWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.appstream_20;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonWorkspacesAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.workspaces;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Developer Tools			
+
+// AWS 19 - Developer Tools
 			'DeveloperToolsAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.developer_tools;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSCloud9AWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloud9;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSCodeBuildAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.codebuild;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3320,7 +3320,7 @@ LucidImporter = {};
 			'AWSToolsAndSDKsAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.tools_and_sdks;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSXRayAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.xray;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSCloudDevelopmentKitAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloud_development_kit;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
+
 // AWS 19 - EC2 Instance Types
 			'AmazonEC2_InstanceAWS19' : 'shape=mxgraph.aws4.instance2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AmazonEC2_InstancesAWS19' : 'shape=mxgraph.aws4.instances;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
@@ -3354,12 +3354,12 @@ LucidImporter = {};
 			'AmazonEC2_z1dInstanceAWS19' : 'shape=mxgraph.aws4.z1d_instance;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 
 			'AmazonWorkLinkAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.worklink;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Game Tech			
+
+// AWS 19 - Game Tech
 			'GameTechAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.game_tech;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonGameLiftAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.gamelift;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - General			
+
+// AWS 19 - General
 			'AWSMarketplaceAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.marketplace;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSGeneral_AWSCloudAWS19' : 'shape=mxgraph.aws4.aws_cloud;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSGeneral_CorporateDataCenterAWS19' : 'shape=mxgraph.aws4.corporate_data_center;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
@@ -3384,7 +3384,7 @@ LucidImporter = {};
 			'ClientAWS19' : 'shape=mxgraph.aws4.client;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'External_SDKAWS19' : 'shape=mxgraph.aws4.external_sdk;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'External_ToolkitAWS19' : 'shape=mxgraph.aws4.external_toolkit;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
+
 // AWS 19 - Groups (Note: repeated below without _v2)
 			'AWSCloudAWS19_v2' : 'shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;verticalAlign=top;align=left;grIconSize=40;spacingLeft=45;spacingTop=5;fillColor=none;' + containerStyle,
 			'AWSCloudaltAWS19_v2' : 'shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;verticalAlign=top;align=left;grIconSize=40;spacingLeft=45;spacingTop=5;fillColor=none;' + containerStyle,
@@ -3422,7 +3422,7 @@ LucidImporter = {};
 			'AWSStepFunctionAWS19' : 'shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_step_functions_workflow;verticalAlign=top;align=left;grIconSize=40;spacingLeft=45;spacingTop=5;fontColor=#CB1261;fillColor=none;' + containerStyle,
 			'GenericGroup1AWS19' : 'verticalAlign=top;align=center;fillColor=none;dashed=1;dashPattern=5 5;strokeColor=#5A6C86;fontColor=#5A6C86;' + containerStyle,
 			'GenericGroup2AWS19' : 'verticalAlign=top;align=center;fillColor=#EAECEF;' + containerStyle,
-// AWS 19 - Internet of Things			
+// AWS 19 - Internet of Things
 			'InternetofThingsAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_of_things;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonFreeRTOSlightbgAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.freertos;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSIoT1ClickAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.iot_1click;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3483,8 +3483,8 @@ LucidImporter = {};
 			'AWSIoTGreengrass_ConnectorAWS19' : 'shape=mxgraph.aws4.connector;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSIoTAnalytics_DataSetAWS19' : 'shape=mxgraph.aws4.data_set;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSIoTAnalytics_NotebookAWS19' : 'shape=mxgraph.aws4.notebook;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
-// AWS 19 - Machine Learning			
+
+// AWS 19 - Machine Learning
 			'MachineLearningAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.machine_learning;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonComprehendAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.comprehend;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonElasticInferenceAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_inference;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3509,8 +3509,8 @@ LucidImporter = {};
 			'AmazonRekognition_ImageAWS19' : 'shape=mxgraph.aws4.rekognition_image;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AmazonRekognition_VideoAWS19' : 'shape=mxgraph.aws4.rekognition_video;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSDeepLearningContainersAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.deep_learning_containers;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Management & Governance			
+
+// AWS 19 - Management & Governance
 			'ManagementandGovernanceAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.management_and_governance;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonCloudWatchAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSAutoScalingAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.autoscaling;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3558,8 +3558,8 @@ LucidImporter = {};
 			'AWSTrustedAdvisor_ChecklistSecurityAWS19' : 'shape=mxgraph.aws4.checklist_security;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSOrganizationsAWS19_v2' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.organizations;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSSystemsManagerOpsCenterAWS19' : 'shape=mxgraph.aws4.systems_manager_opscenter;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
-// AWS 19 - Media Services			
+
+// AWS 19 - Media Services
 			'MediaServicesAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.media_services;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonElasticTranscoderAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_transcoder;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonKinesisVideoStreams_orangeAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.kinesis_video_streams;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3569,8 +3569,8 @@ LucidImporter = {};
 			'AWSElementalMediaPackageAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_mediapackage;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSElementalMediaStoreAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_mediastore;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSElementalMediaTailorAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elemental_mediatailor;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Migration & Transfer			
+
+// AWS 19 - Migration & Transfer
 			'MigrationandTransferAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.migration_and_transfer;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSApplicationDiscoveryServiceAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_discovery_service;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSDatabaseMigrationService_greenAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.database_migration_service;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3582,15 +3582,15 @@ LucidImporter = {};
 			'AWSSnowmobileAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.snowmobile;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSTransferforSFTPAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.transfer_for_sftp;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSDataSync_AgentAWS19' : 'shape=mxgraph.aws4.agent2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-// AWS 19 - Mobile			
+// AWS 19 - Mobile
 			'MobileAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.mobile;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonAPIGatewayAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonPinpoint_redAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.pinpoint;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSAmplifyAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.amplify;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSAppSync_redAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.appsync;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSDeviceFarmAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.device_farm;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Networking & Content Delivery			
+
+// AWS 19 - Networking & Content Delivery
 			'NetworkingandContentDeliveryAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.networking_and_content_delivery;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonAPIGateway_purpleAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonCloudFrontAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3627,20 +3627,20 @@ LucidImporter = {};
 			'ElasticLoadBalancingELBAWS19_v2' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_load_balancing;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'ElasticLoadBalancing_ClassicloadbalancerAWS19' : 'shape=mxgraph.aws4.classic_load_balancer;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'ElasticLoadBalancing_NetworkloadbalancerAWS19' : 'shape=mxgraph.aws4.network_load_balancer;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
-// AWS 19 - Robotics		
+
+// AWS 19 - Robotics
 			'RoboticsAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSRoboMakerAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AWSRoboMaker_CloudExtensionROSAWS19' : 'shape=mxgraph.aws4.cloud_extension_ros;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSRoboMaker_DevelopmentEnvironmentAWS19' : 'shape=mxgraph.aws4.development_environment;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSRoboMaker_FleetManagementAWS19' : 'shape=mxgraph.aws4.fleet_management;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSRoboMaker_SimulationAWS19' : 'shape=mxgraph.aws4.simulation;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
-			
-// AWS 19 - Satellite			
+
+// AWS 19 - Satellite
 			'SatelliteAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.satellite;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AWSGroundStationAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ground_station;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// AWS 19 - Security, Identity & Compliance			
+
+// AWS 19 - Security, Identity & Compliance
 			'SecurityIdentityandComplianceAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.security_identity_and_compliance;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonCloudDirectoryAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloud_directory;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'AmazonCognitoAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3680,8 +3680,8 @@ LucidImporter = {};
 			'AWSSimpleADAWS19' : 'shape=mxgraph.aws4.simple_ad;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSManagedMicrosoftADAWS19' : 'shape=mxgraph.aws4.managed_ms_ad;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'AWSResourceAccessManagerAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.resource_access_manager;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-			
+
+
 // AWS 19 - Storage
 			'StorageAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.storage;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;pointerEvents=1',
 			'AmazonElasticBlockStoreEBSAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_block_store;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
@@ -3710,8 +3710,8 @@ LucidImporter = {};
 			'AmazonElasticFileSystem_EFS_FilesystemAWS19' : 'shape=mxgraph.aws4.file_system;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;pointerEvents=1',
 			'EFSInfrequentAccessAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.efs_infrequentaccess;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
 			'EFSStandardAWS19' : 'shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.efs_standard;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=#ffffff;pointerEvents=1',
-			
-// GCP - Service Cards			
+
+// GCP - Service Cards
 			'GCPServiceCardApplicationSystemBlock' : cs,
 			'GCPServiceCardAuthorizationBlock' : cs,
 			'GCPServiceCardBlankBlock' : cs,
@@ -3740,8 +3740,8 @@ LucidImporter = {};
 			'GCPServiceCardTaskQueuesBlock' : cs,
 			'GCPServiceCardVirtualFileSystemBlock' : cs,
 			'GCPServiceCardVPNGatewayBlock' : cs,
-			
-// GCP - Device Cards			
+
+// GCP - Device Cards
 			'GCPInputDatabase' : cs,
 			'GCPInputRecord' : cs,
 			'GCPInputPayment' : cs,
@@ -3768,7 +3768,7 @@ LucidImporter = {};
 			'GCPInputPhone' : cs,
 			'GCPInputBlank' : cs,
 
-// Site Map	
+// Site Map
 			'SMPage' : cs,
 			'SMHome' : s + 'sitemap.home;strokeColor=#000000;fillColor=#E6E6E6',
 			'SMGallery' : s + 'sitemap.gallery;strokeColor=#000000;fillColor=#E6E6E6',
@@ -3812,7 +3812,7 @@ LucidImporter = {};
 			'TimelineMilestoneBlock' : cs,
 			'TimelineIntervalBlock' : cs,
 			'MinimalTextBlock' : 'strokeColor=none;fillColor=none',
-//Freehand			
+//Freehand
 			'FreehandBlock' : cs,
 //ExtShapes
 			'ExtShapeLaptopBlock': ss + 'citrix.laptop_2;verticalLabelPosition=bottom;verticalAlign=top',
@@ -3826,13 +3826,13 @@ LucidImporter = {};
 			'FlexiblePolygonBlock': cs,
 			'PersonRoleBlock' : cs
 	};
-	
+
 	function mapImgUrl(imgUrl)
 	{
 		if (imgUrl && LucidImporter.imgSrcRepl != null)
 		{
 			var attMap = LucidImporter.imgSrcRepl.attMap;
-					
+
 			if (attMap[imgUrl])
 			{
 				imgUrl = attMap[imgUrl];
@@ -3840,43 +3840,43 @@ LucidImporter = {};
 			else
 			{
 				var imgRepl = LucidImporter.imgSrcRepl.imgRepl;
-				
+
 				for (var i = 0; i < imgRepl.length; i++)
 				{
 					var repl = imgRepl[i];
 					imgUrl = imgUrl.replace(repl.searchVal, repl.replVal);
 				}
-				
+
 				LucidImporter.hasExtImgs = true;
 			}
 		}
-	
+
 		return imgUrl;
 	};
-	
+
 	function mapFontFamily(fontFamily)
 	{
 		//We support a single font only since we can have one mapping only
 		gFontFamilyStyle = '';
-		
+
 		try
 		{
 			if (fontFamily)
 			{
 				var mappedFont = null;
-				
+
 				if (LucidImporter.advImpConfig && LucidImporter.advImpConfig.fontMapping)
 				{
 					mappedFont = LucidImporter.advImpConfig.fontMapping[fontFamily];
 				}
-				
+
 				if (mappedFont)
 				{
 					for (var key in mappedFont)
 					{
 						gFontFamilyStyle += key + '=' + mappedFont[key] + ';';
 					}
-					
+
 					return mappedFont['fontFamily']? 'font-family: ' + mappedFont['fontFamily'] : '';
 				}
 				else if (fontFamily != defaultLucidFont)
@@ -3887,15 +3887,15 @@ LucidImporter = {};
 			}
 		}
 		catch(e) {}
-		
+
 		return '';
 	};
-	
+
 	function fix1Digit(num)
 	{
-		return  Math.round(num * 10) / 10;	
+		return  Math.round(num * 10) / 10;
 	};
-	
+
 	// actual code start
 	//TODO This can be optimized more
 	function convertTxt2Html(txt, srcM, props)
@@ -3907,34 +3907,34 @@ LucidImporter = {};
 		{
 			return a.s - b.s;
 		});
-		
-		var m = srcM.filter(function(m) 
-		{ 
+
+		var m = srcM.filter(function(m)
+		{
 			return nonBlockStyles[m.n];
 		});
-		
-		//To prevent losing beginning of a label when first one is not at zero (links case) 
+
+		//To prevent losing beginning of a label when first one is not at zero (links case)
 		if (m[0] && m[0].s != 0)
 		{
 			m.unshift({s: 0, n: 'dummy', v: '', e: m[0].s});
 		}
-		
+
 		var globalStyles = srcM.filter(function(m)
 		{
 			return blockStyles[m.n];
 		});
-		
+
 		//Add missing block that defauls to center
 		var newlines = [0], nl = 0;
-		
+
 		while ((nl = txt.indexOf('\n', nl)) > 0)
 		{
 			nl++;
 			newlines.push(nl);
 		}
-		
+
 		var expectedS = 0;
-		
+
 		for (var i = 0; i < globalStyles.length; i++)
 		{
 			if (globalStyles[i].s > newlines[expectedS])
@@ -3944,26 +3944,26 @@ LucidImporter = {};
 			else
 			{
 				var skip = 0;
-				
+
 				while(i + skip < globalStyles.length && globalStyles[i + skip].s == newlines[expectedS])
 				{
 					skip++;
 				}
-				
+
 				if (skip > 1)
 				{
 					i += skip - 1; // -1 since loop will increment again
 				}
 			}
-			
+
 			expectedS++;
 		}
-		
+
 		if (newlines[expectedS] != null)
 		{
 			globalStyles.push({s: newlines[expectedS], n: 'a', v: props.TextAlign || 'center'});
 		}
-		
+
 		var html = '', ends = m.slice();
 
 		ends.sort(function(a, b)
@@ -3971,26 +3971,26 @@ LucidImporter = {};
 			return a.e - b.e;
 		});
 
-		var i = 0, j = 0, k = 0, curStyles = {}, curBlockStyles = {}, openTags = [], openTagsCount = [], 
+		var i = 0, j = 0, k = 0, curStyles = {}, curBlockStyles = {}, openTags = [], openTagsCount = [],
 			openBlockTags = [], blockActive = false, listActive = false, listType;
-		
+
 		function startBlockTag(styles, nonBlockStyles)
 		{
 			var str = '';
 			var t = styles['t'];
 
 			var l = styles['l'] || {v: t && t.v == 'ul'? 'auto' : 'decimal'};
-			
+
 			if (t != null && (listActive == false || listActive != t.v || listType != l.v))
 			{
 				if (listActive)
 				{
 					str += endBlockTag(true);
 				}
-				
+
 				listActive = t.v;
 				listType = l.v;
-				
+
 				if (t.v == 'ul')
 				{
 					str += '<ul ';
@@ -4001,9 +4001,9 @@ LucidImporter = {};
 					str += '<ol ';
 					openBlockTags.push('ol');
 				}
-				
+
 				str += 'style="margin: 0px; padding-left: 10px;list-style-position: inside; list-style-type:';
-				
+
 				if (t.v == 'hl')
 				{
 					str += 'upper-roman';
@@ -4018,7 +4018,7 @@ LucidImporter = {};
 						case 'inv': //Approx
 							str += 'circle';
 							break;
-						case 'disc': 
+						case 'disc':
 							str += 'circle';
 							break;
 						case 'trib': //Approx
@@ -4026,18 +4026,18 @@ LucidImporter = {};
 							break;
 						case 'square':
 							str += 'square';
-							break;	
+							break;
 						case 'dash': //Approx
 							str += 'square';
-							break;	
+							break;
 						case 'heart': //Approx
 							str += 'disc';
 							break;
 						default:
-							str += 'decimal';					
+							str += 'decimal';
 					}
 				}
-				
+
 				str += '">';
 			}
 			else if (t == null)
@@ -4056,7 +4056,7 @@ LucidImporter = {};
 			{
 				str += '<li style="text-align:' + (styles['a']? styles['a'].v : (props.TextAlign || 'center')) + ';';
 				var color, fontSize;
-				
+
 				// Find font size/color
 				if (nonBlockStyles != null)
 				{
@@ -4064,22 +4064,22 @@ LucidImporter = {};
 					{
 						color = nonBlockStyles['c'].v;
 					}
-					
+
 					if (nonBlockStyles['s'])
 					{
 						fontSize = nonBlockStyles['s'].v;
 					}
 				}
-					
+
 				try
 				{
 					var s = m[i], e = ends[j];
 					var it = i;
-					
+
 					if (s && e && s.s < e.e) //s can be null when all starts are used, e ends after s BUT sometimes there are errors in the file
 					{
 						var curS = s.s;
-		
+
 						while(s != null && s.s == curS)
 						{
 							if (s.n == 's')
@@ -4090,41 +4090,41 @@ LucidImporter = {};
 							{
 								color = s.v;
 							}
-							
+
 							s = m[++it];
 						}
-					}					
+					}
 				}
 				catch(e)
 				{
 					console.log(e);
 				}
-				
+
 				color = rgbToHex(color);
-				
+
 				if (color != null)
 				{
 					color = color.substring(0, 7);
 					str += 'color:' + color + ';';
 				}
-				
+
 				//Ignore zero font-size
 				if (fontSize)
 				{
 					str += 'font-size:' + fix1Digit(fontSize * scale) + 'px;';
 				}
-				
+
 				str += '">';
 				openBlockTags.push('li');
 				str += '<span style="';
 				openBlockTags.push('span');
 			}
-			
+
 			if (!listActive)
 			{
 				var tmp = styles['a']? styles['a'].v : (props.TextAlign || 'center');
 				var jc = tmp;
-				
+
 				if (tmp == 'left')
 				{
 					jc = 'flex-start';
@@ -4133,10 +4133,10 @@ LucidImporter = {};
 				{
 					jc = 'flex-end';
 				}
-				
+
 				str += 'display: flex; justify-content: ' + jc + '; text-align: ' + tmp + '; align-items: baseline; font-size: 0; line-height: 1.25;';
 			}
-			
+
 			if (styles['il'])
 			{
 				str += 'margin-left: ' + Math.max(0, fix1Digit(styles['il'].v * scale - (listActive? 28 : 0))) + 'px;';
@@ -4158,31 +4158,31 @@ LucidImporter = {};
 			}
 
 			str += 'margin-top: -2px;">';
-			
+
 			if (!listActive)
 			{
 				str += '<span>';// Is this needed?
 				openBlockTags.push('span');
 			}
-			
+
 			return str;
 		};
 
-		
+
 		function startTag(styles)
 		{
 			if (mxUtils.isEmptyObject(styles))
 			{
 				return '';
 			}
-			
+
 			var str = '';
 			var tagCount = 0;
 
 			if (styles['lk'])
 			{
 				var lk = styles['lk'];
-				
+
 				if (lk.v != null && lk.v.length > 0)
 				{
 					str += '<a href="' + getLink(lk.v[0]) + '">';
@@ -4190,7 +4190,7 @@ LucidImporter = {};
 					tagCount++;
 				}
 			}
-			
+
 			str += '<span style="';
 			openTags.push('span');
 			tagCount++;
@@ -4201,7 +4201,7 @@ LucidImporter = {};
 			if (styles['c'])
 			{
 				var v = rgbToHex(styles['c'].v);
-				
+
 				if (v != null)
 				{
 					v = v.substring(0, 7);
@@ -4213,19 +4213,19 @@ LucidImporter = {};
 			{
 				str += 'font-weight: bold;';
 			}
-			
+
 			if (styles['i'] && styles['i'].v)
 			{
 				str += 'font-style: italic;';
 			}
-			
+
 			if (styles['ac'] && styles['ac'].v)
 			{
 				str += 'text-transform: uppercase;';
 			}
-			
+
 			var fontFamily = null;
-			
+
 			if (styles['f'])
 			{
 				fontFamily = styles['f'].v;
@@ -4234,9 +4234,9 @@ LucidImporter = {};
 			{
 				fontFamily = props.Font;
 			}
-			
+
 			str += mapFontFamily(fontFamily);
-			
+
 			var td = [];
 
 			if (styles['u'] && styles['u'].v)
@@ -4248,12 +4248,12 @@ LucidImporter = {};
 			{
 				td.push('line-through');
 			}
-			
+
 			if (td.length > 0)
 			{
 				str += 'text-decoration: ' + td.join(' ') + ';';
 			}
-			
+
 			str += '">'
 			openTagsCount.push(tagCount);
 
@@ -4263,17 +4263,17 @@ LucidImporter = {};
 		function endBlockTag(force)
 		{
 			var str = '';
-			
+
 			do
 			{
 				var tag = openBlockTags.pop();
-				
+
 				if (!force && listActive && (tag == 'ul' || tag == 'ol'))
 				{
 					openBlockTags.push(tag);
 					break;
 				}
-				
+
 				str += '</' + tag + '>';
 			}
 			while(openBlockTags.length > 0);
@@ -4290,20 +4290,20 @@ LucidImporter = {};
 			{
 				str = str.trim();
 			}
-			
+
 			//If an endTag is called with no open tags, add a dummy startTag to have a font size
 			if (openTags.length == 0 && str.length > 0)
 			{
 				str = startTag({dummy: 1}) + str;
 			}
-			
+
 			str = str.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-			
+
 			do
 			{
 				var count = openTagsCount.pop();
-	
-				for (var i = 0; i < count; i++) 
+
+				for (var i = 0; i < count; i++)
 				{
 					var tag = openTags.pop();
 					str += '</' + tag + '>';
@@ -4313,13 +4313,13 @@ LucidImporter = {};
 
 			return str;
 		};
-		
+
 		var curS = 0, curE = 0, maxE = txt.length, firstBlock = true;
-		
+
 		while (k < globalStyles.length || firstBlock)
 		{
 			firstBlock = false;
-			
+
 			if (k < globalStyles.length)
 			{
 				var bs = globalStyles[k], curBS = globalStyles[k].s;
@@ -4329,15 +4329,15 @@ LucidImporter = {};
 					curBlockStyles = {};
 					html += endTag(txt, curS, maxE, true); //End any open tag
 					curE = curS = maxE;
-					html += endBlockTag(); 
+					html += endBlockTag();
 				}
-		
+
 				while(bs != null && bs.s == curBS)
 				{
 					curBlockStyles[bs.n] = bs;
 					bs = globalStyles[++k];
 				}
-				
+
 				if (bs != null)
 				{
 					maxE = bs.s;
@@ -4346,57 +4346,57 @@ LucidImporter = {};
 				{
 					maxE = txt.length;
 				}
-				
+
 				html += startBlockTag(curBlockStyles, curStyles);
-				
+
 				if (blockActive)
 				{
 					html += startTag(curStyles);
 				}
-				
+
 				blockActive = true;
 			}
-			
+
 			while(i >= j && (i < m.length || j < ends.length))
 			{
 				var s = m[i], e = ends[j];
-	
+
 				if (s && e && s.s < e.e) //s can be null when all starts are used, e ends after s BUT sometimes there are errors in the file
 				{
 					if (s.s >= maxE) break;
 					curS = s.s;
-	
+
 					if (curS - curE > 0)
 					{
 						//NOTE: After the fix in end where we add dummy start and end, this shouldn't be called
-						//End any open tag and add remaining text with current style 
+						//End any open tag and add remaining text with current style
 						html += startTag(curStyles) + endTag(txt, curE, curS);
 						curE = curS;
 					}
-					
+
 					while(s != null && s.s == curS)
 					{
 						curStyles[s.n] = s;
 						s = m[++i];
 					}
-					
+
 					html += startTag(curStyles);
 				}
 				else if (e)
 				{
 					if (e.e > maxE) break;
 					curE = e.e;
-	
+
 					do
 					{
 						delete curStyles[e.n];
 						e = ends[++j];
 					}
 					while(e != null && e.e == curE);
-					
+
 					html += endTag(txt, curS, curE);
 					curS = curE;
-					
+
 					//Next start should be immidiately after this end or we add a dummy one
 					if (openTagsCount.length == 0 && (s == null || s.s != curE))
 					{
@@ -4410,22 +4410,22 @@ LucidImporter = {};
 				}
 			}
 		}
-		
+
 		html += endTag(null, null, null, true); //End any open tag
-		
+
 		if (blockActive)
 		{
 			if (curE != maxE)
 			{
 				html += startTag({dummy: 1}) + endTag(txt, curE, maxE);
 			}
-			
-			html += endBlockTag(true); 
+
+			html += endBlockTag(true);
 		}
-					
+
 		return html;
 	};
-	
+
 	function convertText(props, forceHTML)
 	{
 		isLastLblHTML = false;
@@ -4433,7 +4433,7 @@ LucidImporter = {};
 			((props.Value != null && props.Value.t) ? props.Value :
 			((props.Lane_0 != null && props.Lane_0.t) ? props.Lane_0 : null));
 		var text2 = null;
-		
+
 		if (text == null && props.State != null)
 		{
 			if (props.State.t)
@@ -4480,7 +4480,7 @@ LucidImporter = {};
 				text = props.t0;
 			}
 		}
-		
+
 		// TODO: Convert text object to HTML. One case is covered. Is there others?
 		// TODO: HTML text conversion looks stable now, maybe convert all using html?
 		if (text != null)
@@ -4490,7 +4490,7 @@ LucidImporter = {};
 				var txt = text.t;
 				txt = txt.replace(/\u2028/g, '\n'); //Special unicide line separator
 				var m = text.m;
-				
+
 				//Convert text object to HTML if needed
 				try
 				{
@@ -4499,7 +4499,7 @@ LucidImporter = {};
 					{
 						LucidImporter.hasUnknownShapes = true;
 					}
-					
+
 					for (var i = 0; i < m.length; i++)
 					{
 						if (m[i].s > 0 || (m[i].e != null && m[i].e < txt.length) || m[i].n == 't' || m[i].n == 'ac' || m[i].n == 'lk')
@@ -4508,9 +4508,9 @@ LucidImporter = {};
 							break;
 						}
 					}
-					
+
 					isLastLblHTML = isLastLblHTML || forceHTML;
-					
+
 					if (isLastLblHTML)
 					{
 						return convertTxt2Html(txt, m, props);
@@ -4520,38 +4520,38 @@ LucidImporter = {};
 				{
 					console.log(e);
 				}
-				
+
 				txt = txt.replace(/</g, '&lt;');
 				txt = txt.replace(/>/g, '&gt;');
-				
+
 				return txt;
 			}
-			
+
 			if (text.Value != null)
 			{
 				if (text.Value.t != null)
 				{
 					text.Value.t = text.Value.t.replace(/</g, '&lt;');
 					text.Value.t = text.Value.t.replace(/>/g, '&gt;');
-					
+
 					return text.Value.t;
 				}
 			}
 		}
-		
-		return (text2 != null) ? text2 : ''; 
+
+		return (text2 != null) ? text2 : '';
 	};
-		
+
 	function getAction(obj)
 	{
 		if (obj.Action != null)
 		{
 			return obj.Action;
 		}
-		
+
 		return obj;
 	};
-		
+
 	function getTextM(properties)
 	{
 		if (properties.Text != null)
@@ -4599,39 +4599,39 @@ LucidImporter = {};
 				return properties.Note.m;
 			}
 		}
-		
+
 		return null;
 	}
-	
+
 	function getLabelStyle(properties, noLblStyle)
 	{
-		var style = 'whiteSpace=wrap;' + (noLblStyle? 
+		var style = 'whiteSpace=wrap;' + (noLblStyle?
 				'overflow=block;blockSpacing=1;html=1;fontSize=' + defaultFontSize + ';' +
 				gFontFamilyStyle
-				: 
+				:
 				getFontSize(properties) +
 				getFontFamily(properties) +
-				getFontColor(properties) + 
+				getFontColor(properties) +
 				getFontStyle(properties) +
-				getTextAlignment(properties) + 
+				getTextAlignment(properties) +
 				getTextLeftSpacing(properties) +
-				getTextRightSpacing(properties) + 
+				getTextRightSpacing(properties) +
 				getTextTopSpacing(properties) +
-				getTextBottomSpacing(properties) 
-			  ) + 
+				getTextBottomSpacing(properties)
+			  ) +
 				getTextGlobalSpacing(properties) +
 				getTextVerticalAlignment(properties) +
 				getTextGlobalAlignment(properties);
-				
+
 		gFontFamilyStyle = '';
-		return style;  
+		return style;
 	}
-	
+
 	function addAllStyles(style, properties, action, cell, noLblStyle, overrideNone)
 	{
 		overrideNone = (overrideNone == null) ? false : overrideNone;
 		var s = '';
-		
+
 		var noStroke = false;
 		var noFill = false;
 
@@ -4665,35 +4665,35 @@ LucidImporter = {};
 			}
 		}
 
-		s += (!hasStyle(style, 'whiteSpace') ? 'whiteSpace=wrap;' : '') + 
-		  (noLblStyle? (hasStyle(style, 'overflow')? '' : 'overflow=block;blockSpacing=1;') + 
+		s += (!hasStyle(style, 'whiteSpace') ? 'whiteSpace=wrap;' : '') +
+		  (noLblStyle? (hasStyle(style, 'overflow')? '' : 'overflow=block;blockSpacing=1;') +
 			(hasStyle(style, 'html')? '' : 'html=1;') + 'fontSize=' + defaultFontSize + ';' +
 			gFontFamilyStyle
 			:
-			addStyle(mxConstants.STYLE_FONTSIZE, style, properties, action, cell) +	
-			addStyle(mxConstants.STYLE_FONTFAMILY, style, properties, action, cell) +		
-			addStyle(mxConstants.STYLE_FONTCOLOR, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_FONTSTYLE, style, properties, action, cell) +		
-			addStyle(mxConstants.STYLE_ALIGN, style, properties, action, cell) +		
-			addStyle(mxConstants.STYLE_SPACING_LEFT, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_SPACING_RIGHT, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_SPACING_TOP, style, properties, action, cell) +			
+			addStyle(mxConstants.STYLE_FONTSIZE, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_FONTFAMILY, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_FONTCOLOR, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_FONTSTYLE, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_ALIGN, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_SPACING_LEFT, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_SPACING_RIGHT, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_SPACING_TOP, style, properties, action, cell) +
 			addStyle(mxConstants.STYLE_SPACING_BOTTOM, style, properties, action, cell)
 		  ) +
 			addStyle(mxConstants.STYLE_ALIGN + 'Global', style, properties, action, cell) +
-			addStyle(mxConstants.STYLE_SPACING, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_VERTICAL_ALIGN, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_STROKECOLOR, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_OPACITY, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_ROUNDED, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_ROTATION, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_FLIPH, style, properties, action, cell) +		
-			addStyle(mxConstants.STYLE_FLIPV, style, properties, action, cell) +		
-			addStyle(mxConstants.STYLE_SHADOW, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_FILLCOLOR, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_DASHED, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_STROKEWIDTH, style, properties, action, cell) +			
-			addStyle(mxConstants.STYLE_IMAGE, style, properties, action, cell) +			
+			addStyle(mxConstants.STYLE_SPACING, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_VERTICAL_ALIGN, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_STROKECOLOR, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_OPACITY, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_ROUNDED, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_ROTATION, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_FLIPH, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_FLIPV, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_SHADOW, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_FILLCOLOR, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_DASHED, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_STROKEWIDTH, style, properties, action, cell) +
+			addStyle(mxConstants.STYLE_IMAGE, style, properties, action, cell) +
 			addStyle(mxConstants.STYLE_POINTER_EVENTS, style, properties, action, cell);
 
 		if (noFill && !hasStyle(s, mxConstants.STYLE_FILLCOLOR))
@@ -4709,7 +4709,7 @@ LucidImporter = {};
 		gFontFamilyStyle = '';
 		return s;
 	}
-	
+
 	function addStyle(key, style, properties, action, cell)
 	{
 		if (!hasStyle(style, key))
@@ -4718,125 +4718,125 @@ LucidImporter = {};
 			{
 				case mxConstants.STYLE_FONTSIZE :
 					return getFontSize(properties);
-				
+
 				case mxConstants.STYLE_FONTFAMILY :
 					return getFontFamily(properties);
-				
+
 				case mxConstants.STYLE_FONTCOLOR :
 					return getFontColor(properties);
-					
+
 				case mxConstants.STYLE_FONTSTYLE :
 					return getFontStyle(properties);
-					
+
 				case mxConstants.STYLE_ALIGN :
 					return getTextAlignment(properties);
-					
+
 				case mxConstants.STYLE_ALIGN + 'Global':
 					return getTextGlobalAlignment(properties);
 
 				case mxConstants.STYLE_SPACING_LEFT :
 					return getTextLeftSpacing(properties);
-					
+
 				case mxConstants.STYLE_SPACING_RIGHT :
 					return getTextRightSpacing(properties);
-					
+
 				case mxConstants.STYLE_SPACING_TOP :
 					return getTextTopSpacing(properties);
-					
+
 				case mxConstants.STYLE_SPACING_BOTTOM :
 					return getTextBottomSpacing(properties);
-					
+
 				case mxConstants.STYLE_SPACING :
 					return getTextGlobalSpacing(properties);
-					
+
 				case mxConstants.STYLE_VERTICAL_ALIGN :
 					return getTextVerticalAlignment(properties);
-					
+
 				case mxConstants.STYLE_STROKECOLOR :
 					return getStrokeColor(properties, action);
-					
+
 				case mxConstants.STYLE_OPACITY :
 					return getOpacity(properties, action, cell);
-					
+
 				case mxConstants.STYLE_ROUNDED :
 					return getRounded(properties, action, cell);
-					
+
 				case mxConstants.STYLE_ROTATION :
 					return getRotation(properties, action, cell);
-					
+
 				case mxConstants.STYLE_FLIPH :
 					return getFlipH(properties);
-					
+
 				case mxConstants.STYLE_FLIPV :
 					return getFlipV(properties);
-					
+
 				case mxConstants.STYLE_SHADOW :
 					return getShadow(properties);
-					
+
 				case mxConstants.STYLE_FILLCOLOR :
 					return getFillColor(properties, action);
-					
+
 				case mxConstants.STYLE_DASHED :
 					return getStrokeStyle(properties);
-					
+
 				case mxConstants.STYLE_STROKEWIDTH :
 					return getStrokeWidth(properties);
-					
+
 				case mxConstants.STYLE_IMAGE :
 					return getImage(properties, action);
 
 				case mxConstants.STYLE_POINTER_EVENTS :
 					return getPointerEvents(properties, action);
-					
+
 				default :
 					break;
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 	function getFontSize(properties)
 	{
 		//adds font size
 		var isV = false;
-		
+
 		var m = getTextM(properties);
-		
+
 		if (m != null)
 		{
 			var i = 0;
-			
+
 			while ((!isV) && (i < m.length))
 			{
 				var currM = m[i];
-				
+
 				if (currM.n == 's')
 				{
 					if (currM.v) //Ignore zero value also
 					{
 						isV = true;
-						
+
 						return 'fontSize=' + fix1Digit(currM.v * scale) + ';';
 					}
 				}
 				i++;
 			}
 		}
-		
+
 		if (isV == 0)
 		{
 			return 'fontSize=' + defaultFontSize + ';';
 		}
-		
+
 		return '';
 	}
-	
+
 	function getFontFamily(properties)
 	{
 		var m = getTextM(properties);
 		var fontFamily;
-		
+
 		if (m != null)
 		{
 			for (var i = 0; i < m.length; i++)
@@ -4848,16 +4848,16 @@ LucidImporter = {};
 				}
 			}
 		}
-		
+
 		if (!fontFamily && properties.Font)
 		{
 			fontFamily = properties.Font;
 		}
-		
+
 		mapFontFamily(fontFamily);
 		return gFontFamilyStyle;
 	};
-	
+
 	function getLink(lnk)
 	{
 		if (lnk.tp == 'ext')
@@ -4878,30 +4878,30 @@ LucidImporter = {};
 		}
 		else
 		{
-			return null;	
+			return null;
 		}
 	};
-	
+
 	function getFontColor(properties)
 	{
 		//adds font color
 		var isC = false;
 		var m = getTextM(properties);
-		
+
 		if (m != null)
 		{
 			var i = 0;
-			
+
 			while ((!isC) && (i < m.length))
 			{
 				var currM = m[i];
-				
+
 				if (currM.n == 'c')
 				{
 					if (currM.v != null)
 					{
 						isC = true;
-						
+
 						var currV = rgbToHex(currM.v).substring(0, 7);
 
 						if (currV == '#000000')
@@ -4912,19 +4912,19 @@ LucidImporter = {};
 						return mxConstants.STYLE_FONTCOLOR + '=' + currV + ';';
 					}
 				}
-				
+
 				i++;
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 	function getFontStyle(properties)
 	{
 		return getFontStyleString(getTextM(properties));
 	}
-		
+
 	function getFontStyleString(m)
 	{
 		if (m != null)
@@ -4932,15 +4932,15 @@ LucidImporter = {};
 			var fontStyle = 0;
 			//check for bold text
 			var isBT = false;
-			
+
 			if (m != null)
 			{
 				var i = 0;
-				
+
 				while ((!isBT) && (i < m.length))
 				{
 					var currM = m[i];
-					
+
 					if (currM.n == 'b')
 					{
 						if (currM.v != null && currM.v)
@@ -4954,22 +4954,22 @@ LucidImporter = {};
 						isBT = true;
 						fontStyle += 1;
 					}
-					
+
 					i++;
 				}
 			}
-				
+
 			//check for italic text
 			var isIT = false;
-			
+
 			if (m != null)
 			{
 				var i = 0;
-				
+
 				while ((!isIT) && (i < m.length))
 				{
 					var currM = m[i];
-					
+
 					if (currM.n == 'i')
 					{
 						if (currM.v != null && currM.v)
@@ -4978,22 +4978,22 @@ LucidImporter = {};
 							fontStyle += 2;
 						}
 					}
-					
+
 					i++;
 				}
 			}
-				
+
 			//check for underline text
 			var isUT = false;
-			
+
 			if (m != null)
 			{
 				var i = 0;
-				
+
 				while ((!isUT) && (i < m.length))
 				{
 					var currM = m[i];
-					
+
 					if (currM.n == 'u')
 					{
 						if (currM.v != null && currM.v)
@@ -5002,33 +5002,33 @@ LucidImporter = {};
 							fontStyle += 4;
 						}
 					}
-					
+
 					i++;
 				}
 			}
-			
+
 			if (fontStyle > 0)
 			{
 				return 'fontStyle=' + fontStyle + ';';
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 	function getTextAlignment(properties)
 	{
 		var m = getTextM(properties);
-		
+
 		//adds text alignment
 		if (m != null)
 		{
 			var i = 0;
-			
+
 			while (i < m.length)
 			{
 				var currM = m[i];
-				
+
 				if (currM.n == 'a')
 				{
 					if (currM.v != null)
@@ -5036,27 +5036,27 @@ LucidImporter = {};
 						return 'align=' + currM.v + ';';
 					}
 				}
-				
+
 				i++;
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 	function getTextLeftSpacing(properties)
 	{
 		var m = getTextM(properties);
-		
+
 		if (m != null)
 		{
 			//adds left spacing
 			var i = 0;
-			
+
 			while (i < m.length)
 			{
 				var currM = m[i];
-				
+
 				if (currM.v != null)
 				{
 					if (currM.n == 'il')
@@ -5066,7 +5066,7 @@ LucidImporter = {};
 					/*else
 					{
 						var align = getTextAlignment(properties);
-					
+
 						if (currM.n == 's' && align != 'align=center;' && align != '')
 						{
 							// TODO: Fix condition to apply this only when necessary
@@ -5074,11 +5074,11 @@ LucidImporter = {};
 						}
 					}*/
 				}
-					
+
 				i++;
 			}
 		}
-		
+
 		return '';
 	}
 
@@ -5087,46 +5087,46 @@ LucidImporter = {};
 		//adds right spacing
 		var isIR = false;
 		var m = getTextM(properties);
-		
+
 		if (m != null)
 		{
 			var i = 0;
-			
+
 			while ((!isIR) && (i < m.length))
 			{
 				var currM = m[i];
-				
+
 				if (currM.n == 'ir')
 				{
 					if (currM.v != null)
 					{
 						isIR = true;
-						
+
 						return 'spacingRight=' + fix1Digit(currM.v * scale) + ';';
 					}
 				}
-				
+
 				i++;
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 	function getTextTopSpacing(properties)
 	{
 		//adds top spacing
 		var isMT = false;
 		var m = getTextM(properties);
-		
+
 		if (m != null)
 		{
 			var i = 0;
-			
+
 			while ((!isMT) && (i < m.length))
 			{
 				var currM = m[i];
-				
+
 				if (currM.n == 'mt')
 				{
 					if (currM.v != null)
@@ -5135,28 +5135,28 @@ LucidImporter = {};
 						return 'spacingTop=' + fix1Digit(currM.v * scale) + ';';
 					}
 				}
-				
+
 				i++;
 			}
 		}
 
 		return '';
 	}
-	
+
 	function getTextBottomSpacing(properties)
 	{
 		//adds bottom spacing
 		var isMB = false;
 		var m = getTextM(properties);
-		
+
 		if (m != null)
 		{
 			var i = 0;
-			
+
 			while ((!isMB) && (i < m.length))
 			{
 				var currM = m[i];
-				
+
 				if (currM.n == 'mb')
 				{
 					if (currM.v != null)
@@ -5165,14 +5165,14 @@ LucidImporter = {};
 						return 'spacingBottom=' + fix1Digit(currM.v * scale) + ';';
 					}
 				}
-				
+
 				i++;
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 	function getTextGlobalSpacing(properties)
 	{
 		//adds global spacing
@@ -5180,10 +5180,10 @@ LucidImporter = {};
 		{
 			return 'spacing=' + Math.max(0, fix1Digit((properties.InsetMargin) * scale)) + ';';
 		}
-	
+
 		return '';
 	}
-	
+
 	function getTextVerticalAlignment(properties)
 	{
 		// adds text vertical alignment
@@ -5194,20 +5194,20 @@ LucidImporter = {};
 				return 'verticalAlign=' + properties.Text_VAlign + ';';
 			}
 		}
-		
+
 		if (properties.Title_VAlign != null && typeof properties.Title_VAlign === 'string')
 		{
 			return 'verticalAlign=' + properties.Title_VAlign + ';';
 		}
-		
+
 		return createStyle(mxConstants.STYLE_VERTICAL_ALIGN, properties.TextVAlign, 'middle');
 	}
-	
+
 	function getTextGlobalAlignment(properties)
 	{
 		return createStyle(mxConstants.STYLE_ALIGN, properties.TextAlign, 'center');
 	}
-	
+
 	function getStrokeColor(properties, action)
 	{
 		if (properties.LineWidth == 0)
@@ -5226,20 +5226,20 @@ LucidImporter = {};
 		{
 			return mxConstants.STYLE_FILLCOLOR + '=' + getColor(color) + ';';
 		}
-		
+
 		return '';
 	}
-	
+
 	function getLaneColor(color)
 	{
 		if (color != null)
 		{
 			return 'swimlaneFillColor=' + getColor(color) + ';';
 		}
-		
+
 		return '';
 	}
-	
+
 	function getOpacity(properties, action, cell)
 	{
 		var style = '';
@@ -5247,33 +5247,33 @@ LucidImporter = {};
 		if (typeof properties.LineColor === 'string')
 		{
 			properties.LineColor = rgbToHex(properties.LineColor);
-			
+
 			if (properties.LineColor.length > 7)
 			{
 				var sOpac = "0x" + properties.LineColor.substring(properties.LineColor.length - 2, properties.LineColor.length);
-				
+
 				if(!cell.style.includes('strokeOpacity'))
 				{
 					style += 'strokeOpacity=' + Math.round(parseInt(sOpac) / 2.55) + ';';
 				}
 			}
 		}
-		
+
 		if (typeof properties.FillColor === 'string')
 		{
 			properties.FillColor = rgbToHex(properties.FillColor);
-			
+
 			if (properties.FillColor.length > 7)
 			{
 				var fOpac = "0x" + properties.FillColor.substring(properties.FillColor.length - 2, properties.FillColor.length);
-				
+
 				if(!cell.style.includes('fillOpacity'))
 				{
 					style += 'fillOpacity=' + Math.round(parseInt(fOpac) / 2.55) + ';';
 				}
 			}
 		}
-		
+
 		return style;
 	}
 
@@ -5294,21 +5294,21 @@ LucidImporter = {};
 //				return 'rounded=1;absoluteArcSize=1;arcSize=8;';
 //			}
 		}
-		
+
 		return '';
 	}
 
 	function getRotation(properties, action, cell)
 	{
 		var s = '';
-	
+
 		// Converts rotation
 		if (properties.Rotation != null)
 		{
 			// KNOWN: TextRotation currently ignored
 			var deg = mxUtils.toDegree(parseFloat(properties.Rotation));
 			var h = true;
-			
+
 			// Fixes the case for horizontal swimlanes where we use horizontal=0
 			// and Lucid uses rotation
 			if (deg != 0 && action.Class && ((action.Class == 'UMLSwimLaneBlockV2') || ((action.Class.indexOf('Rotated') >= 0 || deg == -90 || deg == 270) && (action.Class.indexOf('Pool') >= 0 || action.Class.indexOf('SwimLane') >= 0))))
@@ -5327,38 +5327,38 @@ LucidImporter = {};
 			{
 				deg += 180;
 			}
-			
+
 			if (deg != 0)
 			{
 				s += 'rotation=' + deg + ';'
 			}
-			
+
 			if (!h)
 			{
 				s +=  'horizontal=0;';
 			}
 		}
-		
+
 		return s;
 	}
-	
+
 	function getFlipH(properties)
 	{
 		if (properties.FlipX)
 		{
 			return 'flipH=1;';
 		}
-		
+
 		return '';
 	}
-	
+
 	function getFlipV(properties)
 	{
 		if (properties.FlipY)
 		{
 			return 'flipV=1;';
 		}
-		
+
 		return '';
 	}
 
@@ -5369,7 +5369,7 @@ LucidImporter = {};
 		{
 			return mxConstants.STYLE_SHADOW + '=1;';
 		}
-		
+
 		return '';
 	}
 
@@ -5381,7 +5381,7 @@ LucidImporter = {};
 			{
 				try
 				{
-					color = color.cs[0].c; //TODO support gradient colors 
+					color = color.cs[0].c; //TODO support gradient colors
 				}
 				catch(e)
 				{
@@ -5389,7 +5389,7 @@ LucidImporter = {};
 					color = '#ffffff';
 				}
 			}
-			
+
 			if (color.substring(0, 3) == 'rgb')
 			{
 				color = '#' + color.match(/\d+/g).map(function(n)
@@ -5403,22 +5403,22 @@ LucidImporter = {};
 				color = '#' + color;
 			}
 		}
-		
+
 		return color;
 	};
-	
+
 	function getColor(color)
 	{
 		color = rgbToHex(color);
 		return color? color.substring(0, 7) : null;
 	}
-	
+
 	function getOpacity2(color, style)
 	{
 		color = rgbToHex(color);
 		return color && color.length > 7? (style + '=' + Math.round(parseInt('0x' + color.substr(7)) / 2.55) + ';') : '';
 	}
-	
+
 	function getFillColor(properties, action)
 	{
 		// Gradients and fill color
@@ -5441,10 +5441,10 @@ LucidImporter = {};
 				return createStyle(mxConstants.STYLE_FILLCOLOR, 'none');
 			}
 		}
-		
+
 		return '';
 	}
-	
+
 	function getStrokeStyle(properties)
 	{
 		// Stroke style
@@ -5488,8 +5488,8 @@ LucidImporter = {};
 			StrokeStyle.substring(0, 6) == 'dashed')
 		{
 			return 'dashed=1;fixDash=1;';
-		} 
-		
+		}
+
 		return '';
 	}
 
@@ -5497,16 +5497,16 @@ LucidImporter = {};
 	{
 		return properties.Magnetize ? containerStyle : '';
 	}
-	
+
 	function getStrokeWidth(properties)
 	{
 		return properties.LineWidth != null? createStyle(mxConstants.STYLE_STROKEWIDTH, fix1Digit(parseFloat(properties.LineWidth) * scale), '1') : '';
 	}
-	
+
 	function getImage(properties, action, url)
 	{
 		var imgUrl = url, extraStyles = '';
-		
+
 		// Converts images
 		if (properties.FillColor && properties.FillColor.url)
 		{
@@ -5515,7 +5515,7 @@ LucidImporter = {};
 			if (properties.FillColor.pos == 'fill')
 			{
 				extraStyles = 'imageAspect=0;';
-			} 
+			}
 			//TODO Support non-destructive cropping
 			/*else if (typeof properties.FillColor.pos == 'object')
 			{
@@ -5528,7 +5528,7 @@ LucidImporter = {};
 		                "w": 0.7764227642276422,
 		                "h": 1.5284871672246134
 		            }
-            	}
+	}
 			}*/
 		}
 		else if (action.Class == 'ImageSearchBlock2')
@@ -5546,12 +5546,12 @@ LucidImporter = {};
 				imgUrl = properties.FillColor.url;
 			}
 		}
-					
+
 		if (imgUrl != null)
 		{
 			return 'image=' + mapImgUrl(imgUrl) + ';' + extraStyles;
 		}
-		
+
 		return '';
 	}
 
@@ -5562,17 +5562,17 @@ LucidImporter = {};
 		{
 			graph.setAttributeForCell(cell, 'link', getLink(p.Link[0]));
 		}
-		
+
 		if (p.NoteHint != null && p.NoteHint.t)
 		{
 			graph.setAttributeForCell(cell, 'Notes', p.NoteHint.t);
 		}
 
 		replacePlaceholders(cell, graph);
-		
+
 		for (var property in p)
 		{
-			if (p.hasOwnProperty(property) && 
+			if (p.hasOwnProperty(property) &&
 				property.toString().startsWith('ShapeData_'))
 			{
 				try
@@ -5592,28 +5592,28 @@ LucidImporter = {};
 			}
 		}
 	};
-	
+
 	var placeholderPattern = new RegExp('{{(date\{.*\}|[^%^\{^\}]+)}}', 'g');
-	
+
 	function replacePlaceholders(cell, graph)
 	{
 		var result = [];
 		var str = graph.convertValueToString(cell);
 		var doReplace = false;
-		
+
 		if (str != null)
 		{
 			var last = 0;
-			
+
 			while (match = placeholderPattern.exec(str))
 			{
 				var val = match[0];
 				doReplace = true;
-				
+
 				if (val.length > 2)
 				{
 					var tmp = val.substring(2, val.length - 2);
-					
+
 					if (tmp == 'documentName')
 					{
 						tmp = 'filename';
@@ -5646,13 +5646,13 @@ LucidImporter = {};
 						tmp = 'date{' + tmp.substring(9).replace(/i18nShort/g, 'shortDate')
 							.replace(/i18nMediumWithTime/g, 'mmm d, yyyy hh:MM TT') + '}';
 					}
-					
+
 					tmp = '%' + tmp + '%';
 					result.push(str.substring(last, match.index) + ((tmp != null) ? tmp : val));
 					last = match.index + val.length;
 				}
 			}
-			
+
 			if (doReplace)
 			{
 				result.push(str.substring(last));
@@ -5661,34 +5661,34 @@ LucidImporter = {};
 			}
 		}
 	};
-	
+
 	function setAttributeForCell(cell, key, value, graph)
 	{
 		var currentKey = key;
 		var counter = 0;
-		
+
 		// Resolves conflicts by adding counter postfix
 		while (graph.getAttributeForCell(cell, currentKey) != null)
 		{
 			counter++;
 			currentKey = key + '_' + counter;
 		}
-		
+
 		graph.setAttributeForCell(cell, currentKey, (value != null) ? value : '');
 	};
-	
+
 	function updateCell(cell, obj, graph, source, target, ignoreLabel)
 	{
 		var a = getAction(obj);
-		
+
 		if (a != null)
 		{
 			var s = styleMap[a.Class];
-			
+
 			if (s != null)
 			{
 				cell.style += s;
-				
+
 				if (cell.style.charAt(cell.style.length - 1) != ';')
 				{
 					cell.style += ';';
@@ -5699,7 +5699,7 @@ LucidImporter = {};
 				console.log('No mapping found for: ' + a.Class);
 				LucidImporter.hasUnknownShapes = true;
 			}
-			
+
 			var p = (a.Properties != null) ? a.Properties : a;
 
 			if (p != null)
@@ -5707,14 +5707,14 @@ LucidImporter = {};
 				// Adds label
 				cell.value = (!ignoreLabel) ? convertText(p) : '';
 				cell.style += addAllStyles(cell.style, p, a, cell, isLastLblHTML, true);
-				
+
 				if (!cell.style.includes('strokeColor'))
 				{
 					cell.style += getStrokeColor(p, a);
 				}
-				
+
 				addCustomData(cell, p, graph);
-				
+
 				if (p.Title && p.Title.t && p.Text && p.Text.t && a.Class.substr(0, 8) != 'ExtShape')
 				{
 					var geo = cell.geometry;
@@ -5723,7 +5723,7 @@ LucidImporter = {};
 					cell.insert(title);
 					title.style += getLabelStyle(p.Title, isLastLblHTML);
 				}
-				
+
 				// Edge style
 				if (cell.edge)
 				{
@@ -5736,7 +5736,7 @@ LucidImporter = {};
 						cell.style += 'rounded=0;';
 					}
 					var isCurved = p.Shape == 'curve';
-					
+
 					if (isCurved)
 					{
 						cell.style += 'curved=1;';
@@ -5746,7 +5746,7 @@ LucidImporter = {};
 						if (p.ElbowPoints != null && p.ElbowPoints.length > 0)
 						{
 							cell.geometry.points = [];
-							
+
 							for (var i = 0; i < p.ElbowPoints.length; i++)
 							{
 								cell.geometry.points.push(new mxPoint(
@@ -5759,7 +5759,7 @@ LucidImporter = {};
 							cell.style += 'edgeStyle=orthogonalEdgeStyle;';
 						}
 					}
-					
+
 					if (p.LineJumps || LucidImporter.globalProps.LineJumps)
 					{
 						cell.style += 'jumpStyle=arc;';
@@ -5768,7 +5768,7 @@ LucidImporter = {};
 					if (p.Endpoint1.Style != null)
 					{
 						var startStyle = edgeStyleMap[p.Endpoint1.Style];
-						
+
 						if (startStyle != null)
 						{
 							startStyle = startStyle.replace(/xyz/g, 'start');
@@ -5777,18 +5777,18 @@ LucidImporter = {};
 						else
 						{
 							LucidImporter.hasUnknownShapes = true;
-							
+
 							if (window.console)
 							{
 								console.log('Unknown endpoint style: ' + p.Endpoint1.Style);
 							}
 						}
 					}
-					
+
 					if (p.Endpoint2.Style != null)
 					{
 						var endStyle = edgeStyleMap[p.Endpoint2.Style];
-						
+
 						if (endStyle != null)
 						{
 							endStyle = endStyle.replace(/xyz/g, 'end');
@@ -5797,7 +5797,7 @@ LucidImporter = {};
 						else
 						{
 							LucidImporter.hasUnknownShapes = true;
-							
+
 							if (window.console)
 							{
 								console.log('Unknown endpoint style: ' + p.Endpoint2.Style);
@@ -5831,30 +5831,30 @@ LucidImporter = {};
 					{
 						waypoints = [];
 						//TODO This is best-effort approximation (close enouhh but not exact)
-						waypoints.push({x: p.Endpoint1.x + (p.Endpoint1.LinkX < 0.1? -250 : (p.Endpoint1.LinkX > 0.9? 250 : 0) ), 
+						waypoints.push({x: p.Endpoint1.x + (p.Endpoint1.LinkX < 0.1? -250 : (p.Endpoint1.LinkX > 0.9? 250 : 0) ),
 										y: p.Endpoint1.y + (p.Endpoint1.LinkY < 0.1? -250 : (p.Endpoint1.LinkY > 0.9? 250 : 0) )});
-						waypoints.push({x: p.Endpoint2.x + (p.Endpoint2.LinkX < 0.1? -250 : (p.Endpoint2.LinkX > 0.9? 250 : 0) ), 
+						waypoints.push({x: p.Endpoint2.x + (p.Endpoint2.LinkX < 0.1? -250 : (p.Endpoint2.LinkX > 0.9? 250 : 0) ),
 										y: p.Endpoint2.y + (p.Endpoint2.LinkY < 0.1? -250 : (p.Endpoint2.LinkY > 0.9? 250 : 0) )});
 					}
 
 					if (waypoints != null)
 					{
 						cell.geometry.points = [];
-						
+
 						for (var i = 0; i < waypoints.length; i++)
 						{
 							var pt = waypoints[i].p ? waypoints[i].p : waypoints[i];
-							
+
 							cell.geometry.points.push(new mxPoint(
 								Math.round(pt.x * scale + dx),
 								Math.round(pt.y * scale + dy)));
 						}
 					}
-					
+
 					// Inserts implicit or explicit control points for loops
 					var implicitY = false, implicitX = false;
-					
-					if ((cell.geometry.points == null || cell.geometry.points.length == 0) && 
+
+					if ((cell.geometry.points == null || cell.geometry.points.length == 0) &&
 						p.Endpoint1.Block != null && p.Endpoint1.Block == p.Endpoint2.Block &&
 						source != null && target != null)
 					{
@@ -5865,7 +5865,7 @@ LucidImporter = {};
 								Math.round(target.geometry.y + target.geometry.height * p.Endpoint2.LinkY));
 							dx = (exit.x == entry.x) ? (Math.abs(exit.x - source.geometry.x) < source.geometry.width / 2? -20 : 20) : 0;
 							dy = (exit.y == entry.y) ? (Math.abs(exit.y - source.geometry.y) < source.geometry.height / 2? -20 : 20) : 0;
-							
+
 							var p1 = new mxPoint(exit.x + dx, exit.y + dy), p2 = new mxPoint(entry.x + dx, entry.y + dy);
 							p1.generated = true;
 							p2.generated = true;
@@ -5875,51 +5875,51 @@ LucidImporter = {};
 						}
 					}
 
-					// Anchor points and arrows					
+					// Anchor points and arrows
 					var p1, p2;
-					
+
 					if (source == null || !source.geometry.isRotated) //TODO Rotate the endpoint instead of ignoring it
 					{
 						p1 = updateEndpoint(cell, p.Endpoint1, true, implicitY, null, source);
 					}
-					
+
 					if (source != null && p1 != null)
 					{
 						if (source.stylePoints == null)
 						{
 							source.stylePoints = [];
 						}
-						
+
 						source.stylePoints.push(p1);
 						LucidImporter.stylePointsSet.add(source);
 					}
-					
+
 					if (target == null || !target.geometry.isRotated) //TODO Rotate the endpoint instead of ignoring it
 					{
 						p2 = updateEndpoint(cell, p.Endpoint2, false, implicitY, null, target);
 					}
-					
+
 					if (target != null && p2 != null)
 					{
 						if (target.stylePoints == null)
 						{
 							target.stylePoints = [];
 						}
-						
+
 						target.stylePoints.push(p2);
 						LucidImporter.stylePointsSet.add(target);
 					}
 				}
 			}
 		}
-		
+
 		if (obj.id != null)
 		{
 			cell.style += ';lucidId=' + obj.id + ';';
 			LucidImporter.lucidchartObjects[obj.id] = obj;
 		}
 	};
-	
+
 	function createVertex(obj, graph)
 	{
 		var a = getAction(obj);
@@ -5930,7 +5930,7 @@ LucidImporter = {};
 		{
 			b.h = b.h - 20;
 		}
-		
+
 		v = new mxCell('', new mxGeometry(Math.round(b.x * scale + dx), Math.round(b.y * scale + dy),
 				Math.round(b.w * scale), Math.round(b.h * scale)), vertexStyle);
 		v.vertex = true;
@@ -5938,56 +5938,56 @@ LucidImporter = {};
 
 		//Store z-order to use it in groups
 		v.zOrder = p.ZOrder;
-		
+
 	    handleTextRotation(v, p);
 
 	    if (p.Hidden)
 		{
 			v.visible = false;
 		}
-		
+
 	    return v;
 	};
-	
+
 	function createEdge(obj, graph, source, target)
 	{
 		var e = new mxCell('', new mxGeometry(0, 0, 100, 100), edgeStyle);
 		e.geometry.relative = true;
 		e.edge = true;
 		updateCell(e, obj, graph, source, target, true);
-		
+
 		// Adds text labels
 		var a = getAction(obj);
 		var p = a.Properties;
 		var ta = (p != null) ? p.TextAreas : obj.TextAreas;
-		
+
 		if (ta != null)
 		{
 			var count = 0;
-			
-			while (ta['t' + count] !== undefined) //Some files has null for some labels 
+
+			while (ta['t' + count] !== undefined) //Some files has null for some labels
 			{
 				var tmp = ta['t' + count];
-				
+
 				if (tmp != null)
 				{
 					e = insertLabel(tmp, e, obj, source, target, graph)
 				}
-				
+
 				count++;
 			}
-			
+
 			count = 0;
-			
+
 			while (ta['m' + count] !== undefined || count < 1)
 			{
 				var tmp = ta['m' + count];
-				
+
 				if (tmp != null)
 				{
 					e = insertLabel(tmp, e, obj, source, target, graph)
 				}
-				
+
 				count++;
 			}
 
@@ -5997,36 +5997,36 @@ LucidImporter = {};
 			}
 
 			var ta = (p != null) ? p.TextAreas : obj.TextAreas;
-			
+
 			if (ta.Message != null)
 			{
 				e = insertLabel(ta.Message, e, obj, source, target, graph)
 			}
 		}
-		
+
 		if (obj.Hidden)
 		{
 			e.visible = false;
 		}
-		
+
 		return e;
 	}
 
 	function insertLabel(textArea, e, obj, src, trg, graph)
 	{
 		var x = (parseFloat(textArea.Location) - 0.5) * 2;
-		
+
 		if (isNaN(x) && textArea.Text != null && textArea.Text.Location != null)
 		{
 			x = (parseFloat(textArea.Text.Location) - 0.5) * 2;
 		}
-		
+
 		var lblTxt = convertText(textArea);
 		var lab = new mxCell(lblTxt, new mxGeometry((!isNaN(x)) ? x : 0, 0, 0, 0),
 			labelStyle + getEdgeLabelStyle(textArea, obj, isLastLblHTML));
 		lab.geometry.relative = true;
 		lab.vertex = true;
-		
+
 		if (textArea.Side)
 		{
 			try
@@ -6035,16 +6035,16 @@ LucidImporter = {};
 				{
 					obj = obj.Action.Properties;
 				}
-				
+
 				var dx, dy;
 
 				//Sometimes x, y info in the Endpoint is incorrect when the edge is connected!
 				if (src != null && trg != null)
 				{
 					var srcGeo = src.geometry, trgGeo = trg.geometry;
-					dx = Math.abs((srcGeo.x + srcGeo.width * obj.Endpoint1.LinkX) - 
+					dx = Math.abs((srcGeo.x + srcGeo.width * obj.Endpoint1.LinkX) -
 									(trgGeo.x + trgGeo.width * obj.Endpoint2.LinkX));
-					dy = Math.abs((srcGeo.y + srcGeo.height * obj.Endpoint1.LinkY) - 
+					dy = Math.abs((srcGeo.y + srcGeo.height * obj.Endpoint1.LinkY) -
 									(trgGeo.y + trgGeo.height * obj.Endpoint2.LinkY));
 				}
 				else
@@ -6052,9 +6052,9 @@ LucidImporter = {};
 					dx = Math.abs(obj.Endpoint1.x - obj.Endpoint2.x);
 					dy = Math.abs(obj.Endpoint1.y - obj.Endpoint2.y);
 				}
-				
+
 				var strSize = mxUtils.getSizeForString(lblTxt.replace(/\n/g, '<br>'));
-				
+
 				if (dx == 0 || dx < dy)
 				{
 					lab.geometry.offset = new mxPoint(Math.sign(obj.Endpoint1.y - obj.Endpoint2.y) * textArea.Side * (strSize.width / 2 + 5 + dx), 0);
@@ -6068,29 +6068,29 @@ LucidImporter = {};
 			{
 				console.log(e);
 			}
-		} 
+		}
 
 		// TODO Check if this is needed, textArea & lab have no ids
 		//LucidImporter.lucidchartObjects[lab.id] = textArea;
 		e.insert(lab);
-		
+
 		return e;
 	};
-	
+
 	function getEdgeLabelStyle(obj, pObj, noLblStyle)
 	{
 		if (noLblStyle)
 		{
 			return gFontFamilyStyle;
 		}
-		
+
 		var size = defaultFontSize;
 		var style = '';
-		
+
 		if (obj != null && obj.Value != null && obj.Value.m != null)
 		{
 			style = getFontStyleString(obj.Value.m);
-			
+
 			for (var i = 0; i < obj.Value.m.length; i++)
 			{
 				if (obj.Value.m[i].n == 's' && obj.Value.m[i].v) //Ignore zero value
@@ -6100,7 +6100,7 @@ LucidImporter = {};
 				else if (obj.Value.m[i].n == 'c')
 				{
 					var v = rgbToHex(obj.Value.m[i].v);
-					
+
 					if (v != null)
 					{
 						v = v.substring(0, 7);
@@ -6110,30 +6110,30 @@ LucidImporter = {};
 					{
 						v = 'default';
 					}
-					
+
 					style += 'fontColor=' + v + ';'
 				}
 			}
-			
+
 			style += getFontFamily(pObj);
 			gFontFamilyStyle = '';
 		}
-		
+
 		return style + ';fontSize=' + size + ';';
 	};
-	
+
 	function createStyle(key, prop, defaultValue, fn)
 	{
 		if (prop != null && fn != null)
 		{
 			prop = fn(prop);
 		}
-		
+
 		if (prop != null && prop != defaultValue)
 		{
 			return key + '=' + prop + ';';
 		}
-		
+
 		return '';
 	};
 
@@ -6145,7 +6145,7 @@ LucidImporter = {};
 			{
 				endpoint.LinkX = Math.round(endpoint.LinkX * 1000) / 1000;
 				endpoint.LinkY = Math.round(endpoint.LinkY * 1000) / 1000;
-				
+
 				if (endCell != null && endCell.style && endCell.style.indexOf('flipH=1') > -1)
 				{
 					endpoint.LinkX = 1 - endpoint.LinkX;
@@ -6155,11 +6155,11 @@ LucidImporter = {};
 				{
 					endpoint.LinkY = 1 - endpoint.LinkY;
 				}
-				
+
 				cell.style += ((!ignoreX) ? ((source) ? 'exitX' : 'entryX') + '=' + endpoint.LinkX + ';' : '') +
 					((!ignoreY) ? (((source) ? 'exitY' : 'entryY') + '=' + endpoint.LinkY + ';') : '') +
 					((source) ? 'exitPerimeter' : 'entryPerimeter') + '=0;'; //perimeter as 0 works with both cases better
-				
+
 				if (endpoint.Inside)
 				{
 					return '[' + endpoint.LinkX + ',' + endpoint.LinkY + ',0]';
@@ -6176,7 +6176,7 @@ LucidImporter = {};
 			{
 				obj = obj.Action.Properties;
 			}
-			
+
 			var group = new mxCell('', new mxGeometry(), groupStyle);
 			group.vertex = true;
 			//Store z-order to use it in groups
@@ -6184,11 +6184,11 @@ LucidImporter = {};
 
 			var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
 			var members = obj.Members, memberCells = [];
-			
+
 			for (var key in members)
 			{
 				var v = lookup[key];
-				
+
 				if (v != null)
 				{
 					memberCells.push(v);
@@ -6200,24 +6200,24 @@ LucidImporter = {};
 					edgesGroups[key] = group;
 				}
 			}
-			
+
 			memberCells.sort(function(a, b)
 			{
 				var ai = a.zOrder || a.ZOrder; // for edges we need ZOrder since they aren't created yet
 				var bi = b.zOrder || b.ZOrder;
-				
+
 				return (ai != null && bi != null) ? (ai > bi? 1 : (ai < bi? -1 : 0)) : 0; //ZOrder can be negative
 			});
-			
+
 			function updateMinMax(e, scaleIt)
 			{
 				if (e != null)
 				{
 					if (Array.isArray(e))
 					{
-						for (var i = 0; i < e.length; i++) 
+						for (var i = 0; i < e.length; i++)
                         {
-                        	updateMinMax(e[i].p? e[i].p : e[i], scaleIt);
+	updateMinMax(e[i].p? e[i].p : e[i], scaleIt);
                         }
 					}
 					else
@@ -6230,13 +6230,13 @@ LucidImporter = {};
 					}
 				}
 			};
-			
+
 			var index = 0;
-			
+
 			for (var i = 0; i < memberCells.length; i++)
 			{
 				var v = memberCells[i];
-				
+
 				if (v.vertex)
 				{
 					updateMinMax(v.geometry);
@@ -6245,7 +6245,7 @@ LucidImporter = {};
 				}
 				else
 				{
-					var vProp = v.Action != null && v.Action.Properties? v.Action.Properties : v; 
+					var vProp = v.Action != null && v.Action.Properties? v.Action.Properties : v;
 					updateMinMax(vProp.Endpoint1, true);
 					updateMinMax(vProp.Endpoint2, true);
 					updateMinMax(vProp.ElbowPoints, true);
@@ -6254,12 +6254,12 @@ LucidImporter = {};
 					updateMinMax(vProp.Joints, true);
 				}
 			}
-			
+
 			group.geometry.x = minX;
 			group.geometry.y = minY;
 			group.geometry.width = maxX - minX;
 			group.geometry.height = maxY - minY;
-			
+
 			if (group.children != null)
 			{
 				for (var i = 0; i < group.children.length; i++)
@@ -6269,7 +6269,7 @@ LucidImporter = {};
 					geo.y -= minY;
 				}
 			}
-			
+
 			if (obj.IsState)
 			{
 				group.lucidLayerInfo = {
@@ -6299,12 +6299,12 @@ LucidImporter = {};
 			console.log(e);
 		}
 	};
-	
+
 	function importLucidPage(graph, g, noSelection)
 	{
 		LucidImporter.hasMath = false;
 		LucidImporter.stylePointsSet = new Set();
-		
+
 		graph.getModel().beginUpdate();
 		try
 		{
@@ -6318,19 +6318,19 @@ LucidImporter = {};
 			{
 				blocksMap = g.Lines;
 			}
-			
+
 			// Vertices first (populates lookup table for connecting edges)
 			if (g.Blocks != null)
 			{
 				Object.assign(blocksMap, g.Blocks);
-				
+
 				for (var key in g.Blocks)
 				{
 					var obj = g.Blocks[key];
 					obj.id = key;
-					
+
 					var created = false;
-					
+
 					if (styleMap[obj.Class] != null)
 					{
 						if (styleMap[obj.Class] == 'mxCompositeShape')
@@ -6340,14 +6340,14 @@ LucidImporter = {};
 							created = true;
 						}
 					}
-					
+
 					if (!created)
 					{
 						lookup[obj.id] = createVertex(obj, graph);
 						queue.push(obj);
 					}
 				}
-				
+
 				if (g.Generators != null)
 				{
 					for (var key in g.Generators)
@@ -6370,7 +6370,7 @@ LucidImporter = {};
 				{
 					var obj = g.Objects[i];
 					blocksMap[obj.id] = obj;
-					
+
 					if (obj.Action != null && styleMap[obj.Action.Class] == 'mxCompositeShape')
 					{
 						lookup[obj.id] = addCompositeShape(obj, select, graph);
@@ -6391,28 +6391,28 @@ LucidImporter = {};
 							LucidImporter.hasUnknownShapes = true;
 						}
 					}
-					
+
 					queue.push(obj);
 				}
-				
+
 				//Add groups
 				for (var i = 0; i < g.Objects.length; i++)
 				{
 					var obj = g.Objects[i];
-					
+
 					if (obj.IsGroup)
 					{
 						var group = createGroup(obj, lookup, edgesGroups, blocksMap, graph);
-						
+
 						if (group)
 						{
 							lookup[obj.id] = group;
-							queue.push(obj);	
+							queue.push(obj);
 						}
 					}
 				}
 			}
-			
+
 			//Create groups
 			if (g.Groups != null)
 			{
@@ -6424,11 +6424,11 @@ LucidImporter = {};
 						obj.id = key;
 
 						var group = createGroup(obj, lookup, edgesGroups, blocksMap, graph)
-						
+
 						if (group)
 						{
 							lookup[obj.id] = group;
-							queue.push(obj);	
+							queue.push(obj);
 						}
 					}
 				}
@@ -6444,23 +6444,23 @@ LucidImporter = {};
 				{
 					var obj = g.Lines[key];
 					obj.id = key;
-					
+
 					queue.push(obj);
 				}
 			}
-			
+
 			// Sorts all cells by ZOrder
 			queue.sort(function(a, b)
 			{
 				a = getAction(a);
 				b = getAction(b);
-				
+
 				var ai = (a.Properties != null) ? a.Properties.ZOrder : a.ZOrder;
 				var bi = (b.Properties != null) ? b.Properties.ZOrder : b.ZOrder;
-				
+
 				return (ai != null && bi != null) ? (ai > bi? 1 : (ai < bi? -1 : 0)) : 0; //ZOrder can be negative
 			});
-			
+
 			function addLine(obj, p)
 			{
 				var src = (p.Endpoint1.Block != null) ? lookup[p.Endpoint1.Block] : null;
@@ -6472,21 +6472,21 @@ LucidImporter = {};
 					console.log('Edge to Edge case');
 					LucidImporter.hasUnknownShapes = true;
 				}
-				
+
 				if (src == null && p.Endpoint1 != null)
 				{
 					e.geometry.setTerminalPoint(new mxPoint(Math.round(p.Endpoint1.x * scale),
 						Math.round(p.Endpoint1.y * scale)), true);
 				}
-				
+
 				if (trg == null && p.Endpoint2 != null)
 				{
 					e.geometry.setTerminalPoint(new mxPoint(Math.round(p.Endpoint2.x * scale),
 						Math.round(p.Endpoint2.y * scale)), false);
 				}
-				
+
 				var group = edgesGroups[obj.id];
-				
+
 				function fixPoint(p, px, py)
 				{
 					if (p != null && !p.generated)
@@ -6495,42 +6495,42 @@ LucidImporter = {};
 						p.y -= py;
 					}
 				};
-				
+
 				if (group != null)
 				{
 					//Correct edge geometry
 					var geo = e.geometry, px = 0, py = 0, prnt = group;
-					
+
 					while (prnt != null && prnt.geometry != null)
 					{
 						px += prnt.geometry.x;
 						py += prnt.geometry.y;
 						prnt = prnt.parent;
 					}
-					
+
 					fixPoint(geo.sourcePoint, px, py);
 					fixPoint(geo.targetPoint, px, py);
 					fixPoint(geo.offset, px, py);
                     var points = geo.points;
-                    
-                    if (points != null) 
+
+                    if (points != null)
                     {
-                        for (var i = 0; i < points.length; i++) 
+                        for (var i = 0; i < points.length; i++)
                         {
-                        	fixPoint(points[i], px, py);
+	fixPoint(points[i], px, py);
                         }
                     }
 				}
-				
+
 				select.push(graph.addCell(e, group, null, src, trg));
 			};
-			
+
 			// Inserts cells in ZOrder and connects edges via lookup
 			for (var i = 0; i < queue.length; i++)
 			{
 				var obj = queue[i];
 				var v = lookup[obj.id];
-				
+
 				if (v != null)
 				{
 					if (v.parent == null)
@@ -6539,14 +6539,14 @@ LucidImporter = {};
 						{
 							var layerCell = new mxCell();
 					        graph.addCell(layerCell, graph.model.root);
-					        
+
 					        layerCell.setVisible(v.lucidLayerInfo.visible);
 
 					        if (v.lucidLayerInfo.locked)
 					        {
 					            layerCell.setStyle("locked=1;");
 					        }
-					        
+
 					        layerCell.setValue(v.lucidLayerInfo.name);
 					        delete v.lucidLayerInfo;
 					        graph.addCell(v, layerCell);
@@ -6573,7 +6573,7 @@ LucidImporter = {};
 				v.style = 'points=[' + v.stylePoints.join(',') + '];' + v.style;
 				delete v.stylePoints;
 			});
-			
+
 			//Cleanup added properties
 			try
 			{
@@ -6582,7 +6582,7 @@ LucidImporter = {};
 				// Computes absolute points and bounds
 				// for edge label placement optimizer
 				graph.view.validate();
-				
+
 				for (var id in allCells)
 				{
 					var c = allCells[id];
@@ -6600,14 +6600,14 @@ LucidImporter = {};
 			{
 				console.log(e);
 			}
-			
+
 			if (!noSelection)
 				graph.setSelectionCells(select);
 		}
 		finally
 		{
 			graph.getModel().endUpdate();
-		}	
+		}
 	};
 
 	function getLucidId(cell)
@@ -6642,7 +6642,7 @@ LucidImporter = {};
 				for (var i = 0; i < cell.children.length; i++)
 				{
 					var label = graph.view.getState(cell.children[i]);
-					
+
 					if (label != null && !mxUtils.contains(box,
 						label.paintBounds.x, label.paintBounds.y))
 					{
@@ -6728,7 +6728,7 @@ LucidImporter = {};
 							return;
 						}
 						else
-						{	
+						{
 							coverCell = group.children[i];
 						}
 					}
@@ -6803,7 +6803,7 @@ LucidImporter = {};
 	 */
     function Nurbs(x1, y1, n1x, n1y, x2, y2, n2x, n2y)
 	{
-        this.nurbsValues = [1, 3, 0, 0, 
+        this.nurbsValues = [1, 3, 0, 0,
 			(x1 + n1x) * 100,
 			100 - (1 - (y1 + n1y)) * 100,
 			0, 1,
@@ -6833,12 +6833,12 @@ LucidImporter = {};
         return Math.round(this.nurbsValues[(i + 1) * 4 + 1] * 100.0) / 100.0;;
     };
 
-	//A: 0, B: 1, C: 0, D: 1 
-	function NURBSTo(x, y, w, h, px1, py1, n1x, n1y, px2, py2, n2x, n2y) 
+	//A: 0, B: 1, C: 0, D: 1
+	function NURBSTo(x, y, w, h, px1, py1, n1x, n1y, px2, py2, n2x, n2y)
 	{
         var nurbs = new Nurbs(px1, py1, n1x, n1y, px2, py2, n2x, n2y);
 
-        if (nurbs.getSize() >= 2) 
+        if (nurbs.getSize() >= 2)
 		{
             var x1 = nurbs.getX(0);
             var y1 = nurbs.getY(0);
@@ -6853,12 +6853,12 @@ LucidImporter = {};
             var cp2 = ([]);
             var nut = ([]);
             var nurbsize = nurbs.getSize();
-            
-			for (var i = 0; i < nurbsize - 1; i = i + 3) 
+
+			for (var i = 0; i < nurbsize - 1; i = i + 3)
 			{
                 cp1.push(new mxPoint(nurbs.getX(i), nurbs.getY(i)));
                 cp2.push(new mxPoint(nurbs.getX(i + 1), nurbs.getY(i + 1)));
-                
+
 				if (i < nurbsize - 2) {
                     nut.push(new mxPoint(nurbs.getX(i + 2), nurbs.getY(i + 2)));
                 }
@@ -6866,12 +6866,12 @@ LucidImporter = {};
                     nut.push(new mxPoint(x, y));
                 }
             }
-            
+
             var result = "";
             for (var i = 0; i < cp1.length; i++) {
                 result += "<curve x1=\"" + cp1[i].x + "\" y1=\"" + cp1[i].y + "\" x2=\"" + cp2[i].x + "\" y2=\"" + cp2[i].y + "\" x3=\"" + nut[i].x + "\" y3=\"" + nut[i].y + "\"/>";
             }
-            
+
             return result;
         }
     };
@@ -6883,7 +6883,7 @@ LucidImporter = {};
 			var stencils = [];
 			var w = obj.BoundingBox.w;
 			var h = obj.BoundingBox.h;
-			
+
 			for (var i = 0; i < obj.Shapes.length; i++)
 			{
 				var shape = obj.Shapes[i];
@@ -6895,11 +6895,11 @@ LucidImporter = {};
 				var parts = ["<shape strokewidth=\"inherit\"><foreground>"];
 				parts.push("<path>");
 				var lastP = null;
-				
+
 				for (var j = 0; j < lines.length; j++)
 				{
 					var line = lines[j];
-					
+
 					if (lastP != line.p1) //Add move to when last point is different from current first poinnt
 					{
 						var x = points[line.p1].x, y = points[line.p1].y;
@@ -6909,11 +6909,11 @@ LucidImporter = {};
 						y = Math.round(y * 100.0) / 100.0;
 						parts.push("<move x=\"" + x + "\" y=\"" + y + "\"/>");
 					}
-					
+
 					if (line.n1 != null) // Curve
 					{
-						var curve =  NURBSTo(points[line.p2].x, points[line.p2].y, w, h, 
-								points[line.p1].x / w, points[line.p1].y / h, line.n1.x / w, line.n1.y / h, 
+						var curve =  NURBSTo(points[line.p2].x, points[line.p2].y, w, h,
+								points[line.p1].x / w, points[line.p1].y / h, line.n1.x / w, line.n1.y / h,
 								points[line.p2].x / w, points[line.p2].y / h, line.n2.x / w, line.n2.y / h);
 						parts.push(curve);
 					}
@@ -6926,10 +6926,10 @@ LucidImporter = {};
 						y = Math.round(y * 100.0) / 100.0;
 						parts.push("<line x=\"" + x + "\" y=\"" + y + "\"/>");
 					}
-					
+
 					lastP = line.p2;
 				}
-				
+
 				parts.push("</path>");
 				parts.push("<fillstroke/>");
 				parts.push("</foreground></shape>");
@@ -6953,9 +6953,9 @@ LucidImporter = {};
 		catch(e)
 		{
 			console.log('Stencil parsing error:', e);
-		}	
+		}
 	};
-	
+
 	LucidImporter.importState = function(state, imgSrcRepl, advImpConfig)
 	{
 		dx = 0;
@@ -6978,7 +6978,7 @@ LucidImporter = {};
 		{
 			labelStyle = labelStyle.replace('labelBackgroundColor=default;', 'labelBackgroundColor=none;');
 		}
-		
+
 		// Extracts and sorts all pages
 		var pages = [];
 
@@ -6989,7 +6989,7 @@ LucidImporter = {};
 				EditorUi.debug('convertLucidChart addPages', obj);
 			}
 
-			//Build stencils map 
+			//Build stencils map
 			if (obj.Properties)
 			{
 				for (var key in obj.Properties)
@@ -6999,10 +6999,10 @@ LucidImporter = {};
 						addStencil(key.substr(8), obj.Properties[key]);
 					}
 				}
-				
+
 				LucidImporter.globalProps = obj.Properties;
 			}
-			
+
 			for (var id in obj.Pages)
 			{
 				var pg = obj.Pages[id];
@@ -7010,23 +7010,23 @@ LucidImporter = {};
 				pg.Data = obj.Data;
 				pages.push(pg);
 			}
-			
+
 			pages.sort(function(a, b)
 			{
 			    if (a.Properties.Order < b.Properties.Order)
 			    {
-			    	return -1;
+				return -1;
 			    }
 			    else if (a.Properties.Order > b.Properties.Order)
 			    {
-			    	return 1;
+				return 1;
 			    }
 			    else
 			    {
-			    	return 0;
+				return 0;
 			    }
 			});
-			
+
 			for (var i = 0; i < pages.length; i++)
 			{
 				LucidImporter.pageIdsMap[pages[i].id] = i;
@@ -7045,30 +7045,30 @@ LucidImporter = {};
 		{
 			pages.push(state);
 		}
-		
+
 		var graph = createGraph();
 		var codec = new mxCodec();
-		
+
 		for (var i = 0; i < pages.length; i++)
 		{
             xml.push('<diagram');
-            
+
             if (pages[i].Properties != null && pages[i].Properties.Title != null)
             {
-            	xml.push(' name="' + mxUtils.htmlEntities(pages[i].Properties.Title) + '"');
+	xml.push(' name="' + mxUtils.htmlEntities(pages[i].Properties.Title) + '"');
             }
-            
+
             xml.push(' id="' + i + '"'); //Add page ids in case it is needed in aspects
 			importLucidPage(graph, pages[i], true);
             var node = codec.encode(graph.getModel());
- 			
+
 			if (pages[i].Properties != null)
             {
 				if (pages[i].Properties.FillColor && pages[i].Properties.FillColor != '#ffffff')
 				{
-            		node.setAttribute('background', getColor(pages[i].Properties.FillColor));
+		node.setAttribute('background', getColor(pages[i].Properties.FillColor));
 				}
-				
+
 				if (pages[i].Properties.InfiniteCanvas)
 				{
 					node.setAttribute('page', 0);
@@ -7079,14 +7079,14 @@ LucidImporter = {};
 					node.setAttribute('pageWidth', pages[i].Properties.Size.w * scale);
 					node.setAttribute('pageHeight', pages[i].Properties.Size.h * scale);
 				}
-				
+
 				if (pages[i].Properties.GridSpacing != null)
 				{
 					node.setAttribute('grid', 1);
 					node.setAttribute('gridSize', pages[i].Properties.GridSpacing * scale);
 				}
             }
-			
+
 			if (LucidImporter.hasMath)
 			{
 				node.setAttribute('math', 1);
@@ -7096,63 +7096,63 @@ LucidImporter = {};
 
             xml.push('>' + Graph.compress(mxUtils.getXml(node)) + '</diagram>');
 		}
-		
+
 		xml.push('</mxfile>');
 		LucidImporter.imgSrcRepl = null; //Reset the map so it doesn't affect next calls
-		
+
 		return xml.join('');
 	};
 
 	function addRouterEdge(x, y, edge, select, graph, cells, v, cell)
 	{
-	   	var dummy = new mxCell('', new mxGeometry(x, y, 0, 0), 'strokeColor=none;fillColor=none;');
-	   	dummy.vertex = true;
-	   	v.insert(dummy);
-	   	cells = [dummy];
-	   	
+		var dummy = new mxCell('', new mxGeometry(x, y, 0, 0), 'strokeColor=none;fillColor=none;');
+		dummy.vertex = true;
+		v.insert(dummy);
+		cells = [dummy];
+
 		var e = edge.clone();
 		cell.insertEdge(e, false);
 		dummy.insertEdge(e, true);
 		cells.push(e);
 		select.push(graph.addCell(e, null, null, null, null));
 	};
-   	
+
 	function addFloatingEdge(x1, y1, x2, y2, edge, select, graph, cells, v)
 	{
-	   	var dummy1 = new mxCell('', new mxGeometry(x1, y1, 0, 0), 'strokeColor=none;fillColor=none;');
-	   	dummy1.vertex = true;
-	   	v.insert(dummy1);
-	   	cells = [dummy1];
-	   	
-	   	var dummy2 = new mxCell('', new mxGeometry(x2, y2, 0, 0), 'strokeColor=none;fillColor=none;');
-	   	dummy2.vertex = true;
-	   	v.insert(dummy2);
-	   	cells = [dummy2];
-	   	
+		var dummy1 = new mxCell('', new mxGeometry(x1, y1, 0, 0), 'strokeColor=none;fillColor=none;');
+		dummy1.vertex = true;
+		v.insert(dummy1);
+		cells = [dummy1];
+
+		var dummy2 = new mxCell('', new mxGeometry(x2, y2, 0, 0), 'strokeColor=none;fillColor=none;');
+		dummy2.vertex = true;
+		v.insert(dummy2);
+		cells = [dummy2];
+
 		var e = edge.clone();
 		dummy1.insertEdge(e, true);
 		dummy2.insertEdge(e, false);
 		cells.push(e);
 		select.push(graph.addCell(e, null, null, null, null));
 	};
-   	
+
 	function addGCP2ServiceCard(icon, w, h, v, p, a)
 	{
 		v.style = 'rounded=1;absoluteArcSize=1;fillColor=#ffffff;arcSize=2;strokeColor=#dddddd;';
 		v.style += addAllStyles(v.style, p, a, v);
-		
+
 		var label = convertText(p);
-    	v.vertex = true;
-	    var icon1 = new mxCell(label, new mxGeometry(0, 0.5, 24, 24), 
-	    		'dashed=0;connectable=0;html=1;strokeColor=none;' + mxConstants.STYLE_SHAPE + '=mxgraph.gcp2.' + icon + ';part=1;shadow=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=5;'); 
+	v.vertex = true;
+	    var icon1 = new mxCell(label, new mxGeometry(0, 0.5, 24, 24),
+			'dashed=0;connectable=0;html=1;strokeColor=none;' + mxConstants.STYLE_SHAPE + '=mxgraph.gcp2.' + icon + ';part=1;shadow=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=5;');
 	    icon1.style += addAllStyles(icon1.style, p, a, icon1, isLastLblHTML);
-	    
+
 	    icon1.geometry.relative = true;
 	    icon1.geometry.offset = new mxPoint(5, -12);
-    	icon1.vertex = true;
-    	v.insert(icon1);
+	icon1.vertex = true;
+	v.insert(icon1);
 	};
-	
+
 	function addGCP2UserDeviceCard(icon, scaleX, scaleY, w, h, v, p, a)
 	{
 		if (icon != 'transparent')
@@ -7166,19 +7166,19 @@ LucidImporter = {};
 
 		v.style = 'rounded=1;absoluteArcSize=1;arcSize=2;verticalAlign=bottom;fillColor=#ffffff;strokeColor=#dddddd;whiteSpace=wrap;';
 		v.style += addAllStyles(v.style, p, a, v);
-		
+
 		v.value = convertText(p);
-    	v.vertex = true;
-	    var icon1 = new mxCell(null, new mxGeometry(0.5, 0, w * 0.7 * scaleX, w * 0.7 * scaleY), 
-	    		s + icon + ';part=1;dashed=0;connectable=0;html=1;strokeColor=none;shadow=0;'); 
+	v.vertex = true;
+	    var icon1 = new mxCell(null, new mxGeometry(0.5, 0, w * 0.7 * scaleX, w * 0.7 * scaleY),
+			s + icon + ';part=1;dashed=0;connectable=0;html=1;strokeColor=none;shadow=0;');
 
 	    icon1.geometry.relative = true;
 	    icon1.geometry.offset = new mxPoint(- scaleX * w * 0.35, 10 + (1 - scaleY) * w * 0.35);
-    	icon1.vertex = true;
-    	icon1.style += addAllStyles(icon1.style, p, a, icon1, isLastLblHTML);
-    	v.insert(icon1);
+	icon1.vertex = true;
+	icon1.style += addAllStyles(icon1.style, p, a, icon1, isLastLblHTML);
+	v.insert(icon1);
 	};
-	
+
 	function addGCP2ExpandedProductCard(icon, scaleX, scaleY, w, h, v, p, a)
 	{
 		if (icon != 'transparent')
@@ -7192,19 +7192,19 @@ LucidImporter = {};
 
 		v.style = 'rounded=1;absoluteArcSize=1;arcSize=2;verticalAlign=bottom;fillColor=#ffffff;strokeColor=#dddddd;whiteSpace=wrap;';
 		v.style += addAllStyles(v.style, p, a, v);
-		
+
 		v.value = convertText(p);
-    	v.vertex = true;
-	    var icon1 = new mxCell(null, new mxGeometry(0.5, 0, w * 0.7 * scaleX, w * 0.7 * scaleY), 
-	    		s + icon + ';part=1;dashed=0;connectable=0;html=1;strokeColor=none;shadow=0;'); 
+	v.vertex = true;
+	    var icon1 = new mxCell(null, new mxGeometry(0.5, 0, w * 0.7 * scaleX, w * 0.7 * scaleY),
+			s + icon + ';part=1;dashed=0;connectable=0;html=1;strokeColor=none;shadow=0;');
 
 	    icon1.geometry.relative = true;
 	    icon1.geometry.offset = new mxPoint(- scaleX * w * 0.35, 10 + (1 - scaleY) * w * 0.35);
-    	icon1.vertex = true;
-    	icon1.style += addAllStyles(icon1.style, p, a, icon1, isLastLblHTML);
-    	v.insert(icon1);
+	icon1.vertex = true;
+	icon1.style += addAllStyles(icon1.style, p, a, icon1, isLastLblHTML);
+	v.insert(icon1);
 	};
-	
+
 	function hasStyle(style, key)
 	{
 		if (style != null && key != null)
@@ -7213,21 +7213,21 @@ LucidImporter = {};
 			{
 				key = mxConstants.STYLE_ALIGN;
 			}
-			
+
 			if (style.includes(';' + key + '='))
 			{
 				return true;
 			}
-			
+
 			if (style.substring(0,key.length + 1) == (key + '='))
 			{
 				return true;
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 	function getDarkerClr(clr, perc)
 	{
 		function modComp(comp)
@@ -7235,12 +7235,12 @@ LucidImporter = {};
 			var v = Math.round(parseInt('0x' + comp) * perc).toString(16);
 			return v.length == 1? '0' + v : v;
 		}
-		
+
 		return '#' + modComp(clr.substr(1, 2)) +
-						 		modComp(clr.substr(3, 2)) +
+								modComp(clr.substr(3, 2)) +
 								modComp(clr.substr(5, 2));
 	};
-					
+
 	//composite shapes
 	function addCompositeShape(obj, select, graph)
 	{
@@ -7253,7 +7253,7 @@ LucidImporter = {};
 		var x = Math.round(b.x * scale + dx);
 		var y = Math.round(b.y * scale + dy);
 
-		if (obj.Class != null && 
+		if (obj.Class != null &&
 				(obj.Class === "GCPInputDatabase" ||
 				 obj.Class === "GCPInputRecord" ||
 				 obj.Class === "GCPInputPayment" ||
@@ -7288,31 +7288,31 @@ LucidImporter = {};
 
 	    //Store z-order to use it in groups
 		v.zOrder = p.ZOrder;
-		
+
 	    var cls = (obj.Class != null) ? obj.Class : (a != null) ? a.Class : null;
-	    
+
 	    //composite shapes
 		switch (cls)
 		{
 			case 'BraceNoteBlock' :
 			case 'UI2BraceNoteBlock' :
-								
+
 				var isRightBrace = false;
-				
+
 				if (p.BraceDirection != null)
 				{
 					if (p.BraceDirection == 'Right')
 					{
 						isRightBrace = true;
-					}				
+					}
 				}
-				
+
 				var brace = null;
 				var label = null;
 				var lbl = convertText(p);
 				//TODO Handle rotation of label correctly in all cases
 				var lblSize = p.Rotation? mxUtils.getSizeForString(lbl.replace(/\n/g, '<br>'), null, null, Math.abs(w - h * 0.125)) : {width: 0, height: 0};
-				
+
 				if (isRightBrace)
 				{
 					brace = new mxCell('', new mxGeometry(w - h * 0.125, 0,	h * 0.125, h), 'shape=curlyBracket;rounded=1;');
@@ -7323,21 +7323,21 @@ LucidImporter = {};
 					brace = new mxCell('', new mxGeometry(0, 0,	h * 0.125, h), 'shape=curlyBracket;rounded=1;flipH=1;');
 					label = new mxCell('', new mxGeometry(h * 0.125 - lblSize.height, lblSize.width, w - h * 0.125, h), 'strokeColor=none;fillColor=none;');
 				}
-				
+
 				v.style = "strokeColor=none;fillColor=none;"
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				brace.vertex = true;
 				v.insert(brace);
 
-				brace.style += 	
+				brace.style +=
 				addAllStyles(brace.style, p, a, brace);
 
 				label.vertex = true;
 				label.value = lbl;
 				v.insert(label);
-				
-				label.style += 	
+
+				label.style +=
 					addAllStyles(label.style, p, a, label, isLastLblHTML);
 				break;
 			case 'BPMNAdvancedPoolBlockRotated' :
@@ -7351,7 +7351,7 @@ LucidImporter = {};
 				var mainTxtFld = 'MainText', laneFld = null, headerFillFld = 'HeaderFill_', bodyFillFld = 'BodyFill_';
 				var mainTxtHeight = 25, laneTxtHeight = 25;
 				var lanesNum = 0;
-				
+
 				if (p.Lanes != null)
 				{
 					lanesNum = p.Lanes.length;
@@ -7362,20 +7362,20 @@ LucidImporter = {};
 
 					//In this format, boundingBox is not accurate!
 					w = 0, h = 0;
-					
+
 					for (var i = 0; i < lanesNum; i++)
 					{
 						w += p.PrimaryLane[i];
 					}
-					
+
 					for (var i = 0; i < p.SecondaryLane.length; i++)
 					{
 						h += p.SecondaryLane[i];
 					}
-					
+
 				    function fixTitleHeight(val)
 					{
-						if (!val) 
+						if (!val)
 						{
 							return 0;
 						}
@@ -7393,73 +7393,73 @@ LucidImporter = {};
 
 					mainTxtHeight = fixTitleHeight(p.PrimaryPoolTitleHeight);
 					laneTxtHeight = fixTitleHeight(p.PrimaryLaneTitleHeight);
-					
+
 					w = w * scale;
 					h = h * scale + mainTxtHeight + laneTxtHeight;
 					v.geometry.width = w;
 					v.geometry.height = h;
-					
+
 					mainTxtFld = 'poolPrimaryTitleKey';
 					headerFillFld = 'PrimaryLaneHeaderFill_';
 					bodyFillFld = 'CellFill_0,';
 					laneFld = p.PrimaryLaneTextAreaIds;
-					
+
 					if (laneFld == null)
 					{
 						laneFld = [];
-						
+
 						for (var i = 0; i < lanesNum; i++)
 						{
 							laneFld.push('Primary_' + i);
 						}
 					}
 				}
-				
+
 				if (p.IsPrimaryLaneVertical == false)
 				{
 					p['Rotation'] = -1.5707963267948966; //-90
 					var origX = v.geometry.x;
 					var origY = v.geometry.y;
 				}
-				
-			    var rotatedSL = p['Rotation'] != 0; 
+
+			    var rotatedSL = p['Rotation'] != 0;
 			    var isPool = cls.indexOf('Pool') > 0;
 			    var isBPMN = cls.indexOf('BPMN') == 0;
 			    var hasTxt = p[mainTxtFld] != null;
-				
-				v.style = (isPool? 'swimlane;startSize=' + mainTxtHeight + ';' : 'fillColor=none;strokeColor=none;pointerEvents=0;fontStyle=0;') + 
+
+				v.style = (isPool? 'swimlane;startSize=' + mainTxtHeight + ';' : 'fillColor=none;strokeColor=none;pointerEvents=0;fontStyle=0;') +
 					'html=1;whiteSpace=wrap;container=1;collapsible=0;childLayout=stackLayout;' +
 					'resizeParent=1;dropTarget=0;' + (rotatedSL? 'horizontalStack=0;' : '');
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				if (hasTxt)
 				{
 					v.value = convertText(p[mainTxtFld]);
 					v.style += (isLastLblHTML? 'overflow=block;blockSpacing=1;fontSize=' + defaultFontSize + ';' +
 							gFontFamilyStyle
-							: 
+							:
 							getFontSize(p[mainTxtFld]) +
-							getFontColor(p[mainTxtFld]) + 
-							getFontFamily(p[mainTxtFld]) + 
+							getFontColor(p[mainTxtFld]) +
+							getFontFamily(p[mainTxtFld]) +
 							getFontStyle(p[mainTxtFld]) +
-							getTextAlignment(p[mainTxtFld], v) + 
+							getTextAlignment(p[mainTxtFld], v) +
 							getTextLeftSpacing(p[mainTxtFld]) +
-							getTextRightSpacing(p[mainTxtFld]) + 
+							getTextRightSpacing(p[mainTxtFld]) +
 							getTextTopSpacing(p[mainTxtFld]) +
-							getTextBottomSpacing(p[mainTxtFld]) 
+							getTextBottomSpacing(p[mainTxtFld])
 							) +
 							getTextGlobalSpacing(p[mainTxtFld]) +
 							getTextVerticalAlignment(p[mainTxtFld]);
 				}
-				
+
 				var totalOffset = 0; //relative
 				var lane = new Array();
 
-				var laneStyle = 'swimlane;html=1;whiteSpace=wrap;container=1;connectable=0;collapsible=0;fontStyle=0;startSize=' + laneTxtHeight + ';dropTarget=0;rounded=0;' + 
+				var laneStyle = 'swimlane;html=1;whiteSpace=wrap;container=1;connectable=0;collapsible=0;fontStyle=0;startSize=' + laneTxtHeight + ';dropTarget=0;rounded=0;' +
 								(rotatedSL? 'horizontal=0;': '') +
 								(isBPMN? 'swimlaneLine=0;fillColor=none;' : '');
 				p['Rotation'] = 0; //Override rotation such that it doesn't mess with our coordinates
-				
+
 				for (var j = 0; j < lanesNum; j++)
 				{
 					if (laneFld == null)
@@ -7479,21 +7479,21 @@ LucidImporter = {};
 					var childY = isPool? mainTxtHeight : 0;
 					lane.push(new mxCell('', rotatedSL? new mxGeometry(childY, childX,	h - childY, w * currOffset) :
 						new mxGeometry(childX, childY,	w * currOffset, h - childY), laneStyle));
-					
+
 					lane[j].vertex = true;
 					v.insert(lane[j]);
 					lane[j].value = convertText(p[curLane]);
 					lane[j].style +=
 									addAllStyles(lane[j].style, p, a, lane[j], isLastLblHTML) +
-									(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' : 
+									(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
 									getFontSize(p[curLane]) +
-									getFontColor(p[curLane]) + 
+									getFontColor(p[curLane]) +
 									getFontStyle(p[curLane]) +
-									getTextAlignment(p[curLane], lane[j]) + 
+									getTextAlignment(p[curLane], lane[j]) +
 									getTextLeftSpacing(p[curLane]) +
-									getTextRightSpacing(p[curLane]) + 
+									getTextRightSpacing(p[curLane]) +
 									getTextTopSpacing(p[curLane]) +
-									getTextBottomSpacing(p[curLane]) 
+									getTextBottomSpacing(p[curLane])
 									) +
 									getTextGlobalSpacing(p[curLane]) +
 									getTextVerticalAlignment(p[curLane]) +
@@ -7502,7 +7502,7 @@ LucidImporter = {};
 
 					totalOffset += currOffset;
 				}
-				
+
 				if (origX != null)
 				{
 					v.geometry.x = origX;
@@ -7513,7 +7513,7 @@ LucidImporter = {};
 				var rowsNum = 0;
 				var colsNum = 0;
 				var rowFld = null, colFld = null;
-				
+
 				if (p.Rows != null && p.Columns != null)
 				{
 					rowsNum = p.Rows.length;
@@ -7527,29 +7527,29 @@ LucidImporter = {};
 					colsNum = p.PrimaryLane.length;
 					var rowStartSize = p.SecondaryLaneTitleHeight  * scale || 25;
 					var colStartSize = p.PrimaryLaneTitleHeight * scale || 25;
-					
+
 					//In this format, boundingBox is not accurate!
 					w = 0, h = 0;
-					
+
 					for (var i = 0; i < rowsNum; i++)
 					{
 						h += p.SecondaryLane[i];
 					}
-					
+
 					for (var i = 0; i < colsNum; i++)
 					{
 						w += p.PrimaryLane[i];
 					}
-					
+
 					w = w * scale + rowStartSize;
 					h = h * scale + colStartSize;
 					v.geometry.width = w;
 					v.geometry.height = h;
-					
+
 					rowFld = p.SecondaryLaneTextAreaIds;
 					colFld = p.PrimaryLaneTextAreaIds;
 				}
-					
+
 				v.style = 'group;';
 				var contStyle = 'fillColor=none;strokeColor=none;html=1;whiteSpace=wrap;container=1;collapsible=0;childLayout=stackLayout;' +
 									'resizeParent=1;dropTarget=0;';
@@ -7557,13 +7557,13 @@ LucidImporter = {};
 				rows.vertex = true;
 				var cols = new mxCell('', new mxGeometry(rowStartSize, 0, w - rowStartSize, h), contStyle);
 				cols.vertex = true;
-				
+
 				v.insert(rows);
 				v.insert(cols);
 				var y = 0;
-				
+
 				var rowStyle = 'swimlane;html=1;whiteSpace=wrap;container=1;connectable=0;collapsible=0;dropTarget=0;horizontal=0;fontStyle=0;startSize=' + rowStartSize + ';';
-				
+
 				for (var j = 0; j < rowsNum; j++)
 				{
 					if (rowFld == null)
@@ -7577,7 +7577,7 @@ LucidImporter = {};
 						var rh = p.SecondaryLane[j] * scale;
 						var curRow = rowFld[j];
 					}
-					
+
 					var r = new mxCell('', new mxGeometry(0, y, w, rh), rowStyle);
 					y += rh;
 					r.vertex = true;
@@ -7585,23 +7585,23 @@ LucidImporter = {};
 					r.value = convertText(p[curRow]);
 					r.style +=
 									addAllStyles(r.style, p, a, r, isLastLblHTML) +
-									(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' : 
+									(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
 									getFontSize(p[curRow]) +
-									getFontColor(p[curRow]) + 
+									getFontColor(p[curRow]) +
 									getFontStyle(p[curRow]) +
-									getTextAlignment(p[curRow], r) + 
+									getTextAlignment(p[curRow], r) +
 									getTextLeftSpacing(p[curRow]) +
-									getTextRightSpacing(p[curRow]) + 
+									getTextRightSpacing(p[curRow]) +
 									getTextTopSpacing(p[curRow]) +
-									getTextBottomSpacing(p[curRow]) 
+									getTextBottomSpacing(p[curRow])
 									) +
 									getTextGlobalSpacing(p[curRow]) +
 									getTextVerticalAlignment(p[curRow]);
 				}
-				
+
 				var colStyle = 'swimlane;html=1;whiteSpace=wrap;container=1;connectable=0;collapsible=0;dropTarget=0;fontStyle=0;startSize=' + colStartSize + ';';
 				var x = 0;
-				
+
 				for (var j = 0; j < colsNum; j++)
 				{
 					if (colFld == null)
@@ -7615,7 +7615,7 @@ LucidImporter = {};
 						var cw = p.PrimaryLane[j] * scale;
 						var curCol = colFld[j];
 					}
-					
+
 					var c = new mxCell('', new mxGeometry(x, 0, cw, h), colStyle);
 					x += cw;
 					c.vertex = true;
@@ -7623,21 +7623,21 @@ LucidImporter = {};
 					c.value = convertText(p[curCol]);
 					c.style +=
 									addAllStyles(c.style, p, a, c, isLastLblHTML) +
-									(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' : 
+									(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
 									getFontSize(p[curCol]) +
-									getFontColor(p[curCol]) + 
+									getFontColor(p[curCol]) +
 									getFontStyle(p[curCol]) +
-									getTextAlignment(p[curCol], c) + 
+									getTextAlignment(p[curCol], c) +
 									getTextLeftSpacing(p[curCol]) +
-									getTextRightSpacing(p[curCol]) + 
+									getTextRightSpacing(p[curCol]) +
 									getTextTopSpacing(p[curCol]) +
-									getTextBottomSpacing(p[curCol]) 
-									) + 
+									getTextBottomSpacing(p[curCol])
+									) +
 									getTextGlobalSpacing(p[curCol]) +
 									getTextVerticalAlignment(p[curCol]);
 				}
 				break;
-			case 'UMLStateBlock' : 
+			case 'UMLStateBlock' :
 				if (p.Composite == 0)
 				{
 					v.style = 'rounded=1;arcSize=20';
@@ -7651,7 +7651,7 @@ LucidImporter = {};
 					v.value = convertText(p.State, true);
 					v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 					v.style += getFillColor(p, a).replace('fillColor', 'swimlaneFillColor');
-					
+
 					var content = new mxCell('', new mxGeometry(0, 25, w, h - 25), 'rounded=1;arcSize=20;strokeColor=none;fillColor=none');
 					content.value = convertText(p.Action, true);
 					content.style += addAllStyles(content.style, p, a, content, isLastLblHTML);
@@ -7659,13 +7659,13 @@ LucidImporter = {};
 					v.insert(content);
 				}
 				break;
-			case 'GSDFDProcessBlock' : 
+			case 'GSDFDProcessBlock' :
 				var startSize = Math.round(p.nameHeight * scale);
 				v.style = 'shape=swimlane;html=1;rounded=1;arcSize=10;collapsible=0;fontStyle=0;startSize=' + startSize;
 				v.value = convertText(p.Number, true);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 				v.style += getFillColor(p, a).replace('fillColor', 'swimlaneFillColor');
-				
+
 				var content = new mxCell('', new mxGeometry(0, startSize, w, h - startSize), 'rounded=1;arcSize=10;strokeColor=none;fillColor=none');
 				content.value = convertText(p.Text, true);
 				content.style += addAllStyles(content.style, p, a, content, isLastLblHTML);
@@ -7680,12 +7680,12 @@ LucidImporter = {};
 					var background = null;
 					var keyboard = null;
 					var statusBar = null;
-					
+
 					if (p.AndroidDeviceName == 'Tablet' || p.AndroidDeviceName == 'Mini Tablet' ||  (p.AndroidDeviceName == 'custom' && p.CustomDeviceType == 'Tablet'))
 					{
 						v.style += "shape=mxgraph.android.tab2;"
 						background = new mxCell('', new mxGeometry(0.112, 0.077, w * 0.77, h * 0.85), rotation);
-						
+
 						if (p.KeyboardShown)
 						{
 							keyboard = new mxCell('', new mxGeometry(0.112, 0.727, w * 0.77, h * 0.2), 'shape=mxgraph.android.keyboard;' + rotation);
@@ -7700,22 +7700,22 @@ LucidImporter = {};
 					{
 						v.style += "shape=mxgraph.android.phone2;"
 						background = new mxCell('', new mxGeometry(0.04, 0.092, w * 0.92, h * 0.816), rotation);
-						
+
 						if (p.KeyboardShown)
 						{
 							keyboard = new mxCell('', new mxGeometry(0.04, 0.708, w * 0.92, h * 0.2), 'shape=mxgraph.android.keyboard;' + rotation);
 						}
-						
+
 						if (!p.FullScreen)
 						{
 							statusBar = new mxCell('', new mxGeometry(0.04, 0.092, w * 0.92, h * 0.03), 'shape=mxgraph.android.statusBar;strokeColor=#33b5e5;fillColor=#000000;fontColor=#33b5e5;fontSize=' + h * 0.015 + ';' + rotation);
 						}
 					}
-					
+
 					background.vertex = true;
 					background.geometry.relative = true;
 					v.insert(background);
-					
+
 					if (p.Scheme == "Dark")
 					{
 						background.style += "fillColor=#111111;"
@@ -7724,7 +7724,7 @@ LucidImporter = {};
 					{
 						background.style += "fillColor=#ffffff;"
 					}
-					
+
 					if (keyboard != null)
 					{
 						keyboard.vertex = true;
@@ -7739,10 +7739,10 @@ LucidImporter = {};
 						v.insert(statusBar);
 					}
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidAlertDialog' :
 				var dialog = new mxCell('', new mxGeometry(0, 0, w, 30), 'strokeColor=none;fillColor=none;spacingLeft=9;');
 				dialog.vertex = true;
@@ -7780,10 +7780,10 @@ LucidImporter = {};
 					cancelButton.style += 'strokeColor=#E2E2E2;';
 					okButton.style += 'strokeColor=#E2E2E2;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidDateDialog' :
 			case 'AndroidTimeDialog' :
 				var dialog = new mxCell('', new mxGeometry(0, 0, w, 30), 'strokeColor=none;fillColor=none;spacingLeft=9;');
@@ -7827,7 +7827,7 @@ LucidImporter = {};
 				prevDate2.style += getLabelStyle(p.Label_0, isLastLblHTML);
 
 				var prevDate3 = null;
-				
+
 				if (obj.Class == 'AndroidDateDialog')
 				{
 					prevDate3 = new mxCell('', new mxGeometry(w * 0.625, 50, w * 0.2, 15), 'strokeColor=none;fillColor=none;');
@@ -7852,9 +7852,9 @@ LucidImporter = {};
 				v.insert(date1);
 				date1.value = convertText(p.Label_4);
 				date1.style += getLabelStyle(p.Label_4, isLastLblHTML);
-				
+
 				var sep = null;
-				
+
 				if (obj.Class == 'AndroidTimeDialog')
 				{
 					sep = new mxCell('', new mxGeometry(w * 0.3, 65, w * 0.1, 15), 'strokeColor=none;fillColor=none;');
@@ -7863,7 +7863,7 @@ LucidImporter = {};
 					sep.value = convertText(p.Label_Colon);
 					sep.style += getLabelStyle(p.Label_Colon, isLastLblHTML);
 				}
-				
+
 				var date2 = new mxCell('', new mxGeometry(w * 0.125, 65, w * 0.2, 15), 'strokeColor=none;fillColor=none;');
 				date2.vertex = true;
 				v.insert(date2);
@@ -7900,7 +7900,7 @@ LucidImporter = {};
 				v.insert(nextDate3);
 				nextDate3.value = convertText(p.Label_8);
 				nextDate3.style += getLabelStyle(p.Label_8, isLastLblHTML);
-				
+
 				var triangle4 = new mxCell('', new mxGeometry(w * 0.5 - 4, 99, 8, 4), 'shape=triangle;direction=south;');
 				triangle4.vertex = true;
 				v.insert(triangle4);
@@ -7935,41 +7935,41 @@ LucidImporter = {};
 					triangle5.style += 'strokeColor=none;fillColor=#939393;';
 					triangle6.style += 'strokeColor=none;fillColor=#939393;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidListItems' :
 				var itemFullH = h;
 				var startH = 0;
-				
+
 				if (p.ShowHeader)
 				{
 					startH = 8;
-					
+
 					var header = new mxCell('', new mxGeometry(0, 0, w, startH), 'strokeColor=none;fillColor=none;');
 					header.vertex = true;
 					v.insert(header);
 					header.value = convertText(p.Header);
 					header.style += getLabelStyle(p.Header, isLastLblHTML);
-					
+
 					itemFullH -= startH;
-					
+
 					var lineH = new mxCell('', new mxGeometry(0, startH - 2, w, 4), 'shape=line;strokeColor=#999999;');
 					lineH.vertex = true;
 					v.insert(lineH);
 				}
-				
+
 				var numItems = parseInt(p.Items);
-				
+
 				if (numItems > 0)
 				{
 					itemFullH = itemFullH / numItems;
 				}
-				
+
 				var item = new Array();
 				var line = new Array();
-				
+
 				for (var i = 0; i < numItems; i++)
 				{
 					item[i] = new mxCell('', new mxGeometry(0, startH + i * itemFullH, w, itemFullH), 'strokeColor=none;fillColor=none;');
@@ -7977,13 +7977,13 @@ LucidImporter = {};
 					v.insert(item[i]);
 					item[i].value = convertText(p["Item_" + i]);
 					item[i].style += getLabelStyle(p["Item_" + i], isLastLblHTML);
-					
+
 					if (i > 0)
 					{
 						line[i] = new mxCell('', new mxGeometry(0, startH + i * itemFullH - 2, w, 4), 'shape=line;');
 						line[i].vertex = true;
 						v.insert(line[i]);
-						
+
 						if (p.Scheme == 'Dark')
 						{
 							line[i].style += 'strokeColor=#ffffff;';
@@ -7994,7 +7994,7 @@ LucidImporter = {};
 						}
 					}
 				}
-				
+
 				if (p.Scheme == 'Dark')
 				{
 					v.style += 'strokeColor=none;fillColor=#111111;';
@@ -8003,22 +8003,22 @@ LucidImporter = {};
 				{
 					v.style += 'strokeColor=none;fillColor=#ffffff;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidTabs' :
 				var numTabs = parseInt(p.Tabs);
 				var tabFullW = w;
-				
+
 				if (numTabs > 0)
 				{
 					tabFullW = tabFullW / numTabs;
 				}
-				
+
 				var tab = new Array();
 				var line = new Array();
-				
+
 				for (var i = 0; i < numTabs; i++)
 				{
 					tab[i] = new mxCell('', new mxGeometry(i * tabFullW, 0, tabFullW, h), 'strokeColor=none;fillColor=none;');
@@ -8026,13 +8026,13 @@ LucidImporter = {};
 					v.insert(tab[i]);
 					tab[i].value = convertText(p["Tab_" + i]);
 					tab[i].style += getLabelStyle(p["Tab_" + i], isLastLblHTML);
-					
+
 					if (i > 0)
 					{
 						line[i] = new mxCell('', new mxGeometry(i * tabFullW - 2, h * 0.2, 4, h * 0.6), 'shape=line;direction=north;');
 						line[i].vertex = true;
 						v.insert(line[i]);
-						
+
 						if (p.Scheme == 'Dark')
 						{
 							line[i].style += 'strokeColor=#484848;';
@@ -8056,14 +8056,14 @@ LucidImporter = {};
 				{
 					v.style += 'strokeColor=none;fillColor=#DDDDDD;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidProgressBar' :
 				v = new mxCell('', new mxGeometry(Math.round(x), Math.round(y + h * 0.25), Math.round(w), Math.round(h * 0.5)), vertexStyle);
 			    v.vertex = true;
-				
+
 				var progressBar = new mxCell('', new mxGeometry(0, 0, w * p.BarPosition, Math.round(h * 0.5)), 'strokeColor=none;fillColor=#33B5E5;');
 				progressBar.vertex = true;
 				v.insert(progressBar);
@@ -8076,10 +8076,10 @@ LucidImporter = {};
 				{
 					v.style += 'strokeColor=none;fillColor=#BBBBBB;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidImageBlock' :
 				if (p.Scheme == 'Dark')
 				{
@@ -8089,10 +8089,10 @@ LucidImporter = {};
 				{
 					v.style += 'shape=mxgraph.mockup.graphics.simpleIcon;strokeColor=#939393;fillColor=#ffffff;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidTextBlock' :
 				if (p.Scheme == 'Dark')
 				{
@@ -8116,16 +8116,16 @@ LucidImporter = {};
 						v.style += 'fillColor=#ffffff;strokeColor=none;';
 					}
 				}
-				
+
 				v.value = convertText(p.Label);
 				v.style += getLabelStyle(p.Label, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
 
 			case 'AndroidActionBar' :
 				v.style += 'strokeColor=none;';
-				
+
 				switch (p.BarBackground)
 				{
 					case 'Blue' :
@@ -8141,11 +8141,11 @@ LucidImporter = {};
 						v.style += 'fillColor=#ffffff;';
 						break;
 				}
-				
+
 				if (p.HighlightShow)
 				{
 					var highlight = null;
-					
+
 					if (p.HighlightTop)
 					{
 						highlight = new mxCell('', new mxGeometry(0, 0, w, 2), 'strokeColor=none;');
@@ -8171,7 +8171,7 @@ LucidImporter = {};
 							break;
 					}
 				}
-				
+
 				if (p.VlignShow)
 				{
 					var vLine = new mxCell('', new mxGeometry(20, 5, 2, h - 10), 'shape=line;direction=north;');
@@ -8188,10 +8188,10 @@ LucidImporter = {};
 							break;
 					}
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidButton' :
 				v.value = convertText(p.Label);
 				v.style += getLabelStyle(p.Label, isLastLblHTML) + 'shape=partialRectangle;left=0;right=0;';
@@ -8204,10 +8204,10 @@ LucidImporter = {};
 				{
 					v.style += 'fillColor=#DFE0DF;strokeColor=#C6C5C6;top=0;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidTextBox' :
 				v.value = convertText(p.Label);
 				v.style += getLabelStyle(p.Label, isLastLblHTML);
@@ -8224,7 +8224,7 @@ LucidImporter = {};
 				{
 					v.style += 'fillColor=#ffffff;strokeColor=none;';
 				}
-				
+
 				if (p.TextFocused)
 				{
 					underline.style += 'strokeColor=#33B5E5;';
@@ -8233,13 +8233,13 @@ LucidImporter = {};
 				{
 					underline.style += 'strokeColor=#A9A9A9;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidRadioButton' :
 				var dot = null;
-				
+
 				if (p.Checked)
 				{
 					dot = new mxCell('', new mxGeometry(w * 0.15, h * 0.15, w * 0.7, h * 0.7), 'ellipse;fillColor=#33B5E5;strokeWidth=1;');
@@ -8250,7 +8250,7 @@ LucidImporter = {};
 				if (p.Scheme == 'Dark')
 				{
 					v.style += 'shape=ellipse;perimeter=ellipsePerimeter;strokeWidth=1;strokeColor=#272727;';
-					
+
 					if (p.Checked)
 					{
 						dot.style += 'strokeColor=#1F5C73;';
@@ -8264,7 +8264,7 @@ LucidImporter = {};
 				else
 				{
 					v.style += 'shape=ellipse;perimeter=ellipsePerimeter;strokeWidth=1;fillColor=#ffffff;strokeColor=#5C5C5C;';
-					
+
 					if (p.Checked)
 					{
 						dot.style += 'strokeColor=#999999;';
@@ -8273,7 +8273,7 @@ LucidImporter = {};
 
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidCheckBox' :
 				var check = null;
 				if (p.Checked)
@@ -8294,7 +8294,7 @@ LucidImporter = {};
 
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidToggle' :
 				if (p.Scheme == 'Dark')
 				{
@@ -8318,29 +8318,29 @@ LucidImporter = {};
 						v.style += 'shape=mxgraph.android.switch_off;fillColor=#E6E6E6;';
 					}
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'AndroidSlider' :
 				v.style += 'shape=mxgraph.android.progressScrubberFocused;dx=' + p.BarPosition + ';fillColor=#33b5e5;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
-				
+
 			case 'iOSSegmentedControl' :
 				var numTabs = parseInt(p.Tabs);
 				var tabFullW = w;
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				if (numTabs > 0)
 				{
 					tabFullW = tabFullW / numTabs;
 				}
-				
+
 				var tab = new Array();
 				var line = new Array();
-				
+
 				for (var i = 0; i < numTabs; i++)
 				{
 					tab[i] = new mxCell('', new mxGeometry(i * tabFullW, 0, tabFullW, h), 'strokeColor=' + p.FillColor + ';');
@@ -8348,7 +8348,7 @@ LucidImporter = {};
 					v.insert(tab[i]);
 					tab[i].value = convertText(p["Tab_" + i]);
 					tab[i].style += getLabelStyle(p["Tab_" + i], isLastLblHTML);
-					
+
 					if (p.Selected == i)
 					{
 						tab[i].style += getFillColor(p, a);
@@ -8365,13 +8365,13 @@ LucidImporter = {};
 			case 'iOSSlider' :
 				v.style += 'shape=mxgraph.ios7ui.slider;strokeColor=' + p.FillColor + ';fillColor=#ffffff;strokeWidth=2;barPos=' + p.BarPosition * 100 + ';';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
 
 			case 'iOSProgressBar':
 				v = new mxCell('', new mxGeometry(Math.round(x), Math.round(y + h * 0.25), Math.round(w), Math.round(h * 0.5)), vertexStyle + 'strokeColor=none;fillColor=#B5B5B5;');
 			    v.vertex = true;
-				
+
 				var progressBar = new mxCell('', new mxGeometry(0, 0, w * p.BarPosition, Math.round(h * 0.5)), 'strokeColor=none;' + getFillColor(p, a));
 				progressBar.vertex = true;
 				v.insert(progressBar);
@@ -8382,7 +8382,7 @@ LucidImporter = {};
 			case 'iOSPageControls' :
 				v.style += 'shape=mxgraph.ios7ui.pageControl;strokeColor=#D6D6D6;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
 
 			case 'iOSStatusBar' :
@@ -8392,28 +8392,28 @@ LucidImporter = {};
 				text1.vertex = true;
 				v.insert(text1);
 				text1.style += getLabelStyle(p.Text, isLastLblHTML);
-				
+
 				var text2 = new mxCell(convertText(p.Carrier), new mxGeometry(w * 0.09, 0, w * 0.2, h), 'strokeColor=none;fillColor=none;');
 				text2.vertex = true;
 				v.insert(text2);
 				text2.style += getLabelStyle(p.Carrier, isLastLblHTML);
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
-				
+
 			case 'iOSSearchBar' :
 				v.value = convertText(p.Search);
 
 				v.style += 'strokeColor=none;';
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML) +
 					getLabelStyle(p.Search, isLastLblHTML);
-				
+
 				var icon1 = new mxCell('', new mxGeometry(w * 0.3, h * 0.3, h * 0.4, h * 0.4), 'shape=mxgraph.ios7.icons.looking_glass;strokeColor=#000000;fillColor=none;');
 				icon1.vertex = true;
 				v.insert(icon1);
-				
+
 				break;
-				
+
 			case 'iOSNavBar' :
 				v.value = convertText(p.Title);
 				v.style += 'shape=partialRectangle;top=0;right=0;left=0;strokeColor=#979797;'
@@ -8424,55 +8424,55 @@ LucidImporter = {};
 				text1.vertex = true;
 				v.insert(text1);
 				text1.style += getLabelStyle(p.LeftText, isLastLblHTML);
-				
+
 				var text2 = new mxCell(convertText(p.RightText), new mxGeometry(w * 0.65, 0, w * 0.3, h), 'strokeColor=none;fillColor=none;');
 				text2.vertex = true;
 				v.insert(text2);
 				text2.style += getLabelStyle(p.RightText, isLastLblHTML);
-				
+
 				var icon1 = new mxCell('', new mxGeometry(w * 0.02, h * 0.2, h * 0.3, h * 0.5), 'shape=mxgraph.ios7.misc.left;strokeColor=#007AFF;strokeWidth=2;');
 				icon1.vertex = true;
 				v.insert(icon1);
-				
+
 				break;
-				
+
 			case 'iOSTabs' :
 				var numTabs = parseInt(p.Tabs);
 				var tabFullW = w;
 				v.style += 'shape=partialRectangle;right=0;left=0;bottom=0;strokeColor=#979797;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				if (numTabs > 0)
 				{
 					tabFullW = tabFullW / numTabs;
 				}
-				
+
 				var tab = new Array();
 				var line = new Array();
-				
+
 				for (var i = 0; i < numTabs; i++)
 				{
 					tab[i] = new mxCell('', new mxGeometry(i * tabFullW, 0, tabFullW, h), 'strokeColor=none;');
 					tab[i].vertex = true;
 					v.insert(tab[i]);
 					tab[i].value = convertText(p["Tab_" + i]);
-					
+
 					tab[i].style += (isLastLblHTML? 'overflow=block;blockSpacing=1;html=1;fontSize=' + defaultFontSize + ';' +
 									gFontFamilyStyle
 									:
 									getFontSize(p["Tab_" + i]) +
 									getFontFamily(p["Tab_" + i]) +
-									getFontColor(p["Tab_" + i]) + 
+									getFontColor(p["Tab_" + i]) +
 									getFontStyle(p["Tab_" + i]) +
-									getTextAlignment(p["Tab_" + i]) + 
+									getTextAlignment(p["Tab_" + i]) +
 									getTextLeftSpacing(p["Tab_" + i]) +
-									getTextRightSpacing(p["Tab_" + i]) + 
+									getTextRightSpacing(p["Tab_" + i]) +
 									getTextTopSpacing(p["Tab_" + i]) +
-									getTextBottomSpacing(p["Tab_" + i]) + 
+									getTextBottomSpacing(p["Tab_" + i]) +
 									getTextGlobalSpacing(p["Tab_" + i]));
-					
+
 					tab[i].style += 'verticalAlign=bottom;';
-					
+
 					if (p.Selected == i)
 					{
 						tab[i].style += 'fillColor=#BBBBBB;';
@@ -8585,9 +8585,9 @@ LucidImporter = {};
 
 				v.style += 'strokeColor=none;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
-				
+
 			case 'iOSTimePicker' :
 				var firstDate1 = new mxCell('', new mxGeometry(0, 0, w * 0.25, h * 0.2), 'strokeColor=none;fillColor=none;');
 				firstDate1.vertex = true;
@@ -8663,9 +8663,9 @@ LucidImporter = {};
 
 				v.style += 'strokeColor=none;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
-				
+
 			case 'iOSCountdownPicker' :
 				var firstDate3 = new mxCell('', new mxGeometry(w * 0.45, 0, w * 0.2, h * 0.2), 'strokeColor=none;fillColor=none;');
 				firstDate3.vertex = true;
@@ -8731,126 +8731,126 @@ LucidImporter = {};
 
 				v.style += 'strokeColor=none;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
-				
+
 			case 'iOSBasicCell' :
 				v.value = convertText(p.text);
 				v.style += 'shape=partialRectangle;left=0;top=0;right=0;fillColor=#ffffff;strokeColor=#C8C7CC;spacing=0;align=left;spacingLeft=' + (p.SeparatorInset * scale) + ';';
-				v.style += (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' : 
+				v.style += (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
 					getFontSize(p.text) +
-					getFontColor(p.text) + 
+					getFontColor(p.text) +
 					getFontStyle(p.text)) +
 					getTextVerticalAlignment(p.text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 
-				switch (p.AccessoryIndicatorType) 
+				switch (p.AccessoryIndicatorType)
 				{
 					case 'Disclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						break;
-						
+
 					case 'DetailDisclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						var icon2 = new mxCell('', new mxGeometry(w * 0.79, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
 						v.insert(icon2);
-						
+
 						break;
-						
+
 					case 'DetailIndicator' :
 						var icon2 = new mxCell('', new mxGeometry(w * 0.87, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
 						v.insert(icon2);
-						
+
 						break;
-						
+
 					case 'CheckMark' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.89, h * 0.37, h * 0.4, h * 0.26), 'shape=mxgraph.ios7.misc.check;strokeColor=#007AFF;strokeWidth=2;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						break;
 				}
 
 				break;
-				
+
 			case 'iOSSubtitleCell' :
 				v.style += 'shape=partialRectangle;left=0;top=0;right=0;fillColor=#ffffff;strokeColor=#C8C7CC;align=left;spacing=0;verticalAlign=top;spacingLeft=' + (p.SeparatorInset * scale) + ';';
 				v.value = convertText(p.subtext);
-				v.style += (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' : 
+				v.style += (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
 					getFontSize(p.subtext) +
-					getFontColor(p.subtext) + 
+					getFontColor(p.subtext) +
 					getFontStyle(p.subtext));
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var subtext = new mxCell('', new mxGeometry(0, h * 0.4, w, h * 0.6), 'fillColor=none;strokeColor=none;spacing=0;align=left;verticalAlign=bottom;spacingLeft=' + (p.SeparatorInset * scale) + ';');
 				subtext.vertex = true;
 				v.insert(subtext);
 				subtext.value = convertText(p.text);
 				subtext.style += (isLastLblHTML? 'html=1;fontSize=' + defaultFontSize + ';' +
 					gFontFamilyStyle
-					: 
+					:
 					getFontSize(p.text) +
-					getFontFamily(p.text) + 
-					getFontColor(p.text) + 
+					getFontFamily(p.text) +
+					getFontColor(p.text) +
 					getFontStyle(p.text));
 
-				switch (p.AccessoryIndicatorType) 
+				switch (p.AccessoryIndicatorType)
 				{
 					case 'Disclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						break;
-						
+
 					case 'DetailDisclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						var icon2 = new mxCell('', new mxGeometry(w * 0.79, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
 						v.insert(icon2);
-						
+
 						break;
-						
+
 					case 'DetailIndicator' :
 						var icon2 = new mxCell('', new mxGeometry(w * 0.87, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
 						v.insert(icon2);
-						
+
 						break;
-						
+
 					case 'CheckMark' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.89, h * 0.37, h * 0.4, h * 0.26), 'shape=mxgraph.ios7.misc.check;strokeColor=#007AFF;strokeWidth=2;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						break;
 				}
 
 				break;
-				
+
 			case 'iOSRightDetailCell' :
 				v.style += 'shape=partialRectangle;left=0;top=0;right=0;fillColor=#ffffff;strokeColor=#C8C7CC;align=left;spacing=0;verticalAlign=middle;spacingLeft=' + (p.SeparatorInset * scale) + ';';
 				v.value = convertText(p.subtext);
 				v.style += (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
-					getFontSize(p.subtext) + 
-					getFontColor(p.subtext) + 
+					getFontSize(p.subtext) +
+					getFontColor(p.subtext) +
 					getFontStyle(p.subtext));
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-					
+
 				var subtext = null;
-				
-				switch (p.AccessoryIndicatorType) 
+
+				switch (p.AccessoryIndicatorType)
 				{
 					case 'Disclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
@@ -8860,12 +8860,12 @@ LucidImporter = {};
 						subtext = new mxCell('', new mxGeometry(w * 0.55, 0, w * 0.3, h), 'fillColor=none;strokeColor=none;spacing=0;align=right;');
 
 						break;
-						
+
 					case 'DetailDisclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						var icon2 = new mxCell('', new mxGeometry(w * 0.79, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
 						v.insert(icon2);
@@ -8873,7 +8873,7 @@ LucidImporter = {};
 						subtext = new mxCell('', new mxGeometry(w * 0.45, 0, w * 0.3, h), 'fillColor=none;strokeColor=none;spacing=0;align=right;');
 
 						break;
-						
+
 					case 'DetailIndicator' :
 						var icon2 = new mxCell('', new mxGeometry(w * 0.87, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
@@ -8882,7 +8882,7 @@ LucidImporter = {};
 						subtext = new mxCell('', new mxGeometry(w * 0.52, 0, w * 0.3, h), 'fillColor=none;strokeColor=none;spacing=0;align=right;');
 
 						break;
-						
+
 					case 'CheckMark' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.89, h * 0.37, h * 0.4, h * 0.26), 'shape=mxgraph.ios7.misc.check;strokeColor=#007AFF;strokeWidth=2;');
 						icon1.vertex = true;
@@ -8891,7 +8891,7 @@ LucidImporter = {};
 						subtext = new mxCell('', new mxGeometry(w * 0.55, 0, w * 0.3, h), 'fillColor=none;strokeColor=none;spacing=0;align=right;');
 
 						break;
-						
+
 					default :
 						subtext = new mxCell('', new mxGeometry(w * 0.65, 0, w * 0.3, h), 'fillColor=none;strokeColor=none;spacing=0;align=right;');
 				}
@@ -8902,17 +8902,17 @@ LucidImporter = {};
 				subtext.style += (isLastLblHTML? 'html=1;fontSize=' + defaultFontSize + ';' +
 					gFontFamilyStyle
 					:
-					getFontSize(p.text) + 
+					getFontSize(p.text) +
 					getFontFamily(p.text) +
-					getFontColor(p.text) + 
+					getFontColor(p.text) +
 					getFontStyle(p.text));
 
 				break;
-				
+
 			case 'iOSLeftDetailCell' :
 				v.style += 'shape=partialRectangle;left=0;top=0;right=0;fillColor=#ffffff;strokeColor=#C8C7CC;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				var text = new mxCell('', new mxGeometry(0, 0, w * 0.25, h), 'fillColor=none;strokeColor=none;spacing=0;align=right;verticalAlign=middle;spacingRight=3;');
 				text.vertex = true;
 				v.insert(text);
@@ -8920,9 +8920,9 @@ LucidImporter = {};
 				text.style += (isLastLblHTML? 'html=1;fontSize=' + defaultFontSize + ';' +
 					gFontFamilyStyle
 					:
-					getFontSize(p.subtext) + 
+					getFontSize(p.subtext) +
 					getFontFamily(p.subtext) +
-					getFontColor(p.subtext) + 
+					getFontColor(p.subtext) +
 					getFontStyle(p.subtext));
 
 				var subtext = new mxCell('', new mxGeometry(w * 0.25, 0, w * 0.5, h), 'fillColor=none;strokeColor=none;spacing=0;align=left;verticalAlign=middle;spacingLeft=3;');
@@ -8932,51 +8932,51 @@ LucidImporter = {};
 				subtext.style += (isLastLblHTML? 'html=1;fontSize=' + defaultFontSize + ';' +
 					gFontFamilyStyle
 					:
-					getFontSize(p.text) + 
+					getFontSize(p.text) +
 					getFontFamily(p.text) +
-					getFontColor(p.text) + 
+					getFontColor(p.text) +
 					getFontStyle(p.text));
 
-				switch (p.AccessoryIndicatorType) 
+				switch (p.AccessoryIndicatorType)
 				{
 					case 'Disclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						break;
-						
+
 					case 'DetailDisclosure' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.91, h * 0.35, h * 0.15, h * 0.3), 'shape=mxgraph.ios7.misc.right;strokeColor=#D2D2D6;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						var icon2 = new mxCell('', new mxGeometry(w * 0.79, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
 						v.insert(icon2);
-						
+
 						break;
-						
+
 					case 'DetailIndicator' :
 						var icon2 = new mxCell('', new mxGeometry(w * 0.87, h * 0.25, h * 0.5, h * 0.5), 'shape=mxgraph.ios7.icons.info;strokeColor=#007AFF;fillColor=#ffffff;');
 						icon2.vertex = true;
 						v.insert(icon2);
-						
+
 						break;
-						
+
 					case 'CheckMark' :
 						var icon1 = new mxCell('', new mxGeometry(w * 0.89, h * 0.37, h * 0.4, h * 0.26), 'shape=mxgraph.ios7.misc.check;strokeColor=#007AFF;strokeWidth=2;');
 						icon1.vertex = true;
 						v.insert(icon1);
-						
+
 						break;
 				}
 
 				break;
-				
+
 			case 'iOSTableGroupedSectionBreak' :
 				v.style += 'shape=partialRectangle;left=0;right=0;fillColor=#EFEFF4;strokeColor=#C8C7CC;';
-				
+
 				var text1 = new mxCell('', new mxGeometry(0, 0, w, h * 0.4), 'fillColor=none;strokeColor=none;spacing=10;align=left;');
 				text1.vertex = true;
 				v.insert(text1);
@@ -8986,7 +8986,7 @@ LucidImporter = {};
 					:
 					getFontSize(p.text) +
 					getFontFamily(p.text) +
-					getFontColor(p.text) + 
+					getFontColor(p.text) +
 					getFontStyle(p.text));
 
 				var text2 = new mxCell('', new mxGeometry(0, h * 0.6, w, h * 0.4), 'fillColor=none;strokeColor=none;spacing=10;align=left;');
@@ -8998,50 +8998,50 @@ LucidImporter = {};
 					:
 					getFontSize(p["bottom-text"]) +
 					getFontFamily(p["bottom-text"]) +
-					getFontColor(p["bottom-text"]) + 
+					getFontColor(p["bottom-text"]) +
 					getFontStyle(p["bottom-text"]));
 
 				break;
-				
+
 			case 'iOSTablePlainHeaderFooter' :
 				v.style += 'fillColor=#F7F7F7;strokeColor=none;align=left;spacingLeft=5;spacing=0;';
 				v.value = convertText(p.text);
 				v.style += (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
-					getFontSize(p.text) + 
-					getFontColor(p.text) + 
+					getFontSize(p.text) +
+					getFontColor(p.text) +
 					getFontStyle(p.text));
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'SMPage' :
 			//TODO Link icon (p.Url != "")
 				if (p.Group)
 				{
 					v.style += 'strokeColor=none;fillColor=none;'
-						
+
 					var item1 = new mxCell('', new mxGeometry(0, 0, w * 0.9, h * 0.9), 'rounded=1;arcSize=3;part=1;');
 					item1.vertex = true;
 					v.insert(item1);
-					
-					item1.style += 	getStrokeColor(p, a) + 
+
+					item1.style += 	getStrokeColor(p, a) +
 						getFillColor(p, a) +
-						getOpacity(p, a, item1) + 
+						getOpacity(p, a, item1) +
 						getShadow(p) +
-						getStrokeWidth(p); 
+						getStrokeWidth(p);
 
 					var item2 = new mxCell('', new mxGeometry(w * 0.1, h * 0.1, w * 0.9, h * 0.9), 'rounded=1;arcSize=3;part=1;');
 					item2.vertex = true;
 					v.insert(item2);
-					
+
 					item2.value = convertText(p.Text);
-					item2.style += 	getStrokeColor(p, a) + 
+					item2.style += 	getStrokeColor(p, a) +
 						getFillColor(p, a) +
-						getOpacity(p, a, item2) + 
+						getOpacity(p, a, item2) +
 						getShadow(p) +
 						getStrokeWidth(p) +
 						getLabelStyle(p, isLastLblHTML);
-					
+
 					if (p.Future)
 					{
 						item1.style += 'dashed=1;fixDash=1;';
@@ -9051,25 +9051,25 @@ LucidImporter = {};
 				else
 				{
 					v.style += 'rounded=1;arcSize=3;';
-					
+
 					if (p.Future)
 					{
 						v.style += 'dashed=1;fixDash=1;';
 					}
-					
+
 					v.value = convertText(p.Text);
-					v.style += 	getStrokeColor(p, a) + 
+					v.style += 	getStrokeColor(p, a) +
 						getFillColor(p, a) +
-						getOpacity(p, a, v) + 
+						getOpacity(p, a, v) +
 						getShadow(p) +
-						getStrokeWidth(p) + 
+						getStrokeWidth(p) +
 						getLabelStyle(p, isLastLblHTML);
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'SMHome' :
 			case 'SMPrint' :
 			case 'SMSearch' :
@@ -9085,9 +9085,9 @@ LucidImporter = {};
 			case 'SMForm' :
 			case 'SMGame' :
 			case 'SMUpload' :
-				
+
 				var item1 = null;
-				
+
 				switch (obj.Class)
 				{
 					case 'SMHome' :
@@ -9119,7 +9119,7 @@ LucidImporter = {};
 						break;
 					case 'SMChart' :
 						var fc = getFillColor(p, a);
-						
+
 						if (fc == '')
 						{
 							fc = '#ffffff;'
@@ -9128,7 +9128,7 @@ LucidImporter = {};
 						{
 							fc = fc.replace('fillColor=', '');
 						}
-						
+
 						item1 = new mxCell('', new mxGeometry(w * 0.5 - h * 0.35, h * 0.15, h * 0.7, h * 0.7), 'part=1;shape=mxgraph.ios7.icons.pie_chart;fillColor=#e6e6e6;fillOpacity=50;strokeWidth=4;strokeColor=' + fc);
 						break;
 					case 'SMCloud' :
@@ -9147,36 +9147,36 @@ LucidImporter = {};
 						item1 = new mxCell('', new mxGeometry(w * 0.5 - h * 0.4, h * 0.2, h * 0.8, h * 0.6), 'part=1;shape=mxgraph.mscae.enterprise.backup_online;fillColor=#e6e6e6;opacity=50;strokeColor=none;');
 						break;
 				}
-					
+
 				item1.vertex = true;
 				v.insert(item1);
-				
+
 				item1.value = convertText(p.Text);
 				item1.style += 	getLabelStyle(p, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
 			case 'UMLMultiplicityBlock' :
 				v.style += 'strokeColor=none;fillColor=none;'
-					
+
 					var item1 = new mxCell('', new mxGeometry(w * 0.1, 0, w * 0.9, h * 0.9), 'part=1;');
 					item1.vertex = true;
 					v.insert(item1);
-					
+
 					item1.style += addAllStyles(item1.style, p, a, item1);
 
 					var item2 = new mxCell('', new mxGeometry(0, h * 0.1, w * 0.9, h * 0.9), 'part=1;');
 					item2.vertex = true;
 					v.insert(item2);
-					
+
 					item2.value = convertText(p.Text);
-					item2.style += 	
+					item2.style +=
 						getLabelStyle(p.Text, isLastLblHTML);
 					item2.style += addAllStyles(item2.style, p, a, item2, isLastLblHTML);
 				break;
 
-			case 'UMLConstraintBlock' :				
-				
+			case 'UMLConstraintBlock' :
+
 				var brace1 = new mxCell('', new mxGeometry(0, 0,	h * 0.25, h), 'shape=curlyBracket;rounded=1;');
 				brace1.vertex = true;
 				v.insert(brace1);
@@ -9189,23 +9189,23 @@ LucidImporter = {};
 				label.vertex = true;
 				label.value = convertText(p);
 				v.insert(label);
-				
+
 				v.style = "strokeColor=none;fillColor=none;"
 				v.style += addAllStyles(v.style, p, a, v);
-					
 
-				brace1.style += 
-								getOpacity(p, a, brace1); 
-				brace2.style += 
-								getOpacity(p, a, brace2); 
-				label.style += 	
+
+				brace1.style +=
+								getOpacity(p, a, brace1);
+				brace2.style +=
+								getOpacity(p, a, brace2);
+				label.style +=
 								getFontColor(p, label);
 				brace1.style += addAllStyles(brace1.style, p, a, brace1);
 				brace2.style += addAllStyles(brace2.style, p, a, brace2);
 				label.style += addAllStyles(label.style, p, a, label, isLastLblHTML);
 				break;
 
-			case 'UMLTextBlock' : 
+			case 'UMLTextBlock' :
 				v.value = convertText(p.Text);
 				v.style += 'strokeColor=none;' +
 					getLabelStyle(p.Text, isLastLblHTML);
@@ -9216,12 +9216,12 @@ LucidImporter = {};
 				var rotation = getRotation(p, a, v);
 				p.Rotatio = null;
 				var allStyle = addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				if (allStyle.indexOf(mxConstants.STYLE_STROKEWIDTH) == -1)
 				{
 					allStyle = mxConstants.STYLE_STROKEWIDTH + '=1;' + allStyle;
 				}
-				
+
 				v.style = groupStyle + rotation;
 				var circleW = w * 0.8;
 				var lineW = w - circleW;
@@ -9238,7 +9238,7 @@ LucidImporter = {};
 			case 'UMLComponentBoxBlockV2':
 				v.value = convertText(p);
 				v.style = 'html=1;dropTarget=0;' + addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var icon = new mxCell('', new mxGeometry(1, 0, 15, 15), 'shape=component;jettyWidth=8;jettyHeight=4;');
 				icon.geometry.relative = true;
 				icon.geometry.offset = new mxPoint(-20, 5);
@@ -9250,12 +9250,12 @@ LucidImporter = {};
 				var rotation = getRotation(p, a, v);
 				p.Rotatio = null;
 				var allStyle = addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				if (allStyle.indexOf(mxConstants.STYLE_STROKEWIDTH) == -1)
 				{
 					allStyle = mxConstants.STYLE_STROKEWIDTH + '=1;' + allStyle;
 				}
-				
+
 				v.style = groupStyle + rotation;
 				var line1W = w * 0.225;
 				var line2W = w * 0.1;
@@ -9275,11 +9275,11 @@ LucidImporter = {};
 				break;
 			case 'BPMNActivity' :
 				v.value = convertText(p.Text);
-				
+
 				switch (p.bpmnActivityType)
 				{
 					case 1:
-						v.style += 
+						v.style +=
 							getLabelStyle(p.Text, isLastLblHTML);
 						break
 					case 2:
@@ -9291,7 +9291,7 @@ LucidImporter = {};
 							getLabelStyle(p.Text, isLastLblHTML);
 						break
 					case 4:
-						v.style += 'shape=ext;strokeWidth=2;' + 
+						v.style += 'shape=ext;strokeWidth=2;' +
 							getLabelStyle(p.Text, isLastLblHTML);
 						break
 				}
@@ -9329,25 +9329,25 @@ LucidImporter = {};
 							item1.geometry.offset = new mxPoint(4, 5);
 							break;
 					}
-					
+
 					if (p.bpmnTaskType == 1)
 					{
 						var sc = getFillColor(p, a);
 						var fc = getStrokeColor(p, a);
-							
+
 						fc = fc.replace('strokeColor', 'fillColor');
 						sc = sc.replace('fillColor', 'strokeColor');
-						
+
 						if (fc == '')
 						{
 							fc = 'fillColor=#000000;'
 						}
-						
+
 						if (sc == '')
 						{
 							sc = 'strokeColor=#ffffff;'
 						}
-						
+
 						item1.style += sc + fc + 'part=1;';
 
 					}
@@ -9355,27 +9355,27 @@ LucidImporter = {};
 					{
 						item1.style += getFillColor(p, a) + getStrokeColor(p, a) + 'part=1;';
 					}
-					
+
 					item1.geometry.relative = true;
 					item1.vertex = true;
 					v.insert(item1);
 				}
 
 				var numIcons = 0;
-				
+
 				if (p.bpmnActivityMarker1 != 0)
 				{
 					numIcons++;
 				}
-				
+
 				if (p.bpmnActivityMarker2 != 0)
 				{
 					numIcons++;
 				}
-				
+
 				var iconX = 0;
 				var iconY = h - 20;
-				
+
 				if (numIcons == 1)
 				{
 					iconX = -7.5;
@@ -9414,12 +9414,12 @@ LucidImporter = {};
 							item1.geometry.offset = new mxPoint(iconX, -17);
 							var fc = getStrokeColor(p, a);
 							fc = fc.replace('strokeColor', 'fillColor');
-							
+
 							if (fc == '')
 							{
 								fc = 'fillColor=#000000;'
 							}
-							
+
 							item1.style += fc;
 							break;
 						case 6:
@@ -9428,12 +9428,12 @@ LucidImporter = {};
 							item1.style += getFillColor(p, a) + getStrokeColor(p, a);
 							break;
 					}
-					
+
 					item1.geometry.relative = true;
 					item1.vertex = true;
 					v.insert(item1);
 				}
-				
+
 				if (numIcons == 2)
 				{
 					iconX = 5;
@@ -9468,12 +9468,12 @@ LucidImporter = {};
 							item1.geometry.offset = new mxPoint(iconX, -17);
 							var fc = getStrokeColor(p, a);
 							fc = fc.replace('strokeColor', 'fillColor');
-							
+
 							if (fc == '')
 							{
 								fc = 'fillColor=#000000;'
 							}
-							
+
 							item1.style += fc;
 							break;
 						case 6:
@@ -9491,12 +9491,12 @@ LucidImporter = {};
 				v.style += addAllStyles(v.style, p, a, v);
 
 				break;
-				
+
 			case 'BPMNEvent' :
 				v.style += 'shape=mxgraph.bpmn.shape;verticalLabelPosition=bottom;verticalAlign=top;';
-			
+
 				v.value = convertText(p.Text);
-				
+
 				if (p.bpmnDashed == true)
 				{
 					switch (p.bpmnEventGroup)
@@ -9512,7 +9512,7 @@ LucidImporter = {};
 							break;
 					}
 				}
-				else 
+				else
 				{
 					switch (p.bpmnEventGroup)
 					{
@@ -9527,7 +9527,7 @@ LucidImporter = {};
 							break;
 					}
 				}
-				
+
 				switch(p.bpmnEventType)
 				{
 					case 1:
@@ -9566,7 +9566,7 @@ LucidImporter = {};
 					case 12:
 						v.style += 'symbol=terminate;';
 						break;
-					
+
 				}
 
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
@@ -9577,17 +9577,17 @@ LucidImporter = {};
 				{
 					var st = getColor(p.FillColor);
 					var darkerClr = getDarkerClr(st, 0.75);
-					
+
 					var fz = getFontSize(p.Name).match(/\d+/);
 					var th = Math.max(mxUtils.getSizeForString(p.Name.t, fz? fz[0] : defaultFontSize, null, w - 10).height, 24);
 					st = 'swimlaneFillColor=' + darkerClr + ';'
-					
+
 					v.value = convertText(p.Name);
 					v.style += 'swimlane;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;' + st +
 						'startSize=' + th + ';spacingLeft=3;spacingRight=3;fontStyle=0;' +
 						getLabelStyle(p.Name, isLastLblHTML);
 					v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-					
+
 					var curY = th;
 					var fz = getFontSize(p.TaskName).match(/\d+/);
 					var curH = p.TaskHeight? p.TaskHeight * scale : Math.max(mxUtils.getSizeForString(p.TaskName.t, fz? fz[0] : defaultFontSize, null, w - 10).height + 15, 24);
@@ -9598,9 +9598,9 @@ LucidImporter = {};
 					task.style += getLabelStyle(p.TaskName, isLastLblHTML);
 					task.style += addAllStyles(task.style, p, a, task, isLastLblHTML);
 					curY += curH;
-					
+
 					var item = [];
-					
+
 					for (var i = 0; i < p.Fields; i++)
 					{
 						var pTxt = p['Participant' + (i + 1)];
@@ -9629,9 +9629,9 @@ LucidImporter = {};
 				break;
 			case 'BPMNConversation' :
 				v.style += 'shape=hexagon;perimeter=hexagonPerimeter2;';
-		
+
 				v.value = convertText(p.Text);
-				
+
 				if (p.bpmnConversationType == 0)
 				{
 					v.style += getStrokeWidth(p);
@@ -9640,7 +9640,7 @@ LucidImporter = {};
 				{
 					v.style += 'strokeWidth=2;';
 				}
-				
+
 				if (p.bpmnIsSubConversation)
 				{
 					var item1 = new mxCell('', new mxGeometry(0.5, 1, 12, 12), 'shape=plus;part=1;');
@@ -9655,8 +9655,8 @@ LucidImporter = {};
 
 				break;
 			case 'BPMNGateway' :
-				v.style += 'shape=mxgraph.bpmn.shape;perimeter=rhombusPerimeter;background=gateway;verticalLabelPosition=bottom;verticalAlign=top;'; 
-				
+				v.style += 'shape=mxgraph.bpmn.shape;perimeter=rhombusPerimeter;background=gateway;verticalLabelPosition=bottom;verticalAlign=top;';
+
 				switch (p.bpmnGatewayType)
 				{
 					case 0:
@@ -9684,19 +9684,19 @@ LucidImporter = {};
 						v.style += 'outline=standard;symbol=parallelMultiple;';
 						break;
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				v.value = convertText(p.Text);
 				v.style += getLabelStyle(p, isLastLblHTML);
 				break;
 			case 'BPMNData' :
-				v.style += 'shape=note;size=14;'; 
+				v.style += 'shape=note;size=14;';
 
 				switch (p.bpmnDataType)
 				{
 					case 0:
 						v.value = convertText(p.Text);
-						
+
 						if (p.Text && !p.Text.t)
 						{
 							p.Text.t = ' '; //Such that Title is catched and added later!
@@ -9718,7 +9718,7 @@ LucidImporter = {};
 						item1.vertex = true;
 						v.insert(item1);
 						v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
-						
+
 						var text1 = new mxCell('', new mxGeometry(0, 0, w, 20), 'strokeColor=none;fillColor=none;');
 						text1.geometry.offset = new mxPoint(0, 14);
 						text1.geometry.relative = true;
@@ -9734,17 +9734,17 @@ LucidImporter = {};
 						item1.geometry.relative = true;
 						item1.vertex = true;
 						v.insert(item1);
-						
+
 						var fc = getStrokeColor(p, a);
 						fc = fc.replace('strokeColor', 'fillColor');
-						
+
 						if (fc == '')
 						{
 							fc = 'fillColor=#000000;'
 						}
-						
+
 						item1.style += fc;
-						
+
 						var text1 = new mxCell('', new mxGeometry(0, 0, w, 20), 'strokeColor=none;fillColor=none;');
 						text1.geometry.offset = new mxPoint(0, 14);
 						text1.geometry.relative = true;
@@ -9754,9 +9754,9 @@ LucidImporter = {};
 						text1.style += getLabelStyle(p, isLastLblHTML);
 						break;
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
 			case 'BPMNBlackPool' :
 				v.value = convertText(p.Text);
@@ -9765,87 +9765,87 @@ LucidImporter = {};
 				var item1 = new mxCell('', new mxGeometry(0, 0, w, h), 'fillColor=#000000;strokeColor=none;opacity=30;');
 				item1.vertex = true;
 				v.insert(item1);
-				
+
 				break;
-				
+
 			case 'DFDExternalEntityBlock' :
-				
+
 				v.style += 'strokeColor=none;fillColor=none;';
 				v.style += addAllStyles(v.style, p, a, v);
-					
+
 				var item1 = new mxCell('', new mxGeometry(0, 0, w * 0.95, h * 0.95), 'part=1;');
 				item1.vertex = true;
 				v.insert(item1);
-				
+
 				item1.style += addAllStyles(item1.style, p, a, item1);
 
 				var item2 = new mxCell('', new mxGeometry(w * 0.05, h * 0.05, w * 0.95, h * 0.95), 'part=1;');
 				item2.vertex = true;
 				v.insert(item2);
 				item2.value = convertText(p.Text);
-				item2.style += 	
+				item2.style +=
 					getLabelStyle(p.Text, isLastLblHTML);
 				item2.style += addAllStyles(item2.style, p, a, item2, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'GSDFDDataStoreBlock' :
 				v.value = convertText(p.Text);
-				v.style += 'shape=partialRectangle;right=0;' + 
+				v.style += 'shape=partialRectangle;right=0;' +
 					getLabelStyle(p.Text, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-			
+
 				var item1 = new mxCell('', new mxGeometry(0, 0, w * 0.2, h), 'part=1;');
 				item1.vertex = true;
 				v.insert(item1);
-				
+
 				item1.value = convertText(p.Number);
-				item1.style += 	
+				item1.style +=
 					getLabelStyle(p.Number, isLastLblHTML);
 				item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
 
 				break;
 			case 'OrgBlock' :
 				var lbls = '';
-				
+
 				for (var key in p.Active)
 				{
 					if (key == 'Photo' || !p.Active[key]) continue;
-					
+
 					lbls += convertText(p[key], true);
 				}
-				
+
 				if (p.Active.Photo)
 				{
 					var imgSize = w * 0.4;
-					v.style += 'spacingLeft=' + imgSize + ';imageWidth=' + (imgSize - 4) + ';imageHeight=' + (imgSize - 4) + 
+					v.style += 'spacingLeft=' + imgSize + ';imageWidth=' + (imgSize - 4) + ';imageHeight=' + (imgSize - 4) +
 						';imageAlign=left;imageVerticalAlign=top;image=' + mapImgUrl(p.Photo);
 				}
-				
+
 				v.value = lbls;
 				v.style += addAllStyles(v.style, p, a, v, true);
 
-				break;				
+				break;
 			case 'DefaultTableBlock' :
 				try
 				{
 					var rowsNum = p.RowHeights.length;
 					var colsNum = p.ColWidths.length;
 					var rowHs = [], colWs = [];
-					
+
 					for (var i = 0; i < rowsNum; i++)
 					{
 						rowHs[i] = p.RowHeights[i] * scale;
 					}
-					
+
 					for (var j = 0; j < colsNum; j++)
 					{
 						colWs[j] = p.ColWidths[j] * scale;
 					}
-					
+
 					//TODO Apply table layout when it's ready
 					v.style = groupStyle;
-					
+
 					var bandedClr1 = p['BandedColor1'];
 					var bandedClr2 = p['BandedColor2'];
 					var bandedRows = p['BandedRows'];
@@ -9861,22 +9861,22 @@ LucidImporter = {};
 					var tblLnOp = getOpacity2(tblLnClr, 'strokeOpacity');
 					var y = 0;
 					var skipCells = {};
-					
+
 					for (var i = 0; i < rowsNum; i++)
 					{
 						var x = 0;
 						var h = rowHs[i];
-						
+
 						for (var j = 0; j < colsNum; j++)
 						{
 							var cellIndex = i + ',' + j;
-							
+
 							if (skipCells[cellIndex])
 							{
 								x += colWs[j];
 								continue;
 							}
-							
+
 							var fillClr = p['CellFill_' + cellIndex];
 							var noBand = p['NoBand_' + cellIndex];
 							var spans = p['CellSize_' + cellIndex];
@@ -9893,37 +9893,37 @@ LucidImporter = {};
 							var lnOp = getOpacity2(borderClr, 'strokeOpacity');
 							var borderW = hideH? borderWV : borderWH;
 							var borderStyle = hideH? borderStyleV : borderStyleH;
-							
-							fillClr = bandedRows && !noBand? (i % 2 == 0? bandedClr1: (bandedCols && !noBand? 
-									(j % 2 == 0? bandedClr1 : bandedClr2) : bandedClr2)) : (bandedCols && !noBand? 
+
+							fillClr = bandedRows && !noBand? (i % 2 == 0? bandedClr1: (bandedCols && !noBand?
+									(j % 2 == 0? bandedClr1 : bandedClr2) : bandedClr2)) : (bandedCols && !noBand?
 									(j % 2 == 0? bandedClr1 : bandedClr2) : fillClr);
 							var fillOp = getOpacity2(fillClr, 'fillOpacity') || tblFillOp;
-							
+
 							var w = colWs[j];
 							var ch = h;
 							var cw = w;
-							
+
 							//Spans
 							for (var k = i + 1; k < i + spans.h; k++)
 							{
 								if (rowHs[k] == null) continue;
-								
+
 								ch += rowHs[k];
 								skipCells[k + ',' + j] = true;
-								
+
 								for (var l = j + 1; l < j + spans.w; l++)
 								{
 									skipCells[k + ',' + l] = true;
 								}
 							}
-							
+
 							for (var k = j + 1; k < j + spans.w; k++)
 							{
 								if (colWs[k] == null) continue;
-								
+
 								cw += colWs[k];
 								skipCells[i + ',' + k] = true;
-								
+
 								for (var l = i + 1; l < i + spans.h; l++)
 								{
 									skipCells[l + ',' + k] = true;
@@ -9935,32 +9935,32 @@ LucidImporter = {};
 									+ getFillColor({FillColor: fillClr || tblFillClr})
 									+ createStyle(mxConstants.STYLE_STROKECOLOR, getColor(borderClr), getColor(tblLnClr))
 									+ (borderW != null ? createStyle(mxConstants.STYLE_STROKEWIDTH, Math.round(parseFloat(borderW) * scale), '1') : '')
-									+ (lnOp? lnOp : tblLnOp) 
+									+ (lnOp? lnOp : tblLnOp)
 									+ fillOp
 									+ 'verticalAlign=' + (vAlign? vAlign : (tblVAlign? tblVAlign : 'middle')) + ';'
 									+ getStrokeStyle({StrokeStyle : borderStyle? borderStyle : (tblStrokeStyle? tblStrokeStyle : 'solid')})
 									+ (txtRot? 'horizontal=0;' : ''));
-							
+
 							cell.vertex = true;
 							cell.value = convertText(cellLbl);
 							cell.style +=
 								addAllStyles(cell.style, p, a, cell, isLastLblHTML) +
-							  (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' : 
+							  (isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
 								getFontSize(cellLbl) +
-								getFontColor(cellLbl) + 
+								getFontColor(cellLbl) +
 								getFontStyle(cellLbl) +
-								getTextAlignment(cellLbl, cell) + 
+								getTextAlignment(cellLbl, cell) +
 								getTextLeftSpacing(cellLbl) +
-								getTextRightSpacing(cellLbl) + 
+								getTextRightSpacing(cellLbl) +
 								getTextTopSpacing(cellLbl) +
 								getTextBottomSpacing(cellLbl)
-							  ) + 
+							  ) +
 								getTextGlobalSpacing(cellLbl) +
 								getTextVerticalAlignment(cellLbl);
 							v.insert(cell);
 							x += w;
 						}
-						
+
 						y += h;
 					}
 				}
@@ -9991,7 +9991,7 @@ LucidImporter = {};
 					item1.geometry.offset = new mxPoint(4, -13);
 					item1.vertex = true;
 					v.insert(item1);
-					
+
 					item1.style += addAllStyles(item1.style, p, a, item1);
 				}
 
@@ -10002,36 +10002,36 @@ LucidImporter = {};
 				text1.style += getLabelStyle(p.Title, isLastLblHTML);
 				p.Text = null;
 				break;
-				
+
 			case 'VSMSharedProcessBlock' :
 				v.style += 'shape=mxgraph.lean_mapping.manufacturing_process_shared;spacingTop=-5;verticalAlign=top;';
 
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var text1 = new mxCell('', new mxGeometry(w * 0.1, h * 0.3, w * 0.8, h * 0.6), 'part=1;');
 				text1.vertex = true;
 				v.insert(text1);
 				text1.value = convertText(p.Resource);
-				text1.style += 	
+				text1.style +=
 					getLabelStyle(p.Resource, isLastLblHTML);
 				text1.style += addAllStyles(text1.style, p, a, text1, isLastLblHTML);
 
 				break;
-				
+
 			case 'VSMWorkcellBlock' :
 				v.style += 'shape=mxgraph.lean_mapping.work_cell;verticalAlign=top;spacingTop=-2;';
-				v.value = convertText(p.Text);				
+				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-		
+
 				break;
 			case 'VSMSafetyBufferStockBlock' :
 			case 'VSMDatacellBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				var itemFullH = h;
-				
+
 				var numItems = parseInt(p.Cells);
 
 				var st = addAllStyles('part=1;', p, a, v);
@@ -10040,10 +10040,10 @@ LucidImporter = {};
 				{
 					itemFullH = itemFullH / numItems;
 				}
-				
+
 				var item = new Array();
 				var line = new Array();
-				
+
 				for (var i = 1; i <= numItems; i++)
 				{
 					item[i] = new mxCell('', new mxGeometry(0, (i - 1) * itemFullH, w, itemFullH), st);
@@ -10052,20 +10052,20 @@ LucidImporter = {};
 					item[i].value = convertText(p["cell_" + i]);
 					item[i].style += getLabelStyle(p["cell_" + i], isLastLblHTML);
 				}
-				
+
 				break;
-			case 'VSMInventoryBlock' : 
+			case 'VSMInventoryBlock' :
 				v.style += 'shape=mxgraph.lean_mapping.inventory_box;verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-		
+
 				break;
 			case 'VSMSupermarketBlock' :
 				v.style += 'strokeColor=none;';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				var itemFullH = h;
-				
+
 				var numItems = parseInt(p.Cells);
 
 				var st = addAllStyles('part=1;fillColor=none;', p, a, v);
@@ -10074,25 +10074,25 @@ LucidImporter = {};
 				{
 					itemFullH = itemFullH / numItems;
 				}
-				
+
 				var item = new Array();
 				var text = new Array();
-				
+
 				for (var i = 1; i <= numItems; i++)
 				{
 					item[i] = new mxCell('', new mxGeometry(w * 0.5, (i - 1) * itemFullH, w * 0.5, itemFullH), 'shape=partialRectangle;left=0;' + st);
 					item[i].vertex = true;
 					v.insert(item[i]);
-					
+
 					text[i] = new mxCell('', new mxGeometry(0, (i - 1) * itemFullH, w, itemFullH), 'strokeColor=none;fillColor=none;part=1;');
 					text[i].vertex = true;
 					v.insert(text[i]);
 					text[i].value = convertText(p["cell_" + i]);
 					text[i].style += getLabelStyle(p["cell_" + i], isLastLblHTML);
 				}
-				
+
 				break;
-			case 'VSMFIFOLaneBlock' : 
+			case 'VSMFIFOLaneBlock' :
 				v.style += 'shape=mxgraph.lean_mapping.fifo_sequence_flow;fontStyle=0;fontSize=18';
 				v.style += addAllStyles(v.style, p, a, v);
 				v.value = 'FIFO';
@@ -10101,18 +10101,18 @@ LucidImporter = {};
 				v.style += 'shape=ellipse;perimeter=ellipsePerimeter;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.17, h * 0.2, 13, 6), 'shape=mxgraph.lean_mapping.go_see_production_scheduling;flipH=1;part=1;whiteSpace=wrap;html=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				break;
 			case 'VSMProductionKanbanBatchBlock' :
 				v.style += 'strokeColor=none;fillColor=none;'
 
 				var st = 'shape=card;size=18;flipH=1;part=1;';
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.1, 0, w * 0.9, h * 0.8), 'shape=mxgraph.lean_mapping.go_see_production_scheduling;flipH=1;part=1;' + st);
 				item1.vertex = true;
 				v.insert(item1);
@@ -10128,9 +10128,9 @@ LucidImporter = {};
 				v.insert(item3);
 				item3.value = convertText(p.Text);
 				item3.style += addAllStyles(item3.style, p, a, item3, isLastLblHTML);
-				
+
 				break;
-			case 'VSMElectronicInformationArrow' : 
+			case 'VSMElectronicInformationArrow' :
 				v.style = 'group;';
 				v.value = convertText(p.Title);
 				v.style += getLabelStyle(p.Title, isLastLblHTML);
@@ -10142,7 +10142,7 @@ LucidImporter = {};
 			case 'AWSRoundedRectangleContainerBlock2' :
 			case 'AWSRoundedRectangleContainerBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				if (p.Spotfleet)
 				{
 					var item1 = new mxCell('', new mxGeometry(0, 0, w, h - 20), 'resizeWidth=1;resizeHeight=1;fillColor=none;align=center;verticalAlign=bottom;spacing=2;rounded=1;arcSize=10;');
@@ -10152,7 +10152,7 @@ LucidImporter = {};
 					v.insert(item1);
 					item1.value = convertText(p.Title);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, 0, 35, 40), 'strokeColor=none;shape=mxgraph.aws3.spot_instance;fillColor=#f58536;');
 					item2.geometry.relative = true;
 					item2.geometry.offset = new mxPoint(30, 0);
@@ -10168,7 +10168,7 @@ LucidImporter = {};
 					v.insert(item1);
 					item1.value = convertText(p.Title);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, 0, 30, 40), 'strokeColor=none;shape=mxgraph.aws3.elastic_beanstalk;fillColor=#759C3E;');
 					item2.geometry.relative = true;
 					item2.geometry.offset = new mxPoint(30, 0);
@@ -10184,7 +10184,7 @@ LucidImporter = {};
 					v.insert(item1);
 					item1.value = convertText(p.Title);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, 0, 32, 40), 'strokeColor=none;shape=mxgraph.aws3.ec2;fillColor=#F58534;');
 					item2.geometry.relative = true;
 					item2.geometry.offset = new mxPoint(30, 0);
@@ -10200,7 +10200,7 @@ LucidImporter = {};
 					v.insert(item1);
 					item1.value = convertText(p.Title);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, 0, 32, 40), 'strokeColor=none;shape=mxgraph.aws3.permissions;fillColor=#146EB4;');
 					item2.geometry.relative = true;
 					item2.geometry.offset = new mxPoint(30, 0);
@@ -10216,7 +10216,7 @@ LucidImporter = {};
 					v.insert(item1);
 					item1.value = convertText(p.Title);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, 0, 60, 40), 'strokeColor=none;shape=mxgraph.aws3.virtual_private_cloud;fillColor=#146EB4;');
 					item2.geometry.relative = true;
 					item2.geometry.offset = new mxPoint(30, 0);
@@ -10232,7 +10232,7 @@ LucidImporter = {};
 					v.insert(item1);
 					item1.value = convertText(p.Title);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, 0, 60, 40), 'strokeColor=none;shape=mxgraph.aws3.cloud;fillColor=#F58534;');
 					item2.geometry.relative = true;
 					item2.geometry.offset = new mxPoint(30, 0);
@@ -10248,7 +10248,7 @@ LucidImporter = {};
 					v.insert(item1);
 					item1.value = convertText(p.Title);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, 0, 25, 40), 'strokeColor=none;shape=mxgraph.aws3.corporate_data_center;fillColor=#7D7C7C;');
 					item2.geometry.relative = true;
 					item2.geometry.offset = new mxPoint(30, 0);
@@ -10267,87 +10267,87 @@ LucidImporter = {};
 				v.style += 'strokeColor=none;shape=mxgraph.aws3.ec2;verticalLabelPosition=bottom;align=center;verticalAlign=top;';
 				v.value = convertText(p.Title);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'AWSRoute53Block2' :
 				v.style += 'strokeColor=none;shape=mxgraph.aws3.route_53;verticalLabelPosition=bottom;align=center;verticalAlign=top;';
 				v.value = convertText(p.Title);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'AWSRDBSBlock2' :
 				v.style += 'strokeColor=none;shape=mxgraph.aws3.rds;verticalLabelPosition=bottom;align=center;verticalAlign=top;';
 				v.value = convertText(p.Title);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'NET_RingNetwork' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
-			   	var cell = new mxCell('', new mxGeometry(w * 0.25, h * 0.25, w * 0.5, h * 0.5), 'ellipse;html=1;strokeColor=#29AAE1;strokeWidth=2;');
-			   	cell.vertex = true;
-			   	v.insert(cell);
-			   	var cells = [cell];
-			   	cell.style += getFillColor(p, a);
-			   	
-			   	var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=none;dashed=0;html=1;strokeColor=#29AAE1;strokeWidth=2;');
-			   	edge.geometry.relative = true;
-		    	edge.edge = true;
-		    	
-		    	addRouterEdge(w * 0.5, 0, edge, select, graph, cells, v, cell);
-		    	addRouterEdge(w * 0.855, h * 0.145, edge, select, graph, cells, v, cell);
-		    	addRouterEdge(w, h * 0.5, edge, select, graph, cells, v, cell);
-		    	addRouterEdge(w * 0.855, h * 0.855, edge, select, graph, cells, v, cell);
-		    	addRouterEdge(w * 0.5, h, edge, select, graph, cells, v, cell);
-		    	addRouterEdge(w * 0.145, h * 0.855, edge, select, graph, cells, v, cell);
-		    	addRouterEdge(0, h * 0.5, edge, select, graph, cells, v, cell);
-		    	addRouterEdge(w * 0.145, h * 0.145, edge, select, graph, cells, v, cell);
+
+				var cell = new mxCell('', new mxGeometry(w * 0.25, h * 0.25, w * 0.5, h * 0.5), 'ellipse;html=1;strokeColor=#29AAE1;strokeWidth=2;');
+				cell.vertex = true;
+				v.insert(cell);
+				var cells = [cell];
+				cell.style += getFillColor(p, a);
+
+				var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=none;dashed=0;html=1;strokeColor=#29AAE1;strokeWidth=2;');
+				edge.geometry.relative = true;
+			edge.edge = true;
+
+			addRouterEdge(w * 0.5, 0, edge, select, graph, cells, v, cell);
+			addRouterEdge(w * 0.855, h * 0.145, edge, select, graph, cells, v, cell);
+			addRouterEdge(w, h * 0.5, edge, select, graph, cells, v, cell);
+			addRouterEdge(w * 0.855, h * 0.855, edge, select, graph, cells, v, cell);
+			addRouterEdge(w * 0.5, h, edge, select, graph, cells, v, cell);
+			addRouterEdge(w * 0.145, h * 0.855, edge, select, graph, cells, v, cell);
+			addRouterEdge(0, h * 0.5, edge, select, graph, cells, v, cell);
+			addRouterEdge(w * 0.145, h * 0.145, edge, select, graph, cells, v, cell);
 				break;
-				
+
 			case 'NET_Ethernet' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
-			   	var cell = new mxCell('', new mxGeometry(0, h * 0.5 - 10, w, 20), 'shape=mxgraph.networks.bus;gradientColor=none;gradientDirection=north;fontColor=#ffffff;perimeter=backbonePerimeter;backboneSize=20;fillColor=#29AAE1;strokeColor=#29AAE1;');
-			   	cell.vertex = true;
-			   	v.insert(cell);
-			   	var cells = [cell];
+
+				var cell = new mxCell('', new mxGeometry(0, h * 0.5 - 10, w, 20), 'shape=mxgraph.networks.bus;gradientColor=none;gradientDirection=north;fontColor=#ffffff;perimeter=backbonePerimeter;backboneSize=20;fillColor=#29AAE1;strokeColor=#29AAE1;');
+				cell.vertex = true;
+				v.insert(cell);
+				var cells = [cell];
 
 				var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'strokeColor=#29AAE1;edgeStyle=none;rounded=0;endArrow=none;html=1;strokeWidth=2;');
 				edge.geometry.relative = true;
 				edge.edge = true;
 
-			   	var cells = [cell];
-		    	var stepX = w / p.NumTopNodes;
-		    	
-			   	for (var i = 0; i < p.NumTopNodes; i++)
-			   	{
-			   		addRouterEdge(stepX * 0.5 + i * stepX, 0, edge, select, graph, cells, v, cell);
-			   	}
-			   	
-		    	stepX = w / p.NumBottomNodes;
-		    	
-			   	for (var i = 0; i < p.NumBottomNodes; i++)
-			   	{
-			   		addRouterEdge(stepX * 0.5 + i * stepX, h, edge, select, graph, cells, v, cell);
-			   	}
-			   	
+				var cells = [cell];
+			var stepX = w / p.NumTopNodes;
+
+				for (var i = 0; i < p.NumTopNodes; i++)
+				{
+					addRouterEdge(stepX * 0.5 + i * stepX, 0, edge, select, graph, cells, v, cell);
+				}
+
+			stepX = w / p.NumBottomNodes;
+
+				for (var i = 0; i < p.NumBottomNodes; i++)
+				{
+					addRouterEdge(stepX * 0.5 + i * stepX, h, edge, select, graph, cells, v, cell);
+				}
+
 				break;
-				
+
 			case 'EE_OpAmp' :
-				v.style += 'shape=mxgraph.electrical.abstract.operational_amp_1;'; 
+				v.style += 'shape=mxgraph.electrical.abstract.operational_amp_1;';
 				v.value = convertText(p.Title);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				if (p.ToggleCharge)
 				{
 					v.style += 'flipV=1;';
 				}
-				
+
 				break;
-				
+
 			case 'EIMessageChannelBlock' :
 			case 'EIDatatypeChannelBlock' :
 			case 'EIInvalidMessageChannelBlock' :
@@ -10356,7 +10356,7 @@ LucidImporter = {};
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				if (obj.Class == 'EIMessageChannelBlock')
 				{
 					var item1 = new mxCell('', new mxGeometry(0.5, 0.5, w * 0.9, 20), 'shape=mxgraph.eip.messageChannel;fillColor=#818181;part=1;');
@@ -10382,62 +10382,62 @@ LucidImporter = {};
 					var item1 = new mxCell('', new mxGeometry(0.5, 0.5, 20, 27), 'shape=cylinder;fillColor=#818181;part=1;');
 					item1.geometry.offset = new mxPoint( -10, -7);
 				}
-				
+
 				item1.geometry.relative = true;
 				item1.vertex = true;
 				v.insert(item1);
 
 				item1.style += addAllStyles(item1.style, p, a, item1);
 
-			   	var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
-			   	edge.geometry.relative = true;
-		    	edge.edge = true;
-		    	
-		    	addFloatingEdge(w * 0.15, h * 0.25, w * 0.85, h * 0.25, edge, select, graph, cells, v, cell);
-		    	
+				var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
+				edge.geometry.relative = true;
+			edge.edge = true;
+
+			addFloatingEdge(w * 0.15, h * 0.25, w * 0.85, h * 0.25, edge, select, graph, cells, v, cell);
+
 				break;
 
 			case 'EIChannelAdapterBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(0, h * 0.07, w * 0.21, h * 0.86), 'fillColor=#FFFF33;part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				var item2 = new mxCell('', new mxGeometry(w * 0.26, h * 0.09, w * 0.2, h * 0.82), 'shape=mxgraph.eip.channel_adapter;fillColor=#4CA3D9;part=1;');
 				item2.vertex = true;
 				v.insert(item2);
 				item2.style += addAllStyles(item2.style, p, a, item2);
-				
+
 				var item3 = new mxCell('', new mxGeometry(1, 0.5, w * 0.35, 20), 'shape=mxgraph.eip.messageChannel;fillColor=#818181;part=1;');
 				item3.geometry.relative = true;
 				item3.geometry.offset = new mxPoint( - w * 0.4, -10);
 				item3.vertex = true;
 				v.insert(item3);
 				item3.style += addAllStyles(item3.style, p, a, item3);
-				
+
 				edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=none;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=2;');
-		    	edge1.geometry.relative = true;
-		    	edge1.edge = true;
-		    	item1.insertEdge(edge1, true);
-		    	item2.insertEdge(edge1, false);
-				edge1.style += getStrokeColor(p, a); 
+			edge1.geometry.relative = true;
+			edge1.edge = true;
+			item1.insertEdge(edge1, true);
+			item2.insertEdge(edge1, false);
+				edge1.style += getStrokeColor(p, a);
 
 				select.push(graph.addCell(edge1, null, null, null, null));
 
 				edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;startArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=2;startFill=1;startSize=2;');
-		    	edge2.geometry.relative = true;
-		    	edge2.edge = true;
-		    	item2.insertEdge(edge2, true);
-		    	item3.insertEdge(edge2, false);
+			edge2.geometry.relative = true;
+			edge2.edge = true;
+			item2.insertEdge(edge2, true);
+			item3.insertEdge(edge2, false);
 
 				select.push(graph.addCell(edge2, null, null, null, null));
-				
+
 				break;
-				
+
 			case 'EIMessageBlock' :
 			case 'EICommandMessageBlock' :
 			case 'EIDocumentMessageBlock' :
@@ -10445,24 +10445,24 @@ LucidImporter = {};
 				v.style += 'strokeColor=none;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(0, 0, 17, 17), 'ellipse;fillColor=#808080;part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				var messagesNum = p.Messages;
 				var oneH = (h - 17) / messagesNum;
 				var item2 = new Array();
 				var edge = new Array();
-				
+
 				for (var i = 0; i < messagesNum; i++)
 				{
 					var currY = oneH * (i + 1) - 3;
- 					item2[i] = new mxCell('', new mxGeometry(w - 20, currY, 20, 20), 'part=1;');
+					item2[i] = new mxCell('', new mxGeometry(w - 20, currY, 20, 20), 'part=1;');
 					item2[i].vertex = true;
 					v.insert(item2[i]);
-					
+
 					switch(obj.Class)
 					{
 						case 'EIMessageBlock' :
@@ -10485,143 +10485,143 @@ LucidImporter = {};
 
 					item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 					edge[i] = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;endArrow=none;dashed=0;html=1;');
-			    	edge[i].geometry.relative = true;
-			    	edge[i].edge = true;
-			    	item1.insertEdge(edge[i], false);
-			    	item2[i].insertEdge(edge[i], true);
-			    	edge[i].style += addAllStyles(edge[i].style, p, a, edge[i]);
+				edge[i].geometry.relative = true;
+				edge[i].edge = true;
+				item1.insertEdge(edge[i], false);
+				item2[i].insertEdge(edge[i], true);
+				edge[i].style += addAllStyles(edge[i].style, p, a, edge[i]);
 
 					var wp = new Array();
 					wp.push(new mxPoint(x + 8.5, y + currY + 10));
-					
+
 					edge[i].geometry.points = wp;
 					select.push(graph.addCell(edge[i], null, null, null, null));
 				}
 
 				break;
-				
+
 			case 'EIMessageEndpointBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.45, h * 0.25, w * 0.3, h * 0.5), 'part=1;fillColor=#ffffff');
 				item1.vertex = true;
 				v.insert(item1);
-	
+
 				item1.style += addAllStyles(item1.style, p, a, item1);
-	
-			   	var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
-			   	edge.geometry.relative = true;
-		    	edge.edge = true;
-		    	
-		    	addFloatingEdge(0, h * 0.5, w * 0.4, h * 0.5, edge, select, graph, cells, v, cell);
-		    	
+
+				var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
+				edge.geometry.relative = true;
+			edge.edge = true;
+
+			addFloatingEdge(0, h * 0.5, w * 0.4, h * 0.5, edge, select, graph, cells, v, cell);
+
 				break;
 			case 'EIPublishSubscribeChannelBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
-			   	var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
-			   	edge1.geometry.relative = true;
-		    	edge1.edge = true;
-		    	addFloatingEdge(w * 0.05, h * 0.5, w * 0.85, h * 0.5, edge1, select, graph, cells, v, cell);
-		    	
-			   	var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
-			   	edge2.geometry.relative = true;
-		    	edge2.edge = true;
-		    	addFloatingEdge(w * 0.05, h * 0.5, w * 0.85, h * 0.15, edge2, select, graph, cells, v, cell);
-		    	
-			   	var edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
-			   	edge3.geometry.relative = true;
-		    	edge3.edge = true;
-		    	addFloatingEdge(w * 0.05, h * 0.5, w * 0.85, h * 0.85, edge3, select, graph, cells, v, cell);
-	    	
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+
+				var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
+				edge1.geometry.relative = true;
+			edge1.edge = true;
+			addFloatingEdge(w * 0.05, h * 0.5, w * 0.85, h * 0.5, edge1, select, graph, cells, v, cell);
+
+				var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
+				edge2.geometry.relative = true;
+			edge2.edge = true;
+			addFloatingEdge(w * 0.05, h * 0.5, w * 0.85, h * 0.15, edge2, select, graph, cells, v, cell);
+
+				var edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
+				edge3.geometry.relative = true;
+			edge3.edge = true;
+			addFloatingEdge(w * 0.05, h * 0.5, w * 0.85, h * 0.85, edge3, select, graph, cells, v, cell);
+
 				break;
-				
+
 			case 'EIMessageBusBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
-			   	var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
-			   	edge1.geometry.relative = true;
-		    	edge1.edge = true;
-		    	edge1.style += getStrokeColor(p, a);
-		    	addFloatingEdge(w * 0.05, h * 0.5, w * 0.95, h * 0.5, edge1, select, graph, cells, v, cell);
-		    	
-			   	var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
-			   	edge2.geometry.relative = true;
-		    	edge2.edge = true;
-		    	edge2.style += getStrokeColor(p, a);
-		    	addFloatingEdge(w * 0.3, h * 0.1, w * 0.3, h * 0.5, edge2, select, graph, cells, v, cell);
-		    	
-			   	var edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
-			   	edge3.geometry.relative = true;
-		    	edge3.edge = true;
-		    	edge3.style += getStrokeColor(p, a);
-		    	addFloatingEdge(w * 0.7, h * 0.1, w * 0.7, h * 0.5, edge3, select, graph, cells, v, cell);
-		    	
-			   	var edge4 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
-			   	edge4.geometry.relative = true;
-		    	edge4.edge = true;
-		    	edge4.style += getStrokeColor(p, a);
-		    	addFloatingEdge(w * 0.5, h * 0.5, w * 0.5, h * 0.9, edge4, select, graph, cells, v, cell);
-	    	
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+
+				var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
+				edge1.geometry.relative = true;
+			edge1.edge = true;
+			edge1.style += getStrokeColor(p, a);
+			addFloatingEdge(w * 0.05, h * 0.5, w * 0.95, h * 0.5, edge1, select, graph, cells, v, cell);
+
+				var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
+				edge2.geometry.relative = true;
+			edge2.edge = true;
+			edge2.style += getStrokeColor(p, a);
+			addFloatingEdge(w * 0.3, h * 0.1, w * 0.3, h * 0.5, edge2, select, graph, cells, v, cell);
+
+				var edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
+				edge3.geometry.relative = true;
+			edge3.edge = true;
+			edge3.style += getStrokeColor(p, a);
+			addFloatingEdge(w * 0.7, h * 0.1, w * 0.7, h * 0.5, edge3, select, graph, cells, v, cell);
+
+				var edge4 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;dashed=0;html=1;strokeWidth=1;endFill=1;endSize=4;startArrow=block;startFill=1;startSize=4;');
+				edge4.geometry.relative = true;
+			edge4.edge = true;
+			edge4.style += getStrokeColor(p, a);
+			addFloatingEdge(w * 0.5, h * 0.5, w * 0.5, h * 0.9, edge4, select, graph, cells, v, cell);
+
 				break;
-				
+
 			case 'EIRequestReplyBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.2, h * 0.21, w * 0.16, h * 0.24), 'part=1;fillColor=#ffffff;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
 
-			   	var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
-			   	edge1.geometry.relative = true;
-		    	edge1.edge = true;
-		    	
-		    	addFloatingEdge(w * 0.45, h * 0.33, w * 0.8, h * 0.33, edge1, select, graph, cells, v, cell);
-		    	
+				var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
+				edge1.geometry.relative = true;
+			edge1.edge = true;
+
+			addFloatingEdge(w * 0.45, h * 0.33, w * 0.8, h * 0.33, edge1, select, graph, cells, v, cell);
+
 				var item2 = new mxCell('', new mxGeometry(w * 0.64, h * 0.55, w * 0.16, h * 0.24), 'part=1;fillColor=#ffffff;');
 				item2.vertex = true;
 				v.insert(item2);
 				item2.style += addAllStyles(item2.style, p, a, item2);
 
-			   	var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
-			   	edge2.geometry.relative = true;
-		    	edge2.edge = true;
-		    	
-		    	addFloatingEdge(w * 0.55, h * 0.67, w * 0.2, h * 0.67, edge2, select, graph, cells, v, cell);
-		    	
+				var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=none;rounded=0;endArrow=block;dashed=0;html=1;strokeColor=#818181;strokeWidth=1;endFill=1;endSize=6;');
+				edge2.geometry.relative = true;
+			edge2.edge = true;
+
+			addFloatingEdge(w * 0.55, h * 0.67, w * 0.2, h * 0.67, edge2, select, graph, cells, v, cell);
+
 				break;
 
 			case 'EIReturnAddressBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.1, h * 0.15, w * 0.8, h * 0.7), 'part=1;shape=mxgraph.eip.retAddr;fillColor=#FFE040;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				break;
-				
+
 			case 'EICorrelationIDBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.04, h * 0.06, w * 0.18, h * 0.28), 'ellipse;fillColor=#808080;part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				item2 = new mxCell('', new mxGeometry(w * 0.2, h * 0.56, w * 0.2, h * 0.32), 'part=1;');
 				item2.vertex = true;
 				v.insert(item2);
@@ -10631,32 +10631,32 @@ LucidImporter = {};
 				item1.style += addAllStyles(item1.style, p, a, item1);
 
 				edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;endArrow=none;dashed=0;html=1;part=1;');
-		    	edge1.geometry.relative = true;
-		    	edge1.edge = true;
-		    	item1.insertEdge(edge1, false);
-		    	item2.insertEdge(edge1, true);
-		    	edge1.style += addAllStyles(edge1.style, p, a, edge1);
+			edge1.geometry.relative = true;
+			edge1.edge = true;
+			item1.insertEdge(edge1, false);
+			item2.insertEdge(edge1, true);
+			edge1.style += addAllStyles(edge1.style, p, a, edge1);
 
 				var wp = new Array();
 				wp.push(new mxPoint(x + w * 0.13, y + h * 0.72));
-				
+
 				edge1.geometry.points = wp;
 				select.push(graph.addCell(edge1, null, null, null, null));
-	
+
 				var item3 = new mxCell('', new mxGeometry(w * 0.6, h * 0.06, w * 0.18, h * 0.28), 'ellipse;fillColor=#808080;part=1;');
 				item3.vertex = true;
 				v.insert(item3);
-				item3.style += 
-					getStrokeColor(p, a) + 
+				item3.style +=
+					getStrokeColor(p, a) +
 					getStrokeWidth(p);
 				item3.style += addAllStyles(item3.style, p, a, item3);
-				
+
 				item4 = new mxCell('', new mxGeometry(w * 0.76, h * 0.56, w * 0.2, h * 0.32), 'part=1;');
 				item4.vertex = true;
 				v.insert(item4);
-				item4.style += 
-					getStrokeColor(p, a) + 
-					getOpacity(p, a, item4) + 
+				item4.style +=
+					getStrokeColor(p, a) +
+					getOpacity(p, a, item4) +
 					getStrokeWidth(p) +
 					getStrokeStyle(p);
 
@@ -10665,60 +10665,60 @@ LucidImporter = {};
 				item4.style += addAllStyles(item4.style, p, a, item4);
 
 				edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;endArrow=none;dashed=0;html=1;part=1;');
-		    	edge2.geometry.relative = true;
-		    	edge2.edge = true;
-		    	item3.insertEdge(edge2, false);
-		    	item4.insertEdge(edge2, true);
-		    	edge2.style += addAllStyles(edge2.style, p, a, edge2);
+			edge2.geometry.relative = true;
+			edge2.edge = true;
+			item3.insertEdge(edge2, false);
+			item4.insertEdge(edge2, true);
+			edge2.style += addAllStyles(edge2.style, p, a, edge2);
 
 				var wp2 = new Array();
 				wp2.push(new mxPoint(x + w * 0.69, y + h * 0.72));
-				
+
 				edge2.geometry.points = wp2;
 				select.push(graph.addCell(edge2, null, null, null, null));
-	
+
 				edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;endSize=6;part=1;');
-		    	edge3.geometry.relative = true;
-		    	edge3.edge = true;
-		    	item1.insertEdge(edge3, false);
-		    	item3.insertEdge(edge3, true);
+			edge3.geometry.relative = true;
+			edge3.edge = true;
+			item1.insertEdge(edge3, false);
+			item3.insertEdge(edge3, true);
 				edge3.style += addAllStyles(edge3.style, p, a, edge3);
 
 				select.push(graph.addCell(edge3, null, null, null, null));
-				
+
 				break;
 
 			case 'EIMessageSequenceBlock' :
-				
+
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('1', new mxGeometry(w * 0.2, h * 0.4, w * 0.1, h * 0.19), 'fontStyle=1;fillColor=#ffffff;fontSize=' + defaultFontSize + ';part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				var item2 = new mxCell('2', new mxGeometry(w * 0.45, h * 0.4, w * 0.1, h * 0.19), 'fontStyle=1;fillColor=#ffffff;fontSize=' + defaultFontSize + ';part=1;');
 				item2.vertex = true;
 				v.insert(item2);
 				item2.style += addAllStyles(item2.style, p, a, item2);
-				
+
 				var item3 = new mxCell('3', new mxGeometry(w * 0.7, h * 0.4, w * 0.1, h * 0.19), 'fontStyle=1;fillColor=#ffffff;fontSize=' + defaultFontSize + ';part=1;');
 				item3.vertex = true;
 				v.insert(item3);
 				item3.style += addAllStyles(item3.style, p, a, item3);
-				
+
 				var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'curved=1;endArrow=block;html=1;endSize=3;part=1;');
 				item1.insertEdge(edge1, false);
 				item2.insertEdge(edge1, true);
-				
+
 				edge1.geometry.points = [new mxPoint(x + w * 0.375, y + h * 0.15)];
 				edge1.geometry.relative = true;
 				edge1.edge = true;
 				edge1.style += addAllStyles(edge1.style, p, a, edge1);
 				select.push(graph.addCell(edge1, null, null, null, null));
-				
+
 				var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'curved=1;endArrow=block;html=1;endSize=3;part=1;');
 				item2.insertEdge(edge2, false);
 				item3.insertEdge(edge2, true);
@@ -10727,27 +10727,27 @@ LucidImporter = {};
 				edge2.edge = true;
 				edge2.style += addAllStyles(edge2.style, p, a, edge2);
 				select.push(graph.addCell(edge2, null, null, null, null));
-				
+
 				break;
-				
+
 			case 'EIMessageExpirationBlock' :
-				
+
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.3, h * 0.2, w * 0.4, h * 0.6), 'shape=mxgraph.ios7.icons.clock;fillColor=#ffffff;flipH=1;part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				break;
-				
+
 			case 'EIMessageBrokerBlock' :
 				v.style += 'strokeColor=none;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.38, h * 0.42, w * 0.24, h * 0.16), 'part=1;fillColor=#aefe7d;');
 				item1.vertex = true;
 				v.insert(item1);
@@ -10789,35 +10789,35 @@ LucidImporter = {};
 				edge1.edge = true;
 				edge1.style += addAllStyles(edge1.style, p, a, edge1);
 				select.push(graph.addCell(edge1, null, null, null, null));
-				
+
 				var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'endArrow=none;part=1;');
 				item1.insertEdge(edge2, false);
 				item3.insertEdge(edge2, true);
 				edge2.edge = true;
 				edge2.style += addAllStyles(edge2.style, p, a, edge2);
 				select.push(graph.addCell(edge2, null, null, null, null));
-				
+
 				var edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'endArrow=none;part=1;');
 				item1.insertEdge(edge3, false);
 				item4.insertEdge(edge3, true);
 				edge3.edge = true;
 				edge3.style += addAllStyles(edge3.style, p, a, edge3);
 				select.push(graph.addCell(edge3, null, null, null, null));
-				
+
 				var edge4 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'endArrow=none;part=1;');
 				item1.insertEdge(edge4, false);
 				item5.insertEdge(edge4, true);
 				edge4.edge = true;
 				edge4.style += addAllStyles(edge4.style, p, a, edge4);
 				select.push(graph.addCell(edge4, null, null, null, null));
-				
+
 				var edge5 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'endArrow=none;part=1;');
 				item1.insertEdge(edge5, false);
 				item6.insertEdge(edge5, true);
 				edge5.edge = true;
 				edge5.style += addAllStyles(edge5.style, p, a, edge5);
 				select.push(graph.addCell(edge5, null, null, null, null));
-				
+
 				var edge6 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'endArrow=none;part=1;');
 				item1.insertEdge(edge6, false);
 				item7.insertEdge(edge6, true);
@@ -10826,61 +10826,61 @@ LucidImporter = {};
 				select.push(graph.addCell(edge6, null, null, null, null));
 
 				break;
-			case 'EIDurableSubscriberBlock' :	
+			case 'EIDurableSubscriberBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
-			   	var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;endFill=1;endSize=6;');
-			   	edge1.geometry.relative = true;
-		    	edge1.edge = true;
-		    	addFloatingEdge(w * 0.05, h * 0.5, w * 0.6, h * 0.25, edge1, select, graph, cells, v, cell);
-		    	
-			   	var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;endFill=1;endSize=6;');
-			   	edge2.geometry.relative = true;
-		    	edge2.edge = true;
-		    	addFloatingEdge(w * 0.05, h * 0.5, w * 0.6, h * 0.75, edge2, select, graph, cells, v, cell);
-		    	
+
+				var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;endFill=1;endSize=6;');
+				edge1.geometry.relative = true;
+			edge1.edge = true;
+			addFloatingEdge(w * 0.05, h * 0.5, w * 0.6, h * 0.25, edge1, select, graph, cells, v, cell);
+
+				var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=elbowEdgeStyle;rounded=0;endArrow=block;endFill=1;endSize=6;');
+				edge2.geometry.relative = true;
+			edge2.edge = true;
+			addFloatingEdge(w * 0.05, h * 0.5, w * 0.6, h * 0.75, edge2, select, graph, cells, v, cell);
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.7, h * 0.1, w * 0.15, h * 0.32), 'shape=mxgraph.eip.durable_subscriber;part=1;fillColor=#818181;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
 
 				break;
-				
+
 			case 'EIControlBusBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.25, h * 0.25, w * 0.5, h * 0.5), 'shape=mxgraph.eip.control_bus;part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-	
+
 				break;
-				
+
 			case 'EIMessageHistoryBlock' :
 				v.style += 'strokeColor=none;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(0, 0, 17, 17), 'ellipse;fillColor=#808080;part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-				
+
 				var item3 = new mxCell('', new mxGeometry(w - 45, 30, 30, 20), 'shape=mxgraph.mockup.misc.mail2;fillColor=#FFE040;part=1;');
 				item3.vertex = true;
 				v.insert(item3);
 				item3.style += addAllStyles(item3.style, p, a, item3);
-				
+
 				edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;endArrow=none;dashed=0;html=1;');
-		    	edge3.geometry.relative = true;
-		    	edge3.edge = true;
-		    	item1.insertEdge(edge3, false);
-		    	item3.insertEdge(edge3, true);
-		    	edge3.style += addAllStyles(edge3.style, p, a, edge3);
+			edge3.geometry.relative = true;
+			edge3.edge = true;
+			item1.insertEdge(edge3, false);
+			item3.insertEdge(edge3, true);
+			edge3.style += addAllStyles(edge3.style, p, a, edge3);
 
 				edge3.geometry.points = [new mxPoint(x + 8.5, y + 40)];
 				select.push(graph.addCell(edge3, null, null, null, null));
@@ -10890,16 +10890,16 @@ LucidImporter = {};
 				v.insert(item4);
 				item4.value = convertText(p.message_0);
 				item4.style += getLabelStyle(p.message_0, isLastLblHTML);
-				
+
 				item4.style += addAllStyles(item4.style, p, a, item4, isLastLblHTML);
 
 				edge4 = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;endArrow=none;dashed=0;html=1;');
-		    	edge4.geometry.relative = true;
-		    	edge4.edge = true;
+			edge4.geometry.relative = true;
+			edge4.edge = true;
 
-		    	item1.insertEdge(edge4, false);
-		    	item4.insertEdge(edge4, true);
-		    	edge4.style += addAllStyles(edge4.style, p, a, edge4);
+			item1.insertEdge(edge4, false);
+			item4.insertEdge(edge4, true);
+			edge4.style += addAllStyles(edge4.style, p, a, edge4);
 
 				edge4.geometry.points = [new mxPoint(x + 8.5, y + h - 10)];
 				select.push(graph.addCell(edge4, null, null, null, null));
@@ -10908,7 +10908,7 @@ LucidImporter = {};
 				var oneH = (h - 75) / messagesNum;
 				var item2 = new Array();
 				var edge = new Array();
-				
+
 				for (var i = 0; i < messagesNum; i++)
 				{
 					var currY = oneH * (i + 1) + 30;
@@ -10917,25 +10917,25 @@ LucidImporter = {};
 					item2[i].value = convertText(p['message_' + (i + 1)]);
 					item2.style += getLabelStyle(p['message_' + (i + 1)], isLastLblHTML);
 					v.insert(item2[i]);
-					
+
 					item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
-	
+
 					edge[i] = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;endArrow=none;dashed=0;html=1;');
-			    	edge[i].geometry.relative = true;
-			    	edge[i].edge = true;
-			    	item3.insertEdge(edge[i], false);
-			    	item2[i].insertEdge(edge[i], true);
-			    	edge[i].style += addAllStyles(edge[i].style, p, a, edge[i]);
-	
+				edge[i].geometry.relative = true;
+				edge[i].edge = true;
+				item3.insertEdge(edge[i], false);
+				item2[i].insertEdge(edge[i], true);
+				edge[i].style += addAllStyles(edge[i].style, p, a, edge[i]);
+
 					var wp = new Array();
 					wp.push(new mxPoint(x + w - 30, y + currY + 10));
-					
+
 					edge[i].geometry.points = wp;
 					select.push(graph.addCell(edge[i], null, null, null, null));
 				}
-	
+
 				break;
-				
+
 			case 'Equation' :
 				LucidImporter.hasMath = true;
 				v.style += 'strokeColor=none;';
@@ -10950,14 +10950,14 @@ LucidImporter = {};
 					v.style += 'flipV=1;'
 				}
 
-		    	v.style += addAllStyles(v.style, p, a, v);
+			v.style += addAllStyles(v.style, p, a, v);
 
 				break;
 			case 'fpWall' :
 				v.style += 'labelPosition=center;verticalAlign=bottom;verticalLabelPosition=top;';
 				v.value = convertText(p);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				v.style = v.style.replace('rotation=180;', ''); //180 rotation cause the labels to be upside down which doesn't match Lucid 
+				v.style = v.style.replace('rotation=180;', ''); //180 rotation cause the labels to be upside down which doesn't match Lucid
 			break;
 			case 'fpDoubleDoor' :
 				v.style += 'shape=mxgraph.floorplan.doorDouble;';
@@ -10966,15 +10966,15 @@ LucidImporter = {};
 				{
 					v.style += 'flipV=1;'
 				}
-	
-		    	v.style += addAllStyles(v.style, p, a, v);
+
+			v.style += addAllStyles(v.style, p, a, v);
 
 				break;
-				
+
 			case 'fpRestroomLights' :
 				v.style += 'strokeColor=none;fillColor=none;';
-		    	v.style += addAllStyles(v.style, p, a, v);
-				
+			v.style += addAllStyles(v.style, p, a, v);
+
 				var item1 = new mxCell('', new mxGeometry(0, 0, w, h * 0.25), 'part=1;');
 				item1.vertex = true;
 				v.insert(item1);
@@ -10984,7 +10984,7 @@ LucidImporter = {};
 				var lightOffset = w * 0.02;
 				var lightW = (w - lightOffset * 2) / p.LightCount;
 				var trueW = lightW * 0.8;
-				
+
 				for (var i = 0; i < p.LightCount; i++)
 				{
 					item2[i] = new mxCell('', new mxGeometry(lightOffset + lightW * i + (lightW - trueW) / 2, h * 0.25, trueW, h * 0.75), 'ellipse;part=1;');
@@ -10992,16 +10992,16 @@ LucidImporter = {};
 					v.insert(item2[i]);
 					item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 				}
-				
+
 				break;
-				
+
 			case 'fpRestroomSinks' :
 				v.style += 'strokeColor=none;fillColor=none;';
-		    	v.style += addAllStyles(v.style, p, a, v);
-				
+			v.style += addAllStyles(v.style, p, a, v);
+
 				var item1 = new Array();
 				var sinkW = w / p.SinkCount;
-				
+
 				for (var i = 0; i < p.SinkCount; i++)
 				{
 					item1[i] = new mxCell('', new mxGeometry(sinkW * i, 0, sinkW, h), 'part=1;shape=mxgraph.floorplan.sink_2;');
@@ -11009,28 +11009,28 @@ LucidImporter = {};
 					v.insert(item1[i]);
 					item1[i].style += addAllStyles(item1[i].style, p, a, item1[i]);
 				}
-				
+
 				break;
-				
+
 			case 'fpRestroomStalls' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				var wallW = w * 0.1 / p.StallCount;
-				
+
 				var item1 = new mxCell('', new mxGeometry(0, 0, wallW, h), 'fillColor=#000000;part=1;');
 				item1.vertex = true;
 				v.insert(item1);
-		    	item1.style += addAllStyles(item1.style, p, a, item1);
-				
+			item1.style += addAllStyles(item1.style, p, a, item1);
+
 				var stallW = (w - wallW) / p.StallCount;
-				
+
 				var wall = new Array();
 				var toilet = new Array();
 				var door = new Array();
 				var paper = new Array();
-				
+
 				var fc = getStrokeColor(p, a);
-				
+
 				if (fc == '')
 				{
 					fc = '#000000;'
@@ -11039,11 +11039,11 @@ LucidImporter = {};
 				{
 					fc = fc.replace('stokreColor=', '');
 				}
-				
-				var wallStyle = 'part=1;fillColor=' + fc; 
+
+				var wallStyle = 'part=1;fillColor=' + fc;
 				wallStyle += addAllStyles(wallStyle, p, a, v);
 				var otherStyle = addAllStyles('', p, a, v);
-				
+
 				for (var i = 0; i < p.StallCount; i++)
 				{
 					wall[i] = new mxCell('', new mxGeometry((i + 1) * stallW, 0, wallW, h), wallStyle);
@@ -11054,26 +11054,26 @@ LucidImporter = {};
 					door[i].vertex = true;
 					v.insert(door[i]);
 					door[i].style += otherStyle;
-					
+
 					toilet[i] = new mxCell('', new mxGeometry(wallW + i * stallW + (stallW - wallW) * 0.2, 0, (stallW - wallW) * 0.6, (stallW - wallW) * 0.8), 'shape=mxgraph.floorplan.toilet;part=1;');
 					toilet[i].vertex = true;
 					v.insert(toilet[i]);
 					toilet[i].style += otherStyle;
-					
+
 					paper[i] = new mxCell('', new mxGeometry(wallW + i * stallW, h * 0.42, (stallW - wallW) * 0.15, (stallW - wallW) * 0.12), 'part=1;');
 					paper[i].vertex = true;
 					v.insert(paper[i]);
 					paper[i].style += otherStyle;
 				}
-				
+
 				break;
 			case 'PEOneToMany' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
-		    	var edgeStyle = 'edgeStyle=none;endArrow=none;part=1;';
+
+			var edgeStyle = 'edgeStyle=none;endArrow=none;part=1;';
 
 				var fc = getStrokeColor(p, a);
-				
+
 				if (fc == '')
 				{
 					fc = '#000000;'
@@ -11082,42 +11082,42 @@ LucidImporter = {};
 				{
 					fc = fc.replace('strokeColor=', '');
 				}
-				
+
 				var endStyle = 'shape=triangle;part=1;fillColor=' + fc;
 				endStyle += addAllStyles(endStyle, p, a, v);
-		    	
-			   	var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), edgeStyle);
-			   	edge1.geometry.relative = true;
-		    	edge1.edge = true;
-		    	
-		    	addFloatingEdge(0, h * 0.5, w * 0.65, h * 0.5, edge1, select, graph, cells, v, cell);
-		    	
-		    	var itemH = h / p.numLines;
-		    	var edge2 = new Array();
-		    	var endArrow = new Array();
-		    	
-		    	for (var i = 0; i < p.numLines; i++)
-		    	{
-				   	edge2[i] = new mxCell('', new mxGeometry(0, 0, 0, 0), edgeStyle);
-				   	edge2[i].geometry.relative = true;
-			    	edge2[i].edge = true;
-			    	
-			    	addFloatingEdge(w * 0.65, h * 0.5, w * 0.96, (i + 0.5) * itemH, edge2[i], select, graph, cells, v, cell);
 
-			    	endArrow[i] = new mxCell('', new mxGeometry(w * 0.95, (i + 0.2) * itemH, w * 0.05, itemH * 0.6), endStyle);
-			    	endArrow[i].vertex = true;
+				var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), edgeStyle);
+				edge1.geometry.relative = true;
+			edge1.edge = true;
+
+			addFloatingEdge(0, h * 0.5, w * 0.65, h * 0.5, edge1, select, graph, cells, v, cell);
+
+			var itemH = h / p.numLines;
+			var edge2 = new Array();
+			var endArrow = new Array();
+
+			for (var i = 0; i < p.numLines; i++)
+			{
+					edge2[i] = new mxCell('', new mxGeometry(0, 0, 0, 0), edgeStyle);
+					edge2[i].geometry.relative = true;
+				edge2[i].edge = true;
+
+				addFloatingEdge(w * 0.65, h * 0.5, w * 0.96, (i + 0.5) * itemH, edge2[i], select, graph, cells, v, cell);
+
+				endArrow[i] = new mxCell('', new mxGeometry(w * 0.95, (i + 0.2) * itemH, w * 0.05, itemH * 0.6), endStyle);
+				endArrow[i].vertex = true;
 					v.insert(endArrow[i]);
-		    	}
-				
+			}
+
 				break;
-				
+
 			case 'PEMultilines' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
-		    	var edgeStyle = 'edgeStyle=none;endArrow=none;part=1;';
+
+			var edgeStyle = 'edgeStyle=none;endArrow=none;part=1;';
 
 				var fc = getStrokeColor(p, a);
-				
+
 				if (fc == '')
 				{
 					fc = '#000000;'
@@ -11126,33 +11126,33 @@ LucidImporter = {};
 				{
 					fc = fc.replace('strokeColor=', '');
 				}
-				
+
 				var endStyle = 'shape=triangle;part=1;fillColor=' + fc;
 				endStyle += addAllStyles(endStyle, p, a, v);
-		    	
-		    	var itemH = h / p.numLines;
-		    	var edge2 = new Array();
-		    	var endArrow = new Array();
-		    	
-		    	for (var i = 0; i < p.numLines; i++)
-		    	{
-				   	edge2[i] = new mxCell('', new mxGeometry(0, 0, 0, 0), edgeStyle);
-				   	edge2[i].geometry.relative = true;
-			    	edge2[i].edge = true;
-			    	
-			    	addFloatingEdge(0, (i + 0.5) * itemH, w * 0.96, (i + 0.5) * itemH, edge2[i], select, graph, cells, v, cell);
 
-			    	endArrow[i] = new mxCell('', new mxGeometry(w * 0.95, (i + 0.2) * itemH, w * 0.05, itemH * 0.6), endStyle);
-			    	endArrow[i].vertex = true;
+			var itemH = h / p.numLines;
+			var edge2 = new Array();
+			var endArrow = new Array();
+
+			for (var i = 0; i < p.numLines; i++)
+			{
+					edge2[i] = new mxCell('', new mxGeometry(0, 0, 0, 0), edgeStyle);
+					edge2[i].geometry.relative = true;
+				edge2[i].edge = true;
+
+				addFloatingEdge(0, (i + 0.5) * itemH, w * 0.96, (i + 0.5) * itemH, edge2[i], select, graph, cells, v, cell);
+
+				endArrow[i] = new mxCell('', new mxGeometry(w * 0.95, (i + 0.2) * itemH, w * 0.05, itemH * 0.6), endStyle);
+				endArrow[i].vertex = true;
 					v.insert(endArrow[i]);
-		    	}
-				
+			}
+
 				break;
-				
+
 			case 'PEVesselBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
-				
+
 				switch (p.vesselType)
 				{
 					case 1 :
@@ -11163,10 +11163,10 @@ LucidImporter = {};
 						break;
 				}
 
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 
 				break;
-				
+
 			case 'PEClosedTankBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
@@ -11179,10 +11179,10 @@ LucidImporter = {};
 				{
 					v.style += 'shape=mxgraph.pid.vessels.tank_(boot);';
 				}
-				
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 				break;
-				
+
 			case 'PEColumnBlock' :
 				v.style += 'verticalLabelPosition=bottom;verticalAlign=top;';
 				v.value = convertText(p.Text);
@@ -11195,89 +11195,89 @@ LucidImporter = {};
 				{
 					v.style += 'shape=mxgraph.pid.vessels.tank;';
 				}
-				
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 
 				break;
-				
+
 			case 'PECompressorTurbineBlock' :
-				v.style += 'strokeColor=none;fillColor=none;'; 
+				v.style += 'strokeColor=none;fillColor=none;';
 				v.value = convertText(p.Text);
-		    	v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+			v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
+
 				var item1 = new mxCell('', new mxGeometry(0, h * 0.2, w, h * 0.6), 'part=1;shape=trapezoid;perimeter=trapezoidPerimeter;direction=south;');
 				item1.vertex = true;
 				v.insert(item1);
-				item1.style += st; 
+				item1.style += st;
 				item1.style += addAllStyles(item1.style, p, a, item1);
 
 				var st = 'endSize=4;endArrow=block;endFill=1;';
-				
+
 				if (p.compressorType == 0)
 				{
-				   	var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
-				   	edge1.geometry.relative = true;
-			    	edge1.edge = true;
-					edge1.style += st; 
+					var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
+					edge1.geometry.relative = true;
+				edge1.edge = true;
+					edge1.style += st;
 					edge1.style += addAllStyles(edge1.style, p, a, edge1);
-			    	
-			    	addFloatingEdge(0, 0, 0, h * 0.2, edge1, select, graph, cells, v, cell);
-					
-				   	var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
-				   	edge2.geometry.relative = true;
-			    	edge2.edge = true;
-					edge2.style += st; 
+
+				addFloatingEdge(0, 0, 0, h * 0.2, edge1, select, graph, cells, v, cell);
+
+					var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
+					edge2.geometry.relative = true;
+				edge2.edge = true;
+					edge2.style += st;
 					edge2.style += addAllStyles(edge2.style, p, a, edge2);
-			    	
-			    	addFloatingEdge(w, h * 0.67, w, h, edge2, select, graph, cells, v, cell);
+
+				addFloatingEdge(w, h * 0.67, w, h, edge2, select, graph, cells, v, cell);
 				}
 				else
 				{
-					
+
 					item1.style += 'flipH=1;'
-				   	var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
-				   	edge1.geometry.relative = true;
-			    	edge1.edge = true;
-					edge1.style += st; 
+					var edge1 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
+					edge1.geometry.relative = true;
+				edge1.edge = true;
+					edge1.style += st;
 					edge1.style += addAllStyles(edge1.style, p, a, edge1);
-			    	
-			    	addFloatingEdge(0, 0, 0, h * 0.33, edge1, select, graph, cells, v, cell);
-					
-				   	var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
-				   	edge2.geometry.relative = true;
-			    	edge2.edge = true;
-					edge2.style += st; 
+
+				addFloatingEdge(0, 0, 0, h * 0.33, edge1, select, graph, cells, v, cell);
+
+					var edge2 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
+					edge2.geometry.relative = true;
+				edge2.edge = true;
+					edge2.style += st;
 					edge2.style += addAllStyles(edge2.style, p, a, edge2);
-			    	
-			    	addFloatingEdge(w, h * 0.8, w, h, edge2, select, graph, cells, v, cell);
+
+				addFloatingEdge(w, h * 0.8, w, h, edge2, select, graph, cells, v, cell);
 				}
 
-		    	if (p.centerLineType == 1)
-		    	{
-				   	var edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
-				   	edge3.geometry.relative = true;
-			    	edge3.edge = true;
-					edge3.style += st; 
+			if (p.centerLineType == 1)
+			{
+					var edge3 = new mxCell('', new mxGeometry(0, 0, 0, 0), '');
+					edge3.geometry.relative = true;
+				edge3.edge = true;
+					edge3.style += st;
 					edge3.style += addAllStyles(edge3.style, p, a, edge3);
-			    	
-			    	addFloatingEdge(w * 0.2, h * 0.5, w * 0.8, h * 0.5, edge3, select, graph, cells, v, cell);
-		    	}
-		    	
+
+				addFloatingEdge(w * 0.2, h * 0.5, w * 0.8, h * 0.5, edge3, select, graph, cells, v, cell);
+			}
+
 				break;
-				
+
 			case 'PEMotorDrivenTurbineBlock' :
-				
-				v.style += 'shape=ellipse;perimeter=ellipsePerimeter;'; 
+
+				v.style += 'shape=ellipse;perimeter=ellipsePerimeter;';
 				v.value = convertText(p.Text);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item1 = new mxCell('', new mxGeometry(w * 0.2, h * 0.2, w * 0.6, h * 0.6), 'part=1;shape=trapezoid;perimeter=trapezoidPerimeter;direction=south;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.style += addAllStyles(item1.style, p, a, item1);
-			
+
 				break;
-				
+
 			case 'PEFanBlades2Block' :
 				break;
 			case 'PECentrifugalPumpBlock' :
@@ -11309,9 +11309,9 @@ LucidImporter = {};
 						v.style += 'shape=mxgraph.pid2inst.progLogCont;';
 						break;
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				if (obj.Class == 'PEIndicator2Block' || obj.Class == 'PESharedIndicator2Block')
 				{
 					//scale labels to width
@@ -11321,7 +11321,7 @@ LucidImporter = {};
 					item1.value = convertText(p.TopText);
 					item1.style += getLabelStyle(p.TopText, isLastLblHTML);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, w * 0.5, w, w * 0.5), 'part=1;strokeColor=none;fillColor=none;');
 					item2.vertex = true;
 					v.insert(item2);
@@ -11338,7 +11338,7 @@ LucidImporter = {};
 					item1.value = convertText(p.TopText);
 					item1.style += getLabelStyle(p.TopText, isLastLblHTML);
 					item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-					
+
 					var item2 = new mxCell('', new mxGeometry(0, h * 0.5, w, h * 0.5), 'part=1;strokeColor=none;fillColor=none;');
 					item2.vertex = true;
 					v.insert(item2);
@@ -11346,7 +11346,7 @@ LucidImporter = {};
 					item2.style += getLabelStyle(p.BotText, isLastLblHTML);
 					item2.style += addAllStyles(item2.style, p, a, item2, isLastLblHTML);
 				}
-				
+
 				switch(p.instrumentLocation)
 				{
 					case 0 :
@@ -11362,17 +11362,17 @@ LucidImporter = {};
 						v.style += 'mounting=local;';
 						break;
 				}
-				
+
 				break;
-				
+
 			case 'PEGateValveBlock' :
 			case 'PEGlobeValveBlock' :
 			case 'PEAngleValveBlock' :
 			case 'PEAngleGlobeValveBlock' :
 			case 'PEPoweredValveBlock' :
-				
+
 				var actuator = false;
-				
+
 				if (obj.Class == 'PEPoweredValveBlock')
 				{
 					if (p.poweredHandOperated != 1)
@@ -11394,7 +11394,7 @@ LucidImporter = {};
 					var b = p.BoundingBox;
 
 					var oldH = b.h;
-					
+
 					if (obj.Class == 'PEAngleValveBlock' || obj.Class == 'PEAngleGlobeValveBlock')
 					{
 						b.h = b.h * 0.7;
@@ -11403,36 +11403,36 @@ LucidImporter = {};
 					{
 						b.h = b.h * 0.6;
 					}
-					
+
 					v = new mxCell('', new mxGeometry(Math.round(b.x * scale + dx), Math.round((b.y + oldH - b.h) * scale + dy),
 							Math.round(b.w * scale), Math.round(b.h * scale)), '');
 				    v.vertex = true;
 				    updateCell(v, obj, graph);
 				}
-				
+
 				if (obj.Class == 'PEPoweredValveBlock')
 				{
-					v.style += 'shape=mxgraph.pid2valves.valve;verticalLabelPosition=bottom;verticalAlign=top;'; 
+					v.style += 'shape=mxgraph.pid2valves.valve;verticalLabelPosition=bottom;verticalAlign=top;';
 					v.style += addAllStyles(v.style, p, a, v);
-					
+
 						if (p.poweredHandOperated == 1)
 						{
 							v.style += 'valveType=gate;actuator=powered;';
-							
+
 							var item1 = new mxCell('', new mxGeometry(w * 0.325, 0, w * 0.35, h * 0.35), 'part=1;strokeColor=none;fillColor=none;spacingTop=2;');
 							item1.vertex = true;
 							v.insert(item1);
 							item1.value = convertText(p.PoweredText);
-							item1.style += (isLastLblHTML? '' : 
-								getFontColor(p.PoweredText) + 
+							item1.style += (isLastLblHTML? '' :
+								getFontColor(p.PoweredText) +
 								getFontStyle(p.PoweredText) +
-								getTextAlignment(p.PoweredText) + 
+								getTextAlignment(p.PoweredText) +
 								getTextLeftSpacing(p.PoweredText) +
-								getTextRightSpacing(p.PoweredText) + 
-								getTextBottomSpacing(p.PoweredText) + 
+								getTextRightSpacing(p.PoweredText) +
+								getTextBottomSpacing(p.PoweredText) +
 								getTextGlobalSpacing(p.PoweredText)
 								) +
-								'fontSize=6;' + 
+								'fontSize=6;' +
 								getTextVerticalAlignment(p.PoweredText);
 							item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
 						}
@@ -11444,35 +11444,35 @@ LucidImporter = {};
 				else
 				{
 					v.style += 'verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.pid2valves.valve;';
-					
+
 					v.value = convertText(p.Text);
-					
+
 					switch (obj.Class)
 					{
 						case 'PEGateValveBlock' :
 								v.style += 'valveType=gate;';
 							break;
-							
+
 						case 'PEGlobeValveBlock' :
 								v.style += 'valveType=globe;';
 							break;
-							
+
 						case 'PEAngleValveBlock' :
 								v.style += 'valveType=angle;';
 							break;
-							
+
 						case 'PEAngleGlobeValveBlock' :
 								v.style += 'valveType=angleGlobe;flipH=1;';
 							break;
 					}
 
-					
+
 					if (p.handOperated == 1)
 					{
 						v.style += 'actuator=man;';
 					}
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 
 				break;
@@ -11490,15 +11490,15 @@ LucidImporter = {};
 					{
 						var item3 = new mxCell('', new mxGeometry(1, 0, 20, h - 110), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=95;direction=north;resizeHeight=1;');
 					}
-					
-				   	item3.geometry.relative = true;
-				   	item3.geometry.offset = new mxPoint(-20, 110);
+
+					item3.geometry.relative = true;
+					item3.geometry.offset = new mxPoint(-20, 110);
 					item3.vertex = true;
 					v.insert(item3);
-					
+
 					v.style += 'spacingRight=20;';
 				}
-				
+
 				if (p.hScroll == 1)
 				{
 					if (p.vScroll == 1)
@@ -11509,21 +11509,21 @@ LucidImporter = {};
 					{
 						var item4 = new mxCell('', new mxGeometry(0, 1, w, 20), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=5;resizeWidth=1;');
 					}
-					
-				   	item4.geometry.relative = true;
-				   	item4.geometry.offset = new mxPoint(0, -20);
+
+					item4.geometry.relative = true;
+					item4.geometry.offset = new mxPoint(0, -20);
 					item4.vertex = true;
 					v.insert(item4);
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 				break;
 			case 'UI2WindowBlock' :
 				v.value = convertText(p.Title);
 				v.style += 'shape=mxgraph.mockup.containers.window;mainText=;align=center;verticalAlign=top;spacing=5;' +
-					(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :	
+					(isLastLblHTML? 'fontSize=' + defaultFontSize + ';' :
 					getFontSize(p.Title) +
-					getFontColor(p.Title) + 
+					getFontColor(p.Title) +
 					getFontStyle(p.Title));
 
 				if (p.vScroll == 1)
@@ -11536,15 +11536,15 @@ LucidImporter = {};
 					{
 						var item3 = new mxCell('', new mxGeometry(1, 0, 20, h - 30), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=95;direction=north;resizeHeight=1;');
 					}
-					
-				   	item3.geometry.relative = true;
-				   	item3.geometry.offset = new mxPoint(-20, 30);
+
+					item3.geometry.relative = true;
+					item3.geometry.offset = new mxPoint(-20, 30);
 					item3.vertex = true;
 					v.insert(item3);
-					
+
 					v.style += 'spacingRight=20;';
 				}
-				
+
 				if (p.hScroll == 1)
 				{
 					if (p.vScroll == 1)
@@ -11555,9 +11555,9 @@ LucidImporter = {};
 					{
 						var item4 = new mxCell('', new mxGeometry(0, 1, w, 20), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=5;resizeWidth=1;');
 					}
-					
-				   	item4.geometry.relative = true;
-				   	item4.geometry.offset = new mxPoint(0, -20);
+
+					item4.geometry.relative = true;
+					item4.geometry.offset = new mxPoint(0, -20);
 					item4.vertex = true;
 					v.insert(item4);
 				}
@@ -11567,7 +11567,7 @@ LucidImporter = {};
 				break;
 			case 'UI2DialogBlock' :
 				v.value = convertText(p.Text);
-				v.style += 
+				v.style +=
 					getLabelStyle(p.Text, isLastLblHTML);
 
 				var item1 = new mxCell('', new mxGeometry(0, 0, w, 30), 'part=1;resizeHeight=0;');
@@ -11576,10 +11576,10 @@ LucidImporter = {};
 				item1.value = convertText(p.Title);
 				item1.style += getLabelStyle(p.Title, isLastLblHTML);
 				item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-				
+
 				var item2 = new mxCell('', new mxGeometry(1, 0.5, 20, 20), 'ellipse;part=1;strokeColor=#008cff;resizable=0;fillColor=none;html=1;');
-			   	item2.geometry.relative = true;
-			   	item2.geometry.offset = new mxPoint(-25, -10);
+				item2.geometry.relative = true;
+				item2.geometry.offset = new mxPoint(-25, -10);
 				item2.vertex = true;
 				item1.insert(item2);
 
@@ -11593,15 +11593,15 @@ LucidImporter = {};
 					{
 						var item3 = new mxCell('', new mxGeometry(1, 0, 20, h - 30), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=95;direction=north;resizeHeight=1;');
 					}
-					
-				   	item3.geometry.relative = true;
-				   	item3.geometry.offset = new mxPoint(-20, 30);
+
+					item3.geometry.relative = true;
+					item3.geometry.offset = new mxPoint(-20, 30);
 					item3.vertex = true;
 					v.insert(item3);
-					
+
 					v.style += 'spacingRight=20;';
 				}
-				
+
 				if (p.hScroll == 1)
 				{
 					if (p.vScroll == 1)
@@ -11612,9 +11612,9 @@ LucidImporter = {};
 					{
 						var item4 = new mxCell('', new mxGeometry(0, 1, w, 20), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=5;resizeWidth=1;');
 					}
-					
-				   	item4.geometry.relative = true;
-				   	item4.geometry.offset = new mxPoint(0, -20);
+
+					item4.geometry.relative = true;
+					item4.geometry.offset = new mxPoint(0, -20);
 					item4.vertex = true;
 					v.insert(item4);
 				}
@@ -11623,10 +11623,10 @@ LucidImporter = {};
 				p.Text = null;
 				break;
 			case 'UI2AccordionBlock' :
-				
+
 				var item1 = new Array();
 				var itemH = 25;
-				
+
 				for (var i = 0; i <= (p.Panels - 1); i++)
 				{
 					if (i < (p.Selected - 1))
@@ -11635,7 +11635,7 @@ LucidImporter = {};
 						item1[i].vertex = true;
 						v.insert(item1[i]);
 						item1[i].value = convertText(p['Panel_' + (i + 1)]);
-						item1[i].style += 
+						item1[i].style +=
 							getLabelStyle(p['Panel_' + (i + 1)], isLastLblHTML);
 					}
 					else if (i == (p.Selected - 1))
@@ -11644,7 +11644,7 @@ LucidImporter = {};
 						item1[i].vertex = true;
 						v.insert(item1[i]);
 						item1[i].value = convertText(p['Panel_' + (i + 1)]);
-						item1[i].style += 
+						item1[i].style +=
 							getLabelStyle(p['Panel_' + (i + 1)], isLastLblHTML);
 					}
 					else
@@ -11653,7 +11653,7 @@ LucidImporter = {};
 						item1[i].vertex = true;
 						v.insert(item1[i]);
 						item1[i].value = convertText(p['Panel_' + (i + 1)]);
-						item1[i].style += 
+						item1[i].style +=
 							getLabelStyle(p['Panel_' + (i + 1)], isLastLblHTML);
 					}
 
@@ -11662,15 +11662,15 @@ LucidImporter = {};
 						item1[i].style += 'align=left;spacingLeft=5;';
 					}
 				}
-				
+
 				var fc2 = getStrokeColor(p, a);
 				fc2 = fc2.replace('strokeColor', 'fillColor2');
-				
+
 				if (fc2 == '')
 				{
 					fc2 = 'fillColor2=#000000;'
 				}
-				
+
 				if (p.vScroll == 1)
 				{
 					if (p.hScroll == 1)
@@ -11681,18 +11681,18 @@ LucidImporter = {};
 					{
 						var item2 = new mxCell('', new mxGeometry(1, 0, 20, h - p.Selected * itemH - (p.Panels - p.Selected) * itemH), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=95;direction=north;resizeHeight=1;');
 					}
-					
-				   	item2.geometry.relative = true;
-				   	item2.geometry.offset = new mxPoint(-20, p.Selected * itemH);
+
+					item2.geometry.relative = true;
+					item2.geometry.offset = new mxPoint(-20, p.Selected * itemH);
 					item2.vertex = true;
 					v.insert(item2);
-					
+
 					v.style += 'spacingRight=20;';
-					
+
 					item2.style += fc2;
 					item2.style += addAllStyles(item2.style, p, a, item2);
 				}
-				
+
 				if (p.hScroll == 1)
 				{
 					if (p.vScroll == 1)
@@ -11703,16 +11703,16 @@ LucidImporter = {};
 					{
 						var item3 = new mxCell('', new mxGeometry(0, 1, w, 20), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=5;resizeWidth=1;');
 					}
-					
-				   	item3.geometry.relative = true;
-				   	item3.geometry.offset = new mxPoint(0, -20 - (p.Panels - p.Selected) * itemH);
+
+					item3.geometry.relative = true;
+					item3.geometry.offset = new mxPoint(0, -20 - (p.Panels - p.Selected) * itemH);
 					item3.vertex = true;
 					v.insert(item3);
 
-					item3.style += fc2; 
+					item3.style += fc2;
 					item3.style += addAllStyles(item3.style, p, a, item3);
 				}
-				
+
 				if (p.vScroll == 1)
 				{
 					item4 = new mxCell('', new mxGeometry(0, p.Selected * itemH, w - 20, h - p.Selected * itemH -20 - (p.Panels - p.Selected) * itemH), 'part=1;fillColor=none;strokeColor=none;');
@@ -11724,14 +11724,14 @@ LucidImporter = {};
 				item4.vertex = true;
 				v.insert(item4);
 				item4.value = convertText(p['Content_1']);
-				item4.style += 
+				item4.style +=
 					getLabelStyle(p['Content_1'], isLastLblHTML);
-				
+
 				if (!isLastLblHTML && item4.style.indexOf(';align=') < 0)
 				{
 					item4.style += 'align=left;spacingLeft=5;';
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v);
 
 				break;
@@ -11744,12 +11744,12 @@ LucidImporter = {};
 				var itemS = 3; // tab spacing
 				var itemW = (w + itemS) / (p.Tabs + 1);
 				var startW = 10;
-					
+
 				var bg = new mxCell('', new mxGeometry(0, itemH, w, h - itemH), 'part=1;');
 				bg.vertex = true;
 				v.insert(bg);
 				bg.style += addAllStyles(bg.style, p, a, bg);
-				
+
 				for (var i = 0; i <= (p.Tabs - 1); i++)
 				{
 					if (i == (p.Selected - 1))
@@ -11758,7 +11758,7 @@ LucidImporter = {};
 						item2[i].vertex = true;
 						v.insert(item2[i]);
 						item2[i].value = convertText(p['Tab_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Tab_' + (i + 1)], isLastLblHTML);
 					}
 					else
@@ -11766,14 +11766,14 @@ LucidImporter = {};
 						item1[i] = new mxCell('', new mxGeometry(startW + i * itemW, 0, itemW - itemS, itemH), 'strokeColor=none;');
 						item1[i].vertex = true;
 						v.insert(item1[i]);
-						item1[i].style += 
+						item1[i].style +=
 							item1[i].style += addAllStyles(item1[i].style, p, a, item1[i]);
-						
+
 						item2[i] = new mxCell('', new mxGeometry(0, 0, itemW - itemS, itemH), 'fillColor=#000000;fillOpacity=25;');
 						item2[i].vertex = true;
 						item1[i].insert(item2[i]);
 						item2[i].value = convertText(p['Tab_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Tab_' + (i + 1)], isLastLblHTML);
 					}
 
@@ -11781,18 +11781,18 @@ LucidImporter = {};
 					{
 						item2[i].style += 'align=left;spacingLeft=2;';
 					}
-					
+
 					item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 				}
-				
+
 				var fc2 = getStrokeColor(p, a);
 				fc2 = fc2.replace('strokeColor', 'fillColor2');
-				
+
 				if (fc2 == '')
 				{
 					fc2 = 'fillColor2=#000000;'
 				}
-				
+
 				if (p.vScroll == 1)
 				{
 					if (p.hScroll == 1)
@@ -11803,18 +11803,18 @@ LucidImporter = {};
 					{
 						var item2 = new mxCell('', new mxGeometry(1, 0, 20, h - itemH), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=95;direction=north;resizeHeight=1;');
 					}
-					
-				   	item2.geometry.relative = true;
-				   	item2.geometry.offset = new mxPoint(-20, itemH);
+
+					item2.geometry.relative = true;
+					item2.geometry.offset = new mxPoint(-20, itemH);
 					item2.vertex = true;
 					v.insert(item2);
-					
+
 					v.style += 'spacingRight=20;';
-					
+
 					item2.style += fc2;
 					item2.style += addAllStyles(item2.style, p, a, item2);
 				}
-				
+
 				if (p.hScroll == 1)
 				{
 					if (p.vScroll == 1)
@@ -11825,18 +11825,18 @@ LucidImporter = {};
 					{
 						var item3 = new mxCell('', new mxGeometry(0, 1, w, 20), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=5;resizeWidth=1;');
 					}
-					
-				   	item3.geometry.relative = true;
-				   	item3.geometry.offset = new mxPoint(0, -20);
+
+					item3.geometry.relative = true;
+					item3.geometry.offset = new mxPoint(0, -20);
 					item3.vertex = true;
 					v.insert(item3);
 
-					item3.style += fc2; 
+					item3.style += fc2;
 					item3.style += addAllStyles(item3.style, p, a, item3);
 				}
-				
+
 				break;
-				
+
 			case 'UI2TabBar2ContainerBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
 
@@ -11845,12 +11845,12 @@ LucidImporter = {};
 				var itemH = 25; // tab height
 				var itemS = 3; // tab spacing
 				var itemW = (w + itemS) / p.Tabs; //tab width (including spacing)
-					
+
 				var bg = new mxCell('', new mxGeometry(0, itemH, w, h - itemH), 'part=1;');
 				bg.vertex = true;
 				v.insert(bg);
 				bg.style += addAllStyles(bg.style, p, a, bg);
-				
+
 				for (var i = 0; i <= (p.Tabs - 1); i++)
 				{
 					if (i == (p.Selected - 1))
@@ -11859,7 +11859,7 @@ LucidImporter = {};
 						item2[i].vertex = true;
 						v.insert(item2[i]);
 						item2[i].value = convertText(p['Tab_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Tab_' + (i + 1)], isLastLblHTML);
 						item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
 					}
@@ -11869,12 +11869,12 @@ LucidImporter = {};
 						item1[i].vertex = true;
 						v.insert(item1[i]);
 						item1[i].style += addAllStyles(item1[i].style, p, a, item1[i]);
-						
+
 						item2[i] = new mxCell('', new mxGeometry(0, 0, itemW - itemS, itemH), 'fillColor=#000000;fillOpacity=25;');
 						item2[i].vertex = true;
 						item1[i].insert(item2[i]);
 						item2[i].value = convertText(p['Tab_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Tab_' + (i + 1)], isLastLblHTML);
 						item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
 					}
@@ -11884,15 +11884,15 @@ LucidImporter = {};
 						item2[i].style += 'align=left;spacingLeft=2;';
 					}
 				}
-				
+
 				var fc2 = getStrokeColor(p, a);
 				fc2 = fc2.replace('strokeColor', 'fillColor2');
-				
+
 				if (fc2 == '')
 				{
 					fc2 = 'fillColor2=#000000;'
 				}
-				
+
 				if (p.vScroll == 1)
 				{
 					if (p.hScroll == 1)
@@ -11903,18 +11903,18 @@ LucidImporter = {};
 					{
 						var item2 = new mxCell('', new mxGeometry(1, 0, 20, h - itemH), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=95;direction=north;resizeHeight=1;');
 					}
-					
-				   	item2.geometry.relative = true;
-				   	item2.geometry.offset = new mxPoint(-20, itemH);
+
+					item2.geometry.relative = true;
+					item2.geometry.offset = new mxPoint(-20, itemH);
 					item2.vertex = true;
 					v.insert(item2);
-					
+
 					v.style += 'spacingRight=20;';
-					
+
 					item2.style += fc2;
 					item2.style += addAllStyles(item2.style, p, a, item2);
 				}
-				
+
 				if (p.hScroll == 1)
 				{
 					if (p.vScroll == 1)
@@ -11925,18 +11925,18 @@ LucidImporter = {};
 					{
 						var item3 = new mxCell('', new mxGeometry(0, 1, w, 20), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=5;resizeWidth=1;');
 					}
-					
-				   	item3.geometry.relative = true;
-				   	item3.geometry.offset = new mxPoint(0, -20);
+
+					item3.geometry.relative = true;
+					item3.geometry.offset = new mxPoint(0, -20);
 					item3.vertex = true;
 					v.insert(item3);
 
-					item3.style += fc2; 
+					item3.style += fc2;
 					item3.style += addAllStyles(item3.style, p, a, item3);
 				}
-				
+
 				break;
-				
+
 			case 'UI2VTabBarContainerBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
 
@@ -11946,12 +11946,12 @@ LucidImporter = {};
 				var itemH = 25 + itemS; // tab height (including spacing)
 				var itemW = 80; //tab width
 				var startH = 10;
-					
+
 				var bg = new mxCell('', new mxGeometry(itemW, 0, w - itemW, h), 'part=1;');
 				bg.vertex = true;
 				v.insert(bg);
 				bg.style += addAllStyles(bg.style, p, a, bg);
-				
+
 				for (var i = 0; i <= (p.Tabs - 1); i++)
 				{
 					if (i == (p.Selected - 1))
@@ -11960,7 +11960,7 @@ LucidImporter = {};
 						item2[i].vertex = true;
 						v.insert(item2[i]);
 						item2[i].value = convertText(p['Tab_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Tab_' + (i + 1)], isLastLblHTML);
 						item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
 					}
@@ -11970,12 +11970,12 @@ LucidImporter = {};
 						item1[i].vertex = true;
 						v.insert(item1[i]);
 						item1[i].style += addAllStyles(item1[i].style, p, a, item1[i]);
-						
+
 						item2[i] = new mxCell('', new mxGeometry(0, 0, itemW, itemH - itemS), 'fillColor=#000000;fillOpacity=25;');
 						item2[i].vertex = true;
 						item1[i].insert(item2[i]);
 						item2[i].value = convertText(p['Tab_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Tab_' + (i + 1)], isLastLblHTML);
 					}
 
@@ -11983,18 +11983,18 @@ LucidImporter = {};
 					{
 						item2[i].style += 'align=left;spacingLeft=2;';
 					}
-					
+
 					item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 				}
-				
+
 				var fc2 = getStrokeColor(p, a);
 				fc2 = fc2.replace('strokeColor', 'fillColor2');
-				
+
 				if (fc2 == '')
 				{
 					fc2 = 'fillColor2=#000000;'
 				}
-				
+
 				if (p.vScroll == 1)
 				{
 					if (p.hScroll == 1)
@@ -12005,18 +12005,18 @@ LucidImporter = {};
 					{
 						var item2 = new mxCell('', new mxGeometry(1, 0, 20, h), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=95;direction=north;resizeHeight=1;');
 					}
-					
-				   	item2.geometry.relative = true;
-				   	item2.geometry.offset = new mxPoint(-20, 0);
+
+					item2.geometry.relative = true;
+					item2.geometry.offset = new mxPoint(-20, 0);
 					item2.vertex = true;
 					v.insert(item2);
-					
+
 					v.style += 'spacingRight=20;';
-					
+
 					item2.style += fc2;
 					item2.style += addAllStyles(item2.style, p, a, item2);
 				}
-				
+
 				if (p.hScroll == 1)
 				{
 					if (p.vScroll == 1)
@@ -12027,46 +12027,46 @@ LucidImporter = {};
 					{
 						var item3 = new mxCell('', new mxGeometry(itemW, 1, w - itemW, 20), 'part=1;shape=mxgraph.mockup.navigation.scrollBar;barPos=5;resizeWidth=1;');
 					}
-					
-				   	item3.geometry.relative = true;
-				   	item3.geometry.offset = new mxPoint(0, -20);
+
+					item3.geometry.relative = true;
+					item3.geometry.offset = new mxPoint(0, -20);
 					item3.vertex = true;
 					v.insert(item3);
 
-					item3.style += fc2; 
+					item3.style += fc2;
 					item3.style += addAllStyles(item3.style, p, a, item3);
 				}
-				
+
 				break;
 			case 'UI2CheckBoxBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				var itemH = h / p.Options;
 				var item1 = new Array(); //checkbox
 				var item2 = new Array(); //checkmark
-				
+
 				for (var i = 0; i < p.Options; i++)
 				{
 					item1[i] = new mxCell('', new mxGeometry(0, i * itemH + itemH * 0.5 - 5, 10, 10), 'labelPosition=right;part=1;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;');
 					item1[i].vertex = true;
 					v.insert(item1[i]);
 					item1[i].value = convertText(p['Option_' + (i + 1)]);
-					item1[i].style += 
+					item1[i].style +=
 						getLabelStyle(p['Option_' + (i + 1)], isLastLblHTML);
 					item1[i].style += addAllStyles(item1[i].style, p, a, item1[i], isLastLblHTML);
-					
+
 					if (p.Selected[i + 1] != null)
 					{
 						if (p.Selected[i + 1] == 1)
 						{
 							var fc = getStrokeColor(p, a);
 							fc = fc.replace('strokeColor', 'fillColor');
-							
+
 							if (fc == '')
 							{
 								fc = 'fillColor=#000000;'
 							}
-							
+
 							item2[i] = new mxCell('', new mxGeometry(2, 2, 6, 6), 'shape=mxgraph.mscae.general.checkmark;part=1;');
 							item2[i].vertex = true;
 							item1[i].insert(item2[i]);
@@ -12074,130 +12074,130 @@ LucidImporter = {};
 							item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 						}
 					}
-					
+
 				}
-				
+
 				break;
 			case 'UI2HorizontalCheckBoxBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				var itemW = w / p.Options;
 				var item1 = new Array(); //checkbox
 				var item2 = new Array(); //checkmark
-				
+
 				for (var i = 0; i < p.Options; i++)
 				{
 					item1[i] = new mxCell('', new mxGeometry(i * itemW, h * 0.5 - 5, 10, 10), 'labelPosition=right;part=1;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;');
 					item1[i].vertex = true;
 					v.insert(item1[i]);
 					item1[i].value = convertText(p['Option_' + (i + 1)]);
-					item1[i].style += 
+					item1[i].style +=
 						getLabelStyle(p['Option_' + (i + 1)], isLastLblHTML);
 					item1[i].style += addAllStyles(item1[i].style, p, a, item1[i], isLastLblHTML);
-					
+
 					if (p.Selected[i + 1] != null)
 					{
 						if (p.Selected[i + 1] == 1)
 						{
 							var fc = getStrokeColor(p, a);
 							fc = fc.replace('strokeColor', 'fillColor');
-							
+
 							if (fc == '')
 							{
 								fc = 'fillColor=#000000;'
 							}
-							
+
 							item2[i] = new mxCell('', new mxGeometry(2, 2, 6, 6), 'shape=mxgraph.mscae.general.checkmark;part=1;');
 							item2[i].vertex = true;
 							item1[i].insert(item2[i]);
-							item2[i].style += fc; 
+							item2[i].style += fc;
 							item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 						}
 					}
-					
+
 				}
-				
+
 				break;
 			case 'UI2RadioBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				var itemH = h / p.Options;
 				var item1 = new Array(); //checkbox
 				var item2 = new Array(); //checkmark
-				
+
 				for (var i = 0; i < p.Options; i++)
 				{
 					item1[i] = new mxCell('', new mxGeometry(0, i * itemH + itemH * 0.5 - 5, 10, 10), 'ellipse;labelPosition=right;part=1;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;');
 					item1[i].vertex = true;
 					v.insert(item1[i]);
 					item1[i].value = convertText(p['Option_' + (i + 1)]);
-					item1[i].style += 
+					item1[i].style +=
 						getLabelStyle(p['Option_' + (i + 1)], isLastLblHTML);
 					item1[i].style += addAllStyles(item1[i].style, p, a, item1[i], isLastLblHTML);
-					
+
 					if (p.Selected != null)
 					{
 						if (p.Selected == (i + 1))
 						{
 							var fc = getStrokeColor(p, a);
 							fc = fc.replace('strokeColor', 'fillColor');
-							
+
 							if (fc == '')
 							{
 								fc = 'fillColor=#000000;'
 							}
-							
+
 							item2[i] = new mxCell('', new mxGeometry(2.5, 2.5, 5, 5), 'ellipse;');
 							item2[i].vertex = true;
 							item1[i].insert(item2[i]);
-							item2[i].style += fc; 
+							item2[i].style += fc;
 							item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 						}
 					}
 				}
-				
+
 				break;
 			case 'UI2HorizontalRadioBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				var itemW = w / p.Options;
 				var item1 = new Array(); //checkbox
 				var item2 = new Array(); //checkmark
-				
+
 				for (var i = 0; i < p.Options; i++)
 				{
 					item1[i] = new mxCell('', new mxGeometry(i * itemW, h * 0.5 - 5, 10, 10), 'ellipse;labelPosition=right;part=1;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;');
 					item1[i].vertex = true;
 					v.insert(item1[i]);
 					item1[i].value = convertText(p['Option_' + (i + 1)]);
-					item1[i].style += 
+					item1[i].style +=
 						getLabelStyle(p['Option_' + (i + 1)], isLastLblHTML);
 					item1[i].style += addAllStyles(item1[i].style, p, a, item1[i], isLastLblHTML);
-					
+
 					if (p.Selected != null)
 					{
 						if (p.Selected == (i + 1))
 						{
 							var fc = getStrokeColor(p, a);
 							fc = fc.replace('strokeColor', 'fillColor');
-							
+
 							if (fc == '')
 							{
 								fc = 'fillColor=#000000;'
 							}
-							
+
 							item2[i] = new mxCell('', new mxGeometry(2, 2, 6, 6), 'ellipse;part=1;');
 							item2[i].vertex = true;
 							item1[i].insert(item2[i]);
-							item2[i].style += fc; 
+							item2[i].style += fc;
 							item2[i].style += addAllStyles(item2[i].style, p, a, item2[i]);
 						}
 					}
-					
+
 				}
-				
+
 				break;
-			case 'UI2SelectBlock' : 
+			case 'UI2SelectBlock' :
 				v.style += 'shape=mxgraph.mockup.forms.comboBox;strokeColor=#999999;fillColor=#ddeeff;align=left;fillColor2=#aaddff;mainText=;fontColor=#666666';
 				v.value = convertText(p.Selected);
 				break;
@@ -12209,63 +12209,63 @@ LucidImporter = {};
 				{
 					v.style += 'direction=south;';
 				}
-				
+
 				v.style += 'sliderPos=' + (p.ScrollVal * 100) + ';';
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				break;
-				
+
 			case 'UI2DatePickerBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
-				
+
 				var item1 = new mxCell('', new mxGeometry(0, 0, w * 0.6, h), 'part=1;');
 				item1.vertex = true;
 				v.insert(item1);
 				item1.value = convertText(p.Date);
-				item1.style +=  
+				item1.style +=
 					getLabelStyle(p.Date, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				var fc = getStrokeColor(p, a);
 				fc = fc.replace('strokeColor', 'fillColor');
-				
+
 				if (fc == '')
 				{
 					fc = 'fillColor=#000000;'
 				}
-				
+
 				var item2 = new mxCell('', new mxGeometry(w * 0.75, 0, w * 0.25, h), 'part=1;shape=mxgraph.gmdl.calendar;');
 				item2.vertex = true;
 				v.insert(item2);
-				item2.style += fc;  
+				item2.style += fc;
 				item2.style += addAllStyles(item2.style, p, a, item2);
 
 				break;
 
 			case 'UI2SearchBlock' :
 				v.value = convertText(p.Search);
-				v.style += 'shape=mxgraph.mockup.forms.searchBox;mainText=;flipH=1;align=left;spacingLeft=26;' + 
+				v.style += 'shape=mxgraph.mockup.forms.searchBox;mainText=;flipH=1;align=left;spacingLeft=26;' +
 					getLabelStyle(p.Search, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
 
 			case 'UI2NumericStepperBlock' :
 				var fc = getStrokeColor(p, a);
 				fc = fc.replace('strokeColor', 'fillColor');
-				
+
 				if (fc == '')
 				{
 					fc = 'fillColor=#000000;'
 				}
-				
+
 				v.value = convertText(p.Number);
-				v.style += 'shape=mxgraph.mockup.forms.spinner;spinLayout=right;spinStyle=normal;adjStyle=triangle;mainText=;align=left;spacingLeft=8;' + fc + 
+				v.style += 'shape=mxgraph.mockup.forms.spinner;spinLayout=right;spinStyle=normal;adjStyle=triangle;mainText=;align=left;spacingLeft=8;' + fc +
 					getLabelStyle(p.Number, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'UI2TableBlock' :
 				//Create table as HTML one
 				try
@@ -12274,7 +12274,7 @@ LucidImporter = {};
 					v.style = 'html=1;overflow=fill;verticalAlign=top;spacing=0;';
 					var htmlTable = '<table style="width:100%;height:100%;border-collapse: collapse;border: 1px solid ' + lineClr + ';">';
 					var csvLines = p.Data.split('\n');
-					
+
 					if (!p.AltRow || p.AltRow == 'default')
 					{
 						altRow = getDarkerClr(fillClr, 0.95);
@@ -12287,7 +12287,7 @@ LucidImporter = {};
 					{
 						altRow = getColor(p.AltRow);
 					}
-					
+
 					if (!p.Header || p.Header == 'default')
 					{
 						header = getDarkerClr(fillClr, 0.8);
@@ -12300,7 +12300,7 @@ LucidImporter = {};
 					{
 						header = getColor(p.Header);
 					}
-					
+
 					if (p.GridLines == 'full')
 					{
 						borderStyle = 'border: 1px solid ' + lineClr;
@@ -12315,47 +12315,47 @@ LucidImporter = {};
 					{
 						borderStyle = 'border-right: 1px solid ' + lineClr;
 					}
-					
+
 					csvLines = csvLines.filter(function(l)
 					{
 						return l;
 					});
-					
+
 					if (/^\{[^}]*\}$/.test(csvLines[csvLines.length - 1]))
 					{
 						csvLines.pop();
 					}
-					
+
 					var cols = csvLines[0].split(',').length;
-					
+
 					var emptyRow = '';
-					
+
 					for (var j = 0; j < cols - 1; j++)
 					{
 						emptyRow += ' , ';
 					}
-							
+
 					for (var i = csvLines.length; i < Math.ceil(h / 20); i++)
 					{
 						csvLines.push(emptyRow)
 					}
-					
+
 					for (var i = 0; i < csvLines.length; i++)
 					{
-						htmlTable += '<tr style="height: ' + rowH + 'px;background:' + (i == 0? header : 
+						htmlTable += '<tr style="height: ' + rowH + 'px;background:' + (i == 0? header :
 								(i % 2? fillClr : altRow)) + '">';
 						var els = csvLines[i].split(',');
-						
+
 						for (var j = 0; j < els.length; j++)
 						{
 							var cellProp = p['Cell_' + i + '_' + j];
 							var txtClr = cellProp && cellProp.m && cellProp.m[0] && cellProp.m[0].n == 'c'?  getColor(cellProp.m[0].v) : lineClr;
 							htmlTable += '<td style="height: ' + rowH + 'px;color:' + txtClr + ';' + borderStyle + '">' + mxUtils.htmlEntities(els[j]) + '</td>';
 						}
-						
+
 						htmlTable += '</tr>';
 					}
-					
+
 					htmlTable += '</table>';
 					v.value = htmlTable;
 				}
@@ -12371,7 +12371,7 @@ LucidImporter = {};
 				var item1 = new Array();
 				var item2 = new Array();
 				var itemW = w / p.Buttons;
-					
+
 				for (var i = 0; i <= (p.Buttons - 1); i++)
 				{
 					if (i == (p.Selected - 1))
@@ -12380,7 +12380,7 @@ LucidImporter = {};
 						item2[i].vertex = true;
 						v.insert(item2[i]);
 						item2[i].value = convertText(p['Button_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Button_' + (i + 1)], isLastLblHTML);
 						item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
 					}
@@ -12389,28 +12389,28 @@ LucidImporter = {};
 						item1[i] = new mxCell('', new mxGeometry(i * itemW, 0, itemW, h), 'strokeColor=none;');
 						item1[i].vertex = true;
 						v.insert(item1[i]);
-						item1[i].style += 
+						item1[i].style +=
 							item1[i].style += addAllStyles(item1[i].style, p, a, item1[i]);
-						
+
 						item2[i] = new mxCell('', new mxGeometry(0, 0, itemW, h), 'fillColor=#000000;fillOpacity=25;');
 						item2[i].vertex = true;
 						item1[i].insert(item2[i]);
 						item2[i].value = convertText(p['Button_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Button_' + (i + 1)], isLastLblHTML);
 						item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
 					}
 				}
-				
+
 				break;
-				
+
 			case 'UI2VerticalButtonBarBlock' :
 				v.style += addAllStyles(v.style, p, a, v);
-	
+
 				var item1 = new Array();
 				var item2 = new Array();
 				var itemH = h / p.Buttons;
-					
+
 				for (var i = 0; i <= (p.Buttons - 1); i++)
 				{
 					if (i == (p.Selected - 1))
@@ -12419,7 +12419,7 @@ LucidImporter = {};
 						item2[i].vertex = true;
 						v.insert(item2[i]);
 						item2[i].value = convertText(p['Button_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Button_' + (i + 1)], isLastLblHTML);
 						item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
 					}
@@ -12429,17 +12429,17 @@ LucidImporter = {};
 						item1[i].vertex = true;
 						v.insert(item1[i]);
 						item1[i].style += addAllStyles(item1[i].style, p, a, item1[i]);
-						
+
 						item2[i] = new mxCell('', new mxGeometry(0, 0, w, itemH), 'fillColor=#000000;fillOpacity=25;');
 						item2[i].vertex = true;
 						item1[i].insert(item2[i]);
 						item2[i].value = convertText(p['Button_' + (i + 1)]);
-						item2[i].style += 
+						item2[i].style +=
 							getLabelStyle(p['Button_' + (i + 1)], isLastLblHTML);
 						item2[i].style += addAllStyles(item2[i].style, p, a, item2[i], isLastLblHTML);
 					}
 				}
-				
+
 				break;
 			case 'UI2LinkBarBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
@@ -12448,7 +12448,7 @@ LucidImporter = {};
 				var item1 = new Array();
 				var item2 = new Array();
 				var itemW = w / p.Links;
-					
+
 				for (var i = 0; i < (p.Links); i++)
 				{
 					if (i != 0)
@@ -12460,16 +12460,16 @@ LucidImporter = {};
 					{
 						item2[i] = new mxCell('', new mxGeometry(i * itemW, 0, itemW, h), 'fillColor=none;strokeColor=none;');
 					}
-					
+
 					item2[i].vertex = true;
 					v.insert(item2[i]);
 					item2[i].value = convertText(p['Link_' + (i + 1)]);
-					item2[i].style += 
+					item2[i].style +=
 						getLabelStyle(p['Link_' + (i + 1)], isLastLblHTML);
 				}
-				
+
 				break;
-				
+
 			case 'UI2BreadCrumbsBlock' :
 				v.style += 'strokeColor=none;fillColor=none;';
 				v.style += addAllStyles(v.style, p, a, v);
@@ -12477,17 +12477,17 @@ LucidImporter = {};
 				var item1 = new Array();
 				var item2 = new Array();
 				var itemW = w / p.Links;
-					
+
 				for (var i = 0; i < (p.Links); i++)
 				{
 					item1[i] = new mxCell('', new mxGeometry(i * itemW, 0, itemW, h), 'fillColor=none;strokeColor=none;');
 					item1[i].vertex = true;
 					v.insert(item1[i]);
 					item1[i].value = convertText(p['Link_' + (i + 1)]);
-					item1[i].style += 
+					item1[i].style +=
 						getLabelStyle(p['Link_' + (i + 1)], isLastLblHTML);
 				}
-				
+
 				for (var i = 1; i < (p.Links); i++)
 				{
 					item2[i] = new mxCell('', new mxGeometry(i / p.Links, 0.5, 6, 10), 'shape=mxgraph.ios7.misc.right;');
@@ -12496,7 +12496,7 @@ LucidImporter = {};
 					item2[i].vertex = true;
 					v.insert(item2[i]);
 				}
-				
+
 				break;
 			case 'UI2MenuBarBlock' :
 				v.style += 'strokeColor=none;';
@@ -12504,7 +12504,7 @@ LucidImporter = {};
 
 				var item1 = new Array();
 				var itemW = w / (p.Buttons + 1);
-					
+
 				for (var i = 0; i <= (p.Buttons - 1); i++)
 				{
 					if (i != (p.Selected - 1))
@@ -12515,49 +12515,49 @@ LucidImporter = {};
 					{
 						item1[i] = new mxCell('', new mxGeometry(0, 0, itemW, h), 'fillColor=#000000;fillOpacity=25;strokeColor=none;resizeHeight=1;');
 					}
-					
+
 					item1[i].geometry.relative = true;
 					item1[i].geometry.offset = new mxPoint(i * itemW, 0);
 					item1[i].vertex = true;
 					v.insert(item1[i]);
 					item1[i].value = convertText(p['MenuItem_' + (i + 1)]);
-					item1[i].style += 
+					item1[i].style +=
 						getLabelStyle(p['MenuItem_' + (i + 1)], isLastLblHTML);
 				}
-				
+
 				break;
 			case 'UI2AtoZBlock' :
-				v.style += 'fillColor=none;strokeColor=none;' + 
+				v.style += 'fillColor=none;strokeColor=none;' +
 					getLabelStyle(p['Text_0']);
-				
+
 				v.value = '0-9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z';
-				
+
 				break;
 
 			case 'UI2PaginationBlock' :
-				v.style += 'fillColor=none;strokeColor=none;' + 
+				v.style += 'fillColor=none;strokeColor=none;' +
 					getLabelStyle(p.Text_prev);
-			
+
 				v.value = convertText(p.Text_prev) + ' ';
-				
+
 				for (var i = 0; i < p.Links; i++)
 				{
 					v.value += convertText(p['Link_' + (i + 1)]) + ' ';
 				}
-				
+
 				v.value += convertText(p.Text_next);
-				
+
 				break;
-				
+
 			case 'UI2ContextMenuBlock' :
 				v.style += addAllStyles(v.style, p, a, v);
-				
+
 				var item = new Array();
 				var icon = new Array();
 				var shortcut = new Array();
 				var itemH = h / p.Lines;
-				var st = null; 
-				
+				var st = null;
+
 				for (var i = 0; i < p.Lines; i++)
 				{
 					//add label
@@ -12565,20 +12565,20 @@ LucidImporter = {};
 					{
 						if (st == null)
 						{
-							st = '' + 
+							st = '' +
 								getFontSize(p['Item_' + (i + 1)]) +
-								getFontColor(p['Item_' + (i + 1)]) + 
+								getFontColor(p['Item_' + (i + 1)]) +
 								getFontStyle(p['Item_' + (i + 1)]);
 						}
-						
+
 						item[i] = new mxCell('', new mxGeometry(0, i * h / p.Lines, w, itemH), 'strokeColor=none;fillColor=none;spacingLeft=20;align=left;html=1;');
 						item[i].vertex = true;
 						v.insert(item[i]);
-						item[i].style += st; 
-						
+						item[i].style += st;
+
 						item[i].value = convertText(p['Item_' + (i + 1)]);
 					}
-					
+
 					//add icon
 					if (p.Icons[(i + 1)] != null && item[i] != null)
 					{
@@ -12598,57 +12598,57 @@ LucidImporter = {};
 							icon[i].geometry.relative = true;
 							icon[i].vertex = true;
 							item[i].insert(icon[i]);
-							
+
 							var fc = getStrokeColor(p, a);
 							fc = fc.replace('strokeColor', 'fillColor');
-							
+
 							if (fc == '')
 							{
 								fc = 'fillColor=#000000;'
 							}
-							
+
 							icon[i].style += fc;
 						}
 					}
-					
+
 					//add shortcut
 					if (p['Shortcut_' + (i + 1)] != null)
 					{
 						if (st == null)
 						{
-							st = '' + 
+							st = '' +
 								getFontSize(p['Shortcut_' + (i + 1)]) +
-								getFontColor(p['Shortcut_' + (i + 1)]) + 
+								getFontColor(p['Shortcut_' + (i + 1)]) +
 								getFontStyle(p['Shortcut_' + (i + 1)]);
 						}
-						
+
 						shortcut[i] = new mxCell('', new mxGeometry(w * 0.6, i * h / p.Lines, w * 0.4, itemH), 'strokeColor=none;fillColor=none;spacingRight=3;align=right;html=1;');
 						shortcut[i].vertex = true;
 						v.insert(shortcut[i]);
-						shortcut[i].style += st; 
-						
+						shortcut[i].style += st;
+
 						shortcut[i].value = convertText(p['Shortcut_' + (i + 1)]);
 					}
-					
+
 					//add line
 					if (p.Dividers[(i + 1)] != null)
 					{
 						item[i] = new mxCell('', new mxGeometry(w * 0.05, i * h / p.Lines, w * 0.9, itemH), 'shape=line;strokeWidth=1;');
 						item[i].vertex = true;
 						v.insert(item[i]);
-						item[i].style += getStrokeColor(p, a); 
+						item[i].style += getStrokeColor(p, a);
 					}
 				}
-				
+
 				break;
 			case 'UI2TreePaneBlock' :
 				break;
-				
+
 			case 'UI2ProgressBarBlock' :
 				v.style += 'shape=mxgraph.mockup.misc.progressBar;fillColor2=#888888;barPos=' + (p.ScrollVal * 100) + ';';
-				
+
 				break;
-			
+
 			case 'CalloutSquareBlock':
 			case 'UI2TooltipSquareBlock' :
 				v.value = convertText(p.Tip || p.Text);
@@ -12662,12 +12662,12 @@ LucidImporter = {};
 				v.style += 'shape=ellipse;perimeter=ellipsePerimeter;' +
 					getLabelStyle(p.Txt, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				break;
-				
+
 			case 'UI2AlertBlock' :
 				v.value = convertText(p.Txt);
-				v.style += 
+				v.style +=
 					getLabelStyle(p.Txt, isLastLblHTML);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 
@@ -12678,10 +12678,10 @@ LucidImporter = {};
 				item1.style +=
 					getLabelStyle(p.Title, isLastLblHTML);
 				item1.style += addAllStyles(item1.style, p, a, item1, isLastLblHTML);
-				
+
 				var item2 = new mxCell('', new mxGeometry(1, 0.5, 20, 20), 'ellipse;part=1;strokeColor=#008cff;resizable=0;fillColor=none;html=1;');
-			   	item2.geometry.relative = true;
-			   	item2.geometry.offset = new mxPoint(-25, -10);
+				item2.geometry.relative = true;
+				item2.geometry.offset = new mxPoint(-25, -10);
 				item2.vertex = true;
 				item1.insert(item2);
 
@@ -12689,14 +12689,14 @@ LucidImporter = {};
 				var bh = 20;
 				var bs = 10;
 				var totalW = bw * p.Buttons + (bs * p.Buttons - 1)
-				
+
 				item3 = new Array();
-				
+
 				for (var i = 0; i < p.Buttons; i++)
 				{
 					item3[i] = new mxCell('', new mxGeometry(0.5, 1, bw, bh), 'part=1;html=1;');
-				   	item3[i].geometry.relative = true;
-				   	item3[i].geometry.offset = new mxPoint(-totalW * 0.5 + i * (bw + bs), -40);
+					item3[i].geometry.relative = true;
+					item3[i].geometry.offset = new mxPoint(-totalW * 0.5 + i * (bw + bs), -40);
 					item3[i].vertex = true;
 					v.insert(item3[i]);
 					item3[i].value = convertText(p['Button_' + (i + 1)]);
@@ -12704,32 +12704,32 @@ LucidImporter = {};
 						getLabelStyle(p['Button_' + (i + 1)], isLastLblHTML);
 					item3[i].style += addAllStyles(item3[i].style, p, a, item3[i], isLastLblHTML);
 				}
-				
+
 				break;
-				
+
 			case 'UMLClassBlock' :
 				if (p.Simple == 0)
 				{
 					var st = getFillColor(p, a);
 					var th = Math.round(p.TitleHeight * scale) || 25;
 					st = st.replace('fillColor', 'swimlaneFillColor');
-					
+
 					if (st == '')
 					{
 						st = 'swimlaneFillColor=#ffffff;'
 					}
-					
+
 					v.value = convertText(p.Title);
 					v.style += 'swimlane;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;fontStyle=0;marginBottom=0;' + st +
 						'startSize=' + th + ';' +
 						getLabelStyle(p.Title, isLastLblHTML);
 					v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-					
+
 					var item = new Array();
 					var divider = new Array();
 					var currH = th / h;
 					var curY = th;
-					
+
 					for (var i = 0; i <= p.Attributes; i++)
 					{
 						if (i > 0)
@@ -12739,9 +12739,9 @@ LucidImporter = {};
 							divider[i].vertex = true;
 							v.insert(divider[i]);
 						}
-						
+
 						var itemH = 0;
-						
+
 						//Text2 is used when p.Attributes is zero!
 						if (p.Attributes == 0)
 						{
@@ -12760,9 +12760,9 @@ LucidImporter = {};
 								itemH = 1 - currH;
 							}
 						}
-						
+
 						var extH = p.ExtraHeightSet && i == 1? (p.ExtraHeight * scale) : 0;
-						
+
 						var curH = Math.round((h - th) * itemH) + extH;
 						item[i] = new mxCell('', new mxGeometry(0, curY, w, curH), 'part=1;html=1;whiteSpace=wrap;resizeHeight=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;');
 						curY += curH;
@@ -12771,7 +12771,7 @@ LucidImporter = {};
 						item[i].style += st +
 							getOpacity(p, a, item[i]) +
 							getLabelStyle(p['Text' + (i + 1)], isLastLblHTML);
-						
+
 						item[i].value = convertText(p['Text' + (i + 1)]);
 					}
 				}
@@ -12779,23 +12779,23 @@ LucidImporter = {};
 				{
 					v.value = convertText(p.Title);
 					v.style += 'align=center;';
-					v.style += 
+					v.style +=
 						getLabelStyle(p.Title, isLastLblHTML);
 					v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 				}
 
 				break;
-			 	
+
 			case 'ERDEntityBlock' :
 				var st = getFillColor(p, a);
 				var th = p.Name_h * scale;
 				st = st.replace('fillColor', 'swimlaneFillColor');
-				
+
 				if (st == '')
 				{
 					st = 'swimlaneFillColor=#ffffff;'
 				}
-				
+
 				v.value = convertText(p.Name);
 				v.style += 'swimlane;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;fontStyle=0;marginBottom=0;' + st +
 					'startSize=' + th + ';' +
@@ -12812,11 +12812,11 @@ LucidImporter = {};
 				{
 					v.style += getFillColor(p, a);
 				}
-				
+
 				var item = new Array();
 				var currH = th / h;
 				var curY = th;
-				
+
 				for (var i = 0; i < p.Fields; i++)
 				{
 					var itemH = 0;
@@ -12834,25 +12834,25 @@ LucidImporter = {};
 					}
 					else
 					{
-						item[i].style += 'fillColor=none;' + 
+						item[i].style += 'fillColor=none;' +
 							getOpacity(p, a, item[i]);
 					}
 
 					item[i].value = convertText(p['Field' + (i + 1)]);
 				}
-				
+
 				break;
-				
+
 			case 'ERDEntityBlock2' :
 				var st = getFillColor(p, a);
 				var th = p.Name_h * scale;
 				st = st.replace('fillColor', 'swimlaneFillColor');
-				
+
 				if (st == '')
 				{
 					st = 'swimlaneFillColor=#ffffff;'
 				}
-				
+
 				v.value = convertText(p.Name);
 				v.style += 'swimlane;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontStyle=0;' + st +
 					'startSize=' + th + ';' +
@@ -12866,19 +12866,19 @@ LucidImporter = {};
 				{
 					v.style += getFillColor(p, a);
 				}
-				
+
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item = new Array();
 				var key = new Array();
 				var currH = th;
 				var keyW = 30;
-				
+
 				if (p.Column1 != null)
 				{
 					keyW = p.Column1 * scale;
 				}
-				
+
 				for (var i = 0; i < p.Fields; i++)
 				{
 					var itemH = 0;
@@ -12895,12 +12895,12 @@ LucidImporter = {};
 					}
 					else
 					{
-						key[i].style += 'fillColor=none;' + 
+						key[i].style += 'fillColor=none;' +
 							getOpacity(p, a, key[i]);
 					}
 
 					key[i].value = convertText(p['Key' + (i + 1)]);
-					
+
 					item[i] = new mxCell('', new mxGeometry(keyW, currH, w - keyW, p['Field' + (i + 1) + '_h'] * scale), 'shape=partialRectangle;top=0;right=0;bottom=0;part=1;resizeHeight=0;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;');
 					item[i].vertex = true;
 					v.insert(item[i]);
@@ -12914,27 +12914,27 @@ LucidImporter = {};
 					}
 					else
 					{
-						item[i].style += 'fillColor=none;' + 
+						item[i].style += 'fillColor=none;' +
 							getOpacity(p, a, item[i]);
 					}
 
 					item[i].value = convertText(p['Field' + (i + 1)]);
-					
+
 					currH += p['Key' + (i + 1) + '_h'] * scale;
 				}
-				
+
 				break;
-				
+
 			case 'ERDEntityBlock3' :
 				var st = getFillColor(p, a);
 				var th = p.Name_h * scale;
 				st = st.replace('fillColor', 'swimlaneFillColor');
-				
+
 				if (st == '')
 				{
 					st = 'swimlaneFillColor=#ffffff;'
 				}
-				
+
 				v.style += 'swimlane;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontStyle=0;' + st +
 					'startSize=' + th + ';' +
 					getLabelStyle(p.Name);
@@ -12947,20 +12947,20 @@ LucidImporter = {};
 				{
 					v.style += getFillColor(p, a);
 				}
-				
+
 				v.value = convertText(p.Name);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item = new Array();
 				var key = new Array();
 				var currH = th;
 				var keyW = 30;
-				
+
 				if (p.Column1 != null)
 				{
 					keyW = p.Column1 * scale;
 				}
-				
+
 				for (var i = 0; i < p.Fields; i++)
 				{
 					var itemH = 0;
@@ -12977,13 +12977,13 @@ LucidImporter = {};
 					}
 					else
 					{
-						key[i].style += 'fillColor=none;' + 
+						key[i].style += 'fillColor=none;' +
 							getOpacity(p, a, key[i]);
 					}
 
 					key[i].value = convertText(p['Field' + (i + 1)]);
 					key[i].style += addAllStyles(key[i].style, p, a, key[i], isLastLblHTML);
-					
+
 					item[i] = new mxCell('', new mxGeometry(keyW, currH, w - keyW, p['Type' + (i + 1) + '_h'] * scale), 'shape=partialRectangle;top=0;right=0;bottom=0;part=1;resizeHeight=0;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;');
 					item[i].vertex = true;
 					v.insert(item[i]);
@@ -12996,27 +12996,27 @@ LucidImporter = {};
 					}
 					else
 					{
-						item[i].style += 'fillColor=none;' + 
+						item[i].style += 'fillColor=none;' +
 							getOpacity(p, a, item[i]);
 					}
 
 					item[i].value = convertText(p['Type' + (i + 1)]);
 					item[i].style += addAllStyles(item[i].style, p, a, item[i], isLastLblHTML);
-					
+
 					currH += p['Field' + (i + 1) + '_h'] * scale;
 				}
-				
+
 				break;
 			case 'ERDEntityBlock4' :
 				var st = getFillColor(p, a);
 				var th = p.Name_h * scale;
 				st = st.replace('fillColor', 'swimlaneFillColor');
-				
+
 				if (st == '')
 				{
 					st = 'swimlaneFillColor=#ffffff;'
 				}
-				
+
 				v.style += 'swimlane;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontStyle=0;' + st +
 					'startSize=' + th + ';' +
 					getLabelStyle(p.Name);
@@ -13029,27 +13029,27 @@ LucidImporter = {};
 				{
 					v.style += getFillColor(p, a);
 				}
-				
+
 				v.value = convertText(p.Name);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				var item = new Array();
 				var key = new Array();
 				var type = new Array();
 				var currH = th;
 				var keyW = 30;
 				var typeW = 40;
-				
+
 				if (p.Column1 != null)
 				{
 					keyW = p.Column1 * scale;
 				}
-				
+
 				if (p.Column2 != null)
 				{
 					typeW = p.Column2 * scale;
 				}
-				
+
 				for (var i = 0; i < p.Fields; i++)
 				{
 					var itemH = 0;
@@ -13066,13 +13066,13 @@ LucidImporter = {};
 					}
 					else
 					{
-						key[i].style += 'fillColor=none;' + 
+						key[i].style += 'fillColor=none;' +
 							getOpacity(p, a, key[i]);
 					}
 
 					key[i].value = convertText(p['Key' + (i + 1)]);
 					key[i].style += addAllStyles(key[i].style, p, a, key[i], isLastLblHTML);
-					
+
 					item[i] = new mxCell('', new mxGeometry(keyW, currH, w - keyW - typeW, p['Field' + (i + 1) + '_h'] * scale), 'shape=partialRectangle;top=0;right=0;bottom=0;part=1;resizeHeight=0;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;');
 					item[i].vertex = true;
 					v.insert(item[i]);
@@ -13085,13 +13085,13 @@ LucidImporter = {};
 					}
 					else
 					{
-						item[i].style += 'fillColor=none;' + 
+						item[i].style += 'fillColor=none;' +
 							getOpacity(p, a, item[i]);
 					}
 
 					item[i].value = convertText(p['Field' + (i + 1)]);
 					item[i].style += addAllStyles(item[i].style, p, a, item[i], isLastLblHTML);
-					
+
 					type[i] = new mxCell('', new mxGeometry(w - typeW, currH, typeW, p['Type' + (i + 1) + '_h'] * scale), 'shape=partialRectangle;top=0;right=0;bottom=0;part=1;resizeHeight=0;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;');
 					type[i].vertex = true;
 					v.insert(type[i]);
@@ -13104,16 +13104,16 @@ LucidImporter = {};
 					}
 					else
 					{
-						type[i].style += 'fillColor=none;' + 
+						type[i].style += 'fillColor=none;' +
 							getOpacity(p, a, type[i]);
 					}
 
 					type[i].value = convertText(p['Type' + (i + 1)]);
 					type[i].style += addAllStyles(type[i].style, p, a, type[i], isLastLblHTML);
-					
+
 					currH += p['Key' + (i + 1) + '_h'] * scale;
 				}
-				
+
 				break;
 			case 'GCPServiceCardApplicationSystemBlock' :
 				addGCP2ServiceCard('application_system', w, h, v, p, a);
@@ -13199,7 +13199,7 @@ LucidImporter = {};
 			case 'GCPServiceCardVPNGatewayBlock' :
 				addGCP2ServiceCard('gateway', w, h, v, p, a);
 				break;
-				
+
 			case 'GCPInputDatabase' :
 				addGCP2UserDeviceCard('database', 1, 0.9, w, h, v, p, a);
 				break;
@@ -13275,7 +13275,7 @@ LucidImporter = {};
 			case 'GCPInputBlank' :
 				addGCP2UserDeviceCard('transparent', 1, 1, w, h, v, p, a);
 				break;
-// no corresponding icons, only with shadows							
+// no corresponding icons, only with shadows
 //			case 'GCPAppEngineProductCard' :
 //				addGCP2ExpandedProductCard('compute.app_engine', 1, 1, w, h, v, p, a);
 //				break;
@@ -13309,7 +13309,7 @@ LucidImporter = {};
 					var strokeWidth = p.LineWidth;
 					var strokeColor = p.LineColor;
 					var fillColor = p.FillColor;
-					
+
 					var drawData = p.DrawData.Data;
 					var svg = '<svg viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg">';
 					var imgUrlStyle = null;
@@ -13321,7 +13321,7 @@ LucidImporter = {};
 						var sw = (dd.w == 'prop' || dd.w == null? strokeWidth : dd.w) / Math.min(w, h) * scale; //TODO Stroke width caclulationn needs review
 						var sc = dd.s == 'prop' || dd.s == null? strokeColor : dd.s;
 						var fc = dd.f == 'prop' || dd.f == null? fillColor : dd.f;
-						
+
 						if (typeof fc == 'object')
 						{
 							if (fc.url != null)
@@ -13331,10 +13331,10 @@ LucidImporter = {};
 
 							fc = Array.isArray(fc.cs)? fc.cs[0].c : fillColor; //Approximation TODO Handle it
 						}
-						
+
 						svg += '<path d="' + path + '" fill="' + fc + '" stroke="' + sc + '" stroke-width="' + sw + '"/>';
 					}
-					
+
 					svg += '</svg>';
 
 					v.style = imgUrlStyle? imgUrlStyle : 'shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;' +
@@ -13357,7 +13357,7 @@ LucidImporter = {};
 				var right = new mxCell('', new mxGeometry(1 - sideWidth / w, 0, sideWidth, h), 'shape=curlyBracket;rounded=1;flipH=1;' + bracketStyle + sideStyle);
 				right.vertex = true;
 				right.geometry.relative = true;
-				
+
 				v.insert(left);
 				v.insert(right);
 				break;
@@ -13367,17 +13367,17 @@ LucidImporter = {};
 				v.value = convertText(p.Text);
 				v.style = 'group;spacingLeft=8;align=left;spacing=0;strokeColor=none;';
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-				
+
 				if (v.style.indexOf('verticalAlign') < 0)
 				{
 					v.style += 'verticalAlign=middle;';
 				}
-				
+
 				var side = new mxCell('', new mxGeometry(0, 0, 8, h), 'shape=partialRectangle;right=0;fillColor=none;');
 				side.geometry.relative = true;
 				side.vertex = true;
 				side.style += addAllStyles(side.style, p, a, v, isLastLblHTML);
-				
+
 				v.insert(side);
 				break;
 			case 'VSMTimelineBlock':
@@ -13403,7 +13403,7 @@ LucidImporter = {};
 					var showStartEnd = p.DisplayStartFinishDates;
 					var showTickLbl = p.DisplayInterimDates;
 					var startTick, inc;
-					
+
 					switch (timeUnit)
 					{
 						case 'second':
@@ -13431,7 +13431,7 @@ LucidImporter = {};
 						break;
 						case 'quarter':
 							var monthToNextQtr = (12 - startDate.getMonth() + startOfFiscY.getMonth()) % 3;
-							var nextQrt = new Date(startDate.getFullYear(), 
+							var nextQrt = new Date(startDate.getFullYear(),
 								startDate.getMonth() + (monthToNextQtr == 0 && startDate.getDate() >= startOfFiscY.getDate()? 3 : monthToNextQtr), startOfFiscY.getDate());
 							startTick = nextQrt.getTime() - startDate.getTime();
 							inc = 1000 * 60 * 60 * 24 * 90;
@@ -13442,11 +13442,11 @@ LucidImporter = {};
 							inc = 1000 * 60 * 60 * 24 * 365;
 						break;
 					}
-					
+
 					var diff = endDate.getTime() - startDate.getTime();
 					var afterFirst = diff - startTick;
 					var ticksCount = Math.round(afterFirst / inc);
-					
+
 					var startX = startTick/diff * w;
 					var ldx = inc/diff * w;
 					console.log(startX, ldx, ticksCount)
@@ -13476,36 +13476,36 @@ LucidImporter = {};
 							p.Stencil.id = '$$tmpId$$';
 							addStencil(p.Stencil.id, p.Stencil);
 						}
-						
+
 						var stencil = LucidImporter.stencilsMap[p.Stencil.id];
 						var cx = -stencil.x / stencil.w, cy = -stencil.y / stencil.h;
-						
+
 						for (var i = 0; i < stencil.stencils.length; i++)
 						{
 							var shape = stencil.stencils[i];
 							var cell = new mxCell('', new mxGeometry(cx, cy, w, h), 'shape=' + shape.shapeStencil + ';');
 							var sfc = shape.FillColor, slc = shape.LineColor, slw = shape.LineWidth;
-							
+
 							if (shape.FillColor == 'prop')
 							{
 								shape.FillColor = p.FillColor;
 							}
-							
+
 							if (shape.FillColor == null)
 							{
 								shape.FillColor = '#ffffff00'; //Transparent fillColor
 							}
-							
+
 							if (shape.LineColor == 'prop')
 							{
 								shape.LineColor = p.LineColor;
 							}
-							
+
 							if (shape.LineColor == null)
 							{
 								shape.LineColor = '#ffffff00'; //Transparent strokeColor
 							}
-							
+
 							if (shape.LineWidth == 'prop')
 							{
 								shape.LineWidth = p.LineWidth;
@@ -13523,15 +13523,15 @@ LucidImporter = {};
 							cell.geometry.relative = true;
 							v.insert(cell);
 						}
-						
+
 						var index = 0;
 						var rotation = p.Rotation;
-						
+
 						while (p['t' + index])
 						{
 							var lblObj = p['t' + index];
 							var txt = convertText(lblObj);
-							
+
 							if (txt)
 							{
 								var lbl = new mxCell(txt, new mxGeometry(0, 0, w, h), 'strokeColor=none;fillColor=none;overflow=visible;');
@@ -13539,7 +13539,7 @@ LucidImporter = {};
 								lbl.style += addAllStyles(lbl.style, lblObj, a, lbl, isLastLblHTML);
 								lbl.style += addAllStyles(lbl.style, p, a, lbl, isLastLblHTML);
 								p.Rotation = rotation;
-								
+
 								if (stencil.text != null && stencil.text['t' + index] != null)
 								{
 									var gTxtObj = stencil.text['t' + index];
@@ -13548,11 +13548,11 @@ LucidImporter = {};
 										+ (p['t' + index + '_TAngle']? p['t' + index + '_TAngle'] : 0);
 									lbl.style += addAllStyles(lbl.style, gTxtObj, a, lbl, isLastLblHTML);
 									var lblGeo = lbl.geometry;
-									
+
 									if (gTxtObj.w)
 									{
 										lblGeo.width *= (gTxtObj.w / stencil.w);
-									}									
+									}
 									if (gTxtObj.h)
 									{
 										lblGeo.height *= (gTxtObj.h / stencil.h);
@@ -13565,7 +13565,7 @@ LucidImporter = {};
 									{
 										lblGeo.y = gTxtObj.y / stencil.h;
 									}
-									
+
 									if (gTxtObj.fw)
 									{
 										lblGeo.width *= gTxtObj.fw * scale / w;
@@ -13583,16 +13583,16 @@ LucidImporter = {};
 										lblGeo.y = (gTxtObj.fy > 0? 1 : 0) + gTxtObj.fy * scale / h;
 									}
 								}
-								
+
 								lbl.vertex = true;
 								lbl.geometry.relative = true;
 								v.insert(lbl);
 							}
-							
-							index++;						
+
+							index++;
 						}
 					}
-					
+
 					if (p.FillColor && p.FillColor.url)
 					{
 						var img = new mxCell('', new mxGeometry(0, 0, w, h), 'shape=image;html=1;');
@@ -13627,7 +13627,7 @@ LucidImporter = {};
 			case 'CorporateDataCenterContainer2017':
 				//all use the same code, just icon is different
 				var iconStyle, iconW, iconH;
-				
+
 				switch(cls)
 				{
 					case 'VPCSubnet2017':
@@ -13673,11 +13673,11 @@ LucidImporter = {};
 			case 'FlexiblePolygonBlock':
 				var parts = ["<shape strokewidth=\"inherit\"><foreground>"];
 				parts.push("<path>");
-				
+
 				for (var j = 0; j < p.Vertices.length; j++)
 				{
 					var line = p.Vertices[j];
-					
+
 					if (j == 0)
 					{
 						parts.push("<move x=\"" + (line.x * 100) + "\" y=\"" + (line.y * 100) + "\"/>");
@@ -13687,7 +13687,7 @@ LucidImporter = {};
 						parts.push("<line x=\"" + (line.x * 100) + "\" y=\"" + (line.y * 100) + "\"/>");
 					}
 				}
-				
+
 				parts.push("</path>");
 				parts.push("<fillstroke/>");
 				parts.push("</foreground></shape>");
@@ -13704,13 +13704,13 @@ LucidImporter = {};
 				var fillClr = p['ShapeData_' + index].Value;
 				fillClr = fillClr == '=fillColor()'? p.FillColor : fillClr;
 				var bkgClr = p['ShapeData_' + (index + 1)].Value;
-				
+
 				switch(p.InternalStencilId)
 				{
 					case 'ProgressDonut':
 						v.style = 'shape=mxgraph.basic.donut;dx=' + thickness + ';strokeColor=none;fillColor=' + getColor(bkgClr) + ';' + getOpacity2(bkgClr, 'fillOpacity');
 						v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-						var inner = new mxCell('', new mxGeometry(0, 0, w, h), 'shape=mxgraph.basic.partConcEllipse;startAngle=0;endAngle=' + (val / max) + ';arcWidth=' + (thickness / w * 2) + 
+						var inner = new mxCell('', new mxGeometry(0, 0, w, h), 'shape=mxgraph.basic.partConcEllipse;startAngle=0;endAngle=' + (val / max) + ';arcWidth=' + (thickness / w * 2) +
 										';strokeColor=none;fillColor=' + getColor(fillClr) + ';' + getOpacity2(fillClr, 'fillOpacity'));
 						inner.style += addAllStyles(inner.style, p, a, inner, isLastLblHTML);
 						inner.vertex = true;
@@ -13722,12 +13722,12 @@ LucidImporter = {};
 						v.geometry.height *= 2;
 						v.geometry.rotate90(); //TODO fix shape rotation
 						var angle = val / max / 2;
-						v.style = 'shape=mxgraph.basic.partConcEllipse;startAngle=0;endAngle=' + angle + ';arcWidth=' + (thickness * 2 / w) + 
+						v.style = 'shape=mxgraph.basic.partConcEllipse;startAngle=0;endAngle=' + angle + ';arcWidth=' + (thickness * 2 / w) +
 										';strokeColor=none;fillColor=' + getColor(fillClr) + ';' + getOpacity2(fillClr, 'fillOpacity')
-						
+
 						p.Rotation -= Math.PI / 2;
 						v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-						var inner = new mxCell('', new mxGeometry(0, 0, v.geometry.width, v.geometry.height), 'shape=mxgraph.basic.partConcEllipse;startAngle=0;endAngle=' + (0.5 - angle) + ';arcWidth=' + (thickness * 2 / w) + 
+						var inner = new mxCell('', new mxGeometry(0, 0, v.geometry.width, v.geometry.height), 'shape=mxgraph.basic.partConcEllipse;startAngle=0;endAngle=' + (0.5 - angle) + ';arcWidth=' + (thickness * 2 / w) +
 										';strokeColor=none;flipH=1;fillColor=' + getColor(bkgClr) + ';' + getOpacity2(bkgClr, 'fillOpacity'));
 						p.Rotation += Math.PI;
 						inner.style += addAllStyles(inner.style, p, a, inner, isLastLblHTML);
@@ -13746,18 +13746,18 @@ LucidImporter = {};
 					break;
 				}
 			break;
-			case 'InternalStorageBlock': 
+			case 'InternalStorageBlock':
 				v.style += 'shape=internalStorage;dx=10;dy=10';
-				
+
 				//Adjust left and top spacing to handle the shape
 				if (p.Text && p.Text.m)
 				{
 					var m = p.Text.m, isMT = false, isIL = false;
-	
+
 					for (var i = 0; i < m.length; i++)
 					{
 						var currM = m[i];
-						
+
 						if (!isMT && currM.n == 'mt')
 						{
 							currM.v = 17 + (currM.v || 0);
@@ -13778,7 +13778,7 @@ LucidImporter = {};
                             "v": 17
 						});
 					}
-					
+
 					if (!isIL)
 					{
 						m.push({
@@ -13788,7 +13788,7 @@ LucidImporter = {};
 						});
 					}
 				}
-				
+
 				v.value = convertText(p);
 				v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
 			break;
@@ -13798,18 +13798,18 @@ LucidImporter = {};
 					var st = getFillColor(p, a);
 					var th = h/2;
 					st = st.replace('fillColor', 'swimlaneFillColor');
-					
+
 					if (st == '')
 					{
 						st = 'swimlaneFillColor=#ffffff;'
 					}
-				
+
 					v.value = convertText(p.Role);
 					v.style += 'swimlane;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;' + st +
 						'startSize=' + th + ';spacingLeft=3;spacingRight=3;fontStyle=0;' +
 						getLabelStyle(p.Role, isLastLblHTML);
 					v.style += addAllStyles(v.style, p, a, v, isLastLblHTML);
-					
+
 					var name = new mxCell('', new mxGeometry(0, h/2, w, h/2), 'part=1;html=1;resizeHeight=0;spacingTop=-1;spacingLeft=3;spacingRight=3;');
 					name.value = convertText(p.Name);
 					name.vertex = true;
@@ -13829,13 +13829,13 @@ LucidImporter = {};
 		{
 			v.style += 'html=1;';
 		}
-		
+
 		if (p.Title && p.Title.t && p.Text && p.Text.t)
 		{
 			try
 			{
 				var geo = v.geometry;
-				var title = new mxCell(convertText(p.Title), new mxGeometry(0, geo.height + 4,geo.width, 10), 
+				var title = new mxCell(convertText(p.Title), new mxGeometry(0, geo.height + 4,geo.width, 10),
 								'strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=top;align=center;');
 				title.vertex = true;
 				v.insert(title);
@@ -13846,18 +13846,18 @@ LucidImporter = {};
 				console.log(e);
 			}
 		}
-				
+
 		handleTextRotation(v, p);
 		addCustomData(v, p, graph);
-		
+
 		if (p.Hidden)
 		{
 			v.visible = false;
 		}
-		
+
 	    return v;
 	};
-	
+
 	function handleTextRotation(v, p)
 	{
 		if (p.Text_TRotation || p.TextRotation)
@@ -13865,12 +13865,12 @@ LucidImporter = {};
 			try
 			{
 				var deg = mxUtils.toDegree(p.Text_TRotation || 0) +  mxUtils.toDegree(p.TextRotation || 0);
-				
+
 				if (!isNaN(deg) && deg != 0 && v.value)
 				{
 					var w = v.geometry.width, h = v.geometry.height;
 					var lblW = w, lblH = h, x = 0, y = 0;
-					
+
 					if (deg == -90 || deg == -270)
 					{
 						lblW = h;
@@ -13879,15 +13879,15 @@ LucidImporter = {};
 						x = -diff / w;
 						y = diff/ h;
 					}
-					
+
 					deg += mxUtils.toDegree(p.Rotation);
-					
+
 					//Remove fill and stroke colors + rotation from vertex style
 					var style = v.style.split(';').filter(function(s)
 					{
 						return s.indexOf('fillColor=') < 0 && s.indexOf('strokeColor=') < 0 && s.indexOf('rotation=') < 0;
 					}).join(';');
-					
+
 					var lbl = new mxCell(v.value, new mxGeometry(x, y, lblW, lblH), style + 'fillColor=none;strokeColor=none;rotation=' + deg + ';');
 					v.value = null;
 					lbl.geometry.relative = true;
@@ -13901,27 +13901,27 @@ LucidImporter = {};
 			}
 		}
 	};
-	
+
 	function createOrgChart(objId, props, data, graph, lookup)
 	{
 		function getLineTxtStyle(cellDefaultStyle, fieldName)
 		{
 			var style = '';
-			
+
 			try
 			{
 				for (var i = 0; i < cellDefaultStyle.text.length; i++)
 				{
 					var item = cellDefaultStyle.text[i];
-					
+
 					if (item[0] == 't_' + fieldName)
 					{
 						for (var key in item[1])
 						{
 							var val = item[1][key];
-							
+
 							if (!val) continue;
-							
+
 							switch(key)
 							{
 								case 'font':
@@ -13950,16 +13950,16 @@ LucidImporter = {};
 								break;
 							}
 						}
-						
+
 						break;
 					}
 				}
 			}
 			catch(e){}
-			
+
 			return style;
 		};
-		
+
 		try
 		{
 			//TODO Cell specific styles and chartType defaults
@@ -13976,14 +13976,14 @@ LucidImporter = {};
 			var edgeDefaultStyle = props.EdgeItemDefaultStyle;
 			var parents = {};
 			var idPrefix = (objId || Date.now()) + '_';
-			
+
 			if (chartType == 4)
 			{
 				cellDefaultStyle.props.LineWidth = 0;
 			}
-			
+
 			var txtStyles = [], marginW = 25, marginH = 40, imgSize = 54, hasImage = true, cellStyle = addAllStyles('', cellDefaultStyle.props, {}, chartGroup, true);
-			
+
 			if (chartType == 0) //Image top-center
 			{
 				cellStyle += 'spacingTop=' + imgSize + ';imageWidth=' + imgSize + ';imageHeight=' + imgSize + ';imageAlign=center;imageVerticalAlign=top;image=';
@@ -13998,39 +13998,39 @@ LucidImporter = {};
 			{
 				hasImage = false;
 			}
-			
+
 			for (var j = 0; j < fields.length; j++)
 			{
 				txtStyles.push(getLineTxtStyle(cellDefaultStyle, fields[j]));
 			}
-			
+
 			function createNode(pk, pId, dObj)
 			{
 				var id = idPrefix + pk;
 				parents[id] = pId;
 				var lbl = '';
-				
+
 				for (var j = 0; j < fields.length; j++)
 				{
-					lbl += '<div style="' + txtStyles[j] + '">' + 
+					lbl += '<div style="' + txtStyles[j] + '">' +
 						(dObj[fields[j]] || '&nbsp;') + '</div>';
 				}
-				
+
 				var size = mxUtils.getSizeForString(lbl);
 				//TODO Is image always in Image/018__ImageUrl__?
 				var imgUrl = mapImgUrl(dObj['Image'] || dObj['018__ImageUrl__']) || defImg;
-								
-				var cell = new mxCell(lbl, new mxGeometry(0, 0, size.width + marginW, size.height + marginH), 
+
+				var cell = new mxCell(lbl, new mxGeometry(0, 0, size.width + marginW, size.height + marginH),
 									cellStyle + (hasImage? imgUrl : ''));
 			    cell.vertex = true;
 				lookup[id] = cell;
-				graph.addCell(cell, chartGroup);	
+				graph.addCell(cell, chartGroup);
 			};
-			
+
 			if (data.Items)
 			{
 				var chartDataSrc = data.Items.n;
-				
+
 				for (var i = 0; i < chartDataSrc.length; i++)
 				{
 					var d = chartDataSrc[i];
@@ -14041,13 +14041,13 @@ LucidImporter = {};
 			{
 				var dataId, derivative = props.ContractMap.derivative;
 
-	 			if (derivative == null)
+				if (derivative == null)
 				{
 					//We don't have enough samples of this format, TODO improve this
 					var people = props.ContractMap.c.People;
 					dataId = people.id;
 					dataId = dataId.substr(0, dataId.lastIndexOf('_'));
-					
+
 					for (var j = 0; j < fields.length; j++)
 					{
 						fields[j] = people.f[fields[j]] || fields[j];
@@ -14071,13 +14071,13 @@ LucidImporter = {};
 						}
 					}
 				}
-				
+
 				var chartDataSrc, foreignKey, primaryKey;
-				
+
 				for (var key in data)
 				{
 					var d = data[key].Collections;
-					
+
 					for (var key2 in d)
 					{
 						if (key2 == dataId)
@@ -14090,20 +14090,20 @@ LucidImporter = {};
 							primaryKey = d[key2].Properties.Schema.PrimaryKey[0];
 						}
 					}
-					
+
 					if (chartDataSrc)
 					{
 						break;
 					}
 				}
-				
+
 				var dupMap = {};
-				
+
 				for (var id in chartDataSrc)
 				{
 					var d = chartDataSrc[id];
 					var pk = d[primaryKey], fk = d[foreignKey];
-					
+
 					//Special case where these nodes has duplicate id and should be connected somehow!
 					if (pk == fk)
 					{
@@ -14118,27 +14118,27 @@ LucidImporter = {};
 					}
 				}
 			}
-			
+
 			for (var key in parents)
 			{
 				var p = parents[key];
-				
+
 				if (p != null)
 				{
 					var src = lookup[idPrefix + p];
 					var trg = lookup[key];
-					
+
 					if (src != null && trg != null)
 					{
 						var e = new mxCell('', new mxGeometry(0, 0, 100, 100), '');
 						e.geometry.relative = true;
 						e.edge = true;
-						
+
 						if (edgeDefaultStyle != null && edgeDefaultStyle.props != null)
 						{
 							updateCell(e, edgeDefaultStyle.props, graph, null, null, true);
 						}
-						
+
 						graph.addCell(e, chartGroup, null, src, trg);
 					}
 				}
@@ -14148,17 +14148,17 @@ LucidImporter = {};
 			var levelSps = layoutSettings.NodeSpacing.LevelSeparation * scale;
 			var orgChartLayout = new mxOrgChartLayout(graph, 0, levelSps, layoutSettings.NodeSpacing.NeighborSeparation * scale);
 			orgChartLayout.execute(chartGroup);
-			
+
 			//Find out the group size and
 			var maxX = 0, maxY = 0;
-			
+
 			for (var i = 0; chartGroup.children && i < chartGroup.children.length; i++)
 			{
 				var geo = chartGroup.children[i].geometry;
 				maxX = Math.max(maxX, geo.x + geo.width);
-				maxY = Math.max(maxY, geo.y + geo.height); 
+				maxY = Math.max(maxY, geo.y + geo.height);
 			}
-			
+
 			var gGeo = chartGroup.geometry;
 			gGeo.y -= levelSps; //Our org chart layout leave a space on top
 			gGeo.width = maxX;

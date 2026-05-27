@@ -12,13 +12,13 @@
 
 	// Converts HTML entites for parsing XML
 	var parseXml = mxUtils.parseXml;
-	
+
 	mxUtils.parseXml = function(text)
 	{
 		for (var i = 0; i < entities.length; i++)
 	    {
 	        text = text.replace(new RegExp(
-	        	'&' + entities[i][0] + ';', 'g'),
+		'&' + entities[i][0] + ';', 'g'),
 		        '&#' + entities[i][1] + ';');
 	    }
 
@@ -40,21 +40,21 @@
 // Shim for missing toISOString in older versions of IE
 // See https://stackoverflow.com/questions/12907862
 if (!Date.prototype.toISOString)
-{         
+{
     (function()
-    {         
+    {
         function pad(number)
         {
             var r = String(number);
-            
-            if (r.length === 1) 
+
+            if (r.length === 1)
             {
                 r = '0' + r;
             }
-            
+
             return r;
         };
-        
+
         Date.prototype.toISOString = function()
         {
             return this.getUTCFullYear()
@@ -65,7 +65,7 @@ if (!Date.prototype.toISOString)
                 + ':' + pad( this.getUTCSeconds() )
                 + '.' + String( (this.getUTCMilliseconds()/1000).toFixed(3) ).slice( 2, 5 )
                 + 'Z';
-        };       
+        };
     }());
 }
 
@@ -208,7 +208,7 @@ mxGraphView.prototype.gridColor = mxGraphView.prototype.defaultGridColor;
 // Units
 mxGraphView.prototype.unit = mxConstants.POINTS;
 
-mxGraphView.prototype.setUnit = function(unit) 
+mxGraphView.prototype.setUnit = function(unit)
 {
 	if (this.unit != unit)
 	{
@@ -241,7 +241,7 @@ mxImageShape.prototype.getImageDataUri = function()
 			this.clippedSvg = Graph.clipSvgDataUri(src);
 			this.clippedImage = src;
 		}
-		
+
 		src = this.clippedSvg;
 	}
 
@@ -324,7 +324,7 @@ mxImageShape.prototype.getImageDataUri = function()
 Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 {
 	mxGraph.call(this, container, model, renderHint, stylesheet);
-	
+
 	this.themes = themes || this.defaultThemes;
 	this.currentEdgeStyle = mxUtils.clone(this.defaultEdgeStyle);
 	this.currentVertexStyle = mxUtils.clone(this.defaultVertexStyle);
@@ -335,7 +335,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 	var p = b.indexOf('//');
 	this.domainUrl = '';
 	this.domainPathUrl = '';
-	
+
 	if (p > 0)
 	{
 		var d = b.indexOf('/', p + 2);
@@ -344,15 +344,15 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		{
 			this.domainUrl = b.substring(0, d);
 		}
-		
+
 		d = b.lastIndexOf('/');
-		
+
 		if (d > 0)
 		{
 			this.domainPathUrl = b.substring(0, d + 1);
 		}
 	}
-	
+
     // Adds support for HTML labels via style. Note: Currently, only the Java
     // backend supports HTML labels but CSS support is limited to the following:
     // http://docs.oracle.com/javase/6/docs/api/index.html?javax/swing/text/html/CSS.html
@@ -360,10 +360,10 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 	this.isHtmlLabel = function(cell)
 	{
 		var style = this.getCurrentCellStyle(cell);
-		
+
 		return (style != null) ? (style['html'] == '1' || style[mxConstants.STYLE_WHITE_SPACE] == 'wrap') : false;
 	};
-	
+
 	// Implements a listener for hover and click handling on edges and tables
 	if (this.immediateHandling)
 	{
@@ -374,7 +374,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			handle: null,
 			selected: false
 		};
-		
+
 		var initialSelected = false;
 
 		// Uses this event to process mouseDown to check the selection state before it is changed
@@ -383,108 +383,108 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			if (evt.getProperty('eventName') == 'mouseDown' && this.isEnabled())
 			{
 				var me = evt.getProperty('event');
-		    	var state = me.getState();
+			var state = me.getState();
 				var s = this.view.scale;
-				
-		    	if (!mxEvent.isAltDown(me.getEvent()) && state != null)
-		    	{
+
+			if (!mxEvent.isAltDown(me.getEvent()) && state != null)
+			{
 					initialSelected = this.isCellSelected(state.cell);
 
-		    		if (!this.panningHandler.isActive() && !mxEvent.isControlDown(me.getEvent()))
-		    		{
-			   			var handler = this.selectionCellsHandler.getHandler(state.cell);
+				if (!this.panningHandler.isActive() && !mxEvent.isControlDown(me.getEvent()))
+				{
+						var handler = this.selectionCellsHandler.getHandler(state.cell);
 
-			   			// Cell handles have precedence over row and col resize
-		    			if (handler == null || handler.getHandleForEvent(me) == null)
-		    			{
-				    		var box = new mxRectangle(me.getGraphX() - 1, me.getGraphY() - 1);
+						// Cell handles have precedence over row and col resize
+					if (handler == null || handler.getHandleForEvent(me) == null)
+					{
+						var box = new mxRectangle(me.getGraphX() - 1, me.getGraphY() - 1);
 							var tol = mxEvent.isTouchEvent(me.getEvent()) ?
 								mxShape.prototype.svgStrokeTolerance - 1 :
 								(mxShape.prototype.svgStrokeTolerance + 2) / 2;
 							var t1 = tol + 2;
-			    			box.grow(tol);
+						box.grow(tol);
 
 							// Ignores clicks inside cell to avoid delayed selection on
 							// merged cells when clicking on invisible part of dividers
-			    			if (this.isTableCell(state.cell) && this.isCellMovable(state.cell) &&
+						if (this.isTableCell(state.cell) && this.isCellMovable(state.cell) &&
 								!this.isCellSelected(state.cell) &&
 								(!mxUtils.contains(state, me.getGraphX() - t1, me.getGraphY() - t1) ||
 								!mxUtils.contains(state, me.getGraphX() - t1, me.getGraphY() + t1) ||
 								!mxUtils.contains(state, me.getGraphX() + t1, me.getGraphY() + t1) ||
 								!mxUtils.contains(state, me.getGraphX() + t1, me.getGraphY() - t1)))
-			    			{
-			    				var row = this.model.getParent(state.cell);
-			    				var table = this.model.getParent(row);
-			    				
-			    				if (!this.isCellSelected(table))
-			    				{
+						{
+							var row = this.model.getParent(state.cell);
+							var table = this.model.getParent(row);
+
+							if (!this.isCellSelected(table))
+							{
 									var b = tol * s;
 									var b2 = 2 * b;
-									
+
 									// Ignores events on top line of top row and left line of left column
-				    				if ((this.model.getChildAt(table, 0) != row) && mxUtils.intersects(box,
+								if ((this.model.getChildAt(table, 0) != row) && mxUtils.intersects(box,
 											new mxRectangle(state.x, state.y - b, state.width, b2)) ||
 										(this.model.getChildAt(row, 0) != state.cell) && mxUtils.intersects(box,
 											new mxRectangle(state.x - b, state.y, b2, state.height)) ||
 										mxUtils.intersects(box, new mxRectangle(state.x, state.y + state.height - b, state.width, b2)) ||
 										mxUtils.intersects(box, new mxRectangle(state.x + state.width - b, state.y, b2, state.height)))
-			    					{
-				    					var wasSelected = this.selectionCellsHandler.isHandled(table);
+								{
+									var wasSelected = this.selectionCellsHandler.isHandled(table);
 										this.selectCellForEvent(table, me.getEvent());
-						    			handler = this.selectionCellsHandler.getHandler(table);
-			
-						    			if (handler != null)
-						    			{
-						    				var handle = handler.getHandleForEvent(me);
-				    				
-						    				if (handle != null)
-						    				{
-						    					handler.start(me.getGraphX(), me.getGraphY(), handle);
-						    					handler.blockDelayedSelection = !wasSelected;
-						    					me.consume();
-						    				}
-						    			}
-			    					}
-			    				}
-		    				}
+									handler = this.selectionCellsHandler.getHandler(table);
 
-			    			// Hover for swimlane start sizes inside tables
-				    		var current = state;
-				    		
-				    		while (!me.isConsumed() && current != null && (this.isTableCell(current.cell) ||
-				    			this.isTableRow(current.cell) || this.isTable(current.cell)))
-				    		{
-					    		if (this.isSwimlane(current.cell) && this.isCellMovable(current.cell))
-					    		{
-					    			var offset = this.getActualStartSize(current.cell);
-					    			
-		    						if (((offset.x > 0 || offset.width > 0) && mxUtils.intersects(box, new mxRectangle(
-		    							current.x + (offset.x - offset.width - 1) * s + ((offset.x == 0) ? current.width : 0),
-		    							current.y, 1, current.height))) || ((offset.y > 0 || offset.height > 0) &&
-		    							mxUtils.intersects(box, new mxRectangle(current.x, current.y + (offset.y -
-		    							offset.height - 1) * s + ((offset.y == 0) ? current.height : 0), current.width, 1))))
-		    						{
-		    							this.selectCellForEvent(current.cell, me.getEvent());
-						    			handler = this.selectionCellsHandler.getHandler(current.cell);
-			
-						    			if (handler != null && handler.customHandles != null)
-						    			{
-						    				// Swimlane start size handle is last custom handle
-						    				var handle = mxEvent.CUSTOM_HANDLE - handler.customHandles.length + 1;
-					    					handler.start(me.getGraphX(), me.getGraphY(), handle);
-					    					me.consume();
-						    			}
-		    						}
-					    		}
-					    		
-					    		current = this.view.getState(this.model.getParent(current.cell));
-				    		}
-		    			}
-		    		}
-		    	}
+									if (handler != null)
+									{
+										var handle = handler.getHandleForEvent(me);
+
+										if (handle != null)
+										{
+											handler.start(me.getGraphX(), me.getGraphY(), handle);
+											handler.blockDelayedSelection = !wasSelected;
+											me.consume();
+										}
+									}
+								}
+							}
+						}
+
+						// Hover for swimlane start sizes inside tables
+						var current = state;
+
+						while (!me.isConsumed() && current != null && (this.isTableCell(current.cell) ||
+							this.isTableRow(current.cell) || this.isTable(current.cell)))
+						{
+							if (this.isSwimlane(current.cell) && this.isCellMovable(current.cell))
+							{
+								var offset = this.getActualStartSize(current.cell);
+
+								if (((offset.x > 0 || offset.width > 0) && mxUtils.intersects(box, new mxRectangle(
+									current.x + (offset.x - offset.width - 1) * s + ((offset.x == 0) ? current.width : 0),
+									current.y, 1, current.height))) || ((offset.y > 0 || offset.height > 0) &&
+									mxUtils.intersects(box, new mxRectangle(current.x, current.y + (offset.y -
+									offset.height - 1) * s + ((offset.y == 0) ? current.height : 0), current.width, 1))))
+								{
+									this.selectCellForEvent(current.cell, me.getEvent());
+									handler = this.selectionCellsHandler.getHandler(current.cell);
+
+									if (handler != null && handler.customHandles != null)
+									{
+										// Swimlane start size handle is last custom handle
+										var handle = mxEvent.CUSTOM_HANDLE - handler.customHandles.length + 1;
+										handler.start(me.getGraphX(), me.getGraphY(), handle);
+										me.consume();
+									}
+								}
+							}
+
+							current = this.view.getState(this.model.getParent(current.cell));
+						}
+					}
+				}
+			}
 			}
 		}));
-		
+
 		// Uses this event to process mouseDown to check the selection state before it is changed
 		this.addListener(mxEvent.CONSUME_MOUSE_EVENT, mxUtils.bind(this, function(sender, evt)
 		{
@@ -492,7 +492,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			{
 				var me = evt.getProperty('event');
 				var state = me.getState();
-				
+
 				if (!mxEvent.isAltDown(me.getEvent()) && !mxEvent.isControlDown(evt) &&
 					!mxEvent.isShiftDown(evt) && !initialSelected &&
 					state != null && this.model.isEdge(state.cell))
@@ -501,7 +501,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 					start.selected = this.isCellSelected(state.cell);
 					start.state = state;
 					start.event = me;
-					
+
 					if (state.text != null && state.text.boundingBox != null &&
 						mxUtils.contains(state.text.boundingBox, me.getGraphX(), me.getGraphY()))
 					{
@@ -525,51 +525,51 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			mouseDown: function(sender, me) {},
 		    mouseMove: mxUtils.bind(this, function(sender, me)
 		    {
-		    	// Checks if any other handler is active
-		    	var handlerMap = this.selectionCellsHandler.handlers.map;
-		    	
-		    	for (var key in handlerMap)
-		    	{
-		    		if (handlerMap[key].index != null)
-		    		{
-		    			return;
-		    		}
-		    	}
-		    	
-		    	if (this.isEnabled() && !this.panningHandler.isActive() && !mxEvent.isAltDown(me.getEvent()))
-		    	{
-		    		var tol = this.tolerance;
-	
-			    	if (start.point != null && start.state != null && start.event != null)
-			    	{
-			    		var state = start.state;
-			    		
-			    		if (start.handle != null || Math.abs(start.point.x - me.getGraphX()) > tol ||
-			    			Math.abs(start.point.y - me.getGraphY()) > tol)
-			    		{
-			    			var handler = null;
+			// Checks if any other handler is active
+			var handlerMap = this.selectionCellsHandler.handlers.map;
+
+			for (var key in handlerMap)
+			{
+				if (handlerMap[key].index != null)
+				{
+					return;
+				}
+			}
+
+			if (this.isEnabled() && !this.panningHandler.isActive() && !mxEvent.isAltDown(me.getEvent()))
+			{
+				var tol = this.tolerance;
+
+				if (start.point != null && start.state != null && start.event != null)
+				{
+					var state = start.state;
+
+					if (start.handle != null || Math.abs(start.point.x - me.getGraphX()) > tol ||
+						Math.abs(start.point.y - me.getGraphY()) > tol)
+					{
+						var handler = null;
 
 							if (!mxEvent.isShiftDown(me.getEvent()))
 							{
 								handler = this.selectionCellsHandler.getHandler(state.cell);
 							}
-			    			
-			    			if (handler != null && handler.bends != null && handler.bends.length > 0)
-			    			{
+
+						if (handler != null && handler.bends != null && handler.bends.length > 0)
+						{
 								handler.redrawHandles();
-			    				var handle = (start.handle != null) ? start.handle :
+							var handle = (start.handle != null) ? start.handle :
 									handler.getHandleForEvent(start.event);
-			    				var edgeStyle = this.view.getEdgeStyle(state);
+							var edgeStyle = this.view.getEdgeStyle(state);
 								var entity = edgeStyle == mxEdgeStyle.EntityRelation;
 								var pts = state.absolutePoints;
-			    				
-			    				// Handles special case where label was clicked on unselected edge in which
-			    				// case the label will be moved regardless of the handle that is returned
-			    				if (!start.selected)// && start.handle == mxEvent.LABEL_HANDLE)
-			    				{
-			    					handle = start.handle;
-			    				}
-			    				
+
+							// Handles special case where label was clicked on unselected edge in which
+							// case the label will be moved regardless of the handle that is returned
+							if (!start.selected)// && start.handle == mxEvent.LABEL_HANDLE)
+							{
+								handle = start.handle;
+							}
+
 								if (handle != mxEvent.LABEL_HANDLE && pts != null)
 								{
 									// Does not use handles if they were not initially visible
@@ -579,7 +579,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 									{
 										var box = new mxRectangle(start.point.x, start.point.y);
 										box.grow(mxEdgeHandler.prototype.handleImage.width / 2);
-										
+
 										if (mxUtils.contains(box, pts[0].x, pts[0].y))
 										{
 											// Moves source terminal handle
@@ -598,7 +598,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 											var nobends = edgeStyle != null && (pts.length == 2 || (pts.length == 3 &&
 												((Math.round(pts[0].x - pts[1].x) == 0 && Math.round(pts[1].x - pts[2].x) == 0) ||
 												(Math.round(pts[0].y - pts[1].y) == 0 && Math.round(pts[1].y - pts[2].y) == 0))));
-											
+
 											if (nobends)
 											{
 												// Moves central handle for straight orthogonal edges
@@ -608,7 +608,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 											{
 												// Finds and moves vertical or horizontal segment
 												handle = mxUtils.findNearestSegment(state, start.point.x, start.point.y);
-												
+
 												// Converts segment to virtual handle index
 												if (edgeStyle == null)
 												{
@@ -622,7 +622,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 											}
 										}
 									}
-									
+
 									// Creates a new waypoint and starts moving it
 									if (handle == null)
 									{
@@ -643,46 +643,46 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 									// Removes preview rectangle in graph handler
 									this.graphHandler.reset();
 								}
-			    			}
-			    			
-			    			if (handler != null)
-			    			{
-				    			// Lazy selection for edges inside groups
-			    				if (this.selectionCellsHandler.isHandlerActive(handler))
-			    				{
-					    			if (!this.isCellSelected(state.cell))
-					    			{
-					    				this.selectionCellsHandler.handlers.put(state.cell, handler);
-					    				this.selectCellForEvent(state.cell, me.getEvent());
-					    			}
-			    				}
-				    			else if (!this.isCellSelected(state.cell))
-				    			{
-				    				// Destroy temporary handler
-				    				handler.destroy();
-				    			}
-			    			}
-			    
-			    			// Reset start state
-		    				start.selected = false;
-		    				start.handle = null;
-	    					start.state = null;
-		    				start.event = null;
-		    				start.point = null;
-			    		}
-			    	}
-			    	else
-			    	{
-			    		// Updates cursor for unselected edges under the mouse
-				    	var state = me.getState();
-						
-				    	if (state != null && this.isCellEditable(state.cell))
-				    	{
+						}
+
+						if (handler != null)
+						{
+							// Lazy selection for edges inside groups
+							if (this.selectionCellsHandler.isHandlerActive(handler))
+							{
+								if (!this.isCellSelected(state.cell))
+								{
+									this.selectionCellsHandler.handlers.put(state.cell, handler);
+									this.selectCellForEvent(state.cell, me.getEvent());
+								}
+							}
+							else if (!this.isCellSelected(state.cell))
+							{
+								// Destroy temporary handler
+								handler.destroy();
+							}
+						}
+
+						// Reset start state
+						start.selected = false;
+						start.handle = null;
+						start.state = null;
+						start.event = null;
+						start.point = null;
+					}
+				}
+				else
+				{
+					// Updates cursor for unselected edges under the mouse
+					var state = me.getState();
+
+					if (state != null && this.isCellEditable(state.cell))
+					{
 							var parent = this.model.getParent(state.cell);
-				    		var cursor = null;
-				    		
-				    		// Checks if state was removed in call to stopEditing above
-				    		if (this.model.isEdge(state.cell) &&
+						var cursor = null;
+
+						// Checks if state was removed in call to stopEditing above
+						if (this.model.isEdge(state.cell) &&
 								!this.isCellSelected(state.cell) &&
 								!mxEvent.isAltDown(me.getEvent()) &&
 								!mxEvent.isShiftDown(me.getEvent()) &&
@@ -693,23 +693,23 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 								(this.isSwimlane(parent) ||
 								this.model.isLayer(parent) ||
 								this.getCurrentRoot() == parent))
-				    		{
-				    			var box = new mxRectangle(me.getGraphX(), me.getGraphY());
-		    					box.grow(mxEdgeHandler.prototype.handleImage.width / 2);
-			    				var pts = state.absolutePoints;
-			    				
-			    				if (pts != null)
-			    				{
-			    					if (state.text != null && state.text.boundingBox != null &&
-			    						mxUtils.contains(state.text.boundingBox, me.getGraphX(), me.getGraphY()))
-			    					{
-			    						cursor = 'move';
-			    					}
-			    					else if (mxUtils.contains(box, pts[0].x, pts[0].y) ||
-			    						mxUtils.contains(box, pts[pts.length - 1].x, pts[pts.length - 1].y))
-			    					{
-			    						cursor = 'pointer';
-			    					}
+						{
+							var box = new mxRectangle(me.getGraphX(), me.getGraphY());
+							box.grow(mxEdgeHandler.prototype.handleImage.width / 2);
+							var pts = state.absolutePoints;
+
+							if (pts != null)
+							{
+								if (state.text != null && state.text.boundingBox != null &&
+									mxUtils.contains(state.text.boundingBox, me.getGraphX(), me.getGraphY()))
+								{
+									cursor = 'move';
+								}
+								else if (mxUtils.contains(box, pts[0].x, pts[0].y) ||
+									mxUtils.contains(box, pts[pts.length - 1].x, pts[pts.length - 1].y))
+								{
+									cursor = 'pointer';
+								}
 									else
 									{
 										var edgeStyle = this.view.getEdgeStyle(state);
@@ -719,12 +719,12 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 											state.visibleTargetState != null))
 										{
 											cursor = 'crosshair';
-											
+
 											if (edgeStyle == mxEdgeStyle.SegmentConnector ||
 												edgeStyle == mxEdgeStyle.OrthConnector)
 											{
 												var idx = mxUtils.findNearestSegment(state, me.getGraphX(), me.getGraphY());
-												
+
 												if (idx < pts.length - 1 && idx >= 0)
 												{
 													cursor = (Math.round(pts[idx].x - pts[idx + 1].x) == 0) ?
@@ -733,72 +733,72 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 											}
 										}
 									}
-			    				}
-				    		}
-				    		else if (!mxEvent.isControlDown(me.getEvent()))
-				    		{
+							}
+						}
+						else if (!mxEvent.isControlDown(me.getEvent()))
+						{
 								var tol = mxShape.prototype.svgStrokeTolerance / 2;
-				    			var box = new mxRectangle(me.getGraphX(), me.getGraphY());
-			    				box.grow(tol);
-	
-					    		if (this.isTableCell(state.cell) && this.isCellMovable(state.cell))
-					    		{
-				    				var row = this.model.getParent(state.cell);
-			    					var table = this.model.getParent(row);
-			    					
-			    					if (!this.isCellSelected(table))
-			    					{
+							var box = new mxRectangle(me.getGraphX(), me.getGraphY());
+							box.grow(tol);
+
+							if (this.isTableCell(state.cell) && this.isCellMovable(state.cell))
+							{
+								var row = this.model.getParent(state.cell);
+								var table = this.model.getParent(row);
+
+								if (!this.isCellSelected(table))
+								{
 										if ((mxUtils.intersects(box, new mxRectangle(state.x, state.y - 2, state.width, 4)) &&
 											this.model.getChildAt(table, 0) != row) || mxUtils.intersects(box,
 											new mxRectangle(state.x, state.y + state.height - 2, state.width, 4)))
 										{
 											cursor ='row-resize';
 										}
-				    					else if ((mxUtils.intersects(box, new mxRectangle(state.x - 2, state.y, 4, state.height)) &&
-						    				this.model.getChildAt(row, 0) != state.cell) || mxUtils.intersects(box,
-						    				new mxRectangle(state.x + state.width - 2, state.y, 4, state.height)))
-				    					{
-						    				cursor ='col-resize';
-				    					}
-			    					}
-					    		}
-					    		
-					    		// Hover for swimlane start sizes inside tables
-					    		var current = state;
-					    		
-					    		while (cursor == null && current != null && (this.isTableCell(current.cell) ||
-					    			this.isTableRow(current.cell) || this.isTable(current.cell)))
-					    		{
-						    		if (this.isSwimlane(current.cell) && this.isCellMovable(current.cell))
-						    		{
-						    			var offset = this.getActualStartSize(current.cell);
-						    			var s = this.view.scale;
-						    			
-			    						if ((offset.x > 0 || offset.width > 0) && mxUtils.intersects(box, new mxRectangle(
-			    							current.x + (offset.x - offset.width - 1) * s + ((offset.x == 0) ? current.width * s : 0),
-			    							current.y, 1, current.height)))
-			    						{
-				    						cursor ='col-resize';
-			    						}
-			    						else if ((offset.y > 0 || offset.height > 0) && mxUtils.intersects(box, new mxRectangle(
-			    							current.x, current.y + (offset.y - offset.height - 1) * s + ((offset.y == 0) ? current.height : 0),
-			    							current.width, 1)))
-			    						{
-				    						cursor ='row-resize';
-			    						}
-						    		}
-						    		
-						    		current = this.view.getState(this.model.getParent(current.cell));
-					    		}
-				    		}
-				    		
-		    				if (cursor != null)
-		    				{
-		    					state.setCursor(cursor);
-		    				}
-				    	}
-			    	}
-		    	}
+									else if ((mxUtils.intersects(box, new mxRectangle(state.x - 2, state.y, 4, state.height)) &&
+										this.model.getChildAt(row, 0) != state.cell) || mxUtils.intersects(box,
+										new mxRectangle(state.x + state.width - 2, state.y, 4, state.height)))
+									{
+										cursor ='col-resize';
+									}
+								}
+							}
+
+							// Hover for swimlane start sizes inside tables
+							var current = state;
+
+							while (cursor == null && current != null && (this.isTableCell(current.cell) ||
+								this.isTableRow(current.cell) || this.isTable(current.cell)))
+							{
+								if (this.isSwimlane(current.cell) && this.isCellMovable(current.cell))
+								{
+									var offset = this.getActualStartSize(current.cell);
+									var s = this.view.scale;
+
+									if ((offset.x > 0 || offset.width > 0) && mxUtils.intersects(box, new mxRectangle(
+										current.x + (offset.x - offset.width - 1) * s + ((offset.x == 0) ? current.width * s : 0),
+										current.y, 1, current.height)))
+									{
+										cursor ='col-resize';
+									}
+									else if ((offset.y > 0 || offset.height > 0) && mxUtils.intersects(box, new mxRectangle(
+										current.x, current.y + (offset.y - offset.height - 1) * s + ((offset.y == 0) ? current.height : 0),
+										current.width, 1)))
+									{
+										cursor ='row-resize';
+									}
+								}
+
+								current = this.view.getState(this.model.getParent(current.cell));
+							}
+						}
+
+						if (cursor != null)
+						{
+							state.setCursor(cursor);
+						}
+					}
+				}
+			}
 		    }),
 		    mouseUp: mxUtils.bind(this, function(sender, me)
 		    {
@@ -809,17 +809,17 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		    })
 		});
 	}
-	
+
 	this.cellRenderer.minSvgStrokeWidth = 0.1;
 
 	// Element for parsing HTML labels and implementing dark mode colors
 	var tempDiv = document.createElement('div');
-	
+
 	// HTML entities are displayed as plain text in wrapped plain text labels
 	this.cellRenderer.getLabelValue = function(state)
 	{
 		var result = mxCellRenderer.prototype.getLabelValue.apply(this, arguments);
-		
+
 		if (state.view.graph.isHtmlLabel(state.cell))
 		{
 			if (mxUtils.getValue(state.style, 'html', '0') == '0')
@@ -847,7 +847,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 				result = state.lastSanitizedLabelValue;
 			}
 		}
-		
+
 		return result;
 	};
 
@@ -863,7 +863,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		this.resetEdgesOnConnect = false;
 		this.constrainChildren = false;
 		this.constrainRelativeChildren = true;
-		
+
 		// Do not scroll after moving cells
 		this.graphHandler.scrollOnMove = false;
 		this.graphHandler.scaleGrid = true;
@@ -871,7 +871,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		// Disables cloning of connection sources by default
 		this.connectionHandler.setCreateTarget(false);
 		this.connectionHandler.insertBeforeSource = true;
-		
+
 		// Disables built-in connection starts
 		this.connectionHandler.isValidSource = function(cell, me)
 		{
@@ -891,12 +891,12 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		this.graphHandler.getGuideStates = function()
 		{
 			var result = graphHandlerGetGuideStates.apply(this, arguments);
-			
+
 			// Create virtual cell state for page centers
 			if (this.graph.pageVisible)
 			{
 				var guides = [];
-				
+
 				var pf = this.graph.pageFormat;
 				var ps = this.graph.pageScale;
 				var pw = pf.width * ps;
@@ -905,29 +905,29 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 				var s = this.graph.view.scale;
 
 				var layout = this.graph.getPageLayout();
-				
+
 				for (var i = 0; i < layout.width; i++)
 				{
 					guides.push(new mxRectangle(((layout.x + i) * pw + t.x) * s,
 						(layout.y * ph + t.y) * s, pw * s, ph * s));
 				}
-				
+
 				for (var j = 1; j < layout.height; j++)
 				{
 					guides.push(new mxRectangle((layout.x * pw + t.x) * s,
 						((layout.y + j) * ph + t.y) * s, pw * s, ph * s));
 				}
-				
+
 				// Page center guides have precedence over normal guides
 				result = guides.concat(result);
 			}
-			
+
 			return result;
 		};
 
 		// Overrides zIndex for dragElement
 		mxDragSource.prototype.dragElementZIndex = mxPopupMenu.prototype.zIndex;
-		
+
 		// Overrides color for virtual guides for page centers
 		mxGuide.prototype.getGuideColor = function(state, horizontal)
 		{
@@ -939,7 +939,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		{
 			this.previewColor = (this.graph.background == '#000000') ? '#ffffff' :
 				mxGraphHandler.prototype.previewColor;
-			
+
 			return mxGraphHandler.prototype.createPreviewShape.apply(this, arguments);
 		};
 
@@ -948,7 +948,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		// step into swimlanes and dropTarget style is used to disable acting as a drop target.
 		// LATER: Handle recursive parts
 		var graphHandlerGetCells = this.graphHandler.getCells;
-		
+
 		this.graphHandler.getCells = function(initialCell)
 		{
 		    var cells = graphHandlerGetCells.apply(this, arguments);
@@ -957,19 +957,19 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 
 		    for (var i = 0; i < cells.length; i++)
 		    {
-		    	// Propagates to composite parents or moves selected table rows
-		    	var cell = (this.graph.isTableCell(initialCell) &&
-		    		this.graph.isTableCell(cells[i]) &&
-		    		this.graph.isCellSelected(cells[i])) ?
-		    		this.graph.model.getParent(cells[i]) :
-		    		((this.graph.isTableRow(initialCell) &&
-		    		this.graph.isTableRow(cells[i]) &&
-		    		this.graph.isCellSelected(cells[i])) ?
-		    		cells[i] : this.graph.getCompositeParent(cells[i]));
+			// Propagates to composite parents or moves selected table rows
+			var cell = (this.graph.isTableCell(initialCell) &&
+				this.graph.isTableCell(cells[i]) &&
+				this.graph.isCellSelected(cells[i])) ?
+				this.graph.model.getParent(cells[i]) :
+				((this.graph.isTableRow(initialCell) &&
+				this.graph.isTableRow(cells[i]) &&
+				this.graph.isCellSelected(cells[i])) ?
+				cells[i] : this.graph.getCompositeParent(cells[i]));
 
-		    	if (cell != null && !lookup.get(cell))
-		    	{
-		    		lookup.put(cell, true);
+			if (cell != null && !lookup.get(cell))
+			{
+				lookup.put(cell, true);
 		            newCells.push(cell);
 		        }
 		    }
@@ -979,37 +979,37 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 
 		// Handles parts and selected rows in tables of cells for drag and drop
 		var graphHandlerStart = this.graphHandler.start;
-		
+
 		this.graphHandler.start = function(cell, x, y, cells)
 		{
 			// Propagates to selected table row to start move
 			var ignoreParent = false;
-			
+
 		    if (this.graph.isTableCell(cell))
 		    {
-		    	if (!this.graph.isCellSelected(cell))
-		    	{
-		    		cell = this.graph.model.getParent(cell);
-		    	}
-		    	else
-		    	{
-		    		ignoreParent = true;
-		    	}
+			if (!this.graph.isCellSelected(cell))
+			{
+				cell = this.graph.model.getParent(cell);
+			}
+			else
+			{
+				ignoreParent = true;
+			}
 		    }
-		    
+
 		    if (!ignoreParent && (!this.graph.isTableRow(cell) || !this.graph.isCellSelected(cell)))
 		    {
-		    	cell = this.graph.getCompositeParent(cell);
+			cell = this.graph.getCompositeParent(cell);
 		    }
-		    
+
 			graphHandlerStart.apply(this, arguments);
 		};
-		
+
 		// Handles parts of cells when cloning the source for new connections
 		this.connectionHandler.createTargetVertex = function(evt, source)
 		{
 			source = this.graph.getCompositeParent(source);
-			
+
 			return mxConnectionHandler.prototype.createTargetVertex.apply(this, arguments);
 		};
 
@@ -1022,38 +1022,38 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			{
 				this.graph.applyNewEdgeStyle(source, [edge]);
 			}
-			
+
 			return edge
 		};
 
 		// Creates rubberband selection and associates with graph instance
 	    var rubberband = new mxRubberband(this);
-	    
+
 	    this.getRubberband = function()
 	    {
-	    	return rubberband;
+		return rubberband;
 	    };
-	    
+
 	    // Timer-based activation of outline connect in connection handler
 	    var startTime = new Date().getTime();
 	    var timeOnTarget = 0;
-	    
+
 	    var connectionHandlerMouseMove = this.connectionHandler.mouseMove;
-	    
+
 	    this.connectionHandler.mouseMove = function()
 	    {
-	    	var prev = this.currentState;
-	    	connectionHandlerMouseMove.apply(this, arguments);
-	    	
-	    	if (prev != this.currentState)
-	    	{
-	    		startTime = new Date().getTime();
-	    		timeOnTarget = 0;
-	    	}
-	    	else
-	    	{
-		    	timeOnTarget = new Date().getTime() - startTime;
-	    	}
+		var prev = this.currentState;
+		connectionHandlerMouseMove.apply(this, arguments);
+
+		if (prev != this.currentState)
+		{
+			startTime = new Date().getTime();
+			timeOnTarget = 0;
+		}
+		else
+		{
+			timeOnTarget = new Date().getTime() - startTime;
+		}
 	    };
 
 	    // Activates outline connect after 1500ms with touch event or if alt is pressed inside the shape
@@ -1061,7 +1061,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 	    // or in other words, connect to the shape's perimeter if the highlight is under the mouse
 	    // (the name is because the highlight, including all strokes, is called outline in the code)
 	    var connectionHandleIsOutlineConnectEvent = this.connectionHandler.isOutlineConnectEvent;
-	    
+
 	    this.connectionHandler.isOutlineConnectEvent = function(me)
 	    {
 			if (mxEvent.isShiftDown(me.getEvent()) && mxEvent.isAltDown(me.getEvent()))
@@ -1070,22 +1070,22 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			}
 			else
 			{
-		    	return (this.currentState != null && me.getState() == this.currentState && timeOnTarget > 2000) ||
-		    		((this.currentState == null || mxUtils.getValue(this.currentState.style, 'outlineConnect', '1') != '0') &&
-		    		connectionHandleIsOutlineConnectEvent.apply(this, arguments));
+			return (this.currentState != null && me.getState() == this.currentState && timeOnTarget > 2000) ||
+				((this.currentState == null || mxUtils.getValue(this.currentState.style, 'outlineConnect', '1') != '0') &&
+				connectionHandleIsOutlineConnectEvent.apply(this, arguments));
 			}
 	    };
-	    
+
 	    // Adds shift+click to toggle selection state
 	    var isToggleEvent = this.isToggleEvent;
 	    this.isToggleEvent = function(evt)
 	    {
-	    	return isToggleEvent.apply(this, arguments) || mxEvent.isShiftDown(evt);
+		return isToggleEvent.apply(this, arguments) || mxEvent.isShiftDown(evt);
 	    };
-	    
+
 	    // Shows hand cursor while panning
 	    var prevCursor = null;
-	    
+
 		this.panningHandler.addListener(mxEvent.PAN_START, mxUtils.bind(this, function()
 		{
 			if (this.isEnabled())
@@ -1094,7 +1094,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 				this.container.style.cursor = 'move';
 			}
 		}));
-			
+
 		this.panningHandler.addListener(mxEvent.PAN_END, mxUtils.bind(this, function()
 		{
 			if (this.isEnabled())
@@ -1104,12 +1104,12 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		}));
 
 		this.popupMenuHandler.autoExpand = true;
-		
+
 		this.popupMenuHandler.isSelectOnPopup = function(me)
 		{
 			return mxEvent.isMouseEvent(me.getEvent());
 		};
-	
+
 		// Handles links in read-only graphs
 		// and cells in locked layers
 		var click = this.click;
@@ -1118,11 +1118,11 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			var locked = me.state == null && me.sourceState != null &&
 				this.isCellLocked(this.getLayerForCell(
 					me.sourceState.cell));
-			
+
 			if ((!this.isEnabled() || locked) && !me.isConsumed())
 			{
 				var cell = (locked) ? me.sourceState.cell : me.getCell();
-				
+
 				if (cell != null)
 				{
 					var link = this.getClickableLinkForCell(cell);
@@ -1155,17 +1155,17 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 		{
 			return me.sourceState;
 		};
-		
+
 		// Opens links in tooltips in new windows
 		var tooltipHandlerShow = this.tooltipHandler.show;
 		this.tooltipHandler.show = function()
 		{
 			tooltipHandlerShow.apply(this, arguments);
-			
+
 			if (this.div != null)
 			{
 				var links = this.div.getElementsByTagName('a');
-				
+
 				for (var i = 0; i < links.length; i++)
 				{
 					if (links[i].getAttribute('href') != null &&
@@ -1176,21 +1176,21 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 				}
 			}
 		};
-		
+
 		// Redirects tooltips for locked cells
 		this.tooltipHandler.getStateForEvent = function(me)
 		{
 			return me.sourceState;
 		};
-		
+
 		// Redirects cursor for locked cells
 		this.getCursorForMouseEvent = function(me)
 		{
 			var locked = me.state == null && me.sourceState != null && this.isCellLocked(me.sourceState.cell);
-			
+
 			return this.getCursorForCell((locked) ? me.sourceState.cell : me.getCell());
 		};
-		
+
 		// Shows pointer cursor for clickable cells with links
 		// ie. if the graph is disabled and cells cannot be selected
 		var getCursorForCell = this.getCursorForCell;
@@ -1199,7 +1199,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			if (!this.isEnabled() || this.isCellLocked(cell))
 			{
 				var link = this.getClickableLinkForCell(cell);
-				
+
 				if (link != null)
 				{
 					return 'pointer';
@@ -1212,7 +1212,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 
 			return getCursorForCell.apply(this, arguments);
 		};
-		
+
 		// Changes rubberband selection ignore locked cells
 		this.selectRegion = function(rect, evt)
 		{
@@ -1266,7 +1266,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			{
 				return false;
 			}
-			
+
 			return graphHandlerShouldRemoveCellsFromParent.apply(this, arguments);
 		};
 
@@ -1319,15 +1319,15 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 				{
 					return true;
 				}
-				
+
 				cell = this.model.getParent(cell);
 			}
-			
+
 			return false;
 		};
-		
+
 		var tapAndHoldSelection = null;
-		
+
 		// Uses this event to process mouseDown to check the selection state before it is changed
 		this.addListener(mxEvent.FIRE_MOUSE_EVENT, mxUtils.bind(this, function(sender, evt)
 		{
@@ -1335,7 +1335,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			{
 				var me = evt.getProperty('event');
 				var state = me.getState();
-				
+
 				if (state != null && !this.isSelectionEmpty() && !this.isCellSelected(state.cell))
 				{
 					tapAndHoldSelection = this.getSelectionCells();
@@ -1346,7 +1346,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 				}
 			}
 		}));
-		
+
 		// Tap and hold on background starts rubberband for multiple selected
 		// cells the cell associated with the event is deselected
 		this.addListener(mxEvent.TAP_AND_HOLD, mxUtils.bind(this, function(sender, evt)
@@ -1355,7 +1355,7 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			{
 				var me = evt.getProperty('event');
 				var cell = evt.getProperty('cell');
-				
+
 				if (cell == null)
 				{
 					var pt = mxUtils.convertPoint(this.container,
@@ -1370,19 +1370,19 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 				{
 					this.removeSelectionCell(cell);
 				}
-				
+
 				// Blocks further processing of the event
 				tapAndHoldSelection = null;
 				evt.consume();
 			}
 		}));
-	
+
 		// On connect the target is selected and we clone the cell of the preview edge for insert
 		this.connectionHandler.selectCells = function(edge, target)
 		{
 			this.graph.setSelectionCell(target || edge);
 		};
-		
+
 		// Shows connection points only if cell not selected and parent table not handled
 		this.connectionHandler.constraintHandler.isStateIgnored = function(state, source)
 		{
@@ -1391,29 +1391,29 @@ Graph = function(container, model, renderHint, stylesheet, themes, standalone)
 			return source && (graph.isCellSelected(state.cell) || (graph.isTableRow(state.cell) &&
 				graph.selectionCellsHandler.isHandled(graph.model.getParent(state.cell))));
 		};
-		
+
 		// Updates constraint handler if the selection changes
 		this.selectionModel.addListener(mxEvent.CHANGE, mxUtils.bind(this, function()
 		{
 			var ch = this.connectionHandler.constraintHandler;
-			
+
 			if (ch.currentFocus != null && ch.isStateIgnored(ch.currentFocus, true))
 			{
 				ch.currentFocus = null;
 				ch.constraints = null;
 				ch.destroyIcons();
 			}
-			
+
 			ch.destroyFocusHighlight();
 		}));
-		
+
 		// Initializes touch interface
 		if (Graph.touchStyle)
 		{
 			this.initTouch();
 		}
 	}
-	
+
 	//Create a unique offset object for each graph instance.
 	this.currentTranslate = new mxPoint(0, 0);
 };
@@ -1529,18 +1529,18 @@ Graph.foreignObjectWarningText = 'Text is not SVG - cannot display';
 Graph.foreignObjectWarningLink = 'https://www.drawio.com/doc/faq/svg-export-text-problems';
 
 /**
- * 
+ *
  */
 Graph.xmlDeclaration = '<?xml version="1.0" encoding="UTF-8"?>';
 
 /**
- * 
+ *
  */
 Graph.svgDoctype = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" ' +
 	'"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">';
 
 /**
- * 
+ *
  */
 Graph.svgFileComment = '<!-- Do not edit this file with editors other than draw.io -->'
 
@@ -1674,7 +1674,7 @@ Graph.createSvgImage = function(w, h, data, coordWidth, coordHeight)
 };
 
 /**
- * 
+ *
  */
 Graph.getSvgFromDataUri = function(uri)
 {
@@ -1699,13 +1699,13 @@ Graph.createSvgNode = function(x, y, w, h, lightDarkColor)
 	var root = (svgDoc.createElementNS != null) ?
 		svgDoc.createElementNS(mxConstants.NS_SVG, 'svg') :
 		svgDoc.createElement('svg');
-	
+
 	if (lightDarkColor != null)
 	{
 		root.setAttribute('style', 'background: ' + lightDarkColor.light +
 			'; background-color: ' + lightDarkColor.cssText + ';');
-	}	
-	
+	}
+
 	if (svgDoc.createElementNS == null)
 	{
 		root.setAttribute('xmlns', mxConstants.NS_SVG);
@@ -1765,7 +1765,7 @@ Graph.htmlToPng = function(html, w, h, fn, css, scale)
 	var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' +
 		((css != '') ? '<defs xmlns="http://www.w3.org/2000/svg"><style type="text/css">' + css + '</style></defs>' : '') +
 		'<foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">' + html + '</div></foreignObject></svg>';
-	
+
 	img.onerror = function(err)
 	{
 		fn(null);
@@ -1805,7 +1805,7 @@ Graph.addLightDarkColors = function(node, attrName, useLightColor, visitor)
 			var cssColor = mxUtils.getLightDarkColor(
 				value, null, null, useLightColor);
 			elt.style.setProperty(key, cssColor.cssText);
-			
+
 			return true;
 		}
 		else
@@ -1819,7 +1819,7 @@ Graph.addLightDarkColors = function(node, attrName, useLightColor, visitor)
 		if (elts[i] != node && elts[i].style != null)
 		{
 			attrValue = null;
-			
+
 			for (var j = 0; j < elts[i].style.length; j++)
 			{
 				var item = elts[i].style.item(j);
@@ -1858,7 +1858,7 @@ Graph.removeLightDarkColors = function(node, attrName)
 		try
 		{
 			var temp = elts[i].getAttribute(attrName);
-			
+
 			if (temp != null)
 			{
 				elts[i].removeAttribute(attrName);
@@ -1907,7 +1907,7 @@ Graph.getGivenColor = function(elt, property)
 		try
 		{
 			var temp = elt.getAttribute(Graph.backupStyleAttribute);
-			
+
 			if (temp != null)
 			{
 				var originalStyles = JSON.parse(temp);
@@ -1973,7 +1973,7 @@ Graph.setTextColor = function(node, color, isForeground)
 
 	// Finds the element and sets the real color
 	var elts = node.getElementsByTagName('*');
-	
+
 	for (var i = 0; i < elts.length; i++)
 	{
 		// Removes color from backup style attribute if removed in style
@@ -2079,7 +2079,7 @@ Graph.stringToBytes = function(str)
     {
         arr[i] = str.charCodeAt(i);
     }
-    
+
     return arr;
 };
 
@@ -2092,9 +2092,9 @@ Graph.bytesToString = function(arr)
 
     for (var i = 0; i < arr.length; i++)
     {
-    	result[i] = String.fromCharCode(arr[i]);
+	result[i] = String.fromCharCode(arr[i]);
     }
-    
+
     return result.join('');
 };
 
@@ -2124,7 +2124,7 @@ Graph.base64DecodeUnicode = function(str)
 Graph.compressNode = function(node, checked)
 {
 	var xml = mxUtils.getXml(node);
-	
+
 	return Graph.compress((checked) ? xml : Graph.zapGremlins(xml));
 };
 
@@ -2162,7 +2162,7 @@ Graph.stringToArrayBuffer = function(data)
 Graph.arrayBufferIndexOfString = function (uint8Array, str, start)
 {
 	var c0 = str.charCodeAt(0), j = 1, p = -1;
-	
+
 	//Index of first char
 	for (var i = start || 0; i < uint8Array.byteLength; i++)
 	{
@@ -2172,17 +2172,17 @@ Graph.arrayBufferIndexOfString = function (uint8Array, str, start)
 			break;
 		}
 	}
-	
+
 	for (var i = p + 1; p > -1 && i < uint8Array.byteLength && i < p + str.length - 1; i++)
 	{
 		if (uint8Array[i] != str.charCodeAt(j))
 		{
 			return Graph.arrayBufferIndexOfString(uint8Array, str, p + 1);
 		}
-		
+
 		j++;
 	}
-	
+
 	return j == str.length - 1? p : -1;
 };
 
@@ -2197,10 +2197,10 @@ Graph.compress = function(data, deflate)
 	}
 	else
 	{
-   		var tmp = (deflate) ? pako.deflate(encodeURIComponent(data)) :
-   			pako.deflateRaw(encodeURIComponent(data));
-   		
-   		return btoa(Graph.arrayBufferToString(new Uint8Array(tmp)));
+		var tmp = (deflate) ? pako.deflate(encodeURIComponent(data)) :
+			pako.deflateRaw(encodeURIComponent(data));
+
+		return btoa(Graph.arrayBufferToString(new Uint8Array(tmp)));
 	}
 };
 
@@ -2209,7 +2209,7 @@ Graph.compress = function(data, deflate)
  */
 Graph.decompress = function(data, inflate, checked)
 {
-   	if (data == null || data.length == 0 || typeof(pako) === 'undefined')
+	if (data == null || data.length == 0 || typeof(pako) === 'undefined')
 	{
 		return data;
 	}
@@ -2278,7 +2278,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 			sourceGraph.background == null) ?
 			'light-dark(#ffffff,' + Editor.darkColor + ')' :
 				sourceGraph.background;
-		
+
 		var deleteImage = document.createElement('img');
 		deleteImage.setAttribute('src', Editor.closeBlackImage);
 		deleteImage.style.position = 'absolute';
@@ -2286,7 +2286,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 		deleteImage.style.right = '10px';
 		deleteImage.style.top = '10px';
 		container.appendChild(deleteImage);
-		
+
 		var closeLabel = document.createElement('div');
 		closeLabel.style.position = 'absolute';
 		closeLabel.style.cursor = 'pointer';
@@ -2297,7 +2297,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 		mxUtils.write(closeLabel, mxResources.get('close'));
 		container.appendChild(closeLabel);
 		document.body.appendChild(container);
-		
+
 		var keyHandler = function(evt)
 		{
 			if (evt.keyCode == 27)
@@ -2305,9 +2305,9 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 				deleteImage.click();
 			}
 		};
-		
+
 		mxEvent.addListener(document, 'keydown', keyHandler);
-		
+
 		// Moves all edge labels to the foreground
 		function labelsToForeground(graph)
 		{
@@ -2339,7 +2339,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 			{
 				return false;
 			};
-			
+
 			// Shows hand cursor for all vertices
 			graph.getCursorForCell = function(cell)
 			{
@@ -2347,27 +2347,27 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 				{
 					return 'pointer';
 				}
-				
+
 				return null;
 			};
-			
+
 			graph.getFoldingImage = function()
 			{
 				return null;
 			};
-			
+
 			var closeHandler = function()
 			{
 				mxEvent.removeListener(document, 'keydown', keyHandler);
 				container.parentNode.removeChild(container);
-				
+
 				// FIXME: Does not work
 				sourceGraph.scrollCellToVisible(selectionCell);
 			};
-			
+
 			mxEvent.addListener(deleteImage, 'click', closeHandler);
 			mxEvent.addListener(closeLabel, 'click', closeHandler);
-			
+
 			// Disables all built-in interactions
 			graph.setEnabled(false);
 			var graphClick = graph.click;
@@ -2389,7 +2389,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 					graphClick.apply(this, arguments);
 				}
 			};
-			
+
 			var cx = graph.container.offsetWidth / 2;
 			var cy = graph.container.offsetHeight / 3;
 
@@ -2411,7 +2411,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 					mxText.prototype.enableBoundingBox = false;
 					graph.labelsVisible = false;
 					ignored = true;
-					
+
 					mxEffects.animateChanges(graph, changes, function()
 					{
 						// Keeps parallel edges apart
@@ -2426,7 +2426,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 							layout.spacing = Math.min(60, Math.max(30, 60 - parallels.length * 5));
 							prevLayout.apply(this, arguments);
 						};
-						
+
 						layout.execute(graph.getDefaultParent());
 
 						mxText.prototype.enableBoundingBox = true;
@@ -2453,7 +2453,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 			{
 				var cx = graph.container.offsetWidth / 2;
 				var cy = graph.container.offsetHeight / 2;
-				
+
 				// Gets the default parent for inserting new cells. This
 				// is normally the first child of the root (ie. layer 0).
 				// var parent = graph.getDefaultParent();
@@ -2469,7 +2469,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 					for (var key in graph.getModel().cells)
 					{
 						var tmp = graph.getModel().getCell(key);
-						
+
 						if (tmp != graph.rootCell && !graph.getModel().isAncestor(
 							graph.rootCell, tmp) && graph.getModel().isVertex(tmp))
 						{
@@ -2487,22 +2487,22 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 					if (geo != null)
 					{
 						geo = geo.clone();
-						
+
 						geo.x = cx - geo.width / 2;
 						geo.y = cy - geo.height / 3;
 						graph.getModel().setGeometry(graph.rootCell, geo);
 					}
-					
+
 					// Creates a list of the new vertices, if there is more
 					// than the center vertex which might have existed
 					// previously, then this needs to be changed to analyze
 					// the target model before calling mergeChildren above
 					var vertices = [];
-					
+
 					for (var key in graph.getModel().cells)
 					{
 						var tmp = graph.getModel().getCell(key);
-						
+
 						if (tmp != graph.rootCell && graph.getModel().isVertex(tmp) &&
 							graph.getModel().getParent(tmp) == graph.getDefaultParent())
 						{
@@ -2520,17 +2520,17 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 							}
 						}
 					}
-					
+
 					// Arranges the response in a circle
 					var cellCount = vertices.length;
 					var phi = 2 * Math.PI / cellCount;
 					var r = Math.max(minSize, Math.min(graph.container.offsetWidth / 2 - 40,
 							graph.container.offsetHeight / 2 - 80));
-					
+
 					for (var i = 0; i < cellCount; i++)
 					{
 						var geo = graph.getModel().getGeometry(vertices[i]);
-						
+
 						if (geo != null)
 						{
 							geo = geo.clone();
@@ -2548,14 +2548,14 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 				}
 			}
 		};
-		
+
 		// Gets the edges from the source cell and adds the targets
 		function rootChanged(graph, cell)
 		{
 			pageSize = (config != null && config.pageSize != null) ? config.pageSize :
 				8 + Math.max(0, Math.floor(Math.min(graph.container.offsetWidth - 800 / 120,
 					graph.container.offsetHeight - 600) / 30));
-			
+
 			// TODO: Keep existing cells, probably best via XML to redirect IDs
 			var realCell = cell.referenceCell || cell;
 			var sourceCell = sourceGraph.model.getCell(realCell.sourceCellId);
@@ -2572,7 +2572,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 					!sourceGraph.isEdgeIgnored(edges[i]) &&
 					sourceGraph.isCellVisible(edges[i].getTerminal(true)) &&
 					sourceGraph.isCellVisible(edges[i].getTerminal(false)) &&
-					sourceGraph.isCellVisible(sourceGraph.getLayerForCell(edges[i]))) 
+					sourceGraph.isCellVisible(sourceGraph.getLayerForCell(edges[i])))
 				{
 					validEdges.push(edges[i]);
 				}
@@ -2585,20 +2585,20 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 			if (cell.startIndex != null || (pageSize > 0 && edges.length > pageSize))
 			{
 				var start = cell.startIndex || 0;
-				
+
 				cells = edges.slice(Math.max(0, start), Math.min(edges.length, start + pageSize));
 			}
-			
+
 			cells = sourceGraph.getOpposites(cells, sourceCell).concat(cells);
 			var clones = graph.cloneCells(cells);
-			
+
 			var edgeStyle = ';curved=1;noEdgeStyle=1;entryX=none;entryY=none;exitX=none;exitY=none;labelBackgroundColor=#ffffffe0;textOpacity=100;';
 			var btnStyle = 'fillColor=green;fontColor=white;strokeColor=green;rounded=1;';
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				clones[i].sourceCellId = cells[i].id;
-				
+
 				if (graph.model.isEdge(clones[i]))
 				{
 					// Removes waypoints, edge styles, constraints
@@ -2608,7 +2608,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 					clones[i].geometry.points = null;
 					clones[i].setStyle(clones[i].getStyle() + edgeStyle);
 					clones[i].setTerminal(realCell, clones[i].getTerminal(true) == null);
-		
+
 					// Puts child labels at start/end/center of edge
 					for (var j = 0; j < clones[i].getChildCount(); j++)
 					{
@@ -2621,7 +2621,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 								child.setStyle(child.getStyle() + ';labelBackgroundColor=#ffffffe0;textOpacity=100;');
 								child.geometry.offset = new mxPoint(0, 0);
 								child.geometry.y = 0;
-								
+
 								if (child.geometry.x < 0.5)
 								{
 									child.geometry.x = -0.8;
@@ -2650,7 +2650,7 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 				backCell.startIndex = Math.max(0, (cell.startIndex || 0) - pageSize);
 				clones.splice(0, 0, backCell);
 			}
-			
+
 			if (edges.length > (cell.startIndex || 0) + pageSize)
 			{
 				var moreCell = graph.createVertex(null, null, mxResources.get('nextPage') + ' (' +
@@ -2660,10 +2660,10 @@ Graph.exploreFromCell = function(sourceGraph, selectionCell, config)
 				moreCell.startIndex = (cell.startIndex || 0) + pageSize;
 				clones.splice(0, 0, moreCell);
 			}
-			
+
 			return clones;
 		};
-		
+
 		main(container);
 	};
 
@@ -2719,7 +2719,7 @@ Graph.removePasteFormatting = function(elt, ignoreTabs)
 		}
 
 		var next = elt.nextSibling;
-		
+
 		if (elt.nodeType == mxConstants.NODETYPE_ELEMENT && elt.style != null)
 		{
 			if (elt.style.color == '#000000')
@@ -2742,7 +2742,7 @@ Graph.removePasteFormatting = function(elt, ignoreTabs)
 				{
 					elt.parentNode.insertBefore(elt.firstChild, elt);
 				}
-				
+
 				if (next != null && next.nodeName == 'P' &&
 					next.className == 'p1')
 				{
@@ -2773,11 +2773,11 @@ Graph.removePasteFormatting = function(elt, ignoreTabs)
 Graph.createTabNode = function(spaces)
 {
 	var str = '\t';
-			
+
 	if (spaces != null)
 	{
 		str = '';
-		
+
 		while (spaces > 0)
 		{
 			str += '\xa0';
@@ -3007,7 +3007,7 @@ Graph.optimizeNode = function(node)
 		 var a = document.createElement('a');
 		 a.setAttribute('href', href);
 		 Graph.sanitizeNode(a);
-		 
+
 		 return a.getAttribute('href');
 	 }
  };
@@ -3028,36 +3028,36 @@ Graph.isStyleAllowed = function(css)
     var normalized = css.replace(/\\([0-9a-fA-F]{1,6})\s?/g, function(match, hex) {
         return String.fromCharCode(parseInt(hex, 16));
     }).replace(/\\(.)/g, '$1');
-    
+
     // Match all url(...) occurrences
     var urlRegex = /url\s*\(\s*(['"]?)(.*?)\1\s*\)/gi;
     var match;
-    
+
     while ((match = urlRegex.exec(normalized)) !== null)
     {
         var url = match[2].trim();
         var isRelative = !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url);
         var isDataUrl = url.toLowerCase().startsWith('data:');
-        
+
         if (!isRelative && !isDataUrl)
         {
             return false;
         }
     }
-    
+
     // Block @import entirely (check normalized version)
     if (/@import/i.test(normalized))
     {
         return false;
     }
-    
+
     // TODO Consider also blocking:
     // - @font-face (can load external fonts)
     // - -webkit-mask-image, mask-image (can reference URLs)
     // - list-style-image (can reference URLs)
     // - cursor: url(...) (can reference URLs)
     // - content: url(...) (can reference URLs)
-    
+
     return true;
 }
 // Allows use tag in SVG with local references only
@@ -3096,7 +3096,7 @@ DOMPurify.addHook('uponSanitizeAttribute', function(node, data)
 Graph.domPurify = function(value, inPlace)
 {
 	window.DOM_PURIFY_CONFIG.IN_PLACE = inPlace;
-	
+
 	return DOMPurify.sanitize(value, window.DOM_PURIFY_CONFIG);
 };
 
@@ -3114,30 +3114,30 @@ Graph.clipSvgDataUri = function(dataUri)
 			var div = document.createElement('div');
 			div.style.position = 'absolute';
 			div.style.visibility = 'hidden';
-			
+
 			// Adds the text and inserts into DOM for updating of size
 			var data = decodeURIComponent(escape(atob(dataUri.substring(26))));
 			var idx = data.indexOf('<svg');
-			
+
 			if (idx >= 0)
 			{
 				// Strips leading XML declaration and doctypes
 				div.innerHTML = Graph.sanitizeHtml(data.substring(idx));
-				
+
 				// Gets the size and removes from DOM
 				var svgs = div.getElementsByTagName('svg');
 
 				if (svgs.length > 0)
 				{
 					document.body.appendChild(div);
-					
+
 					try
 					{
 						var fx = 1;
 						var fy = 1;
 						var w = svgs[0].getAttribute('width');
 						var h = svgs[0].getAttribute('height');
-						
+
 						if (w != null && w.charAt(w.length - 1) != '%')
 						{
 							w = parseFloat(w);
@@ -3146,7 +3146,7 @@ Graph.clipSvgDataUri = function(dataUri)
 						{
 							w = NaN;
 						}
-						
+
 						if (h != null && h.charAt(h.length - 1) != '%')
 						{
 							h = parseFloat(h);
@@ -3155,9 +3155,9 @@ Graph.clipSvgDataUri = function(dataUri)
 						{
 							h = NaN;
 						}
-						
+
 						var vb = svgs[0].getAttribute('viewBox');
-						
+
 						if (vb != null && !isNaN(w) && !isNaN(h))
 						{
 							var tokens = vb.split(' ');
@@ -3171,7 +3171,7 @@ Graph.clipSvgDataUri = function(dataUri)
 
 						// KNOWN: Ignores stroke-width and transforms
 						var bbox = svgs[0].getBBox();
-						
+
 						if (bbox.width > 0 && bbox.height > 0)
 						{
 							// Workaround to add stroke-width
@@ -3245,10 +3245,10 @@ Graph.clipSvgDataUri = function(dataUri)
 						// ignore
 					}
 					finally
-					{	
+					{
 						document.body.removeChild(div);
 					}
-					
+
 					dataUri = Editor.createSvgDataUri(mxUtils.getXml(svgs[0]));
 				}
 			}
@@ -3258,12 +3258,12 @@ Graph.clipSvgDataUri = function(dataUri)
 			// ignore
 		}
 	}
-	
+
 	return dataUri;
 };
 
 /**
- * Create remove icon. 
+ * Create remove icon.
  */
 Graph.createRemoveIcon = function(title, onclick)
 {
@@ -3331,7 +3331,7 @@ Graph.rewritePageLinks = function(doc, removeNamespace)
 
 /**
  * Returns true if the given string is a link.
- * 
+ *
  * See https://stackoverflow.com/questions/5717093/check-if-a-javascript-string-is-a-url
  */
 Graph.isLink = function(text)
@@ -3416,7 +3416,7 @@ Graph.prototype.defaultFoldingEnabled = true;
 Graph.prototype.lightbox = false;
 
 /**
- * 
+ *
  */
 Graph.prototype.diagramBackgroundColor = '#f0f0f0';
 
@@ -3426,18 +3426,18 @@ Graph.prototype.diagramBackgroundColor = '#f0f0f0';
 Graph.prototype.enableDiagramBackground = false;
 
 /**
- * 
+ *
  */
 Graph.prototype.defaultPageBackgroundColor = (urlParams['embedInline'] == '1') ?
 	'transparent' : 'light-dark(#ffffff, ' + Editor.darkColor + ')';
 
 /**
- * 
+ *
  */
 Graph.prototype.defaultPageBorderColor = 'light-dark(#ffffff, #000000)';
 
 /**
- * 
+ *
  */
 Graph.prototype.shapeForegroundColor = 'light-dark(#000000, #ffffff)';
 
@@ -3567,31 +3567,31 @@ Graph.prototype.init = function(container)
 	this.cellRenderer.initializeLabel = function(state, shape)
 	{
 		mxCellRenderer.prototype.initializeLabel.apply(this, arguments);
-		
+
 		// Checks tolerance for clicks on links
 		var tol = state.view.graph.tolerance;
 		var handleClick = true;
 		var first = null;
-		
+
 		var down = mxUtils.bind(this, function(evt)
 		{
 			handleClick = true;
 			first = new mxPoint(mxEvent.getClientX(evt), mxEvent.getClientY(evt));
 		});
-		
+
 		var move = mxUtils.bind(this, function(evt)
 		{
 			handleClick = handleClick && first != null &&
 				Math.abs(first.x - mxEvent.getClientX(evt)) < tol &&
 				Math.abs(first.y - mxEvent.getClientY(evt)) < tol;
 		});
-		
+
 		var up = mxUtils.bind(this, function(evt)
 		{
 			if (handleClick)
 			{
 				var elt = mxEvent.getSource(evt)
-				
+
 				while (elt != null && elt != shape.node)
 				{
 					if (elt.nodeName.toLowerCase() == 'a')
@@ -3599,19 +3599,19 @@ Graph.prototype.init = function(container)
 						state.view.graph.labelLinkClicked(state, elt, evt);
 						break;
 					}
-					
+
 					elt = elt.parentNode;
 				}
 			}
 		});
-		
+
 		mxEvent.addGestureListeners(shape.node, down, move, up);
 		mxEvent.addListener(shape.node, 'click', function(evt)
 		{
 			mxEvent.consume(evt);
 		});
 	};
-	
+
 	// Handles custom links in tooltips
 	if (this.tooltipHandler != null)
 	{
@@ -3636,11 +3636,11 @@ Graph.prototype.init = function(container)
 				mxEvent.addListener(this.div, 'click', mxUtils.bind(this, function(evt)
 				{
 					var source = mxEvent.getSource(evt);
-					
+
 					if (source.nodeName == 'A')
 					{
 						var href = source.getAttribute('href');
-						
+
 						if (href != null && this.graph.isCustomLink(href) &&
 							(mxEvent.isTouchEvent(evt) || !mxEvent.isPopupTrigger(evt)) &&
 							this.graph.customLinkClicked(href))
@@ -4198,7 +4198,7 @@ Graph.prototype.destroy = function()
  * Implements zoom and offset via CSS transforms. This is currently only used
  * in read-only as there are fewer issues with the mxCellState not being scaled
  * and translated.
- * 
+ *
  * KNOWN ISSUES TO FIX:
  * - Apply CSS transforms to HTML labels in IE11
  */
@@ -4239,17 +4239,17 @@ Graph.prototype.destroy = function()
 			shape == 'filledEdge' || shape == 'flexArrow' ||
 			shape == 'mxgraph.arrows2.wedgeArrow');
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
 	Graph.prototype.isGradientState = function(state)
 	{
 		var shape = mxUtils.getValue(state.style, mxConstants.STYLE_SHAPE, null);
-		
+
 		return this.isFillState(state) && shape != 'wire' && shape != 'pipe';
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4257,7 +4257,7 @@ Graph.prototype.destroy = function()
 	{
 		return true;
 	};
-		
+
 	/**
 	 * Returns the foreground or background color of given node.
 	 */
@@ -4267,7 +4267,7 @@ Graph.prototype.destroy = function()
 		var temp = (node == this.cellEditor.textarea && isForeground) ?
 			'default' : Graph.getGivenColor(node, attr);
 		var tempNode = node;
-		
+
 		while (temp == null && tempNode != null &&
 			tempNode != this.cellEditor.textarea.parentNode)
 		{
@@ -4294,7 +4294,7 @@ Graph.prototype.destroy = function()
 			mxConstants.STYLE_FILLCOLOR, 'inherit', 'swimlane',
 			'indicated'], color) >= 0;
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4306,7 +4306,7 @@ Graph.prototype.destroy = function()
 				shape == 'ext' || shape == 'umlLifeline' || shape == 'swimlane' ||
 				shape == 'process' || shape == 'ellipse' || shape == 'rhombus');
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4316,7 +4316,7 @@ Graph.prototype.destroy = function()
 			mxUtils.indexOf(this.roundableShapes, mxUtils.getValue(state.style,
 			mxConstants.STYLE_SHAPE, null)) >= 0;
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4324,10 +4324,10 @@ Graph.prototype.destroy = function()
 	{
 		var shape = mxUtils.getValue(state.style, mxConstants.STYLE_SHAPE, null);
 		var curved = mxUtils.getValue(state.style, mxConstants.STYLE_CURVED, false);
-		
+
 		return !curved && (shape == 'connector' || shape == 'filledEdge' || shape == 'wire');
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4361,7 +4361,7 @@ Graph.prototype.destroy = function()
 	{
 		return mxUtils.getValue(state.style, mxConstants.STYLE_IMAGE, null) != null;
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4369,22 +4369,22 @@ Graph.prototype.destroy = function()
 	{
 		return true;
 	};
-	
+
 	/**
-	 * 
+	 *
 	 */
 	Graph.prototype.getVerticesAndEdges = function(vertices, edges)
 	{
 		vertices = (vertices != null) ? vertices : true;
 		edges = (edges != null) ? edges : true;
 		var model = this.model;
-		
+
 		return model.filterDescendants(function(cell)
 		{
 			return (vertices && model.isVertex(cell)) || (edges && model.isEdge(cell));
 		}, model.getRoot());
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4392,18 +4392,18 @@ Graph.prototype.destroy = function()
 	{
 		var style = this.getCellStyle(source);
 		var temp = style['newEdgeStyle'];
-		
+
 		if (temp != null)
 		{
 			this.model.beginUpdate();
 			try
 			{
 				var styles = JSON.parse(temp);
-				
+
 				for (var key in styles)
 				{
 					this.setCellStyles(key, styles[key], edges);
-					
+
 					// Sets elbow direction
 					if (key == 'edgeStyle' && styles[key] == 'elbowEdgeStyle' && dir != null)
 					{
@@ -4419,14 +4419,14 @@ Graph.prototype.destroy = function()
 			}
 		}
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
 	Graph.prototype.getCommonStyle = function(cells)
 	{
 		var style = {};
-		
+
 		for (var i = 0; i < cells.length; i++)
 		{
 			var state = this.view.getState(cells[i]);
@@ -4436,10 +4436,10 @@ Graph.prototype.destroy = function()
 				this.mergeStyle(state.style, style, i == 0);
 			}
 		}
-		
+
 		return style;
 	};
-	
+
 	/**
 	 * Returns information about the current selection.
 	 */
@@ -4448,15 +4448,15 @@ Graph.prototype.destroy = function()
 		if (style != null)
 		{
 			var keys = {};
-			
+
 			for (var key in style)
 			{
 				var value = style[key];
-				
+
 				if (value != null)
 				{
 					keys[key] = true;
-					
+
 					if (into[key] == null && initial)
 					{
 						into[key] = value;
@@ -4467,7 +4467,7 @@ Graph.prototype.destroy = function()
 					}
 				}
 			}
-			
+
 			for (var key in into)
 			{
 				if (!keys[key])
@@ -4486,17 +4486,17 @@ Graph.prototype.destroy = function()
 		// Redirect editing for tables
 		var style = this.getCellStyle(cell);
 		var size = parseInt(mxUtils.getValue(style, mxConstants.STYLE_STARTSIZE, 0));
-		
+
 		if (this.isTable(cell) && (!this.isSwimlane(cell) ||
 			size == 0) && this.getLabel(cell) == '' &&
 			this.model.getChildCount(cell) > 0)
 		{
 			cell = this.model.getChildAt(cell, 0);
-			
+
 			style = this.getCellStyle(cell);
 			size = parseInt(mxUtils.getValue(style, mxConstants.STYLE_STARTSIZE, 0));
 		}
-		
+
 		// Redirect editing for table rows
 		if (this.isTableRow(cell) && (!this.isSwimlane(cell) ||
 			size == 0) && this.getLabel(cell) == '' &&
@@ -4505,7 +4505,7 @@ Graph.prototype.destroy = function()
 			for (var i = 0; i < this.model.getChildCount(cell); i++)
 			{
 				var temp = this.model.getChildAt(cell, i);
-				
+
 				if (this.isCellEditable(temp))
 				{
 					cell = temp;
@@ -4513,7 +4513,7 @@ Graph.prototype.destroy = function()
 				}
 			}
 		}
-		
+
 		return cell;
 	};
 
@@ -4553,14 +4553,14 @@ Graph.prototype.destroy = function()
 	{
 		var vertex = false;
 		var edge = false;
-		
+
 		if (cells.length > 0)
 		{
 			for (var i = 0; i < cells.length; i++)
 			{
 				vertex = this.getModel().isVertex(cells[i]) || vertex;
 				edge = this.getModel().isEdge(cells[i]) || edge;
-				
+
 				if (edge && vertex)
 				{
 					break;
@@ -4596,7 +4596,7 @@ Graph.prototype.destroy = function()
 							vertexStyle[keys[i]] = values[i];
 						}
 					}
-					
+
 					if (edge || common)
 					{
 						if (values[i] == null)
@@ -4614,22 +4614,22 @@ Graph.prototype.destroy = function()
 	};
 
 	/**
-	 * 
+	 *
 	 */
 	Graph.prototype.includeDescendants = function(cells)
 	{
 		var result = [];
-			
+
 		for (var i = 0; i < cells.length; i++)
 		{
 			result = result.concat(this.model.getDescendants(cells[i]));
 		}
-		
+
 		return result;
 	};
 
 	/**
-	 * 
+	 *
 	 */
 	Graph.prototype.pasteCellStyles = function(cells, vertexStyle, edgeStyle, force, pasteEdgeStyle)
 	{
@@ -4653,7 +4653,7 @@ Graph.prototype.destroy = function()
 					pairs = cell.style.split(';');
 					isText = isText || mxUtils.indexOf(pairs, 'text') >= 0;
 				}
-				
+
 				if (isText)
 				{
 					// Applies only basic text styles
@@ -4667,33 +4667,33 @@ Graph.prototype.destroy = function()
 					{
 						// Removes styles defined in the cell style from the styles to be applied
 						var tokens = (typeof cellStyle === 'string') ? cellStyle.split(';') : [];
-						
+
 						for (var j = 0; j < tokens.length; j++)
 						{
 							var tmp = tokens[j];
 							var pos = tmp.indexOf('=');
-												
+
 							if (pos >= 0)
 							{
 								var key = tmp.substring(0, pos);
 								var index = mxUtils.indexOf(appliedStyles, key);
-								
+
 								if (index >= 0)
 								{
 									appliedStyles.splice(index, 1);
 								}
-								
+
 								// Handles special cases where one defined style ignores other styles
 								for (var k = 0; k < Graph.cellStyleGroups.length; k++)
 								{
 									var group = Graph.cellStyleGroups[k];
-									
+
 									if (mxUtils.indexOf(group, key) >= 0)
 									{
 										for (var l = 0; l < group.length; l++)
 										{
 											var index2 = mxUtils.indexOf(appliedStyles, group[l]);
-											
+
 											if (index2 >= 0)
 											{
 												appliedStyles.splice(index2, 1);
@@ -4705,7 +4705,7 @@ Graph.prototype.destroy = function()
 						}
 					}
 				}
-				
+
 				// Applies the current style to the cell
 				var edge = this.model.isEdge(cell);
 				var current = (edge) ? edgeStyle : vertexStyle;
@@ -4751,7 +4751,7 @@ Graph.prototype.destroy = function()
 					cellStyle = mxUtils.setStyle(mxUtils.setStyle(
 						cellStyle, 'html', null), 'whiteSpace', null);
 				}
-				
+
 				this.model.setStyle(cell, cellStyle);
 			}
 		}
@@ -4886,7 +4886,7 @@ Graph.prototype.destroy = function()
 
 	/**
 	 * Function: getCellAt
-	 * 
+	 *
 	 * Needs to modify original method for recursive call.
 	 */
 	Graph.prototype.getCellAt = function(x, y, parent, vertices, edges, ignoreFn)
@@ -4896,13 +4896,13 @@ Graph.prototype.destroy = function()
 			x = x / this.currentScale - this.currentTranslate.x;
 			y = y / this.currentScale - this.currentTranslate.y;
 		}
-		
+
 		return this.getScaledCellAt.apply(this, arguments);
 	};
 
 	/**
 	 * Function: getScaledCellAt
-	 * 
+	 *
 	 * Overridden for recursion.
 	 */
 	Graph.prototype.getScaledCellAt = function(x, y, parent, vertices, edges, ignoreFn)
@@ -4913,7 +4913,7 @@ Graph.prototype.destroy = function()
 		if (parent == null)
 		{
 			parent = this.getCurrentRoot();
-			
+
 			if (parent == null)
 			{
 				parent = this.getModel().getRoot();
@@ -4923,12 +4923,12 @@ Graph.prototype.destroy = function()
 		if (parent != null)
 		{
 			var childCount = this.model.getChildCount(parent);
-			
+
 			for (var i = childCount - 1; i >= 0; i--)
 			{
 				var cell = this.model.getChildAt(parent, i);
 				var result = this.getScaledCellAt(x, y, cell, vertices, edges, ignoreFn);
-				
+
 				if (result != null)
 				{
 					return result;
@@ -4946,7 +4946,7 @@ Graph.prototype.destroy = function()
 				}
 			}
 		}
-		
+
 		return null;
 	};
 
@@ -4959,7 +4959,7 @@ Graph.prototype.destroy = function()
 			!this.isCellCollapsed(state.cell) && mxUtils.getValue(state.style, 'recursiveResize', '1') == '1' &&
 			mxUtils.getValue(state.style, 'childLayout', null) == null;
 	}
-	
+
 	/**
 	 * Returns the first parent with an absolute or no geometry.
 	 */
@@ -4967,16 +4967,16 @@ Graph.prototype.destroy = function()
 	{
 		var result = cell;
 		var geo = this.getCellGeometry(result);
-		
+
 		while (geo != null && geo.relative)
 		{
 			result = this.getModel().getParent(result);
 			geo = this.getCellGeometry(result);
 		}
-		
+
 		return result;
 	};
-	
+
 	/**
 	 * Returns the first parent that is not a part.
 	 */
@@ -4985,7 +4985,7 @@ Graph.prototype.destroy = function()
 		return mxUtils.getValue(this.getCurrentCellStyle(cell), 'part', '0') == '1' ||
 			this.isTableCell(cell) || this.isTableRow(cell);
 	};
-	
+
 	/**
 	 * Returns the first parent that is not a part.
 	 */
@@ -4993,7 +4993,7 @@ Graph.prototype.destroy = function()
 	{
 		var lookup = new mxDictionary();
 		var newCells = [];
-	
+
 		for (var i = 0; i < cells.length; i++)
 		{
 			var cell = this.getCompositeParent(cells[i]);
@@ -5054,29 +5054,29 @@ Graph.prototype.destroy = function()
 		while (this.isPart(cell))
 		{
 			var temp = this.model.getParent(cell);
-			
+
 			if (!this.model.isVertex(temp))
 			{
 				break;
 			}
-			
+
 			cell = temp;
 		}
-		
+
 		return cell;
 	};
-	
+
 	/**
 	 * Returns the selection cells where the given function returns false.
 	 */
 	Graph.prototype.filterSelectionCells = function(ignoreFn)
 	{
 		var cells = this.getSelectionCells();
-		
+
 		if (ignoreFn != null)
 		{
 			var temp = [];
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				if (!ignoreFn(cells[i]))
@@ -5084,10 +5084,10 @@ Graph.prototype.destroy = function()
 					temp.push(cells[i]);
 				}
 			}
-			
+
 			cells = temp;
 		}
-		
+
 		return cells;
 	};
 
@@ -5111,13 +5111,13 @@ Graph.prototype.destroy = function()
 
 	/**
 	 * Function: repaint
-	 * 
+	 *
 	 * Updates the highlight after a change of the model or view.
 	 */
 	mxCellHighlight.prototype.getStrokeWidth = function(state)
 	{
 		var s = this.strokeWidth;
-		
+
 		if (this.graph.useCssTransforms)
 		{
 			s /= this.graph.currentScale;
@@ -5128,13 +5128,13 @@ Graph.prototype.destroy = function()
 
 	/**
 	 * Function: getGraphBounds
-	 * 
+	 *
 	 * Overrides getGraphBounds to use bounding box from SVG.
 	 */
 	mxGraphView.prototype.getGraphBounds = function()
 	{
 		var b = this.graphBounds;
-		
+
 		if (this.graph.useCssTransforms)
 		{
 			var t = this.graph.currentTranslate;
@@ -5147,7 +5147,7 @@ Graph.prototype.destroy = function()
 
 		return b;
 	};
-	
+
 	/**
 	 * Overrides to bypass full cell tree validation.
 	 * TODO: Check if this improves performance
@@ -5178,18 +5178,18 @@ Graph.prototype.destroy = function()
 			this.graph.currentScale = this.scale;
 			this.graph.currentTranslate.x = this.translate.x;
 			this.graph.currentTranslate.y = this.translate.y;
-			
+
 			this.scale = 1;
 			this.translate.x = 0;
 			this.translate.y = 0;
 		}
-		
+
 		graphViewValidate.apply(this, arguments);
-		
+
 		if (this.graph.useCssTransforms)
 		{
 			this.graph.updateCssTransform();
-			
+
 			this.scale = this.graph.currentScale;
 			this.translate.x = this.graph.currentTranslate.x;
 			this.translate.y = this.graph.currentTranslate.y;
@@ -5204,7 +5204,7 @@ Graph.prototype.destroy = function()
 	{
 		cells = graphGetCellsForGroup.apply(this, arguments);
 		var result = [];
-		
+
 		// Filters selection cells with the same parent
 		for (var i = 0; i < cells.length; i++)
 		{
@@ -5214,10 +5214,10 @@ Graph.prototype.destroy = function()
 				result.push(cells[i]);
 			}
 		}
-		
+
 		return result;
 	};
-	
+
 	/**
 	 * Overrides function to exclude tables, rows and cells from ungrouping.
 	 */
@@ -5226,7 +5226,7 @@ Graph.prototype.destroy = function()
 	{
 		cells = graphGetCellsForUngroup.apply(this, arguments);
 		var result = [];
-		
+
 		// Filters selection cells with the same parent
 		for (var i = 0; i < cells.length; i++)
 		{
@@ -5237,23 +5237,23 @@ Graph.prototype.destroy = function()
 				result.push(cells[i]);
 			}
 		}
-		
+
 		return result;
 	};
 
 	/**
 	 * Function: updateCssTransform
-	 * 
+	 *
 	 * Zooms out of the graph by <zoomFactor>.
 	 */
 	Graph.prototype.updateCssTransform = function()
 	{
 		var temp = this.view.getDrawPane();
-		
+
 		if (temp != null)
 		{
 			var g = temp.parentNode;
-			
+
 			if (!this.useCssTransforms)
 			{
 				g.removeAttribute('transformOrigin');
@@ -5268,7 +5268,7 @@ Graph.prototype.destroy = function()
 				var dy = Math.round(this.currentTranslate.y * 100) / 100;
 				g.setAttribute('transform', 'scale(' + s + ',' + s + ')' +
 					'translate(' + dx + ',' + dy + ')');
-	
+
 				// Applies workarounds only if translate has changed
 				if (prev != g.getAttribute('transform'))
 				{
@@ -5278,21 +5278,21 @@ Graph.prototype.destroy = function()
 			}
 		}
 	};
-	
+
 	var graphViewValidateBackgroundPage = mxGraphView.prototype.validateBackgroundPage;
 	mxGraphView.prototype.validateBackgroundPage = function()
 	{
-		var useCssTranforms = this.graph.useCssTransforms, scale = this.scale, 
+		var useCssTranforms = this.graph.useCssTransforms, scale = this.scale,
 			translate = this.translate;
-		
+
 		if (useCssTranforms)
 		{
 			this.scale = this.graph.currentScale;
 			this.translate = this.graph.currentTranslate;
 		}
-		
+
 		graphViewValidateBackgroundPage.apply(this, arguments);
-		
+
 		if (useCssTranforms)
 		{
 			this.scale = scale;
@@ -5303,18 +5303,18 @@ Graph.prototype.destroy = function()
 	var graphUpdatePageBreaks = mxGraph.prototype.updatePageBreaks;
 	mxGraph.prototype.updatePageBreaks = function(visible, width, height)
 	{
-		var useCssTranforms = this.useCssTransforms, scale = this.view.scale, 
+		var useCssTranforms = this.useCssTransforms, scale = this.view.scale,
 			translate = this.view.translate;
-	
+
 		if (useCssTranforms)
 		{
 			this.view.scale = 1;
 			this.view.translate = new mxPoint(0, 0);
 			this.useCssTransforms = false;
 		}
-		
+
 		graphUpdatePageBreaks.apply(this, arguments);
-		
+
 		if (useCssTranforms)
 		{
 			this.view.scale = scale;
@@ -5346,13 +5346,13 @@ Graph.prototype.isViewer = function()
 Graph.prototype.labelLinkClicked = function(state, elt, evt)
 {
 	var href = elt.getAttribute('href');
-	
+
 	// Blocks and removes unsafe links in labels
 	if (href != Graph.sanitizeLink(href))
 	{
 		Graph.sanitizeNode(elt);
 	}
-	
+
 	if (href != null && !this.isCustomLink(href) && ((mxEvent.isLeftMouseButton(evt) &&
 		!mxEvent.isPopupTrigger(evt)) || mxEvent.isTouchEvent(evt)))
 	{
@@ -5361,7 +5361,7 @@ Graph.prototype.labelLinkClicked = function(state, elt, evt)
 			var target = this.isBlankLink(href) ? this.linkTarget : '_top';
 			this.openLink(this.getAbsoluteUrl(href), target);
 		}
-		
+
 		mxEvent.consume(evt);
 	}
 };
@@ -5372,7 +5372,7 @@ Graph.prototype.labelLinkClicked = function(state, elt, evt)
 Graph.prototype.openLink = function(href, target, allowOpener)
 {
 	var result = window;
-	
+
 	try
 	{
 		href = Graph.sanitizeLink(href);
@@ -5393,13 +5393,13 @@ Graph.prototype.openLink = function(href, target, allowOpener)
 					!navigator.standalone)
 				{
 					var hash = href.split('#')[1];
-		
+
 					// Forces navigation if on same hash
 					if (window.location.hash == '#' + hash)
 					{
 						window.location.hash = '';
 					}
-					
+
 					window.location.hash = hash;
 				}
 				else
@@ -5407,7 +5407,7 @@ Graph.prototype.openLink = function(href, target, allowOpener)
 					result = window.open(href, (target != null) ?
 						target : '_blank', (!allowOpener) ?
 						'noopener,noreferrer' : null);
-					
+
 					if (result != null && !allowOpener)
 					{
 						result.opener = null;
@@ -5420,7 +5420,7 @@ Graph.prototype.openLink = function(href, target, allowOpener)
 	{
 		// ignores permission denied
 	}
-	
+
 	return result;
 };
 
@@ -5471,7 +5471,7 @@ Graph.prototype.isBlankLink = function(href)
 };
 
 /**
- * 
+ *
  */
 Graph.prototype.isRelativeUrl = function(url)
 {
@@ -5481,7 +5481,7 @@ Graph.prototype.isRelativeUrl = function(url)
 };
 
 /**
- * 
+ *
  */
 Graph.prototype.getAbsoluteUrl = function(url)
 {
@@ -5500,7 +5500,7 @@ Graph.prototype.getAbsoluteUrl = function(url)
 			url = this.domainPathUrl + url;
 		}
 	}
-	
+
 	return url;
 };
 
@@ -5510,16 +5510,16 @@ Graph.prototype.getAbsoluteUrl = function(url)
 Graph.prototype.initLayoutManager = function()
 {
 	this.layoutManager = new mxLayoutManager(this);
-	
+
 	this.layoutManager.hasLayout = function(cell)
 	{
 		return this.graph.getCellStyle(cell)['childLayout'] != null;
 	};
-	
+
 	this.layoutManager.getLayout = function(cell, eventName)
 	{
 		var parent = this.graph.model.getParent(cell);
-		
+
 		// Executes layouts from top to bottom except for nested layouts where
 		// child layouts are executed before and after the parent layout runs
 		// in case the layout changes the size of the child cell
@@ -5527,7 +5527,7 @@ Graph.prototype.initLayoutManager = function()
 			this.hasLayout(parent, eventName)))
 		{
 			var style = this.graph.getCellStyle(cell);
-			
+
 			if (style['childLayout'] == 'stackLayout')
 			{
 				var stackLayout = new mxStackLayout(this.graph, true);
@@ -5543,12 +5543,12 @@ Graph.prototype.initLayoutManager = function()
 				stackLayout.marginBottom = style['marginBottom'] || 0;
 				stackLayout.allowGaps = style['allowGaps'] || 0;
 				stackLayout.fill = true;
-				
+
 				if (stackLayout.allowGaps)
 				{
 					stackLayout.gridSize = parseFloat(mxUtils.getValue(style, 'stackUnitSize', 20));
 				}
-				
+
 				return stackLayout;
 			}
 			else if (style['childLayout'] == 'treeLayout')
@@ -5562,7 +5562,7 @@ Graph.prototype.initLayoutManager = function()
 				treeLayout.maintainParentLocation = true;
 				treeLayout.edgeRouting = false;
 				treeLayout.resetEdges = false;
-				
+
 				return treeLayout;
 			}
 			else if (style['childLayout'] == 'flowLayout')
@@ -5572,7 +5572,7 @@ Graph.prototype.initLayoutManager = function()
 				flowLayout.resizeParent = mxUtils.getValue(style, 'resizeParent', '1') == '1';
 				flowLayout.parentBorder = mxUtils.getValue(style, 'parentPadding', 20);
 				flowLayout.maintainParentLocation = true;
-				
+
 				// Special undocumented styles for changing the hierarchical
 				flowLayout.intraCellSpacing = mxUtils.getValue(style, 'intraCellSpacing',
 					mxHierarchicalLayout.prototype.intraCellSpacing);
@@ -5582,7 +5582,7 @@ Graph.prototype.initLayoutManager = function()
 					mxHierarchicalLayout.prototype.interHierarchySpacing);
 				flowLayout.parallelEdgeSpacing = mxUtils.getValue(style, 'parallelEdgeSpacing',
 					mxHierarchicalLayout.prototype.parallelEdgeSpacing);
-				
+
 				return flowLayout;
 			}
 			else if (style['childLayout'] == 'circleLayout')
@@ -5615,7 +5615,7 @@ Graph.prototype.initLayoutManager = function()
 				}
 			}
 		}
-		
+
 		return null;
 	};
 };
@@ -5704,15 +5704,15 @@ Graph.prototype.getDataForCells = function(cells, includeValues)
 Graph.prototype.getNodesForCells = function(cells)
 {
 	var nodes = [];
-	
+
 	for (var i = 0; i < cells.length; i++)
 	{
 		var state = this.view.getState(cells[i]);
-		
+
 		if (state != null)
 		{
 			var shapes = this.cellRenderer.getShapesForState(state);
-			
+
 			for (var j = 0; j < shapes.length; j++)
 			{
 				if (shapes[j] != null && shapes[j].node != null)
@@ -5720,7 +5720,7 @@ Graph.prototype.getNodesForCells = function(cells)
 					nodes.push(shapes[j].node);
 				}
 			}
-			
+
 			// Adds folding icon
 			if (state.control != null && state.control.node != null)
 			{
@@ -5728,7 +5728,7 @@ Graph.prototype.getNodesForCells = function(cells)
 			}
 		}
 	}
-	
+
 	return nodes;
 };
 
@@ -5738,7 +5738,7 @@ Graph.prototype.getNodesForCells = function(cells)
  Graph.prototype.createWipeAnimations = function(cells, wipeIn)
  {
 	var animations = [];
-	
+
 	for (var i = 0; i < cells.length; i++)
 	{
 		var state = this.view.getState(cells[i]);
@@ -5772,7 +5772,7 @@ Graph.prototype.createEdgeWipeAnimation = function(state, wipeIn)
 	var segs = state.segments;
 	var total = state.length;
 	var n = pts.length;
- 
+
 	return {
 		execute: mxUtils.bind(this, function(step, steps)
 		{
@@ -5794,7 +5794,7 @@ Graph.prototype.createEdgeWipeAnimation = function(state, wipeIn)
 					{
 						pts2.push(new mxPoint(pts[i - 1].x + (pts[i].x - pts[i - 1].x) * dist / segs[i - 1],
 							pts[i - 1].y + (pts[i].y - pts[i - 1].y) * dist / segs[i - 1]));
-						 
+
 						break;
 					}
 					else
@@ -5803,7 +5803,7 @@ Graph.prototype.createEdgeWipeAnimation = function(state, wipeIn)
 						pts2.push(pts[i]);
 					}
 				}
-			
+
 				state.shape.points = pts2;
 				state.shape.redraw();
 
@@ -5835,7 +5835,7 @@ Graph.prototype.createEdgeWipeAnimation = function(state, wipeIn)
 		})
 	};
 };
-  
+
  /**
   * Creates an object to show the given vertex cell state.
   */
@@ -5875,7 +5875,7 @@ Graph.prototype.createVertexWipeAnimation = function(state, wipeIn)
 			{
 				state.shape.bounds = bds;
 				state.shape.redraw();
-			
+
 				if (state.text != null && state.text.node != null)
 				{
 					state.text.node.style.opacity = ''
@@ -5992,13 +5992,13 @@ Graph.prototype.createPopAnimations = function(cells, popIn)
 	delay = (delay != null) ? delay : 30;
 	var thread = null;
 	var step = 0;
-	
+
 	var animate = mxUtils.bind(this, function()
 	{
 		if (step == steps || this.stoppingCustomActions)
 		{
 			window.clearInterval(thread);
-			
+
 			for (var i = 0; i < animations.length; i++)
 			{
 				animations[i].stop();
@@ -6019,7 +6019,7 @@ Graph.prototype.createPopAnimations = function(cells, popIn)
 
 		step++;
 	});
-	
+
 	thread = window.setInterval(animate, delay);
 	animate();
 };
@@ -6112,7 +6112,7 @@ Graph.prototype.getDefaultTranslate = function(pageLayout)
 {
 	var pad = this.getPagePadding();
 	var size = this.getPageSize();
-	
+
 	return new mxPoint(pad.x - pageLayout.x * size.width,
 		pad.y - pageLayout.y * size.height);
 };
@@ -6125,10 +6125,10 @@ Graph.prototype.updateMinimumSize = function()
 	var pageLayout = this.getPageLayout();
 	var pad = this.getPagePadding();
 	var size = this.getPageSize();
-	
+
 	var minw = Math.ceil(2 * pad.x + pageLayout.width * size.width);
 	var minh = Math.ceil(2 * pad.y + pageLayout.height * size.height);
-	
+
 	if (this.minimumGraphSize == null ||
 		this.minimumGraphSize.width != minw ||
 		this.minimumGraphSize.height != minh)
@@ -6151,18 +6151,18 @@ Graph.prototype.sanitizeHtml = function(value, editing)
 Graph.prototype.updatePlaceholders = function()
 {
 	var validate = false;
-	
+
 	for (var key in this.model.cells)
 	{
 		var cell = this.model.cells[key];
-		
+
 		if (this.isReplacePlaceholders(cell))
 		{
 			this.view.invalidate(cell, false, false);
 			validate = true;
 		}
 	}
-	
+
 	if (validate)
 	{
 		this.view.validate();
@@ -6221,14 +6221,14 @@ Graph.prototype.isIgnoreTerminalEvent = function(evt)
 Graph.prototype.isEdgeIgnored = function(cell)
 {
 	var result = false;
-	
+
 	if (cell != null)
 	{
 		var style = this.getCurrentCellStyle(cell);
 
 		result = mxUtils.getValue(style, 'ignoreEdge', '0') == '1';
 	}
-	
+
 	return result;
 };
 
@@ -6249,12 +6249,12 @@ Graph.prototype.isSplitTarget = function(target, cells, evt)
 Graph.prototype.getLabel = function(cell)
 {
 	var result = mxGraph.prototype.getLabel.apply(this, arguments);
-	
+
 	if (result != null && this.isReplacePlaceholders(cell) && cell.getAttribute('placeholder') == null)
 	{
 		result = this.replacePlaceholders(cell, result);
 	}
-	
+
 	return result;
 };
 
@@ -6264,7 +6264,7 @@ Graph.prototype.getLabel = function(cell)
 Graph.prototype.isLabelMovable = function(cell)
 {
 	var style = this.getCurrentCellStyle(cell);
-	
+
 	return !this.isCellLocked(cell) &&
 		((this.model.isEdge(cell) && this.edgeLabelsMovable) ||
 		(this.model.isVertex(cell) && (this.vertexLabelsMovable ||
@@ -6291,11 +6291,11 @@ Graph.prototype.setDefaultParent = function(cell)
 
 /**
  * Function: getClickableLinkForCell
- * 
+ *
  * Returns the first non-null link for the cell or its ancestors.
- * 
+ *
  * Parameters:
- * 
+ *
  * cell - <mxCell> whose link should be returned.
  */
 Graph.prototype.getClickableLinkForCell = function(cell)
@@ -6303,15 +6303,15 @@ Graph.prototype.getClickableLinkForCell = function(cell)
 	do
 	{
 		var link = this.getLinkForCell(cell);
-		
+
 		if (link != null)
 		{
 			return link;
 		}
-		
+
 		cell = this.model.getParent(cell);
 	} while (cell != null);
-	
+
 	return null;
 };
 
@@ -6321,7 +6321,7 @@ Graph.prototype.getClickableLinkForCell = function(cell)
 Graph.prototype.getGlobalVariable = function(name)
 {
 	var val = null;
-	
+
 	if (name == 'date')
 	{
 		val = new Date().toLocaleDateString();
@@ -6362,7 +6362,7 @@ Graph.prototype.formatDate = function(date, mask, utc)
 			        "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"
 			    ]
 			},
-			
+
 			masks: {
 			    "default":      "ddd mmm dd yyyy HH:MM:ss",
 			    shortDate:      "m/d/yy",
@@ -6379,12 +6379,12 @@ Graph.prototype.formatDate = function(date, mask, utc)
 			}
 		};
 	}
-    
+
     var dF = this.dateFormatCache;
 	var token = /d{1,4}|m{1,4}|yy(?:yy)?|([HhMsTt])\1?|[LloSZ]|"[^"]*"|'[^']*'/g,
-    	timezone = /\b(?:[PMCEA][SDP]T|(?:Pacific|Mountain|Central|Eastern|Atlantic) (?:Standard|Daylight|Prevailing) Time|(?:GMT|UTC)(?:[-+]\d{4})?)\b/g,
-    	timezoneClip = /[^-+\dA-Z]/g,
-    	pad = function (val, len) {
+	timezone = /\b(?:[PMCEA][SDP]T|(?:Pacific|Mountain|Central|Eastern|Atlantic) (?:Standard|Daylight|Prevailing) Time|(?:GMT|UTC)(?:[-+]\d{4})?)\b/g,
+	timezoneClip = /[^-+\dA-Z]/g,
+	pad = function (val, len) {
 			val = String(val);
 			len = len || 2;
 			while (val.length < len) val = "0" + val;
@@ -6456,7 +6456,7 @@ Graph.prototype.formatDate = function(date, mask, utc)
 };
 
 /**
- * 
+ *
  */
 Graph.prototype.getLayerForCell = function(cell)
 {
@@ -6469,16 +6469,16 @@ Graph.prototype.getLayerForCell = function(cell)
 };
 
 /**
- * 
+ *
  */
 Graph.prototype.getLayerForCells = function(cells)
 {
 	var result = null;
-	
+
 	if (cells.length > 0)
 	{
 		result = this.getLayerForCell(cells[0]);
-		
+
 		for (var i = 1; i < cells.length; i++)
 		{
 			if (!this.model.isAncestor(result, cells[i]))
@@ -6488,21 +6488,21 @@ Graph.prototype.getLayerForCells = function(cells)
 			}
 		}
 	}
-		
+
 	return result;
 };
 
 /**
- * 
+ *
  */
 Graph.prototype.createLayersDialog = function(onchange, inverted)
 {
 	var div = document.createElement('div');
 	div.style.position = 'absolute';
-	
+
 	var model = this.getModel();
 	var childCount = model.getChildCount(model.root);
-	
+
 	for (var i = 0; i < childCount; i++)
 	{
 		(mxUtils.bind(this, function(layer)
@@ -6535,7 +6535,7 @@ Graph.prototype.createLayersDialog = function(onchange, inverted)
 			}
 
 			span.appendChild(inp);
-			
+
 			mxUtils.write(span, title);
 			div.appendChild(span);
 
@@ -6552,7 +6552,7 @@ Graph.prototype.createLayersDialog = function(onchange, inverted)
 					mxUtils.setOpacity(span, 25);
 				}
 			};
-			
+
 			mxEvent.addListener(span, 'click', function()
 			{
 				model.setVisible(layer, !model.isVisible(layer));
@@ -6567,7 +6567,7 @@ Graph.prototype.createLayersDialog = function(onchange, inverted)
 			update();
 		})(model.getChildAt(model.root, i)));
 	}
-	
+
 	return div;
 };
 
@@ -6577,20 +6577,20 @@ Graph.prototype.createLayersDialog = function(onchange, inverted)
 Graph.prototype.replacePlaceholders = function(cell, str, vars, translate)
 {
 	var result = [];
-	
+
 	if (str != null)
 	{
 		var match = null;
 		var last = 0;
-		
+
 		while (match = this.placeholderPattern.exec(str))
 		{
 			var val = match[0];
-			
+
 			if (val.length > 2 && val != '%label%' && val != '%tooltip%')
 			{
 				var tmp = null;
-	
+
 				if (match.index > last && str.charAt(match.index - 1) == '%')
 				{
 					tmp = val.substring(1);
@@ -6602,7 +6602,7 @@ Graph.prototype.replacePlaceholders = function(cell, str, vars, translate)
 						'in': mxConstants.INCHES,
 						'm': mxConstants.METERS,
 						'current': this.view.unit};
-					
+
 					// Workaround for invalid char for getting attribute in older versions of IE
 					if (name == 'id')
 					{
@@ -6661,7 +6661,7 @@ Graph.prototype.replacePlaceholders = function(cell, str, vars, translate)
 					else if (name.indexOf('{') < 0)
 					{
 						var current = cell;
-						
+
 						while (tmp == null && current != null)
 						{
 							if (current.value != null && typeof(current.value) == 'object')
@@ -6670,18 +6670,18 @@ Graph.prototype.replacePlaceholders = function(cell, str, vars, translate)
 								{
 									tmp = current.getAttribute(name + '_' + Graph.diagramLanguage);
 								}
-								
+
 								if (tmp == null)
 								{
 									tmp = (current.hasAttribute(name)) ? ((current.getAttribute(name) != null) ?
 										current.getAttribute(name) : '') : null;
 								}
 							}
-							
+
 							current = this.model.getParent(current);
 						}
 					}
-					
+
 					if (tmp == null)
 					{
 						if ((name.substring(0, 9) == 'pagecount' && name.length > 9) ||
@@ -6705,18 +6705,18 @@ Graph.prototype.replacePlaceholders = function(cell, str, vars, translate)
 							tmp = this.getGlobalVariable(name);
 						}
 					}
-					
+
 					if (tmp == null && vars != null)
 					{
 						tmp = vars[name];
 					}
 				}
-	
+
 				result.push(str.substring(last, match.index) + ((tmp != null) ? tmp : val));
 				last = match.index + val.length;
 			}
 		}
-		
+
 		result.push(str.substring(last));
 	}
 
@@ -6827,7 +6827,7 @@ Graph.prototype.selectCellForEvent = function(cell, evt)
 };
 
 /**
- * Returns true if 
+ * Returns true if
  */
 Graph.prototype.selectTableRange = function(startCell, endCell)
 {
@@ -6850,13 +6850,13 @@ Graph.prototype.selectTableRange = function(startCell, endCell)
 			var toRow = Math.max(startRowIndex, endRowIndex);
 			var fromCell = Math.min(startCellIndex, endCellIndex);
 			var toCell = Math.max(startCellIndex, endCellIndex);
-			
+
 			var cells = [];
 
 			for (var row = fromRow; row <= toRow; row++)
 			{
 				var currentRow = this.model.getChildAt(table, row);
-				
+
 				for (var col = fromCell; col <= toCell; col++)
 				{
 					cells.push(this.model.getChildAt(currentRow, col));
@@ -6928,7 +6928,7 @@ Graph.prototype.removeChildCells = function(cell)
 	try
 	{
 		var childCount = this.model.getChildCount(cell);
-		
+
 		for (var j = childCount; j >= 0; j--)
 		{
 			this.model.remove(this.model.getChildAt(cell, j));
@@ -7002,7 +7002,7 @@ Graph.prototype.updateShapes = function(source, targets, replaceStyles)
 					this.pasteStyle(style, [targets[i]]);
 				}
 			}
-			
+
 			if (mxUtils.getValue(this.getCellStyle(targets[i],
 				false), 'composite', '0') == '1')
 			{
@@ -7026,7 +7026,7 @@ Graph.prototype.selectCellsForConnectVertex = function(cells, evt, hoverIcons)
 	{
 		this.setSelectionCell(cells[1]);
 		this.scrollCellToVisible(cells[1]);
-		
+
 		if (hoverIcons != null)
 		{
 			// Adds hover icons for cloned vertex or hides icons
@@ -7057,7 +7057,7 @@ Graph.prototype.isCloneConnectSource = function(source)
 	{
 		layout = this.layoutManager.getLayout(this.model.getParent(source));
 	}
-	
+
 	return this.isTableRow(source) || this.isTableCell(source) ||
 		(layout != null && layout.constructor == mxStackLayout);
 };
@@ -7069,7 +7069,7 @@ Graph.prototype.insertEdgeBeforeCell = function(edge, cell)
 {
 	var index = null;
 	var tmp = cell;
-	
+
 	while (tmp.parent != null && tmp.geometry != null &&
 		tmp.geometry.relative && tmp.parent != edge.parent)
 	{
@@ -7088,30 +7088,30 @@ Graph.prototype.insertEdgeBeforeCell = function(edge, cell)
  * containers without creating a connection.
  */
 Graph.prototype.connectVertex = function(source, direction, length, evt, forceClone, ignoreCellAt, createTarget, done)
-{	
+{
 	ignoreCellAt = (ignoreCellAt) ? ignoreCellAt : false;
-	
+
 	// Ignores relative edge labels
 	if (source.geometry.relative && this.model.isEdge(source.parent))
 	{
 		return [];
 	}
-	
+
 	// Uses parent for relative child cells
 	while (source.geometry.relative && this.model.isVertex(source.parent))
 	{
 		source = source.parent;
 	}
-	
+
 	// Handles clone connect sources
 	var cloneSource = this.isCloneConnectSource(source);
 	var composite = (cloneSource) ? source : this.getCompositeParent(source);
-	
+
 	var pt = (source.geometry.relative && source.parent.geometry != null) ?
 		new mxPoint(source.parent.geometry.width * source.geometry.x,
 			source.parent.geometry.height * source.geometry.y) :
 		new mxPoint(composite.geometry.x, composite.geometry.y);
-		
+
 	if (direction == mxConstants.DIRECTION_NORTH)
 	{
 		pt.x += composite.geometry.width / 2;
@@ -7138,7 +7138,7 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 	var t = this.view.translate;
 	var dx = t.x * s;
 	var dy = t.y * s;
-	
+
 	if (parentState != null && this.model.isVertex(parentState.cell))
 	{
 		dx = parentState.x;
@@ -7151,18 +7151,18 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 		pt.x += source.parent.geometry.x;
 		pt.y += source.parent.geometry.y;
 	}
-	
+
 	// Checks end point for target cell and container
 	var rect = (!ignoreCellAt) ? new mxRectangle(dx + pt.x * s, dy + pt.y * s).grow(40 * s) : null;
 	var tempCells = (rect != null) ? this.getCells(0, 0, 0, 0, null, null, rect, null, true) : null;
 	var sourceState = this.view.getState(source);
 	var container = null;
 	var target = null;
-	
+
 	if (tempCells != null)
 	{
 		tempCells = tempCells.reverse();
-		
+
 		for (var i = 0; i < tempCells.length; i++)
 		{
 			if (!this.isCellLocked(tempCells[i]) && !this.model.isEdge(tempCells[i]) && tempCells[i] != source)
@@ -7179,7 +7179,7 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 					!this.isSwimlane(tempCells[i]))
 				{
 					var targetState = this.view.getState(tempCells[i]);
-					
+
 					if (sourceState != null && targetState != null && !mxUtils.intersects(sourceState, targetState))
 					{
 						target = tempCells[i];
@@ -7190,7 +7190,7 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 	}
 
 	var duplicate = (!mxEvent.isShiftDown(evt) || mxEvent.isControlDown(evt)) || forceClone;
-	
+
 	if (duplicate && (urlParams['sketch'] != '1' || forceClone))
 	{
 		if (direction == mxConstants.DIRECTION_NORTH)
@@ -7214,7 +7214,7 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 	var result = [];
 	var realTarget = target;
 	target = container;
-	
+
 	var execute = mxUtils.bind(this, function(targetCell)
 	{
 		if (createTarget == null || targetCell != null || (target == null && cloneSource))
@@ -7228,14 +7228,14 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 					var cellToClone = this.getAbsoluteParent((targetCell != null) ? targetCell : source);
 					cellToClone =  (cloneSource) ? source : this.getCompositeParent(cellToClone);
 					realTarget = (targetCell != null) ? targetCell : this.duplicateCells([cellToClone], false)[0];
-					
+
 					if (targetCell != null)
 					{
 						this.addCells([realTarget], this.model.getParent(source), null, null, null, true);
 					}
-					
+
 					var geo = this.getCellGeometry(realTarget);
-	
+
 					if (geo != null)
 					{
 						if (targetCell != null && urlParams['sketch'] == '1')
@@ -7257,11 +7257,11 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 								pt.x += geo.width / 2;
 							}
 						}
-		
+
 						geo.x = pt.x - geo.width / 2;
 						geo.y = pt.y - geo.height / 2;
 					}
-					
+
 					if (container != null)
 					{
 						this.addCells([realTarget], container, null, null, null, true);
@@ -7272,22 +7272,22 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 						this.addCells([realTarget], this.getDefaultParent(), null, null, null, true);
 					}
 				}
-				
+
 				var edge = ((mxEvent.isControlDown(evt) && mxEvent.isShiftDown(evt) && duplicate) ||
 					(target == null && cloneSource)) ? null : this.insertEdge(this.model.getParent(source),
 						null, '', source, realTarget, this.createCurrentEdgeStyle());
-		
+
 				if (edge != null)
 				{
 					result.push(edge);
 					this.applyNewEdgeStyle(source, [edge], direction);
-					
+
 					if (this.connectionHandler.insertBeforeSource)
 					{
 						this.insertEdgeBeforeCell(edge, source);
 					}
 				}
-				
+
 				// Special case: Click on west icon puts clone before cell
 				if (target == null && realTarget != null && source.parent != null &&
 					cloneSource && direction == mxConstants.DIRECTION_WEST)
@@ -7295,17 +7295,17 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 					var index = source.parent.getIndex(source);
 					this.model.add(source.parent, realTarget, index);
 				}
-				
+
 				if (target == null && realTarget != null)
 				{
 					result.push(realTarget);
 				}
-				
+
 				if (realTarget == null && edge != null)
 				{
 					edge.geometry.setTerminalPoint(pt, false);
 				}
-				
+
 				if (edge != null)
 				{
 					this.fireEvent(new mxEventObject('cellsInserted', 'cells', [edge]));
@@ -7316,7 +7316,7 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 				this.model.endUpdate();
 			}
 		}
-			
+
 		if (done != null)
 		{
 			done(result);
@@ -7326,7 +7326,7 @@ Graph.prototype.connectVertex = function(source, direction, length, evt, forceCl
 			return result;
 		}
 	});
-	
+
 	if (createTarget != null && realTarget == null && duplicate &&
 		(target != null || !cloneSource))
 	{
@@ -7348,11 +7348,11 @@ Graph.prototype.getIndexableText = function(cells)
 	var tmp = document.createElement('div');
 	var labels = [];
 	var label = '';
-	
+
 	for (var i = 0; i < cells.length; i++)
 	{
 		var cell = cells[i];
-		
+
 		if (this.model.isVertex(cell) || this.model.isEdge(cell))
 		{
 			if (this.isHtmlLabel(cell))
@@ -7366,14 +7366,14 @@ Graph.prototype.getIndexableText = function(cells)
 			}
 
 			label = mxUtils.trim(label.replace(/[\x00-\x1F\x7F-\x9F]|\s+/g, ' '));
-			
+
 			if (label.length > 0)
 			{
 				labels.push(label);
 			}
 		}
 	}
-	
+
 	return labels.join(' ');
 };
 
@@ -7383,16 +7383,16 @@ Graph.prototype.getIndexableText = function(cells)
 Graph.prototype.convertValueToString = function(cell)
 {
 	var value = this.model.getValue(cell);
-	
+
 	if (value != null && typeof(value) == 'object')
 	{
 		var result = null;
-		
+
 		if (this.isReplacePlaceholders(cell) && cell.getAttribute('placeholder') != null)
 		{
 			var name = cell.getAttribute('placeholder');
 			var current = cell;
-					
+
 			while (result == null && current != null)
 			{
 				if (current.value != null && typeof(current.value) == 'object')
@@ -7401,19 +7401,19 @@ Graph.prototype.convertValueToString = function(cell)
 						((current.getAttribute(name) != null) ?
 							current.getAttribute(name) : '') : null;
 				}
-				
+
 				current = this.model.getParent(current);
 			}
 		}
 		else
 		{
 			var result = null;
-			
+
 			if (Graph.translateDiagram && Graph.diagramLanguage != null)
 			{
 				result = value.getAttribute('label_' + Graph.diagramLanguage);
 			}
-			
+
 			if (result == null)
 			{
 				result = value.getAttribute('label') || '';
@@ -7422,7 +7422,7 @@ Graph.prototype.convertValueToString = function(cell)
 
 		return result || '';
 	}
-	
+
 	return mxGraph.prototype.convertValueToString.apply(this, arguments);
 };
 
@@ -7496,23 +7496,23 @@ Graph.prototype.updateHorizontalStyle = function(cell, style)
 	if (cell != null && style != null && this.layoutManager != null)
 	{
 		var parent = this.model.getParent(cell);
-		
+
 		if (this.model.isVertex(parent) && this.isCellCollapsed(cell))
 		{
 			var layout = this.layoutManager.getLayout(parent);
-			
+
 			if (layout != null && layout.constructor == mxStackLayout)
 			{
 				style[mxConstants.STYLE_HORIZONTAL] = !layout.horizontal;
 			}
 		}
 	}
-	
+
 	return style;
 };
 
 /**
- * Replaces default colors. 
+ * Replaces default colors.
  */
 Graph.prototype.replaceDefaultColors = function(cell, style)
 {
@@ -7533,7 +7533,7 @@ Graph.prototype.replaceDefaultColors = function(cell, style)
 		this.replaceDefaultColor(style, mxConstants.STYLE_SWIMLANE_FILLCOLOR, bg);
 		this.replaceDefaultColor(style, mxConstants.STYLE_LABEL_BACKGROUNDCOLOR, bg);
 	}
-	
+
 	return style;
 };
 
@@ -7606,7 +7606,7 @@ Graph.prototype.updateAlternateBounds = function(cell, geo, willCollapse)
 	if (cell != null && geo != null && this.layoutManager != null && geo.alternateBounds != null)
 	{
 		var layout = this.layoutManager.getLayout(this.model.getParent(cell));
-		
+
 		if (layout != null && layout.constructor == mxStackLayout)
 		{
 			if (layout.horizontal)
@@ -7619,7 +7619,7 @@ Graph.prototype.updateAlternateBounds = function(cell, geo, willCollapse)
 			}
 		}
 	}
-	
+
 	mxGraph.prototype.updateAlternateBounds.apply(this, arguments);
 };
 
@@ -7631,26 +7631,26 @@ Graph.prototype.moveCellsTo = function(cells, pt)
 	if (cells != null && pt != null)
 	{
 		var includeEdges = true;
-		
+
 		for (var i = 0; i < cells.length && includeEdges; i++)
 		{
 			includeEdges = includeEdges && this.model.isEdge(cells[i]);
 		}
-		
+
 		var bb = null;
-		
+
 		if (cells.length == 1 && includeEdges)
 		{
 			var geo = this.getCellGeometry(cells[0]);
-			
+
 			if (geo != null)
 			{
 				bb = geo.getTerminalPoint(true);
 			}
 		}
-		
+
 		bb = (bb != null) ? bb : this.getBoundingBoxFromGeometry(cells, includeEdges);
-		
+
 		if (bb != null)
 		{
 			var x = Math.round(this.snap(pt.x));
@@ -7674,16 +7674,16 @@ Graph.prototype.isMoveCellsEvent = function(evt, state)
 Graph.prototype.foldCells = function(collapse, recurse, cells, checkFoldable, evt)
 {
 	recurse = (recurse != null) ? recurse : false;
-	
+
 	if (cells == null)
 	{
 		cells = this.getFoldableCells(this.getSelectionCells(), collapse);
 	}
-	
+
 	if (cells != null)
 	{
 		this.model.beginUpdate();
-		
+
 		try
 		{
 			mxGraph.prototype.foldCells.apply(this, arguments);
@@ -7692,7 +7692,7 @@ Graph.prototype.foldCells = function(collapse, recurse, cells, checkFoldable, ev
 			{
 				var state = this.view.getState(cells[i]);
 				var geo = this.getCellGeometry(cells[i]);
-				
+
 				if (state != null && geo != null)
 				{
 					// Brings folded containers to front
@@ -7719,12 +7719,12 @@ Graph.prototype.foldCells = function(collapse, recurse, cells, checkFoldable, ev
 							dx = Math.round(geo.width - state.width / s);
 							dy = Math.round(geo.height - state.height / s);
 						}
-						
+
 						if (dy != 0 || dx != 0)
 						{
 							var parent = this.model.getParent(cells[i]);
 							var layout = this.layoutManager.getLayout(parent);
-							
+
 							if (layout == null)
 							{
 								// Moves cells to the right and down after collapse/expand
@@ -7747,7 +7747,7 @@ Graph.prototype.foldCells = function(collapse, recurse, cells, checkFoldable, ev
 		{
 			this.model.endUpdate();
 		}
-		
+
 		// Selects cells after folding
 		if (this.isEnabled())
 		{
@@ -7765,14 +7765,14 @@ Graph.prototype.moveSiblings = function(state, parent, dx, dy)
 	try
 	{
 		var cells = this.getCellsBeyond(state.x, state.y, parent, true, true);
-		
+
 		for (var i = 0; i < cells.length; i++)
 		{
 			if (cells[i] != state.cell)
 			{
 				var tmp = this.view.getState(cells[i]);
 				var geo = this.getCellGeometry(cells[i]);
-				
+
 				if (tmp != null && geo != null)
 				{
 					geo = geo.clone();
@@ -7800,30 +7800,30 @@ Graph.prototype.resizeParentStacks = function(parent, layout, dx, dy)
 		try
 		{
 			var dir = layout.horizontal;
-			
+
 			// Bubble resize up for all parent stack layouts with same orientation
 			while (parent != null && layout != null && layout.constructor == mxStackLayout &&
 				layout.horizontal == dir && !layout.resizeLast)
 			{
 				var pgeo = this.getCellGeometry(parent);
 				var pstate = this.view.getState(parent);
-				
+
 				if (pstate != null && pgeo != null)
 				{
 					pgeo = pgeo.clone();
-					
+
 					if (layout.horizontal)
 					{
-						pgeo.width += dx + Math.min(0, pstate.width / this.view.scale - pgeo.width);									
+						pgeo.width += dx + Math.min(0, pstate.width / this.view.scale - pgeo.width);
 					}
 					else
 					{
 						pgeo.height += dy + Math.min(0, pstate.height / this.view.scale - pgeo.height);
 					}
-		
+
 					this.model.setGeometry(parent, pgeo);
 				}
-				
+
 				parent = this.model.getParent(parent);
 				layout = this.layoutManager.getLayout(parent);
 			}
@@ -7841,7 +7841,7 @@ Graph.prototype.resizeParentStacks = function(parent, layout, dx, dy)
 Graph.prototype.isContainer = function(cell)
 {
 	var style = this.getCurrentCellStyle(cell);
-	
+
 	if (this.isSwimlane(cell))
 	{
 		return style['container'] != '0';
@@ -7870,20 +7870,20 @@ Graph.prototype.isCellConnectable = function(cell)
 Graph.prototype.isLabelMovable = function(cell)
 {
 	var style = this.getCurrentCellStyle(cell);
-	
+
 	return (style['movableLabel'] != null) ? style['movableLabel'] != '0' :
 		mxGraph.prototype.isLabelMovable.apply(this, arguments);
 };
 
 /**
  * Function: selectAll
- * 
+ *
  * Selects all children of the given parent cell or the children of the
  * default parent if no parent is specified. To select leaf vertices and/or
  * edges use <selectCells>.
- * 
+ *
  * Parameters:
- * 
+ *
  * parent - Optional <mxCell> whose children should be selected.
  * Default is <defaultParent>.
  */
@@ -7899,14 +7899,14 @@ Graph.prototype.selectAll = function(parent)
 
 /**
  * Function: selectCells
- * 
+ *
  * Selects all vertices and/or edges depending on the given boolean
  * arguments recursively, starting at the given parent or the default
  * parent if no parent is specified. Use <selectAll> to select all cells.
  * For vertices, only cells with no children are selected.
- * 
+ *
  * Parameters:
- * 
+ *
  * vertices - Boolean indicating if vertices should be selected.
  * edges - Boolean indicating if edges should be selected.
  * parent - Optional <mxCell> that acts as the root of the recursion.
@@ -7924,12 +7924,12 @@ Graph.prototype.selectCells = function(vertices, edges, parent)
 
 /**
  * Function: getSwimlaneAt
- * 
+ *
  * Returns the bottom-most swimlane that intersects the given point (x, y)
  * in the cell hierarchy that starts at the given parent.
- * 
+ *
  * Parameters:
- * 
+ *
  * x - X-coordinate of the location to be checked.
  * y - Y-coordinate of the location to be checked.
  * parent - <mxCell> that should be used as the root of the recursion.
@@ -7938,12 +7938,12 @@ Graph.prototype.selectCells = function(vertices, edges, parent)
 Graph.prototype.getSwimlaneAt = function (x, y, parent)
 {
 	var result = mxGraph.prototype.getSwimlaneAt.apply(this, arguments);
-	
+
 	if (this.isCellLocked(result))
 	{
 		result = null;
 	}
-	
+
 	return result;
 };
 
@@ -7953,7 +7953,7 @@ Graph.prototype.getSwimlaneAt = function (x, y, parent)
 Graph.prototype.isCellFoldable = function(cell)
 {
 	var style = this.getCurrentCellStyle(cell);
-	
+
 	return this.foldingEnabled && mxUtils.getValue(style,
 		mxConstants.STYLE_RESIZABLE, '1') != '0' &&
 		(style['treeFolding'] == '1' ||
@@ -7971,9 +7971,9 @@ Graph.prototype.reset = function()
 	{
 		this.stopEditing(true);
 	}
-	
+
 	this.escape();
-					
+
 	if (!this.isSelectionEmpty())
 	{
 		this.clearSelection();
@@ -7986,13 +7986,13 @@ Graph.prototype.reset = function()
 Graph.prototype.zoom = function(factor, center)
 {
 	factor = Math.max(0.01, Math.min(this.view.scale * factor, 160)) / this.view.scale;
-	
+
 	mxGraph.prototype.zoom.apply(this, arguments);
 };
 
 /**
  * Function: zoomIn
- * 
+ *
  * Zooms into the graph by <zoomFactor>.
  */
 Graph.prototype.zoomIn = function()
@@ -8012,7 +8012,7 @@ Graph.prototype.zoomIn = function()
 
 /**
  * Function: zoomOut
- * 
+ *
  * Zooms out of the graph by <zoomFactor>.
  */
 Graph.prototype.zoomOut = function()
@@ -8032,7 +8032,7 @@ Graph.prototype.zoomOut = function()
 
 /**
  * Function: fitPages
- * 
+ *
  * Fits the given number of pages to the current view horizontally.
  * If pageCount is null then all pages will be used. This should not
  * be called if pages are not visible.
@@ -8058,13 +8058,13 @@ Graph.prototype.fitPages = function(pageCount, ignoreHeight)
 		Math.min(sx, ch / (vcount * fmt.height) / ps))) / 20;
 
 	this.zoomTo(scale);
-	
+
 	if (mxUtils.hasScrollbars(this.container))
 	{
 		var pad = this.getPagePadding();
 		this.container.scrollLeft = Math.min(pad.x * this.view.scale,
 			(this.container.scrollWidth - this.container.clientWidth) / 2);
-		
+
 		if (!ignoreHeight)
 		{
 			this.container.scrollTop = Math.min(pad.y * this.view.scale,
@@ -8076,7 +8076,7 @@ Graph.prototype.fitPages = function(pageCount, ignoreHeight)
 
 /**
  * Function: fitWindow
- * 
+ *
  * Sets the current visible rectangle of the window in graph coordinates.
  */
 Graph.prototype.fitWindow = function(bounds, border, maxScale, zoomOutOnly, centerPage)
@@ -8140,19 +8140,19 @@ Graph.prototype.convertValueToTooltip = function(cell)
 		{
 			tmp = cell.value.getAttribute('tooltip_' + Graph.diagramLanguage);
 		}
-		
+
 		if (tmp == null)
 		{
 			tmp = cell.value.getAttribute('tooltip');
 		}
-		
+
 		if (tmp != null)
 		{
 			if (tmp != null && this.isReplacePlaceholders(cell))
 			{
 				tmp = this.replacePlaceholders(cell, tmp);
 			}
-			
+
 			tmp = Graph.sanitizeHtml(tmp);
 		}
 	}
@@ -8174,7 +8174,7 @@ Graph.prototype.getTooltipForCell = function(cell)
 	}
 
 	var tip = '';
-	
+
 	if (mxUtils.isNode(cell.value))
 	{
 		tip = this.convertValueToTooltip(cell);
@@ -8192,7 +8192,7 @@ Graph.prototype.getTooltipForCell = function(cell)
 				ignored.push('linkTarget');
 				ignored.push('link');
 			}
-			
+
 			for (var i = 0; i < attrs.length; i++)
 			{
 				if (((Graph.translateDiagram && attrs[i].nodeName == 'label') ||
@@ -8202,7 +8202,7 @@ Graph.prototype.getTooltipForCell = function(cell)
 					temp.push({name: attrs[i].nodeName, value: attrs[i].nodeValue});
 				}
 			}
-			
+
 			// Sorts by name
 			temp.sort(function(a, b)
 			{
@@ -8228,11 +8228,11 @@ Graph.prototype.getTooltipForCell = function(cell)
 						':</b> ' : '') + mxUtils.htmlEntities(temp[i].value) + '\n';
 				}
 			}
-			
+
 			if (tip.length > 0)
 			{
 				tip = tip.substring(0, tip.length - 1);
-				
+
 				if (mxClient.IS_SVG)
 				{
 					tip = '<div style="max-width:360px;text-overflow:ellipsis;overflow:hidden;">' +
@@ -8241,12 +8241,12 @@ Graph.prototype.getTooltipForCell = function(cell)
 			}
 		}
 	}
-	
+
 	return tip;
 };
 
 /**
- * 
+ *
  */
 Graph.prototype.addFlowAnimationToNode = function(node, style, scale, id)
 {
@@ -8290,7 +8290,7 @@ Graph.prototype.addFlowAnimationToNode = function(node, style, scale, id)
 					sum += parseFloat(tokens[i]);
 				}
 			}
-			
+
 			// If an odd number of values is provided, then the list of
 			// values is repeated to yield an even number of values
 			if (tokens.length % 2 != 0)
@@ -8315,7 +8315,7 @@ Graph.prototype.addFlowAnimationToNode = function(node, style, scale, id)
 Graph.prototype.addFlowAnimationStyle = function()
 {
 	var head = document.getElementsByTagName('head')[0];
-	
+
 	if (head != null && this.flowAnimationId == null)
 	{
 		this.flowAnimationId = 'ge-flow-animation-' + Editor.guid();
@@ -8488,7 +8488,7 @@ HoverIcons.prototype.refreshTarget = new mxImage('data:image/svg+xml;base64,PHN2
 HoverIcons.prototype.tolerance = (mxClient.IS_TOUCH) ? 6 : 0;
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.init = function()
 {
@@ -8503,7 +8503,7 @@ HoverIcons.prototype.init = function()
 	{
 		this.reset();
 	});
-	
+
 	this.repaintHandler = mxUtils.bind(this, function()
 	{
 		this.repaint();
@@ -8519,7 +8519,7 @@ HoverIcons.prototype.init = function()
 	this.graph.addListener(mxEvent.ROOT, this.repaintHandler);
 	this.graph.addListener(mxEvent.ESCAPE, this.resetHandler);
 	mxEvent.addListener(this.graph.container, 'scroll', this.resetHandler);
-	
+
 	// Resets the mouse point on escape
 	this.graph.addListener(mxEvent.ESCAPE, mxUtils.bind(this, function()
 	{
@@ -8535,123 +8535,123 @@ HoverIcons.prototype.init = function()
 			this.setDisplay('none');
 		}
 	}));
-	
+
 	// Resets current state when in-place editor starts
 	this.graph.addListener(mxEvent.START_EDITING, mxUtils.bind(this, function(evt)
 	{
 		this.reset();
 	}));
-	
+
 	// Resets current state after update of selection state for touch events
 	var graphClick = this.graph.click;
 	this.graph.click = mxUtils.bind(this, function(me)
 	{
 		graphClick.apply(this.graph, arguments);
-		
+
 		if (this.currentState != null && !this.graph.isCellSelected(this.currentState.cell) &&
 			mxEvent.isTouchEvent(me.getEvent()) && !this.graph.model.isVertex(me.getCell()))
 		{
 			this.reset();
 		}
 	});
-	
+
 	// Checks if connection handler was active in mouse move
 	// as workaround for possible double connection inserted
 	var connectionHandlerActive = false;
-	
+
 	// Implements a listener for hover and click handling
 	this.graph.addMouseListener(
 	{
 	    mouseDown: mxUtils.bind(this, function(sender, me)
 	    {
-	    	connectionHandlerActive = false;
-	    	var evt = me.getEvent();
-	    	
-	    	if (this.isResetEvent(evt))
-	    	{
-	    		this.reset();
-	    	}
-	    	else if (!this.isActive())
-	    	{
-	    		var state = this.getState(me.getState());
-	    		
-	    		if (state != null || !mxEvent.isTouchEvent(evt))
-	    		{
-	    			this.update(state);
-	    		}
-	    	}
-	    	
-	    	this.setDisplay('none');
+		connectionHandlerActive = false;
+		var evt = me.getEvent();
+
+		if (this.isResetEvent(evt))
+		{
+			this.reset();
+		}
+		else if (!this.isActive())
+		{
+			var state = this.getState(me.getState());
+
+			if (state != null || !mxEvent.isTouchEvent(evt))
+			{
+				this.update(state);
+			}
+		}
+
+		this.setDisplay('none');
 	    }),
 	    mouseMove: mxUtils.bind(this, function(sender, me)
 	    {
-	    	var evt = me.getEvent();
-	    	
-	    	if (this.isResetEvent(evt))
-	    	{
-	    		this.reset();
-	    	}
-	    	else if (!this.graph.isMouseDown && !mxEvent.isTouchEvent(evt))
-	    	{
-	    		this.update(this.getState(me.getState()),
-	    			me.getGraphX(), me.getGraphY());
-	    	}
-	    	
-	    	if (this.graph.connectionHandler != null &&
-	    		this.graph.connectionHandler.shape != null)
-	    	{
-	    		connectionHandlerActive = true;
-	    	}
+		var evt = me.getEvent();
+
+		if (this.isResetEvent(evt))
+		{
+			this.reset();
+		}
+		else if (!this.graph.isMouseDown && !mxEvent.isTouchEvent(evt))
+		{
+			this.update(this.getState(me.getState()),
+				me.getGraphX(), me.getGraphY());
+		}
+
+		if (this.graph.connectionHandler != null &&
+			this.graph.connectionHandler.shape != null)
+		{
+			connectionHandlerActive = true;
+		}
 	    }),
 	    mouseUp: mxUtils.bind(this, function(sender, me)
 	    {
-	    	var evt = me.getEvent();
-	    	var pt = mxUtils.convertPoint(this.graph.container,
+		var evt = me.getEvent();
+		var pt = mxUtils.convertPoint(this.graph.container,
 				mxEvent.getClientX(evt), mxEvent.getClientY(evt))
-	    	
-	    	if (this.isResetEvent(evt))
-	    	{
-	    		this.reset();
-	    	}
-	    	else if (this.isActive() && !connectionHandlerActive &&
-	    		this.mouseDownPoint != null)
-	    	{
-    			this.click(this.currentState, this.getDirection(), me);
-	    	}
-	    	else if (this.isActive())
-	    	{
-	    		// Selects target vertex after drag and clone if not only new edge was inserted
-	    		if (this.graph.getSelectionCount() != 1 || !this.graph.model.isEdge(
-	    			this.graph.getSelectionCell()))
-	    		{
-	    			this.update(this.getState(this.graph.view.getState(
-	    				this.graph.getCellAt(me.getGraphX(), me.getGraphY()))));
-	    		}
-	    		else
-	    		{
-	    			this.reset();
-	    		}
-	    	}
-	    	else if (mxEvent.isTouchEvent(evt) || (this.bbox != null &&
-	    		mxUtils.contains(this.bbox, me.getGraphX(), me.getGraphY())))
-	    	{
-	    		// Shows existing hover icons if inside bounding box
-	    		this.setDisplay('');
-	    		this.repaint();
-	    	}
-	    	else if (!mxEvent.isTouchEvent(evt))
-	    	{
-	    		this.reset();
-	    	}
-	    	
-	    	connectionHandlerActive = false;
-	    	this.resetActiveArrow();
+
+		if (this.isResetEvent(evt))
+		{
+			this.reset();
+		}
+		else if (this.isActive() && !connectionHandlerActive &&
+			this.mouseDownPoint != null)
+		{
+			this.click(this.currentState, this.getDirection(), me);
+		}
+		else if (this.isActive())
+		{
+			// Selects target vertex after drag and clone if not only new edge was inserted
+			if (this.graph.getSelectionCount() != 1 || !this.graph.model.isEdge(
+				this.graph.getSelectionCell()))
+			{
+				this.update(this.getState(this.graph.view.getState(
+					this.graph.getCellAt(me.getGraphX(), me.getGraphY()))));
+			}
+			else
+			{
+				this.reset();
+			}
+		}
+		else if (mxEvent.isTouchEvent(evt) || (this.bbox != null &&
+			mxUtils.contains(this.bbox, me.getGraphX(), me.getGraphY())))
+		{
+			// Shows existing hover icons if inside bounding box
+			this.setDisplay('');
+			this.repaint();
+		}
+		else if (!mxEvent.isTouchEvent(evt))
+		{
+			this.reset();
+		}
+
+		connectionHandlerActive = false;
+		this.resetActiveArrow();
 	    })
 	});
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.isResetEvent = function(evt, allowShift)
 {
@@ -8660,7 +8660,7 @@ HoverIcons.prototype.isResetEvent = function(evt, allowShift)
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.createArrow = function(img, tooltip, direction)
 {
@@ -8669,12 +8669,12 @@ HoverIcons.prototype.createArrow = function(img, tooltip, direction)
 	arrow.style.width = img.width + 'px';
 	arrow.style.height = img.height + 'px';
 	arrow.style.padding = this.tolerance + 'px';
-	
+
 	if (tooltip != null)
 	{
 		arrow.setAttribute('title', tooltip);
 	}
-	
+
 	arrow.style.position = 'absolute';
 	arrow.style.cursor = this.cssCursor;
 
@@ -8690,19 +8690,19 @@ HoverIcons.prototype.createArrow = function(img, tooltip, direction)
 			mxEvent.consume(evt);
 		}
 	}));
-	
+
 	// Captures mouse events as events on graph
 	mxEvent.redirectMouseEvents(arrow, this.graph, this.currentState);
-	
+
 	mxEvent.addListener(arrow, 'mouseenter', mxUtils.bind(this, function(evt)
 	{
 		// Workaround for Firefox firing mouseenter on touchend
 		if (mxEvent.isMouseEvent(evt))
 		{
-	    	if (this.activeArrow != null && this.activeArrow != arrow)
-	    	{
-	    		mxUtils.setOpacity(this.activeArrow, this.inactiveOpacity);
-	    	}
+		if (this.activeArrow != null && this.activeArrow != arrow)
+		{
+			mxUtils.setOpacity(this.activeArrow, this.inactiveOpacity);
+		}
 
 			this.graph.connectionHandler.constraintHandler.reset();
 			mxUtils.setOpacity(arrow, 100);
@@ -8712,7 +8712,7 @@ HoverIcons.prototype.createArrow = function(img, tooltip, direction)
 				'direction', direction, 'event', evt));
 		}
 	}));
-	
+
 	mxEvent.addListener(arrow, 'mouseleave', mxUtils.bind(this, function(evt)
 	{
 		if (mxEvent.isMouseEvent(evt))
@@ -8727,12 +8727,12 @@ HoverIcons.prototype.createArrow = function(img, tooltip, direction)
 			this.resetActiveArrow();
 		}
 	}));
-	
+
 	return arrow;
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.resetActiveArrow = function()
 {
@@ -8744,7 +8744,7 @@ HoverIcons.prototype.resetActiveArrow = function()
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.getDirection = function()
 {
@@ -8762,12 +8762,12 @@ HoverIcons.prototype.getDirection = function()
 	{
 		dir = mxConstants.DIRECTION_WEST;
 	}
-		
+
 	return dir;
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.visitNodes = function(visitor)
 {
@@ -8781,7 +8781,7 @@ HoverIcons.prototype.visitNodes = function(visitor)
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.removeNodes = function()
 {
@@ -8827,15 +8827,15 @@ HoverIcons.prototype.drag = function(evt, x, y)
 		this.graph.connectionHandler.start(this.currentState, x, y);
 		this.graph.isMouseTrigger = mxEvent.isMouseEvent(evt);
 		this.graph.isMouseDown = true;
-		
+
 		// Hides handles for selection cell
 		var handler = this.graph.selectionCellsHandler.getHandler(this.currentState.cell);
-		
+
 		if (handler != null)
 		{
 			handler.setHandlesVisible(false);
 		}
-		
+
 		// Ctrl+shift drag sets source constraint
 		var es = this.graph.connectionHandler.edgeState;
 
@@ -8865,7 +8865,7 @@ HoverIcons.prototype.click = function(state, dir, me)
 	var evt = me.getEvent();
 	var x = me.getGraphX();
 	var y = me.getGraphY();
-	
+
 	var tmp = this.getStateAt(state, x, y);
 
 	if (tmp != null && this.graph.model.isEdge(tmp.cell) && !this.graph.isCloneEvent(evt) &&
@@ -8878,7 +8878,7 @@ HoverIcons.prototype.click = function(state, dir, me)
 	{
 		this.execute(state, dir, me);
 	}
-	
+
 	me.consume();
 };
 
@@ -8895,12 +8895,12 @@ HoverIcons.prototype.execute = function(state, dir, me)
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.reset = function(clearTimeout)
 {
 	clearTimeout = (clearTimeout == null) ? true : clearTimeout;
-	
+
 	if (clearTimeout && this.updateThread != null)
 	{
 		window.clearTimeout(this.updateThread);
@@ -8916,24 +8916,24 @@ HoverIcons.prototype.reset = function(clearTimeout)
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.repaint = function()
 {
 	this.bbox = null;
-	
+
 	if (this.currentState != null)
 	{
 		// Checks if cell was deleted
 		this.currentState = this.getState(this.currentState);
-		
-		// Cell was deleted	
+
+		// Cell was deleted
 		if (this.currentState != null &&
 			this.graph.model.isVertex(this.currentState.cell) &&
 			this.graph.isCellConnectable(this.currentState.cell))
 		{
 			var bds = mxRectangle.fromRectangle(this.currentState);
-			
+
 			// Uses outer bounding box to take rotation into account
 			if (this.currentState.shape != null && this.currentState.shape.boundingBox != null)
 			{
@@ -8942,24 +8942,24 @@ HoverIcons.prototype.repaint = function()
 
 			bds.grow(this.graph.tolerance);
 			bds.grow(this.arrowSpacing);
-			
+
 			var handler = this.graph.selectionCellsHandler.getHandler(this.currentState.cell);
-			
+
 			if (this.graph.isTableRow(this.currentState.cell))
 			{
 				handler = this.graph.selectionCellsHandler.getHandler(
 					this.graph.model.getParent(this.currentState.cell));
 			}
-			
+
 			var rotationBbox = null;
-			
+
 			if (handler != null)
 			{
 				bds.x -= handler.horizontalOffset / 2;
 				bds.y -= handler.verticalOffset / 2;
 				bds.width += handler.horizontalOffset;
 				bds.height += handler.verticalOffset;
-				
+
 				// Adds bounding box of rotation handle to avoid overlap
 				if (handler.rotationShape != null && handler.rotationShape.node != null &&
 					handler.rotationShape.node.style.visibility != 'hidden' &&
@@ -8969,14 +8969,14 @@ HoverIcons.prototype.repaint = function()
 					rotationBbox = handler.rotationShape.boundingBox;
 				}
 			}
-			
+
 			// Positions arrows avoid collisions with rotation handle
 			var positionArrow = mxUtils.bind(this, function(arrow, x, y)
 			{
 				if (rotationBbox != null)
 				{
 					var bbox = new mxRectangle(x, y, arrow.clientWidth, arrow.clientHeight);
-					
+
 					if (mxUtils.intersects(bbox, rotationBbox))
 					{
 						if (arrow == this.arrowUp)
@@ -8997,32 +8997,32 @@ HoverIcons.prototype.repaint = function()
 						}
 					}
 				}
-					
+
 				arrow.style.left = x + 'px';
 				arrow.style.top = y + 'px';
 				mxUtils.setOpacity(arrow, this.inactiveOpacity);
 			});
-			
+
 			positionArrow(this.arrowUp,
 				Math.round(this.currentState.getCenterX() - this.triangleUp.width / 2 - this.tolerance),
 				Math.round(bds.y - this.triangleUp.height - this.tolerance));
-			
+
 			positionArrow(this.arrowRight, Math.round(bds.x + bds.width - this.tolerance),
 				Math.round(this.currentState.getCenterY() - this.triangleRight.height / 2 - this.tolerance));
-			
+
 			positionArrow(this.arrowDown, parseInt(this.arrowUp.style.left),
 				Math.round(bds.y + bds.height - this.tolerance));
-			
+
 			positionArrow(this.arrowLeft, Math.round(bds.x - this.triangleLeft.width - this.tolerance),
 				parseInt(this.arrowRight.style.top));
-			
+
 			if (this.checkCollisions)
 			{
 				var right = this.graph.getCellAt(bds.x + bds.width +
 						this.triangleRight.width / 2, this.currentState.getCenterY());
-				var left = this.graph.getCellAt(bds.x - this.triangleLeft.width / 2, this.currentState.getCenterY()); 
-				var top = this.graph.getCellAt(this.currentState.getCenterX(), bds.y - this.triangleUp.height / 2); 
-				var bottom = this.graph.getCellAt(this.currentState.getCenterX(), bds.y + bds.height + this.triangleDown.height / 2); 
+				var left = this.graph.getCellAt(bds.x - this.triangleLeft.width / 2, this.currentState.getCenterY());
+				var top = this.graph.getCellAt(this.currentState.getCenterX(), bds.y - this.triangleUp.height / 2);
+				var bottom = this.graph.getCellAt(this.currentState.getCenterX(), bds.y + bds.height + this.triangleDown.height / 2);
 
 				// Shows hover icons large cell is behind all directions of current cell
 				if (right != null && right == left && left == top && top == bottom)
@@ -9034,11 +9034,11 @@ HoverIcons.prototype.repaint = function()
 				}
 
 				var currentGeo = this.graph.getCellGeometry(this.currentState.cell);
-				
+
 				var checkCollision = mxUtils.bind(this, function(cell, arrow)
 				{
 					var geo = this.graph.model.isVertex(cell) && this.graph.getCellGeometry(cell);
-					
+
 					// Ignores collision if vertex is more than 3 times the size of this vertex
 					if (cell != null && !this.graph.model.isAncestor(cell, this.currentState.cell) &&
 						!this.graph.isSwimlane(cell) && (geo == null || currentGeo == null ||
@@ -9051,7 +9051,7 @@ HoverIcons.prototype.repaint = function()
 						arrow.style.visibility = 'visible';
 					}
 				});
-				
+
 				checkCollision(right, this.arrowRight);
 				checkCollision(left, this.arrowLeft);
 				checkCollision(top, this.arrowUp);
@@ -9064,7 +9064,7 @@ HoverIcons.prototype.repaint = function()
 				this.arrowUp.style.visibility = 'visible';
 				this.arrowDown.style.visibility = 'visible';
 			}
-			
+
 			if (this.graph.tooltipHandler.isEnabled())
 			{
 				this.arrowLeft.setAttribute('title', mxResources.get('plusTooltip'));
@@ -9084,12 +9084,12 @@ HoverIcons.prototype.repaint = function()
 		{
 			this.reset();
 		}
-		
+
 		// Updates bounding box
 		if (this.currentState != null)
 		{
 			this.bbox = this.computeBoundingBox();
-			
+
 			// Adds tolerance for hover
 			if (this.bbox != null)
 			{
@@ -9100,18 +9100,18 @@ HoverIcons.prototype.repaint = function()
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.computeBoundingBox = function()
 {
 	var bbox = (!this.graph.model.isEdge(this.currentState.cell)) ? mxRectangle.fromRectangle(this.currentState) : null;
-	
+
 	this.visitNodes(function(elt)
 	{
 		if (elt.parentNode != null)
 		{
 			var tmp = new mxRectangle(elt.offsetLeft, elt.offsetTop, elt.offsetWidth, elt.offsetHeight);
-			
+
 			if (bbox == null)
 			{
 				bbox = tmp;
@@ -9122,19 +9122,19 @@ HoverIcons.prototype.computeBoundingBox = function()
 			}
 		}
 	});
-	
+
 	return bbox;
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.getState = function(state)
 {
 	if (state != null)
 	{
 		var cell = state.cell;
-		
+
 		if (!this.graph.getModel().contains(cell))
 		{
 			state = null;
@@ -9145,33 +9145,33 @@ HoverIcons.prototype.getState = function(state)
 			if (this.graph.getModel().isVertex(cell) && !this.graph.isCellConnectable(cell))
 			{
 				var parent = this.graph.getModel().getParent(cell);
-				
+
 				if (this.graph.getModel().isVertex(parent) && this.graph.isCellConnectable(parent))
 				{
 					cell = parent;
 				}
 			}
-			
+
 			// Ignores locked cells and edges
 			if (this.graph.isCellLocked(cell) || this.graph.model.isEdge(cell))
 			{
 				cell = null;
 			}
-			
+
 			state = this.graph.view.getState(cell);
-			
+
 			if (state != null && state.style == null)
 			{
 				state = null;
 			}
 		}
 	}
-	
+
 	return state;
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.update = function(state, x, y)
 {
@@ -9188,21 +9188,21 @@ HoverIcons.prototype.update = function(state, x, y)
 		{
 			state = null;
 		}
-		
+
 		var timeOnTarget = null;
-		
+
 		// Time on target
 		if (this.prev != state || this.isActive())
 		{
 			this.startTime = new Date().getTime();
 			this.prev = state;
 			timeOnTarget = 0;
-	
+
 			if (this.updateThread != null)
 			{
 				window.clearTimeout(this.updateThread);
 			}
-			
+
 			if (state != null)
 			{
 				// Starts timer to update current state with no mouse events
@@ -9221,9 +9221,9 @@ HoverIcons.prototype.update = function(state, x, y)
 		{
 			timeOnTarget = new Date().getTime() - this.startTime;
 		}
-		
+
 		this.setDisplay('');
-		
+
 		if (this.currentState != null && this.currentState != state && timeOnTarget < this.activationDelay &&
 			this.bbox != null && !mxUtils.contains(this.bbox, x, y))
 		{
@@ -9239,7 +9239,7 @@ HoverIcons.prototype.update = function(state, x, y)
 					this.removeNodes();
 					this.setCurrentState(state);
 					this.repaint();
-					
+
 					// Resets connection points on other focused cells
 					if (this.graph.connectionHandler.constraintHandler.currentFocus != state)
 					{
@@ -9256,7 +9256,7 @@ HoverIcons.prototype.update = function(state, x, y)
 };
 
 /**
- * 
+ *
  */
 HoverIcons.prototype.setCurrentState = function(state)
 {
@@ -9300,14 +9300,14 @@ Graph.prototype.removeTextStyleForCell = function(cell, removeCellStyles)
 		if (mxUtils.getValue(style, 'html', '0') == '1')
 		{
 			var label = this.convertValueToString(cell);
-							
+
 			if (mxUtils.getValue(style, 'nl2Br', '1') != '0')
 			{
 				// Removes newlines from HTML and converts breaks to newlines
 				// to match the HTML output in plain text
 				label = label.replace(/\n/g, '').replace(/<br\s*.?>/g, '\n');
 			}
-			
+
 			label = Editor.convertHtmlToText(label);
 			this.cellLabelChanged(cell, label);
 			result = true;
@@ -9338,21 +9338,21 @@ Graph.prototype.removeTextStyleForCell = function(cell, removeCellStyles)
 Graph.prototype.createParent = function(parent, child, childCount, dx, dy)
 {
 	parent = this.cloneCell(parent);
-	
+
 	for (var i = 0; i < childCount; i++)
     {
 		var clone = this.cloneCell(child);
 		var geo = this.getCellGeometry(clone)
-		
+
 		if (geo != null)
 		{
 			geo.x += i * dx;
 			geo.y += i * dy;
 		}
-		
+
 		parent.insert(clone);
     }
-	
+
 	return parent;
 };
 
@@ -9367,10 +9367,10 @@ Graph.prototype.createTable = function(rowCount, colCount, w, h, title, startSiz
 	tableStyle = (tableStyle != null) ? tableStyle : 'shape=table;startSize=' +
 		((title != null) ? startSize : '0') + ';container=1;collapsible=0;childLayout=tableLayout;fixedHeader=1;';
 	rowStyle = (rowStyle != null) ? rowStyle : 'shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;' +
-    	'top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fixedHeader=1;';
+	'top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fixedHeader=1;';
 	cellStyle = (cellStyle != null) ? cellStyle : 'shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;' +
 		'overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;';
-	
+
 	return this.createParent(this.createVertex(null, null, (title != null) ? title : '',
 		0, 0, colCount * w, rowCount * h + ((title != null) ? startSize : 0), tableStyle),
 		this.createParent(this.createVertex(null, null, '', 0, 0, colCount * w, h, rowStyle),
@@ -9384,18 +9384,18 @@ Graph.prototype.createTable = function(rowCount, colCount, w, h, title, startSiz
 Graph.prototype.setTableValues = function(table, values, rowValues)
 {
 	var rows = this.model.getChildCells(table, true);
-	
+
 	for (var i = 0; i < rows.length; i++)
 	{
 		if (rowValues != null)
 		{
 			rows[i].value = rowValues[i];
-		}	
-		
+		}
+
 		if (values != null)
 		{
 			var cells = this.model.getChildCells(rows[i], true);
-			
+
 			for (var j = 0; j < cells.length; j++)
 			{
 				if (values[i][j] != null)
@@ -9405,18 +9405,18 @@ Graph.prototype.setTableValues = function(table, values, rowValues)
 			}
 		}
 	}
-	
+
 	return table;
 };
 
 /**
- * 
+ *
  */
 Graph.prototype.createCrossFunctionalSwimlane = function(rowCount, colCount, w, h, title, tableStyle, rowStyle, firstCellStyle, cellStyle)
 {
 	w = (w != null) ? w : 120;
 	h = (h != null) ? h : 120;
-	
+
 	var s = 'collapsible=0;recursiveResize=0;expand=0;';
 	tableStyle = (tableStyle != null) ? tableStyle : 'shape=table;childLayout=tableLayout;fixedHeader=1;' +
 		((title == null) ? 'startSize=0;fillColor=none;' : 'startSize=40;') + s;
@@ -9426,22 +9426,22 @@ Graph.prototype.createCrossFunctionalSwimlane = function(rowCount, colCount, w, 
 		'connectable=0;fillColor=none;startSize=40;' + s;
 	cellStyle = (cellStyle != null) ? cellStyle : 'swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;' +
 		'fillColor=none;startSize=0;' + s;
-	
+
 	var table = this.createVertex(null, null, (title != null) ? title : '', 0, 0,
 		colCount * w, rowCount * h, tableStyle);
 	var t = mxUtils.getValue(this.getCellStyle(table), mxConstants.STYLE_STARTSIZE,
 		mxConstants.DEFAULT_STARTSIZE);
 	table.geometry.width += t;
 	table.geometry.height += t;
-	
+
 	var row = this.createVertex(null, null, '', 0, t, colCount * w + t, h, rowStyle);
 	table.insert(this.createParent(row, this.createVertex(null, null,
 		'', t, 0, w, h, firstCellStyle), colCount, w, 0));
-	
+
 	if (rowCount > 1)
 	{
 		row.geometry.y = h + t;
-		
+
 		return this.createParent(table, this.createParent(row,
 			this.createVertex(null, null,  '', t, 0, w, h, cellStyle),
 			colCount, w, 0), rowCount - 1, 0, h);
@@ -9516,7 +9516,7 @@ Graph.prototype.visitTableCells = function(cell, visitor)
 			var head = mxUtils.getValue(rowStyle, mxConstants.STYLE_SWIMLANE_HEAD, 1) == 1 &&
 				mxUtils.getValue(rowStyle, mxConstants.STYLE_STROKECOLOR,
 					mxConstants.NONE) != mxConstants.NONE;
-				
+
 			visitor(col, cols.length, rows.length,
 				start.x + ((head) ? rowStart.x : 0),
 				start.y + ((head) ? rowStart.y : 0));
@@ -9553,7 +9553,7 @@ Graph.prototype.getTableLines = function(cell, horizontal, vertical)
 				{
 					hl[iter.row].push(null);
 				}
-				
+
 				hl[iter.row].push(iter.point);
 			}
 
@@ -9569,7 +9569,7 @@ Graph.prototype.getTableLines = function(cell, horizontal, vertical)
 				{
 					vl[iter.col].push(null);
 				}
-				
+
 				vl[iter.col].push(iter.point);
 			}
 		}));
@@ -9600,7 +9600,7 @@ Graph.prototype.isTableRow = function(cell)
 Graph.prototype.isTable = function(cell)
 {
 	var style = this.getCellStyle(cell);
-	
+
 	return style != null && style['childLayout'] == 'tableLayout';
 };
 
@@ -9610,7 +9610,7 @@ Graph.prototype.isTable = function(cell)
 Graph.prototype.isStack = function(cell)
 {
 	var style = this.getCellStyle(cell);
-	 
+
 	return style != null && style['childLayout'] == 'stackLayout';
 };
 
@@ -9629,46 +9629,46 @@ Graph.prototype.setTableRowHeight = function(row, dy, extend)
 {
 	extend = (extend != null) ? extend : true;
 	var model = this.getModel();
-	
+
 	model.beginUpdate();
 	try
 	{
 		var rgeo = this.getCellGeometry(row);
-	
+
 		// Sets height of row
 		if (rgeo != null)
 		{
 			rgeo = rgeo.clone();
 			rgeo.height += dy;
 			model.setGeometry(row, rgeo);
-			
+
 			var table = model.getParent(row);
 			var rows = model.getChildCells(table, true);
-			
+
 			// Shifts and resizes neighbor row
 			if (!extend)
 			{
 				var index = mxUtils.indexOf(rows, row);
-	
+
 				if (index < rows.length - 1)
 				{
 					var nextRow = rows[index + 1];
 					var geo = this.getCellGeometry(nextRow);
-				
+
 					if (geo != null)
 					{
 						geo = geo.clone();
 						geo.y += dy;
 						geo.height -= dy;
-						
+
 						model.setGeometry(nextRow, geo);
 					}
 				}
 			}
-			
+
 			// Updates height of table
 			var tgeo = this.getCellGeometry(table);
-			
+
 			if (tgeo != null)
 			{
 				// Always extends for last row
@@ -9676,7 +9676,7 @@ Graph.prototype.setTableRowHeight = function(row, dy, extend)
 				{
 					extend = row == rows[rows.length - 1];
 				}
-				
+
 				if (extend)
 				{
 					tgeo = tgeo.clone();
@@ -9698,27 +9698,27 @@ Graph.prototype.setTableRowHeight = function(row, dy, extend)
 Graph.prototype.setTableColumnWidth = function(col, dx, extend)
 {
 	extend = (extend != null) ? extend : false;
-	
+
 	var model = this.getModel();
 	var row = model.getParent(col);
 	var table = model.getParent(row);
 	var cells = model.getChildCells(row, true);
 	var index = mxUtils.indexOf(cells, col);
 	var lastColumn = index == cells.length - 1;
-	
+
 	model.beginUpdate();
 	try
 	{
 		// Sets width of child cell
 		var rows = model.getChildCells(table, true);
-		
+
 		for (var i = 0; i < rows.length; i++)
 		{
 			row = rows[i];
 			cells = model.getChildCells(row, true);
 			var cell = cells[index];
 			var geo = this.getCellGeometry(cell);
-		
+
 			if (geo != null)
 			{
 				geo = geo.clone();
@@ -9728,21 +9728,21 @@ Graph.prototype.setTableColumnWidth = function(col, dx, extend)
 				{
 					geo.alternateBounds.width += dx;
 				}
-				
+
 				model.setGeometry(cell, geo);
 			}
-			
+
 			// Shifts and resizes neighbor column
 			if (index < cells.length - 1)
 			{
 				cell = cells[index + 1];
 				var geo = this.getCellGeometry(cell);
-			
+
 				if (geo != null)
 				{
 					geo = geo.clone();
 					geo.x += dx;
-					
+
 					if (!extend)
 					{
 						geo.width -= dx;
@@ -9752,7 +9752,7 @@ Graph.prototype.setTableColumnWidth = function(col, dx, extend)
 							geo.alternateBounds.width -= dx;
 						}
 					}
-					
+
 					model.setGeometry(cell, geo);
 				}
 			}
@@ -9762,7 +9762,7 @@ Graph.prototype.setTableColumnWidth = function(col, dx, extend)
 		{
 			// Updates width of table
 			var tgeo = this.getCellGeometry(table);
-			
+
 			if (tgeo != null)
 			{
 				tgeo = tgeo.clone();
@@ -10055,17 +10055,17 @@ TableLayout.prototype.constructor = TableLayout;
 
 /**
  * Function: isHorizontal
- * 
+ *
  * Overrides stack layout to handle row reorder.
  */
-TableLayout.prototype.isHorizontal = function()	
-{	
-	return false;	
+TableLayout.prototype.isHorizontal = function()
+{
+	return false;
 };
 
 /**
  * Function: isVertexIgnored
- * 
+ *
  * Overrides to allow for table rows and cells.
  */
 TableLayout.prototype.isVertexIgnored = function(vertex)
@@ -10076,32 +10076,32 @@ TableLayout.prototype.isVertexIgnored = function(vertex)
 
 /**
  * Function: getSize
- * 
+ *
  * Returns the total vertical or horizontal size of the given cells.
  */
 TableLayout.prototype.getSize = function(cells, horizontal)
 {
 	var total = 0;
-	
+
 	for (var i = 0; i < cells.length; i++)
 	{
 		if (!this.isVertexIgnored(cells[i]))
 		{
 			var geo = this.graph.getCellGeometry(cells[i]);
-			
+
 			if (geo != null)
 			{
 				total += (horizontal) ? geo.width : geo.height;
 			}
 		}
 	}
-	
+
 	return total;
 };
 
 /**
  * Function: getRowLayout
- * 
+ *
  * Returns the column positions for the given row and table width.
  */
 TableLayout.prototype.getRowLayout = function(row, width)
@@ -10112,11 +10112,11 @@ TableLayout.prototype.getRowLayout = function(row, width)
 	var rw = width - off.x - off.width;
 	var result = [];
 	var x = off.x;
-	
+
 	for (var i = 0; i < cells.length; i++)
 	{
 		var geo = this.graph.getCellGeometry(cells[i]);
-		
+
 		if (geo != null)
 		{
 			x += (geo.alternateBounds != null ?
@@ -10125,13 +10125,13 @@ TableLayout.prototype.getRowLayout = function(row, width)
 			result.push(Math.round(x));
 		}
 	}
-	
+
 	return result;
 };
 
 /**
  * Function: layoutRow
- * 
+ *
  * Places the cells at the given positions in the given row.
  */
 TableLayout.prototype.layoutRow = function(row, positions, height, tw)
@@ -10141,7 +10141,7 @@ TableLayout.prototype.layoutRow = function(row, positions, height, tw)
 	var off = this.graph.getActualStartSize(row, true);
 	var x = off.x;
 	var sw = 0;
-	
+
 	if (positions != null)
 	{
 		positions = positions.slice();
@@ -10151,14 +10151,14 @@ TableLayout.prototype.layoutRow = function(row, positions, height, tw)
 	for (var i = 0; i < cells.length; i++)
 	{
 		var geo = this.graph.getCellGeometry(cells[i]);
-		
+
 		if (geo != null)
 		{
 			geo = geo.clone();
-			
+
 			geo.y = off.y;
 			geo.height = height - off.y - off.height;
-			
+
 			if (positions != null)
 			{
 				geo.x = positions[i];
@@ -10174,28 +10174,28 @@ TableLayout.prototype.layoutRow = function(row, positions, height, tw)
 			{
 				geo.x = x;
 				x += geo.width;
-				
+
 				if (i == cells.length - 1)
 				{
 					geo.width = tw - off.x - off.width - sw;
 				}
 				else
-				{	
+				{
 					sw += geo.width;
 				}
 			}
-		
+
 			geo.alternateBounds = new mxRectangle(0, 0, geo.width, geo.height);
 			model.setGeometry(cells[i], geo);
 		}
 	}
-	
+
 	return sw;
 };
 
 /**
  * Function: execute
- * 
+ *
  * Implements <mxGraphLayout.execute>.
  */
 TableLayout.prototype.execute = function(parent)
@@ -10227,15 +10227,15 @@ TableLayout.prototype.execute = function(parent)
 			{
 				model.setVisible(rows[i], true);
 			}
-			
+
 			var sh = this.getSize(rows, false);
-			
+
 			if (th > 0 && tw > 0 && rows.length > 0 && sh > 0)
 			{
 				if (resizeLastRow)
 				{
 					var row = this.graph.getCellGeometry(rows[rows.length - 1]);
-					
+
 					if (row != null)
 					{
 						row = row.clone();
@@ -10247,19 +10247,19 @@ TableLayout.prototype.execute = function(parent)
 				var pos = (resizeLast) ? null : this.getRowLayout(rows[0], tw);
 				var lastCells = [];
 				var y = offset.y;
-			
+
 				// Updates row geometries
 				for (var i = 0; i < rows.length; i++)
 				{
 					var row = this.graph.getCellGeometry(rows[i]);
-					
+
 					if (row != null)
 					{
 						row = row.clone();
 						row.x = offset.x;
 						row.width = tw;
 						row.y = Math.round(y);
-						
+
 						if (resizeLastRow || fixedRows)
 						{
 							y += row.height;
@@ -10268,7 +10268,7 @@ TableLayout.prototype.execute = function(parent)
 						{
 							y += (row.height / sh) * th;
 						}
-						
+
 						row.height = Math.round(y) - row.y;
 						model.setGeometry(rows[i], row);
 
@@ -10276,14 +10276,14 @@ TableLayout.prototype.execute = function(parent)
 						sw = Math.max(sw, this.layoutRow(rows[i], pos, row.height, tw, lastCells));
 					}
 				}
-				
+
 				if (fixedRows && th < sh)
 				{
 					table = table.clone();
 					table.height = y + offset.height;
 					model.setGeometry(parent, table);
 				}
-				
+
 				if (resizeLast && tw < sw + Graph.minTableColumnWidth)
 				{
 					table = table.clone();
@@ -10339,10 +10339,10 @@ TableLayout.prototype.execute = function(parent)
 	mxGraphView.prototype.resetValidationState = function()
 	{
 		mxGraphViewResetValidationState.apply(this, arguments);
-		
+
 		this.validEdges = [];
 	};
-	
+
 	/**
 	 * Updates jumps for valid edges and repaints if needed.
 	 */
@@ -10516,7 +10516,7 @@ TableLayout.prototype.execute = function(parent)
 	{
 		var paths = (this.node != null) ? this.node.
 			getElementsByTagName('path') : null;
-		
+
 		if (paths != null)
 		{
 			var d = null;
@@ -10551,12 +10551,12 @@ TableLayout.prototype.execute = function(parent)
 				this.state.view.graph.addFlowAnimationStyle());
 		}
 	};
-	
+
 	/**
 	 * Overrides paint to add flowAnimation style.
 	 */
 	var mxShapePaint = mxShape.prototype.paint;
-	
+
 	mxShape.prototype.paint = function(canvas)
 	{
 		mxShapePaint.apply(this, arguments);
@@ -10566,12 +10566,12 @@ TableLayout.prototype.execute = function(parent)
 			this.addFlowAnimationToShape();
 		}
 	};
-	
+
 	/**
 	 * Overrides createSvgCanvas to add adaptiveColors.
 	 */
 	var mxShapeCreateSvgCanvas = mxShape.prototype.createSvgCanvas;
-	
+
 	mxShape.prototype.createSvgCanvas = function(canvas)
 	{
 		var canvas = mxShapeCreateSvgCanvas.apply(this, arguments);
@@ -10580,7 +10580,7 @@ TableLayout.prototype.execute = function(parent)
 		{
 			canvas.adaptiveColors = this.state.view.graph.getAdaptiveColors();
 		}
-		
+
 		return canvas;
 	};
 
@@ -10610,35 +10610,35 @@ TableLayout.prototype.execute = function(parent)
 			this.updateLineJumps(state);
 		}
 	};
-	
+
 	/**
 	 * Updates the jumps between given state and processed edges.
 	 */
 	mxGraphView.prototype.updateLineJumps = function(state)
 	{
 		var pts = state.absolutePoints;
-		
+
 		if (Graph.lineJumpsEnabled)
 		{
 			var changed = state.routedPoints != null;
 			var actual = null;
-			
+
 			if (pts != null && this.validEdges != null &&
 				mxUtils.getValue(state.style, 'jumpStyle', 'none') !== 'none')
 			{
 				var thresh = 0.5 * this.scale;
 				changed = false;
 				actual = [];
-				
+
 				// Type 0 means normal waypoint, 1 means jump
 				function addPoint(type, x, y)
 				{
 					var rpt = new mxPoint(x, y);
 					rpt.type = type;
-					
+
 					actual.push(rpt);
 					var curr = (state.routedPoints != null) ? state.routedPoints[actual.length - 1] : null;
-					
+
 					return curr == null || curr.type != type || curr.x != x || curr.y != y;
 				};
 
@@ -10647,10 +10647,10 @@ TableLayout.prototype.execute = function(parent)
 					var p1 = pts[i + 1];
 					var p0 = pts[i];
 					var list = [];
-					
+
 					// Ignores waypoints on straight segments
 					var pn = pts[i + 2];
-					
+
 					while (i < pts.length - 2 &&
 						mxUtils.ptSegDistSq(p0.x, p0.y, pn.x, pn.y,
 						p1.x, p1.y) < 1 * this.scale * this.scale)
@@ -10659,9 +10659,9 @@ TableLayout.prototype.execute = function(parent)
 						i++;
 						pn = pts[i + 2];
 					}
-					
+
 					changed = addPoint(0, p0.x, p0.y) || changed;
-					
+
 					// Processes all previous edges
 					for (var e = 0; e < this.validEdges.length; e++)
 					{
@@ -10671,16 +10671,16 @@ TableLayout.prototype.execute = function(parent)
 						if (pts2 != null && mxUtils.intersects(state, state2) && state2.style['noJump'] != '1')
 						{
 							var pl = null;
-							
+
 							// Compares each segment of the edge with the current segment
 							for (var j = 0; j < pts2.length - 1; j++)
 							{
 								var p3 = pts2[j + 1];
 								var p2 = pts2[j];
-								
+
 								// Ignores waypoints on straight segments
 								pn = pts2[j + 2];
-								
+
 								while (j < pts2.length - 2 &&
 									mxUtils.ptSegDistSq(p2.x, p2.y, pn.x, pn.y,
 									p3.x, p3.y) < 1 * this.scale * this.scale)
@@ -10689,7 +10689,7 @@ TableLayout.prototype.execute = function(parent)
 									j++;
 									pn = pts2[j + 2];
 								}
-								
+
 								var pt = mxUtils.intersection(p0.x, p0.y, p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
 
 								// Handles intersection between two segments
@@ -10707,7 +10707,7 @@ TableLayout.prototype.execute = function(parent)
 									var dx = pt.x - p0.x;
 									var dy = pt.y - p0.y;
 									var temp = {distSq: dx * dx + dy * dy, x: pt.x, y: pt.y};
-								
+
 									// Intersections must be ordered by distance from start of segment
 									for (var t = 0; t < list.length; t++)
 									{
@@ -10715,11 +10715,11 @@ TableLayout.prototype.execute = function(parent)
 										{
 											list.splice(t, 0, temp);
 											temp = null;
-											
+
 											break;
 										}
 									}
-									
+
 									// Ignores multiple intersections at segment joint
 									if (temp != null && (list.length == 0 ||
 										list[list.length - 1].x !== temp.x ||
@@ -10733,20 +10733,20 @@ TableLayout.prototype.execute = function(parent)
 							}
 						}
 					}
-					
+
 					// Adds ordered intersections to routed points
 					for (var j = 0; j < list.length; j++)
 					{
 						changed = addPoint(1, list[j].x, list[j].y) || changed;
 					}
 				}
-	
+
 				var pt = pts[pts.length - 1];
 				changed = addPoint(0, pt.x, pt.y) || changed;
 			}
-			
+
 			state.routedPoints = actual;
-			
+
 			return changed;
 		}
 		else
@@ -10754,7 +10754,7 @@ TableLayout.prototype.execute = function(parent)
 			return false;
 		}
 	};
-	
+
 	/**
 	 * Overrides painting the actual shape for taking into account jump style.
 	 */
@@ -10764,7 +10764,7 @@ TableLayout.prototype.execute = function(parent)
 	{
 		// Required for checking dirty state
 		this.routedPoints = (this.state != null) ? this.state.routedPoints : null;
-		
+
 		if (this.outline || this.state == null || this.style == null ||
 			this.state.routedPoints == null || this.state.routedPoints.length == 0)
 		{
@@ -10783,12 +10783,12 @@ TableLayout.prototype.execute = function(parent)
 			var pts = [];
 			var n = null;
 			c.begin();
-			
+
 			for (var i = 0; i < this.state.routedPoints.length; i++)
 			{
 				var rpt = this.state.routedPoints[i];
 				var pt = new mxPoint(rpt.x / this.scale, rpt.y / this.scale);
-				
+
 				// Takes first and last point from passed-in array
 				if (i == 0)
 				{
@@ -10798,7 +10798,7 @@ TableLayout.prototype.execute = function(parent)
 				{
 					pt = absPts[absPts.length - 1];
 				}
-				
+
 				var done = false;
 
 				// Type 1 is an intersection
@@ -10814,7 +10814,7 @@ TableLayout.prototype.execute = function(parent)
 					{
 						n = new mxPoint(pt.x - last.x, pt.y - last.y);
 						len = Math.sqrt(n.x * n.x + n.y * n.y);
-						
+
 						if (len > 0)
 						{
 							n.x = n.x * size / len;
@@ -10825,21 +10825,21 @@ TableLayout.prototype.execute = function(parent)
 							n = null;
 						}
 					}
-					
+
 					if (dist > size * size && len > 0)
 					{
 						var dx = last.x - pt.x;
 						var dy = last.y - pt.y;
 						var dist = dx * dx + dy * dy;
-						
+
 						if (dist > size * size)
 						{
 							var p0 = new mxPoint(pt.x - n.x, pt.y - n.y);
 							var p1 = new mxPoint(pt.x + n.x, pt.y + n.y);
 							pts.push(p0);
-							
+
 							this.addPoints(c, pts, rounded, arcSize, false, null, moveTo);
-							
+
 							var f = (Math.round(n.x) < 0 || (Math.round(n.x) == 0
 									&& Math.round(n.y) <= 0)) ? 1 : -1;
 							moveTo = false;
@@ -10870,7 +10870,7 @@ TableLayout.prototype.execute = function(parent)
 								c.moveTo(p1.x, p1.y);
 								moveTo = true;
 							}
-	
+
 							pts = [p1];
 							done = true;
 						}
@@ -10880,24 +10880,24 @@ TableLayout.prototype.execute = function(parent)
 				{
 					n = null;
 				}
-				
+
 				if (!done)
 				{
 					pts.push(pt);
 					last = pt;
 				}
 			}
-			
+
 			this.addPoints(c, pts, rounded, arcSize, false, null, moveTo);
 			c.stroke();
 		}
 	};
-	
+
 	/**
 	 * Adds support for centerPerimeter which is a special case of a fixed point perimeter.
 	 */
 	var mxGraphViewGetFixedTerminalPoint = mxGraphView.prototype.getFixedTerminalPoint;
-	
+
 	mxGraphView.prototype.getFixedTerminalPoint = function(edge, terminal, source, constraint)
 	{
 		if (terminal != null && terminal.style[mxConstants.STYLE_PERIMETER] == 'centerPerimeter')
@@ -10914,7 +10914,7 @@ TableLayout.prototype.execute = function(parent)
 	 * Adds support for snapToPoint style.
 	 */
 	var mxGraphViewUpdateFloatingTerminalPoint = mxGraphView.prototype.updateFloatingTerminalPoint;
-	
+
 	mxGraphView.prototype.updateFloatingTerminalPoint = function(edge, start, end, source)
 	{
 		if (start != null && edge != null &&
@@ -10923,31 +10923,31 @@ TableLayout.prototype.execute = function(parent)
 		{
 		    start = this.getTerminalPort(edge, start, source);
 		    var next = this.getNextPoint(edge, end, source);
-		    
+
 		    var orth = this.graph.isOrthogonal(edge);
 		    var alpha = mxUtils.toRadians(Number(start.style[mxConstants.STYLE_ROTATION] || '0'));
 		    var center = new mxPoint(start.getCenterX(), start.getCenterY());
-		    
+
 		    if (alpha != 0)
 		    {
 		        var cos = Math.cos(-alpha);
 		        var sin = Math.sin(-alpha);
 		        next = mxUtils.getRotatedPoint(next, cos, sin, center);
 		    }
-		    
+
 		    var border = parseFloat(edge.style[mxConstants.STYLE_PERIMETER_SPACING] || 0);
 		    border += parseFloat(edge.style[(source) ?
 		        mxConstants.STYLE_SOURCE_PERIMETER_SPACING :
 		        mxConstants.STYLE_TARGET_PERIMETER_SPACING] || 0);
 		    var pt = this.getPerimeterPoint(start, next, alpha == 0 && orth, border);
-		
+
 		    if (alpha != 0)
 		    {
 		        var cos = Math.cos(alpha);
 		        var sin = Math.sin(alpha);
 		        pt = mxUtils.getRotatedPoint(pt, cos, sin, center);
 		    }
-		    
+
 		    edge.setAbsoluteTerminalPoint(this.snapToAnchorPoint(edge, start, end, source, pt), source);
 		}
 		else
@@ -10963,17 +10963,17 @@ TableLayout.prototype.execute = function(parent)
 	        var constraints = this.graph.getAllConnectionConstraints(start)
 	        var nearest = null;
 	        var dist = null;
-	    
+
 	        if (constraints != null)
 	        {
 		        for (var i = 0; i < constraints.length; i++)
 		        {
 		            var cp = this.graph.getConnectionPoint(start, constraints[i]);
-		            
+
 		            if (cp != null)
 		            {
 		                var tmp = (cp.x - pt.x) * (cp.x - pt.x) + (cp.y - pt.y) * (cp.y - pt.y);
-		            
+
 		                if (dist == null || tmp < dist)
 		                {
 		                    nearest = cp;
@@ -10982,38 +10982,38 @@ TableLayout.prototype.execute = function(parent)
 		            }
 		        }
 	        }
-	        
+
 	        if (nearest != null)
 	        {
 	            pt = nearest;
 	        }
 		}
-		
+
 		return pt;
 	};
-		
+
 	/**
 	 * Adds support for placeholders in text elements of shapes.
 	 */
 	var mxStencilEvaluateTextAttribute = mxStencil.prototype.evaluateTextAttribute;
-	
+
 	mxStencil.prototype.evaluateTextAttribute = function(node, attribute, shape)
 	{
 		var result = mxStencilEvaluateTextAttribute.apply(this, arguments);
 		var placeholders = node.getAttribute('placeholders');
-		
+
 		if (placeholders == '1' && shape.state != null)
 		{
 			result = shape.state.view.graph.replacePlaceholders(shape.state.cell, result);
 		}
-		
+
 		return result;
 	};
-		
+
 	/**
 	 * Adds custom stencils defined via shape=stencil(value) style. The value is a base64 encoded, compressed and
 	 * URL encoded XML definition of the shape according to the stencil definition language of mxGraph.
-	 * 
+	 *
 	 * Needs to be in this file to make sure its part of the embed client code. Also the check for ZLib is
 	 * different than for the Editor code.
 	 */
@@ -11022,28 +11022,28 @@ TableLayout.prototype.execute = function(parent)
 	{
 		if (state.style != null && typeof(pako) !== 'undefined')
 		{
-	    	var shape = mxUtils.getValue(state.style, mxConstants.STYLE_SHAPE, null);
-	
-	    	// Extracts and decodes stencil XML if shape has the form shape=stencil(value)
-	    	if (shape != null && typeof shape === 'string' && shape.substring(0, 8) == 'stencil(')
-	    	{
-	    		try
-	    		{
-	    			var stencil = shape.substring(8, shape.length - 1);
-	    			var doc = mxUtils.parseXml(Graph.decompress(stencil));
-	    			
-	    			return new mxShape(new mxStencil(doc.documentElement));
-	    		}
-	    		catch (e)
-	    		{
-	    			if (window.console != null)
-	    			{
-	    				console.log('Error in shape: ' + e);
-	    			}
-	    		}
-	    	}
+		var shape = mxUtils.getValue(state.style, mxConstants.STYLE_SHAPE, null);
+
+		// Extracts and decodes stencil XML if shape has the form shape=stencil(value)
+		if (shape != null && typeof shape === 'string' && shape.substring(0, 8) == 'stencil(')
+		{
+			try
+			{
+				var stencil = shape.substring(8, shape.length - 1);
+				var doc = mxUtils.parseXml(Graph.decompress(stencil));
+
+				return new mxShape(new mxStencil(doc.documentElement));
+			}
+			catch (e)
+			{
+				if (window.console != null)
+				{
+					console.log('Error in shape: ' + e);
+				}
+			}
 		}
-		
+		}
+
 		return mxCellRendererCreateShape.apply(this, arguments);
 	};
 })();
@@ -11104,11 +11104,11 @@ mxStencilRegistry.setFileLoaded = function(name)
 mxStencilRegistry.getStencil = function(name)
 {
 	var result = mxStencilRegistry.stencils[name];
-	
+
 	if (result == null && mxCellRenderer.defaultShapes[name] == null && mxStencilRegistry.dynamicLoading)
 	{
 		var basename = mxStencilRegistry.getBasenameForStencil(name);
-		
+
 		// Loads stencil files and tries again
 		if (basename != null)
 		{
@@ -11121,7 +11121,7 @@ mxStencilRegistry.getStencil = function(name)
 					for (var i = 0; i < libs.length; i++)
 					{
 						var fname = libs[i];
-						
+
 						if (!mxStencilRegistry.isFileLoaded(fname))
 						{
 							mxStencilRegistry.setFileLoaded(fname);
@@ -11137,7 +11137,7 @@ mxStencilRegistry.getStencil = function(name)
 									if (mxStencilRegistry.allowEval)
 									{
 										var req = mxUtils.load(fname);
-										
+
 										if (req != null && req.getStatus() >= 200 && req.getStatus() <= 299)
 										{
 											eval.call(window, req.getText());
@@ -11171,11 +11171,11 @@ mxStencilRegistry.getStencil = function(name)
 				basename = basename.replace('_-_', '_');
 				mxStencilRegistry.loadStencilSet(STENCIL_PATH + '/' + basename + '.xml', null);
 			}
-			
+
 			result = mxStencilRegistry.stencils[name];
 		}
 	}
-	
+
 	return result;
 };
 
@@ -11184,15 +11184,15 @@ mxStencilRegistry.getStencil = function(name)
 mxStencilRegistry.getBasenameForStencil = function(name)
 {
 	var tmp = null;
-	
+
 	if (name != null && typeof name === 'string')
 	{
 		var parts = name.split('.');
-		
+
 		if (parts.length > 0 && parts[0] == 'mxgraph')
 		{
 			tmp = parts[1];
-			
+
 			for (var i = 2; i < parts.length - 1; i++)
 			{
 				tmp += '/' + parts[i];
@@ -11207,14 +11207,14 @@ mxStencilRegistry.getBasenameForStencil = function(name)
 mxStencilRegistry.loadStencilSet = function(stencilFile, postStencilLoad, force, async)
 {
 	force = (force != null) ? force : false;
-	
+
 	// Uses additional cache for detecting previous load attempts
 	var xmlDoc = mxStencilRegistry.packages[stencilFile];
-	
+
 	if (force || xmlDoc == null)
 	{
 		var install = false;
-		
+
 		if (xmlDoc == null)
 		{
 			try
@@ -11230,7 +11230,7 @@ mxStencilRegistry.loadStencilSet = function(stencilFile, postStencilLoad, force,
 							mxStencilRegistry.parseStencilSet(xmlDoc2.documentElement, postStencilLoad, install);
 						}
 					}));
-				
+
 					return;
 				}
 				else
@@ -11248,7 +11248,7 @@ mxStencilRegistry.loadStencilSet = function(stencilFile, postStencilLoad, force,
 				}
 			}
 		}
-	
+
 		if (xmlDoc != null && xmlDoc.documentElement != null)
 		{
 			mxStencilRegistry.parseStencilSet(xmlDoc.documentElement, postStencilLoad, install);
@@ -11266,7 +11266,7 @@ mxStencilRegistry.loadStencil = function(filename, fn)
 			fn((req.getStatus() >= 200 && req.getStatus() <= 299) ? req.getXml() : null);
 		}), mxUtils.bind(this, function(req)
 		{
-			fn(null);	
+			fn(null);
 		}));
 	}
 	else
@@ -11290,14 +11290,14 @@ mxStencilRegistry.parseStencilSet = function(root, postStencilLoad, install)
 	if (root.nodeName == 'stencils')
 	{
 		var shapes = root.firstChild;
-		
+
 		while (shapes != null)
 		{
 			if (shapes.nodeName == 'shapes')
 			{
 				mxStencilRegistry.parseStencilSet(shapes, postStencilLoad, install);
 			}
-			
+
 			shapes = shapes.nextSibling;
 		}
 	}
@@ -11307,41 +11307,41 @@ mxStencilRegistry.parseStencilSet = function(root, postStencilLoad, install)
 		var shape = root.firstChild;
 		var packageName = '';
 		var name = root.getAttribute('name');
-		
+
 		if (name != null)
 		{
 			packageName = name + '.';
 		}
-		
+
 		while (shape != null)
 		{
 			if (shape.nodeType == mxConstants.NODETYPE_ELEMENT)
 			{
 				name = shape.getAttribute('name');
-				
+
 				if (name != null)
 				{
 					packageName = packageName.toLowerCase();
 					var stencilName = name.replace(/ /g,"_");
-						
+
 					if (install)
 					{
 						mxStencilRegistry.addStencil(packageName + stencilName.toLowerCase(), new mxStencil(shape));
 					}
-	
+
 					if (postStencilLoad != null)
 					{
 						var w = shape.getAttribute('w');
 						var h = shape.getAttribute('h');
-						
+
 						w = (w == null) ? 80 : parseInt(w, 10);
 						h = (h == null) ? 80 : parseInt(h, 10);
-	
+
 						postStencilLoad(packageName, stencilName, name, w, h);
 					}
 				}
 			}
-			
+
 			shape = shape.nextSibling;
 		}
 	}
@@ -11379,35 +11379,35 @@ if (typeof mxVertexHandler !== 'undefined')
 			'<path d="M 3 3 L 7 7 L 11 3" stroke="#707070" stroke-width="2" fill="none"/>').src;
 		mxWindow.prototype.resizeImage = Graph.createSvgImage(10, 10,
 			'<path d="Z" stroke="#C0C0C0" stroke-width="1" fill="none"/>').src;
-		
+
 		// Enables snapping to off-grid terminals for edge waypoints
 		mxEdgeHandler.prototype.snapToTerminals = true;
-	
+
 		// Enables guides
 		mxGraphHandler.prototype.guidesEnabled = true;
-		
+
 		// Removes parents where all child cells are moved out
 		mxGraphHandler.prototype.removeEmptyParents = true;
-	
+
 		// Enables fading of rubberband
 		mxRubberband.prototype.fadeOut = true;
-		
+
 		// Alt-move disables guides
 		mxGuide.prototype.isEnabledForEvent = function(evt)
 		{
 			return !mxEvent.isAltDown(evt) || mxEvent.isShiftDown(evt);
 		};
-		
+
 		// Ignores all table cells in layouts
-		var graphLayoutIsVertexIgnored = mxGraphLayout.prototype.isVertexIgnored; 
+		var graphLayoutIsVertexIgnored = mxGraphLayout.prototype.isVertexIgnored;
 		mxGraphLayout.prototype.isVertexIgnored = function(vertex)
 		{
 			return graphLayoutIsVertexIgnored.apply(this, arguments) ||
 				this.graph.isTableRow(vertex) || this.graph.isTableCell(vertex);
 		};
-			
+
 		// Adds support for ignoreEdge style
-		var graphLayoutIsEdgeIgnored = mxGraphLayout.prototype.isEdgeIgnored; 
+		var graphLayoutIsEdgeIgnored = mxGraphLayout.prototype.isEdgeIgnored;
 		mxGraphLayout.prototype.isEdgeIgnored = function(edge)
 		{
 			return graphLayoutIsEdgeIgnored.apply(this, arguments) ||
@@ -11427,37 +11427,37 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var hl = new mxEllipse(null, this.highlightColor, this.highlightColor, 0);
 			hl.opacity = mxConstants.HIGHLIGHT_OPACITY;
-			
+
 			return hl;
 		};
-		
+
 		// Overrides edge preview to use current edge shape and default style
 		mxConnectionHandler.prototype.livePreview = true;
 		mxConnectionHandler.prototype.cursor = 'crosshair';
-		
+
 		// Uses current edge style for connect preview
 		mxConnectionHandler.prototype.createEdgeState = function(me)
 		{
 			var style = this.graph.createCurrentEdgeStyle();
 			var edge = this.graph.createEdge(null, null, null, null, null, style);
 			var state = new mxCellState(this.graph.view, edge, this.graph.getCellStyle(edge));
-			
+
 			for (var key in this.graph.currentEdgeStyle)
 			{
 				state.style[key] = this.graph.currentEdgeStyle[key];
 			}
-			
+
 			// Applies newEdgeStyle for preview
 			if (this.previous != null)
 			{
 				var temp = this.previous.style['newEdgeStyle'];
-				
+
 				if (temp != null)
 				{
 					try
 					{
 						var styles = JSON.parse(temp);
-						
+
 						for (var key in styles)
 						{
 							state.style[key] = styles[key];
@@ -11471,7 +11471,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			}
 
 			state.style = this.graph.postProcessCellStyle(state.cell, state.style);
-			
+
 			return state;
 		};
 
@@ -11480,39 +11480,39 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxConnectionHandler.prototype.createShape = function()
 		{
 			var shape = connectionHandlerCreateShape.apply(this, arguments);
-			
+
 			shape.isDashed = this.graph.currentEdgeStyle[mxConstants.STYLE_DASHED] == '1';
-			
+
 			return shape;
 		}
-		
+
 		// Overrides live preview to keep current style
 		mxConnectionHandler.prototype.updatePreview = function(valid)
 		{
 			// do not change color of preview
 		};
-		
+
 		// Overrides connection handler to ignore edges instead of not allowing connections
 		var mxConnectionHandlerCreateMarker = mxConnectionHandler.prototype.createMarker;
 		mxConnectionHandler.prototype.createMarker = function()
 		{
 			var marker = mxConnectionHandlerCreateMarker.apply(this, arguments);
-		
+
 			var markerGetCell = marker.getCell;
 			marker.getCell = mxUtils.bind(this, function(me)
 			{
 				var result = markerGetCell.apply(this, arguments);
-			
+
 				this.error = null;
-				
+
 				return result;
 			});
-			
+
 			return marker;
 		};
 
 		/**
-		 * 
+		 *
 		 */
 		Graph.prototype.defaultVertexStyle = {};
 
@@ -11531,7 +11531,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			var keys = ['shape', 'curved', 'rounded', 'comic', 'sketch', 'fillWeight', 'hachureGap',
 				'hachureAngle', 'jiggle', 'disableMultiStroke', 'disableMultiStrokeFill', 'fillStyle',
 				'curveFitting', 'simplification', 'comicStyle', 'jumpStyle', 'jumpSize'];
-			
+
 			for (var i = 0; i < keys.length; i++)
 			{
 				if (this.currentEdgeStyle[keys[i]] != null)
@@ -11539,7 +11539,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					style += keys[i] + '=' + this.currentEdgeStyle[keys[i]] + ';';
 				}
 			}
-			
+
 			// Overrides the global default to match the default edge style
 			if (this.currentEdgeStyle['orthogonalLoop'] != null)
 			{
@@ -11559,13 +11559,13 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				style += 'jettySize=' + Graph.prototype.defaultEdgeStyle['jettySize'] + ';';
 			}
-			
+
 			// Special logic for custom property of elbowEdgeStyle
 			if (this.currentEdgeStyle['edgeStyle'] == 'elbowEdgeStyle' && this.currentEdgeStyle['elbow'] != null)
 			{
 				style += 'elbow=' + this.currentEdgeStyle['elbow'] + ';';
 			}
-			
+
 			if (this.currentEdgeStyle['html'] != null)
 			{
 				style += 'html=' + this.currentEdgeStyle['html'] + ';';
@@ -11574,7 +11574,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				style += 'html=1;';
 			}
-			
+
 			return style;
 		};
 
@@ -11585,7 +11585,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			return new mxPoint(0, 0);
 		};
-		
+
 		/**
 		 * Loads the stylesheet for this graph.
 		 */
@@ -11594,7 +11594,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			var node = (this.themes != null) ? this.themes[this.defaultThemeName] :
 				(!mxStyleRegistry.dynamicLoading) ? null :
 				mxUtils.load(STYLE_PATH + '/default.xml').getDocumentElement();
-			
+
 			if (node != null)
 			{
 				var dec = new mxCodec(node.ownerDocument);
@@ -11608,19 +11608,19 @@ if (typeof mxVertexHandler !== 'undefined')
 		Graph.prototype.createCellLookup = function(cells, lookup)
 		{
 			lookup = (lookup != null) ? lookup : new Object();
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				var cell = cells[i];
 				lookup[mxObjectIdentity.get(cell)] = cell.getId();
 				var childCount = this.model.getChildCount(cell);
-				
+
 				for (var j = 0; j < childCount; j++)
 				{
 					this.createCellLookup([this.model.getChildAt(cell, j)], lookup);
 				}
 			}
-			
+
 			return lookup;
 		};
 
@@ -11632,11 +11632,11 @@ if (typeof mxVertexHandler !== 'undefined')
 		Graph.prototype.createCellMapping = function(mapping, lookup, cellMapping)
 		{
 			cellMapping = (cellMapping != null) ? cellMapping : new Object();
-			
+
 			for (var objectId in mapping)
 			{
 				var cellId = lookup[objectId];
-				
+
 				if (cellMapping[cellId] == null)
 				{
 					// Uses empty string if clone ID was null which means
@@ -11644,37 +11644,37 @@ if (typeof mxVertexHandler !== 'undefined')
 					cellMapping[cellId] = mapping[objectId].getId() || '';
 				}
 			}
-			
+
 			return cellMapping;
 		};
-		
+
 		/**
-		 * 
+		 *
 		 */
 		Graph.prototype.importGraphModel = function(node, dx, dy, crop)
 		{
 			dx = (dx != null) ? dx : 0;
 			dy = (dy != null) ? dy : 0;
-			
+
 			var codec = new mxCodec(node.ownerDocument);
 			var tempModel = new mxGraphModel();
 			codec.decode(node, tempModel);
 			var cells = []
-			
+
 			// Clones cells to remove invalid edges
 			var cloneMap = new Object();
 			var cellMapping = new Object();
 			var layers = tempModel.getChildren(this.cloneCell(tempModel.root,
 				this.isCloneInvalidEdges(), cloneMap));
-			
+
 			if (layers != null)
 			{
 				// Creates lookup from object IDs to cell IDs
 				var lookup = this.createCellLookup([tempModel.root]);
-				
+
 				// Uses copy as layers are removed from array inside loop
 				layers = layers.slice();
-	
+
 				this.model.beginUpdate();
 				try
 				{
@@ -11682,12 +11682,12 @@ if (typeof mxVertexHandler !== 'undefined')
 					if (layers.length == 1 && !this.isCellLocked(this.getDefaultParent()))
 					{
 						var children = tempModel.getChildren(layers[0]);
-						
+
 						if (children != null)
 						{
 							cells = this.moveCells(children,
 								dx, dy, false, this.getDefaultParent());
-							
+
 							// Imported default parent maps to local default parent
 							cellMapping[tempModel.getChildAt(tempModel.root, 0).getId()] =
 								this.getDefaultParent().getId();
@@ -11699,20 +11699,20 @@ if (typeof mxVertexHandler !== 'undefined')
 						{
 							var children = this.model.getChildren(this.moveCells(
 								[layers[i]], dx, dy, false, this.model.getRoot())[0]);
-							
+
 							if (children != null)
 							{
 								cells = cells.concat(children);
 							}
 						}
 					}
-					
+
 					if (cells != null)
 					{
 						// Adds mapping for all cloned entries from imported to local cell ID
 						this.createCellMapping(cloneMap, lookup, cellMapping);
 						this.updateCustomLinks(cellMapping, cells);
-						
+
 						if (crop)
 						{
 							if (this.isGridEnabled())
@@ -11720,9 +11720,9 @@ if (typeof mxVertexHandler !== 'undefined')
 								dx = this.snap(dx);
 								dy = this.snap(dy);
 							}
-							
+
 							var bounds = this.getBoundingBoxFromGeometry(cells, true);
-							
+
 							if (bounds != null)
 							{
 								this.moveCells(cells, dx - bounds.x, dy - bounds.y);
@@ -11735,13 +11735,13 @@ if (typeof mxVertexHandler !== 'undefined')
 					this.model.endUpdate();
 				}
 			}
-			
+
 			return cells;
 		};
-		
+
 		/**
 		 * Translates this point by the given vector.
-		 * 
+		 *
 		 * @param {number} dx X-coordinate of the translation.
 		 * @param {number} dy Y-coordinate of the translation.
 		 */
@@ -11749,30 +11749,30 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var cloneMap = new Object();
 			var clones = this.cloneCells(cells, null, cloneMap);
-			
+
 			// Creates a dictionary for fast lookups
 			var dict = new mxDictionary();
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				dict.put(cells[i], true);
 			}
-			
+
 			var codec = new mxCodec();
 			var model = new mxGraphModel();
 			var parent = model.getChildAt(model.getRoot(), 0);
-			
+
 			for (var i = 0; i < clones.length; i++)
 			{
 				model.add(parent, clones[i]);
-			
+
 				// Checks for orphaned relative children and makes absolute
 				var state = this.view.getState(cells[i]);
-				
+
 				if (state != null)
 				{
 					var geo = this.getCellGeometry(clones[i]);
-					
+
 					if (geo != null && geo.relative && !this.model.isEdge(cells[i]) &&
 						dict.get(this.model.getParent(cells[i])) == null)
 					{
@@ -11804,11 +11804,11 @@ if (typeof mxVertexHandler !== 'undefined')
 				var style = this.getCurrentCellStyle(cell, ignoreState)
 				shape = style[mxConstants.STYLE_SHAPE];
 			}
-			
+
 			return shape == mxConstants.SHAPE_SWIMLANE ||
 				shape == 'table' || shape == 'tableRow';
 		};
-		
+
 		/**
 		 * Overridden to check table cells and rows.
 		 */
@@ -11828,7 +11828,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				return true;
 			}
 		};
-		
+
 		/**
 		 * Overridden to check table cells and rows.
 		 */
@@ -11848,7 +11848,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				return true;
 			}
 		};
-		
+
 		/**
 		 * Overridden to add expand style.
 		 */
@@ -11902,15 +11902,15 @@ if (typeof mxVertexHandler !== 'undefined')
 			if (parent == null)
 			{
 				parent = this.model.getParent(edge);
-				
+
 				if (this.isTable(parent) || this.isTableRow(parent))
 				{
 					parent = this.getCellAt(x, y, null, true, false);
 				}
 			}
-			
+
 			var newEdge = null;
-				
+
 			this.model.beginUpdate();
 			try
 			{
@@ -11945,45 +11945,45 @@ if (typeof mxVertexHandler !== 'undefined')
 						}
 					}
 				}
-				
+
 				var newEdge = graphSplitEdge.apply(this, [edge, cells, newEdge, dx, dy, x, y, parent]);
-				
+
 				// Removes cloned value on first segment
 				this.model.setValue(newEdge, '');
-				
+
 				// Removes child labels on first or second segment depending on coordinate
 				// LATER: Split and reposition labels based on x and y
 				var sourceLabels = this.getChildCells(newEdge, true);
-				
+
 				for (var i = 0; i < sourceLabels.length; i++)
 				{
 					var geo = this.getCellGeometry(sourceLabels[i]);
-					
+
 					if (geo != null && geo.relative && geo.x > 0)
 					{
 						this.model.remove(sourceLabels[i]);
 					}
 				}
-				
+
 				var targetLabels = this.getChildCells(edge, true);
-				
+
 				for (var i = 0; i < targetLabels.length; i++)
 				{
 					var geo = this.getCellGeometry(targetLabels[i]);
-					
+
 					if (geo != null && geo.relative && geo.x <= 0)
 					{
 						this.model.remove(targetLabels[i]);
 					}
 				}
-				
+
 				// Removes entryX/Y and exitX/Y if snapToPoint is used
 				var target = this.model.getTerminal(newEdge, false);
-				
+
 				if (target != null)
 				{
 					var style = this.getCurrentCellStyle(target);
-					
+
 					if (style != null && style['snapToPoint'] == '1')
 					{
 						this.setCellStyles(mxConstants.STYLE_EXIT_X, null, [edge]);
@@ -11992,16 +11992,16 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.setCellStyles(mxConstants.STYLE_ENTRY_Y, null, [newEdge]);
 					}
 				}
-				
+
 			}
 			finally
 			{
 				this.model.endUpdate();
 			}
-					
+
 			return newEdge;
 		};
-		
+
 		/**
 		 * Overridden to flatten cell hierarchy for selecting next and previous.
 		 */
@@ -12017,7 +12017,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				var cell = this.getSelectionCell();
 				var index = null;
 				var cells = [];
-				
+
 				// LATER: Reverse traverse order for !isNext
 				var flatten = mxUtils.bind(this, function(temp)
 				{
@@ -12026,7 +12026,7 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.model.isEdge(temp)))
 					{
 						cells.push(temp);
-						
+
 						if (temp == cell)
 						{
 							index = cells.length - 1;
@@ -12038,15 +12038,15 @@ if (typeof mxVertexHandler !== 'undefined')
 							return;
 						}
 					}
-		
+
 					for (var i = 0; i < this.model.getChildCount(temp); i++)
 					{
 						flatten(this.model.getChildAt(temp, i));
 					}
 				});
-				
+
 				flatten(this.model.root);
-				
+
 				if (cells.length > 0)
 				{
 					if (index != null)
@@ -12057,7 +12057,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						index = 0;
 					}
-					
+
 					this.setSelectionCell(cells[index]);
 				}
 			}
@@ -12105,12 +12105,12 @@ if (typeof mxVertexHandler !== 'undefined')
 		Graph.prototype.moveCells = function(cells, dx, dy, clone, target, evt, mapping)
 		{
 			mapping = (mapping != null) ? mapping : new Object();
-			
+
 			// Replaces source tables with rows
 			if (this.isTable(target))
 			{
 				var newCells = [];
-				
+
 				for (var i = 0; i < cells.length; i++)
 				{
 					if (this.isTable(cells[i]))
@@ -12122,29 +12122,29 @@ if (typeof mxVertexHandler !== 'undefined')
 						newCells.push(cells[i]);
 					}
 				}
-				
+
 				cells = newCells;
 			}
-			
+
 			this.model.beginUpdate();
 			try
 			{
 				// Updates source and target table heights and matches
 				// column count for moving rows between tables
 				var sourceTables = [];
-				
+
 				for (var i = 0; i < cells.length; i++)
 				{
 					if (target != null && this.isTableRow(cells[i]))
 					{
 						var parent = this.model.getParent(cells[i]);
 						var row = this.getCellGeometry(cells[i]);
-						
+
 						if (this.isTable(parent))
 						{
 							sourceTables.push(parent);
 						}
-						
+
 						if (parent != null && row != null &&
 							this.isTable(parent) &&
 							this.isTable(target) &&
@@ -12153,7 +12153,7 @@ if (typeof mxVertexHandler !== 'undefined')
 							if (!clone)
 							{
 								var table = this.getCellGeometry(parent);
-						
+
 								if (table != null)
 								{
 									table = table.clone();
@@ -12161,36 +12161,36 @@ if (typeof mxVertexHandler !== 'undefined')
 									this.model.setGeometry(parent, table);
 								}
 							}
-	
+
 							var table = this.getCellGeometry(target);
-					
+
 							if (table != null)
 							{
 								table = table.clone();
 								table.height += row.height;
 								this.model.setGeometry(target, table);
 							}
-							
+
 							// Matches column count
 							var rows = this.model.getChildCells(target, true);
-							
+
 							if (rows.length > 0)
 							{
 								cells[i] = (clone) ? this.cloneCell(cells[i]) : cells[i];
 								var sourceCols = this.model.getChildCells(cells[i], true);
 								var cols = this.model.getChildCells(rows[0], true);
 								var count = cols.length - sourceCols.length;
-								
+
 								if (count > 0)
 								{
 									for (var j = 0; j < count; j++)
 									{
 										var col = this.cloneCell(sourceCols[sourceCols.length - 1]);
-										
+
 										if (col != null)
 										{
 											col.value = '';
-											
+
 											this.model.add(cells[i], col);
 										}
 									}
@@ -12202,20 +12202,20 @@ if (typeof mxVertexHandler !== 'undefined')
 										this.model.remove(sourceCols[sourceCols.length + j - 1]);
 									}
 								}
-								
+
 								// Updates column widths
 								sourceCols = this.model.getChildCells(cells[i], true);
-								
+
 								for (var j = 0; j < cols.length; j++)
 								{
 									var geo = this.getCellGeometry(cols[j]);
 									var geo2 = this.getCellGeometry(sourceCols[j]);
-									
+
 									if (geo != null && geo2 != null)
 									{
 										geo2 = geo2.clone();
 										geo2.width = geo.width;
-										
+
 										this.model.setGeometry(sourceCols[j], geo2);
 									}
 								}
@@ -12223,19 +12223,19 @@ if (typeof mxVertexHandler !== 'undefined')
 						}
 					}
 				}
-				
+
 				var result = graphMoveCells.apply(this, arguments);
-				
+
 				// Removes empty tables
 				for (var i = 0; i < sourceTables.length; i++)
 				{
 					if (!clone && this.model.contains(sourceTables[i]) &&
 						this.model.getChildCount(sourceTables[i]) == 0)
 					{
-						this.model.remove(sourceTables[i]);	
+						this.model.remove(sourceTables[i]);
 					}
 				}
-				
+
 				if (clone)
 				{
 					this.updateCustomLinks(this.createCellMapping(mapping,
@@ -12246,10 +12246,10 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				this.model.endUpdate();
 			}
-			
+
 			return result;
 		};
-				
+
 		/**
 		 * Overriddes to delete label for table cells.
 		 */
@@ -12257,7 +12257,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		Graph.prototype.removeCells = function(cells, includeEdges)
 		{
 			var result = [];
-			
+
 			this.model.beginUpdate();
 			try
 			{
@@ -12268,7 +12268,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						var row = this.model.getParent(cells[i]);
 						var table = this.model.getParent(row);
-						
+
 						// Removes table if one cell in one row left
 						if (this.model.getChildCount(row) == 1 &&
 							this.model.getChildCount(table) == 1)
@@ -12290,13 +12290,13 @@ if (typeof mxVertexHandler !== 'undefined')
 						if (this.isTableRow(cells[i]))
 						{
 							var table = this.model.getParent(cells[i]);
-							
+
 							if (mxUtils.indexOf(cells, table) < 0 &&
 								mxUtils.indexOf(result, table) < 0)
 							{
 								var rows = this.model.getChildCells(table, true);
 								var deleteCount = 0;
-								
+
 								for (var j = 0; j < rows.length; j++)
 								{
 									if (mxUtils.indexOf(cells, rows[j]) >= 0)
@@ -12304,18 +12304,18 @@ if (typeof mxVertexHandler !== 'undefined')
 										deleteCount++;
 									}
 								}
-								
+
 								if (deleteCount == rows.length)
 								{
 									result.push(table);
 								}
 							}
 						}
-						
+
 						result.push(cells[i]);
 					}
 				}
-				
+
 				result = graphRemoveCells.apply(this, [result, includeEdges]);
 			}
 			finally
@@ -12325,7 +12325,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 			return result;
 		};
-		
+
 		/**
 		 * Updates cells IDs for custom links in the given cells using an
 		 * optional graph to avoid changing the undo history.
@@ -12342,7 +12342,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Updates cell IDs in custom links on the given cell and its label.
 		 */
@@ -12350,14 +12350,14 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			this.doUpdateCustomLinksForCell(mapping, cell);
 			var childCount = this.model.getChildCount(cell);
-				
+
 			for (var i = 0; i < childCount; i++)
 			{
 				this.updateCustomLinksForCell(mapping,
 					this.model.getChildAt(cell, i));
 			}
 		};
-				
+
 		/**
 		 * Updates cell IDs in custom links on the given cell and its label.
 		 */
@@ -12365,7 +12365,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		 {
 			 // Hook for subclassers
 		 };
-		 
+
 		/**
 		 * Overrides method to provide connection constraints for shapes.
 		 */
@@ -12374,17 +12374,17 @@ if (typeof mxVertexHandler !== 'undefined')
 			if (terminal != null)
 			{
 				var constraints = mxUtils.getValue(terminal.style, 'points', null);
-				
+
 				if (constraints != null)
 				{
 					// Requires an array of arrays with x, y (0..1), an optional
 					// [perimeter (0 or 1), dx, and dy] eg. points=[[0,0,1,-10,10],[0,1,0],[1,1]]
 					var result = [];
-					
+
 					try
 					{
 						var c = JSON.parse(constraints);
-						
+
 						for (var i = 0; i < c.length; i++)
 						{
 							var tmp = c[i];
@@ -12396,7 +12396,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						// ignore
 					}
-					
+
 					return result;
 				}
 				else if (terminal.shape != null && terminal.shape.bounds != null)
@@ -12406,16 +12406,16 @@ if (typeof mxVertexHandler !== 'undefined')
 					var scale = terminal.shape.scale;
 					var w = bounds.width / scale;
 					var h = bounds.height / scale;
-					
+
 					if (dir == mxConstants.DIRECTION_NORTH || dir == mxConstants.DIRECTION_SOUTH)
 					{
 						var tmp = w;
 						w = h;
 						h = tmp;
 					}
-					
+
 					constraints = terminal.shape.getConstraints(terminal.style, w, h);
-					
+
 					if (constraints != null)
 					{
 						return constraints;
@@ -12430,10 +12430,10 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-		
+
 			return null;
 		};
-		
+
 		/**
 		 * Inverts the elbow edge style without removing existing styles.
 		 */
@@ -12458,25 +12458,25 @@ if (typeof mxVertexHandler !== 'undefined')
 			// Counts non-relative children
 			var childCount = this.model.getChildCount(cell);
 			var realChildCount = 0;
-			
+
 			for (var i = 0; i < childCount; i++)
 			{
 				var child = this.model.getChildAt(cell, i);
-				
+
 				if (this.model.isVertex(child))
 				{
 					var geometry = this.getCellGeometry(child);
-					
+
 					if (geometry != null && !geometry.relative)
 					{
 						realChildCount++;
 					}
 				}
 			}
-			
+
 			return realChildCount > 0 || this.isContainer(cell);
 		};
-		
+
 		/**
 		 * Disables drill-down for non-swimlanes.
 		 */
@@ -12485,7 +12485,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			var style = this.getCurrentCellStyle(cell);
 			var tables = true;
 			var rows = true;
-			
+
 			for (var i = 0; i < cells.length && rows; i++)
 			{
 				tables = tables && this.isTable(cells[i]);
@@ -12498,7 +12498,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				isValidDropTarget.apply(this, arguments) || this.isContainer(cell)) &&
 				!this.isTableRow(cell) && (!this.isTable(cell) || rows || tables)));
 		};
-	
+
 		/**
 		 * Overrides createGroupCell to set the group style for new groups to 'group'.
 		 */
@@ -12506,32 +12506,32 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var group = mxGraph.prototype.createGroupCell.apply(this, arguments);
 			group.setStyle('group');
-			
+
 			return group;
 		};
-		
+
 		/**
 		 * Disables extending parents with stack layouts on add
 		 */
 		Graph.prototype.isExtendParentsOnAdd = function(cell)
 		{
 			var result = mxGraph.prototype.isExtendParentsOnAdd.apply(this, arguments);
-			
+
 			if (result && cell != null && this.layoutManager != null)
 			{
 				var parent = this.model.getParent(cell);
-				
+
 				if (parent != null)
 				{
 					var layout = this.layoutManager.getLayout(parent);
-					
+
 					if (layout != null && layout.constructor == mxStackLayout)
 					{
 						result = false;
 					}
 				}
 			}
-			
+
 			return result;
 		};
 
@@ -12542,20 +12542,20 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			gridEnabled = (gridEnabled != null) ? gridEnabled : this.gridEnabled;
 			var result = mxGraph.prototype.getPreferredSizeForCell.apply(this, arguments);
-			
+
 			// Adds buffer
 			if (result != null)
 			{
 				result.width += 10;
 				result.height += 4;
-				
+
 				if (gridEnabled)
 				{
 					result.width = this.snap(result.width);
 					result.height = this.snap(result.height);
 				}
 			}
-			
+
 			return result;
 		}
 
@@ -12765,67 +12765,67 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var model = this.getModel();
 			var select = [];
-			
+
 			model.beginUpdate();
 			try
 			{
 				for (var i = 0; i < cells.length; i++)
 				{
 					var cell = cells[i];
-					
+
 					if (model.isEdge(cell))
 					{
 						var src = model.getTerminal(cell, true);
 						var trg = model.getTerminal(cell, false);
-						
+
 						model.setTerminal(cell, trg, true);
 						model.setTerminal(cell, src, false);
-						
+
 						var geo = model.getGeometry(cell);
-						
+
 						if (geo != null)
 						{
 							geo = geo.clone();
-							
+
 							if (geo.points != null)
 							{
 								geo.points.reverse();
 							}
-							
+
 							var sp = geo.getTerminalPoint(true);
 							var tp = geo.getTerminalPoint(false)
-							
+
 							geo.setTerminalPoint(sp, false);
 							geo.setTerminalPoint(tp, true);
 							model.setGeometry(cell, geo);
-							
+
 							// Inverts constraints
 							var edgeState = this.view.getState(cell);
 							var sourceState = this.view.getState(src);
 							var targetState = this.view.getState(trg);
-							
+
 							if (edgeState != null)
 							{
 								var sc = (sourceState != null) ? this.getConnectionConstraint(edgeState, sourceState, true) : null;
 								var tc = (targetState != null) ? this.getConnectionConstraint(edgeState, targetState, false) : null;
-								
+
 								this.setConnectionConstraint(cell, src, true, tc);
 								this.setConnectionConstraint(cell, trg, false, sc);
-								
+
 								// Inverts perimeter spacings
 								var temp = mxUtils.getValue(edgeState.style, mxConstants.STYLE_SOURCE_PERIMETER_SPACING);
 								this.setCellStyles(mxConstants.STYLE_SOURCE_PERIMETER_SPACING, mxUtils.getValue(
 									edgeState.style, mxConstants.STYLE_TARGET_PERIMETER_SPACING), [cell]);
 								this.setCellStyles(mxConstants.STYLE_TARGET_PERIMETER_SPACING, temp, [cell]);
 							}
-		
+
 							select.push(cell);
 						}
 					}
 					else if (model.isVertex(cell))
 					{
 						var geo = this.getCellGeometry(cell);
-			
+
 						if (geo != null)
 						{
 							// Rotates the size and position in the geometry
@@ -12840,10 +12840,10 @@ if (typeof mxVertexHandler !== 'undefined')
 								geo.height = tmp;
 								model.setGeometry(cell, geo);
 							}
-							
+
 							// Reads the current direction and advances by 90 degrees
 							var state = this.view.getState(cell);
-							
+
 							if (state != null)
 							{
 								var dirs = [mxConstants.DIRECTION_EAST, mxConstants.DIRECTION_SOUTH,
@@ -12854,7 +12854,7 @@ if (typeof mxVertexHandler !== 'undefined')
 									dirs[mxUtils.mod(mxUtils.indexOf(dirs, dir) +
 									((backwards) ? -1 : 1), dirs.length)], [cell]);
 							}
-		
+
 							select.push(cell);
 						}
 					}
@@ -12864,10 +12864,10 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				model.endUpdate();
 			}
-			
+
 			return select;
 		};
-		
+
 		/**
 		 * Returns true if the given stencil contains any placeholder text.
 		 */
@@ -12876,21 +12876,21 @@ if (typeof mxVertexHandler !== 'undefined')
 			if (stencil != null && stencil.fgNode != null)
 			{
 				var node = stencil.fgNode.firstChild;
-				
+
 				while (node != null)
 				{
 					if (node.nodeName == 'text' && node.getAttribute('placeholders') == '1')
 					{
 						return true;
 					}
-					
+
 					node = node.nextSibling;
 				}
 			}
-			
+
 			return false;
 		};
-		
+
 		/**
 		 * Updates the child cells with placeholders if metadata of a
 		 * cell has changed and propagates geometry changes in tables.
@@ -12905,36 +12905,36 @@ if (typeof mxVertexHandler !== 'undefined')
 				!change.previous.equals(change.geometry)))))
 			{
 				var cell = change.cell;
-				
+
 				if (this.isTableCell(cell))
 				{
 					cell = this.model.getParent(cell);
 				}
-				
+
 				if (this.isTableRow(cell))
 				{
 					cell = this.model.getParent(cell);
 				}
-				
+
 				// Forces repaint of table with unchanged style and geometry
 				var state = this.view.getState(cell);
-				
+
 				if (state != null && state.shape != null)
 				{
 					this.view.invalidate(cell);
 					state.shape.bounds = null;
 				}
 			}
-			
+
 			graphProcessChange.apply(this, arguments);
-			
+
 			if (change instanceof mxValueChange && change.cell != null &&
 				change.cell.value != null && typeof(change.cell.value) == 'object')
 			{
 				this.invalidateDescendantsWithPlaceholders(change.cell);
 			}
 		};
-		
+
 		/**
 		 * Replaces the given element with a span.
 		 */
@@ -12942,14 +12942,14 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			// Invalidates all descendants with placeholders
 			var desc = this.model.getDescendants(cell);
-			
+
 			// LATER: Check if only label or tooltip have changed
 			if (desc.length > 0)
 			{
 				for (var i = 0; i < desc.length; i++)
 				{
 					var state = this.view.getState(desc[i]);
-					
+
 					if (state != null && state.shape != null && state.shape.stencil != null &&
 						this.stencilHasPlaceholders(state.shape.stencil))
 					{
@@ -12962,7 +12962,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Replaces the given element with a span.
 		 */
@@ -12970,25 +12970,25 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var span = elt.ownerDocument.createElement((tagName != null) ? tagName : 'span');
 			var attributes = Array.prototype.slice.call(elt.attributes);
-			
+
 			while (attr = attributes.pop())
 			{
 				span.setAttribute(attr.nodeName, attr.nodeValue);
 			}
-			
+
 			span.innerHTML = elt.innerHTML;
 			elt.parentNode.replaceChild(span, elt);
 		};
 
 		/**
-		 * 
+		 *
 		 */
 		Graph.prototype.processElements = function(elt, fn)
 		{
 			if (elt != null)
 			{
 				var elts = elt.getElementsByTagName('*');
-				
+
 				for (var i = 0; i < elts.length; i++)
 				{
 					if (elts[i] != null)
@@ -12998,7 +12998,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Handles label changes for XML user objects.
 		 */
@@ -13006,7 +13006,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			cells = (cells != null) ? cells : this.getSelectionCells();
 			var div = document.createElement('div');
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				// Changes font tags inside HTML labels
@@ -13015,17 +13015,17 @@ if (typeof mxVertexHandler !== 'undefined')
 				if (style != null && style['html'] == '1')
 				{
 					var label = this.convertValueToString(cells[i]);
-					
+
 					if (label != null && label.length > 0)
 					{
 						div.innerHTML = Graph.sanitizeHtml(label);
 						var elts = div.getElementsByTagName((tagName != null) ? tagName : '*');
-						
+
 						for (var j = 0; j < elts.length; j++)
 						{
 							fn(elts[j]);
 						}
-						
+
 						if (div.innerHTML != label)
 						{
 							this.cellLabelChanged(cells[i], div.innerHTML);
@@ -13034,7 +13034,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Handles label changes for XML user objects.
 		 */
@@ -13045,7 +13045,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 			this.model.beginUpdate();
 			try
-			{			
+			{
 				if (cell.value != null && typeof cell.value == 'object')
 				{
 					if (this.isReplacePlaceholders(cell) &&
@@ -13054,23 +13054,23 @@ if (typeof mxVertexHandler !== 'undefined')
 						// LATER: Handle delete, name change
 						var name = cell.getAttribute('placeholder');
 						var current = cell;
-								
+
 						while (current != null)
 						{
 							if (current == this.model.getRoot() || (current.value != null &&
 								typeof(current.value) == 'object' && current.hasAttribute(name)))
 							{
 								this.setAttributeForCell(current, name, value);
-								
+
 								break;
 							}
-							
+
 							current = this.model.getParent(current);
 						}
 					}
-					
+
 					var tmp = cell.value.cloneNode(true);
-					
+
 					if (Graph.translateDiagram && Graph.diagramLanguage != null &&
 						tmp.hasAttribute('label_' + Graph.diagramLanguage))
 					{
@@ -13080,7 +13080,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						tmp.setAttribute('label', value);
 					}
-					
+
 					value = tmp;
 				}
 
@@ -13105,15 +13105,15 @@ if (typeof mxVertexHandler !== 'undefined')
 			if (cells != null)
 			{
 				var dict = new mxDictionary();
-				
+
 				for (var i = 0; i < cells.length; i++)
 				{
 					dict.put(cells[i], true);
 				}
-				
+
 				// LATER: Recurse up the cell hierarchy
 				var parents = [];
-				
+
 				for (var i = 0; i < cells.length; i++)
 				{
 					var parent = this.model.getParent(cells[i]);
@@ -13124,18 +13124,18 @@ if (typeof mxVertexHandler !== 'undefined')
 						parents.push(parent);
 					}
 				}
-				
+
 				for (var i = 0; i < parents.length; i++)
 				{
 					var state = this.view.getState(parents[i]);
-					
+
 					if (state != null && (this.model.isEdge(state.cell) ||
 						this.model.isVertex(state.cell)) &&
 						this.isCellDeletable(state.cell) &&
 						this.isTransparentState(state))
 					{
 						var allChildren = true;
-						
+
 						for (var j = 0; j < this.model.getChildCount(state.cell) && allChildren; j++)
 						{
 							if (!dict.get(this.model.getChildAt(state.cell, j)))
@@ -13143,7 +13143,7 @@ if (typeof mxVertexHandler !== 'undefined')
 								allChildren = false;
 							}
 						}
-						
+
 						if (allChildren)
 						{
 							cells.push(state.cell);
@@ -13151,17 +13151,17 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-			
+
 			mxGraph.prototype.cellsRemoved.apply(this, arguments);
 		};
-		
+
 		/**
 		 * Overrides ungroup to check if group should be removed.
 		 */
 		Graph.prototype.removeCellsAfterUngroup = function(cells)
 		{
 			var cellsToRemove = [];
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				if (this.isCellDeletable(cells[i]) &&
@@ -13171,9 +13171,9 @@ if (typeof mxVertexHandler !== 'undefined')
 					cellsToRemove.push(cells[i]);
 				}
 			}
-			
+
 			cells = cellsToRemove;
-			
+
 			mxGraph.prototype.removeCellsAfterUngroup.apply(this, arguments);
 		};
 
@@ -13293,16 +13293,16 @@ if (typeof mxVertexHandler !== 'undefined')
 		Graph.prototype.setTooltipForCell = function(cell, link)
 		{
 			var key = 'tooltip';
-			
+
 			if (Graph.translateDiagram && Graph.diagramLanguage != null &&
 				mxUtils.isNode(cell.value) && cell.value.hasAttribute('tooltip_' + Graph.diagramLanguage))
 			{
 				key = 'tooltip_' + Graph.diagramLanguage;
 			}
-			
+
 			this.setAttributeForCell(cell, key, link);
 		};
-		
+
 		/**
 		 * Returns the cells in the model (or given array) that have all of the
 		 * given tags in their tags property.
@@ -13311,7 +13311,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var value = (cell.value != null && typeof cell.value === 'object') ?
 				cell.value.getAttribute(attributeName) : null;
-			
+
 			return (value != null) ? value : defaultValue;
 		};
 
@@ -13321,7 +13321,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		Graph.prototype.setAttributeForCell = function(cell, attributeName, attributeValue)
 		{
 			var value = null;
-			
+
 			if (cell.value != null && typeof(cell.value) == 'object')
 			{
 				value = cell.value.cloneNode(true);
@@ -13329,11 +13329,11 @@ if (typeof mxVertexHandler !== 'undefined')
 			else
 			{
 				var doc = mxUtils.createXmlDocument();
-				
+
 				value = doc.createElement('UserObject');
 				value.setAttribute('label', cell.value || '');
 			}
-			
+
 			if (attributeValue != null)
 			{
 				value.setAttribute(attributeName, attributeValue);
@@ -13342,12 +13342,12 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				value.removeAttribute(attributeName);
 			}
-			
+
 			this.model.setValue(cell, value);
 		};
 
 		/**
-		 * 
+		 *
 		 */
 		Graph.prototype.isTargetShape = function(target, cells, evt)
 		{
@@ -13360,7 +13360,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				var shapes = mxUtils.getValue(
 					this.getCurrentCellStyle(cells[i]),
 					'targetShapes', '').split(',');
-				
+
 				if (mxUtils.indexOf(shapes, shape) >= 0)
 				{
 					return true;
@@ -13369,7 +13369,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 			return false;
 		};
-		
+
 		/**
 		 * Overridden to stop moving edge labels between cells.
 		 */
@@ -13381,61 +13381,61 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				return null;
 			}
-			
+
 			// Disables dragging edge labels out of edges
 			for (var i = 0; i < cells.length; i++)
 			{
 				var parent = this.model.getParent(cells[i]);
-				
+
 				if (this.model.isEdge(parent) && mxUtils.indexOf(cells, parent) < 0)
 				{
 					return null;
 				}
 			}
-			
+
 			var target = graphGetDropTarget.apply(this, arguments);
-			
+
 			// Always drops rows to tables
 			var rows = true;
-			
+
 			for (var i = 0; i < cells.length && rows; i++)
 			{
 				rows = rows && this.isTableRow(cells[i]);
 			}
-			
+
 			if (rows)
 			{
 				if (this.isTableCell(target))
 				{
 					target = this.model.getParent(target);
 				}
-				
+
 				if (this.isTableRow(target))
 				{
 					target = this.model.getParent(target);
 				}
-				
+
 				if (!this.isTable(target))
 				{
 					target = null;
 				}
 			}
-			
+
 			return target;
 		};
-	
+
 		/**
 		 * Overrides double click handling to avoid accidental inserts of new labels in dblClick below.
 		 */
 		Graph.prototype.click = function(me)
 		{
 			mxGraph.prototype.click.call(this, me);
-			
+
 			// Stores state and source for checking in dblClick
 			this.firstClickState = me.getState();
 			this.firstClickSource = me.getSource();
 		};
-		
+
 		/**
 		 * Overrides double click handling to add the tolerance and inserting text.
 		 */
@@ -13454,13 +13454,13 @@ if (typeof mxVertexHandler !== 'undefined')
 		Graph.prototype.insertTextForEvent = function(evt, cell)
 		{
 			var pt = mxUtils.convertPoint(this.container, mxEvent.getClientX(evt), mxEvent.getClientY(evt));
-	
+
 			// Automatically adds new child cells to edges on double click
 			if (evt != null && !this.model.isVertex(cell))
 			{
 				var state = (this.model.isEdge(cell)) ? this.view.getState(cell) : null;
 				var src = mxEvent.getSource(evt);
-				
+
 				if ((this.firstClickState == state && this.firstClickSource == src) &&
 					(state == null || (state.text == null || state.text.node == null ||
 					state.text.boundingBox == null || (!mxUtils.contains(state.text.boundingBox,
@@ -13475,14 +13475,14 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						state = this.view.getState(this.getCellAt(pt.x, pt.y));
 					}
-					
+
 					cell = this.addText(pt.x, pt.y, state);
 				}
 			}
-			
+
 			return cell;
 		};
-		
+
 		/**
 		 * Returns a point that specifies the location for inserting cells.
 		 */
@@ -13491,7 +13491,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			var gs = this.getGridSize();
 			var dx = this.container.scrollLeft / this.view.scale - this.view.translate.x;
 			var dy = this.container.scrollTop / this.view.scale - this.view.translate.y;
-			
+
 			if (this.pageVisible)
 			{
 				var layout = this.getPageLayout();
@@ -13499,35 +13499,35 @@ if (typeof mxVertexHandler !== 'undefined')
 				dx = Math.max(dx, layout.x * page.width);
 				dy = Math.max(dy, layout.y * page.height);
 			}
-			
+
 			return new mxPoint(this.snap(dx + gs), this.snap(dy + gs));
 		};
-		
+
 		/**
-		 * 
+		 *
 		 */
 		Graph.prototype.getFreeInsertPoint = function(ignoreMouseEvent)
 		{
 			var view = this.view;
 			var bds = this.getGraphBounds();
 			var pt = this.getInsertPoint(ignoreMouseEvent);
-			
+
 			// Places at same x-coord and 2 grid sizes below existing graph
 			var x = this.snap(Math.round(Math.max(pt.x, bds.x / view.scale - view.translate.x +
 				((bds.width == 0) ? 2 * this.gridSize : 0))));
 			var y = this.snap(Math.round(Math.max(pt.y, (bds.y + bds.height) / view.scale - view.translate.y +
 				2 * this.gridSize)));
-			
+
 			return new mxPoint(x, y);
 		};
-				
+
 		/**
-		 * 
+		 *
 		 */
 		Graph.prototype.getCenterInsertPoint = function(bbox)
 		{
 			bbox = (bbox != null) ? bbox : new mxRectangle();
-			
+
 			if (mxUtils.hasScrollbars(this.container))
 			{
 				return new mxPoint(
@@ -13545,16 +13545,16 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.view.translate.y - bbox.height / 2)));
 			}
 		};
-		
+
 		/**
 		 * Hook for subclassers to return true if the current insert point was defined
 		 * using a mouse hover event.
 		 */
 		Graph.prototype.isMouseInsertPoint = function()
-		{			
+		{
 			return false;
 		};
-			
+
 		/**
 		 * Appends the given font size to the given style.
 		 */
@@ -13594,16 +13594,16 @@ if (typeof mxVertexHandler !== 'undefined')
 				label.style = 'edgeLabel;' + this.appendFontSize(style, this.edgeFontSize);
 				label.geometry.relative = true;
 				label.connectable = false;
-		    
+
 				// Resets the relative location stored inside the geometry
 				var pt2 = this.view.getRelativePoint(state, x, y);
 				label.geometry.x = Math.round(pt2.x * 10000) / 10000;
 				label.geometry.y = Math.round(pt2.y);
-		    
-		    	// Resets the offset inside the geometry to find the offset from the resulting point
+
+			// Resets the offset inside the geometry to find the offset from the resulting point
 				label.geometry.offset = new mxPoint(0, 0);
 				pt2 = this.view.getPoint(state, label.geometry);
-		  
+
 				var scale = this.view.scale;
 				label.geometry.offset = new mxPoint(Math.round((x - pt2.x) / scale), Math.round((y - pt2.y) / scale));
 			}
@@ -13625,8 +13625,8 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				this.addCells([label], (state != null) ? state.cell : null);
 				this.fireEvent(new mxEventObject('textInserted', 'cells', [label]));
-				
-		    	// Updates size of text after possible change of style via event
+
+			// Updates size of text after possible change of style via event
 				this.autoSizeCell(label);
 			}
 			finally
@@ -13646,30 +13646,30 @@ if (typeof mxVertexHandler !== 'undefined')
 			var checkLinks = mxUtils.bind(this, function()
 			{
 				var links = this.container.getElementsByTagName('a');
-				
+
 				if (links != null)
 				{
 					for (var i = 0; i < links.length; i++)
 					{
 						var href = this.getAbsoluteUrl(links[i].getAttribute('href'));
-						
+
 						if (href != null)
 						{
 							links[i].setAttribute('rel', this.linkRelation);
 							links[i].setAttribute('href', href);
-							
+
 							if (beforeClick != null)
-			    			{
+						{
 								mxEvent.addGestureListeners(links[i], null, null, beforeClick);
-			    			}
+						}
 						}
 					}
 				}
 			});
-			
+
 			this.model.addListener(mxEvent.CHANGE, checkLinks);
 			checkLinks();
-			
+
 			var cursor = this.container.style.cursor;
 			var tol = this.getTolerance();
 			var graph = this;
@@ -13680,203 +13680,203 @@ if (typeof mxVertexHandler !== 'undefined')
 			    currentLink: null,
 				currentTarget: null,
 			    highlight: (highlight != null && highlight != '' && highlight != mxConstants.NONE) ?
-			    	new mxCellHighlight(graph, highlight, 4) : null,
+				new mxCellHighlight(graph, highlight, 4) : null,
 			    startX: 0,
 			    startY: 0,
 			    scrollLeft: 0,
 			    scrollTop: 0,
 			    updateCurrentState: function(me)
 			    {
-			    	var tmp = me.sourceState;
-			    	
-			    	// Gets first intersecting ancestor with link
-			    	if (tmp == null || graph.getLinkForCell(tmp.cell) == null)
-			    	{
-			    		var cell = graph.getCellAt(me.getGraphX(), me.getGraphY(), null, null, null, function(state, x, y)
-	    				{
-			    			return graph.getLinkForCell(state.cell) == null;
-	    				});
-			    		
-			    		tmp = (tmp != null && !graph.model.isAncestor(cell, tmp.cell)) ? null : graph.view.getState(cell);
-			    	}
+				var tmp = me.sourceState;
 
-			      	if (tmp != this.currentState)
-			      	{
-			        	if (this.currentState != null)
-			        	{
-				          	this.clear();
-			        	}
-				        
-			        	this.currentState = tmp;
-				        
-			        	if (this.currentState != null)
-			        	{
-				          	this.activate(this.currentState);
-			        	}
-			      	}
+				// Gets first intersecting ancestor with link
+				if (tmp == null || graph.getLinkForCell(tmp.cell) == null)
+				{
+					var cell = graph.getCellAt(me.getGraphX(), me.getGraphY(), null, null, null, function(state, x, y)
+					{
+						return graph.getLinkForCell(state.cell) == null;
+					});
+
+					tmp = (tmp != null && !graph.model.isAncestor(cell, tmp.cell)) ? null : graph.view.getState(cell);
+				}
+
+				if (tmp != this.currentState)
+				{
+				if (this.currentState != null)
+				{
+					this.clear();
+				}
+
+				this.currentState = tmp;
+
+				if (this.currentState != null)
+				{
+					this.activate(this.currentState);
+				}
+				}
 			    },
 			    mouseDown: function(sender, me)
 			    {
-			    	this.startX = me.getGraphX();
-			    	this.startY = me.getGraphY();
+				this.startX = me.getGraphX();
+				this.startY = me.getGraphY();
 				    this.scrollLeft = graph.container.scrollLeft;
 				    this.scrollTop = graph.container.scrollTop;
-				    
-		    		if (this.currentLink == null && graph.container.style.overflow == 'auto')
-		    		{
-		    			graph.container.style.cursor = 'move';
-		    		}
-		    		
-		    		this.updateCurrentState(me);
+
+				if (this.currentLink == null && graph.container.style.overflow == 'auto')
+				{
+					graph.container.style.cursor = 'move';
+				}
+
+				this.updateCurrentState(me);
 			    },
 			    mouseMove: function(sender, me)
 			    {
-			    	if (graph.isMouseDown)
-			    	{
-			    		if (this.currentLink != null)
-			    		{
-					    	var dx = Math.abs(this.startX - me.getGraphX());
-					    	var dy = Math.abs(this.startY - me.getGraphY());
-					    	
-					    	if (dx > tol || dy > tol)
-					    	{
-					    		this.clear();
-					    	}
-			    		}
-			    	}
-			    	else
-			    	{
-				    	// Checks for parent link
-				    	var linkNode = me.getSource();
-				    	
-				    	while (linkNode != null && linkNode.nodeName.toLowerCase() != 'a')
-				    	{
-				    		linkNode = linkNode.parentNode;
-				    	}
-				    	
-			    		if (linkNode != null)
-			    		{
-			    			this.clear();
-			    		}
-			    		else
-			    		{
-				    		if (graph.tooltipHandler != null && this.currentLink != null && this.currentState != null)
-				    		{
-				    			graph.tooltipHandler.reset(me, true, this.currentState);
-				    		}
-				    		
-					    	if (this.currentState != null && (me.getState() == this.currentState || me.sourceState == null) &&
-					    		graph.intersects(this.currentState, me.getGraphX(), me.getGraphY()))
-					    	{
-				    			return;
-					    	}
-					    	
-					    	this.updateCurrentState(me);
-			    		}
-			    	}
+				if (graph.isMouseDown)
+				{
+					if (this.currentLink != null)
+					{
+						var dx = Math.abs(this.startX - me.getGraphX());
+						var dy = Math.abs(this.startY - me.getGraphY());
+
+						if (dx > tol || dy > tol)
+						{
+							this.clear();
+						}
+					}
+				}
+				else
+				{
+					// Checks for parent link
+					var linkNode = me.getSource();
+
+					while (linkNode != null && linkNode.nodeName.toLowerCase() != 'a')
+					{
+						linkNode = linkNode.parentNode;
+					}
+
+					if (linkNode != null)
+					{
+						this.clear();
+					}
+					else
+					{
+						if (graph.tooltipHandler != null && this.currentLink != null && this.currentState != null)
+						{
+							graph.tooltipHandler.reset(me, true, this.currentState);
+						}
+
+						if (this.currentState != null && (me.getState() == this.currentState || me.sourceState == null) &&
+							graph.intersects(this.currentState, me.getGraphX(), me.getGraphY()))
+						{
+							return;
+						}
+
+						this.updateCurrentState(me);
+					}
+				}
 			    },
 			    mouseUp: function(sender, me)
 			    {
-			    	var source = me.getSource();
-			    	var evt = me.getEvent();
-			    	
-			    	// Checks for parent link
-			    	var linkNode = source;
-			    	
-			    	while (linkNode != null && linkNode.nodeName.toLowerCase() != 'a')
-			    	{
-			    		linkNode = linkNode.parentNode;
-			    	}
+				var source = me.getSource();
+				var evt = me.getEvent();
 
-			    	// Ignores clicks on links and collapse/expand icon
-			    	if (linkNode == null &&
-			    		(((Math.abs(this.scrollLeft - graph.container.scrollLeft) < tol &&
-			        	Math.abs(this.scrollTop - graph.container.scrollTop) < tol) &&
-			    		(me.sourceState == null || !me.isSource(me.sourceState.control))) &&
-			    		(((mxEvent.isLeftMouseButton(evt) || mxEvent.isMiddleMouseButton(evt)) &&
-			    		!mxEvent.isPopupTrigger(evt)) || mxEvent.isTouchEvent(evt))))
-			    	{
-				    	if (this.currentLink != null)
-				    	{
-				    		var blank = graph.isBlankLink(this.currentLink);
-				    		
-				    		if ((this.currentLink.substring(0, 5) === 'data:' ||
-				    			!blank) && beforeClick != null)
-				    		{
-			    				beforeClick(evt, this.currentLink, (this.currentState != null) ?
+				// Checks for parent link
+				var linkNode = source;
+
+				while (linkNode != null && linkNode.nodeName.toLowerCase() != 'a')
+				{
+					linkNode = linkNode.parentNode;
+				}
+
+				// Ignores clicks on links and collapse/expand icon
+				if (linkNode == null &&
+					(((Math.abs(this.scrollLeft - graph.container.scrollLeft) < tol &&
+				Math.abs(this.scrollTop - graph.container.scrollTop) < tol) &&
+					(me.sourceState == null || !me.isSource(me.sourceState.control))) &&
+					(((mxEvent.isLeftMouseButton(evt) || mxEvent.isMiddleMouseButton(evt)) &&
+					!mxEvent.isPopupTrigger(evt)) || mxEvent.isTouchEvent(evt))))
+				{
+					if (this.currentLink != null)
+					{
+						var blank = graph.isBlankLink(this.currentLink);
+
+						if ((this.currentLink.substring(0, 5) === 'data:' ||
+							!blank) && beforeClick != null)
+						{
+							beforeClick(evt, this.currentLink, (this.currentState != null) ?
 									this.currentState.cell : null);
-				    		}
-				    		
-				    		if (!mxEvent.isConsumed(evt))
-				    		{
-					    		var target = (this.currentTarget != null) ?
-									this.currentTarget : ((mxEvent.isMiddleMouseButton(evt)) ? '_blank' :
-					    			((blank) ? graph.linkTarget : '_top'));
+						}
 
-					    		graph.openLink(this.currentLink, target);
-					    		me.consume();
-				    		}
-				    	}
-				    	else if (onClick != null && !me.isConsumed() &&
-			    			(Math.abs(this.scrollLeft - graph.container.scrollLeft) < tol &&
-			        		Math.abs(this.scrollTop - graph.container.scrollTop) < tol) &&
-			        		(Math.abs(this.startX - me.getGraphX()) < tol &&
-			        		Math.abs(this.startY - me.getGraphY()) < tol))
-			        	{
-				    		onClick(me.getEvent());
-			    		}
-			    	}
-			    	
-			    	this.clear();
+						if (!mxEvent.isConsumed(evt))
+						{
+							var target = (this.currentTarget != null) ?
+									this.currentTarget : ((mxEvent.isMiddleMouseButton(evt)) ? '_blank' :
+								((blank) ? graph.linkTarget : '_top'));
+
+							graph.openLink(this.currentLink, target);
+							me.consume();
+						}
+					}
+					else if (onClick != null && !me.isConsumed() &&
+						(Math.abs(this.scrollLeft - graph.container.scrollLeft) < tol &&
+					Math.abs(this.scrollTop - graph.container.scrollTop) < tol) &&
+					(Math.abs(this.startX - me.getGraphX()) < tol &&
+					Math.abs(this.startY - me.getGraphY()) < tol))
+				{
+						onClick(me.getEvent());
+					}
+				}
+
+				this.clear();
 			    },
 			    activate: function(state)
 			    {
-			    	this.currentLink = graph.getAbsoluteUrl(graph.getLinkForCell(state.cell));
+				this.currentLink = graph.getAbsoluteUrl(graph.getLinkForCell(state.cell));
 
-			    	if (this.currentLink != null)
-			    	{
+				if (this.currentLink != null)
+				{
 						this.currentTarget = graph.getLinkTargetForCell(state.cell)
-			    		graph.container.style.cursor = 'pointer';
+					graph.container.style.cursor = 'pointer';
 
-			    		if (this.highlight != null)
-			    		{
-			    			this.highlight.highlight(state);
-			    		}
+					if (this.highlight != null)
+					{
+						this.highlight.highlight(state);
+					}
 				    }
 			    },
 			    clear: function()
 			    {
-			    	if (graph.container != null)
-			    	{
-			    		graph.container.style.cursor = cursor;
-			    	}
-			    	
+				if (graph.container != null)
+				{
+					graph.container.style.cursor = cursor;
+				}
+
 					this.currentTarget = null;
-			    	this.currentState = null;
-			    	this.currentLink = null;
-			    	
-			    	if (this.highlight != null)
-			    	{
-			    		this.highlight.hide();
-			    	}
-			    	
-			    	if (graph.tooltipHandler != null)
-		    		{
-		    			graph.tooltipHandler.hide();
-		    		}
+				this.currentState = null;
+				this.currentLink = null;
+
+				if (this.highlight != null)
+				{
+					this.highlight.hide();
+				}
+
+				if (graph.tooltipHandler != null)
+				{
+					graph.tooltipHandler.hide();
+				}
 			    }
 			};
 
 			// Ignores built-in click handling
 			graph.click = function(me) {};
 			graph.addMouseListener(mouseListener);
-			
+
 			mxEvent.addListener(document, 'mouseleave', function(evt)
 			{
 				mouseListener.clear();
 			});
 		};
-		
+
 		/**
 		 * Duplicates the given cells and returns the duplicates.
 		 */
@@ -13884,7 +13884,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			cells = (cells != null) ? cells : this.getSelectionCells();
 			append = (append != null) ? append : true;
-			
+
 			// Duplicates rows for table cells
 			for (var i = 0; i < cells.length; i++)
 			{
@@ -13893,20 +13893,20 @@ if (typeof mxVertexHandler !== 'undefined')
 					cells[i] = this.model.getParent(cells[i]);
 				}
 			}
-			
+
 			cells = this.model.getTopmostCells(cells);
-			
+
 			var model = this.getModel();
 			var s = this.gridSize;
 			var select = [];
-			
+
 			model.beginUpdate();
 			try
 			{
 				var cloneMap = new Object();
 				var lookup = this.createCellLookup(cells);
 				var clones = this.cloneCells(cells, false, cloneMap, true);
-				
+
 				for (var i = 0; i < cells.length; i++)
 				{
 					var parent = model.getParent(cells[i]);
@@ -13915,7 +13915,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						var child = this.moveCells([clones[i]], s, s, false)[0];
 						select.push(child);
-						
+
 						if (append)
 						{
 							model.add(parent, clones[i]);
@@ -13926,13 +13926,13 @@ if (typeof mxVertexHandler !== 'undefined')
 							var index = parent.getIndex(cells[i]);
 							model.add(parent, clones[i], index + 1);
 						}
-						
-						// Extends tables	
+
+						// Extends tables
 						if (this.isTable(parent))
 						{
 							var row = this.getCellGeometry(clones[i]);
 							var table = this.getCellGeometry(parent);
-							
+
 							if (row != null && table != null)
 							{
 								table = table.clone();
@@ -13955,10 +13955,10 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				model.endUpdate();
 			}
-			
+
 			return select;
 		};
-		
+
 		/**
 		 * Inserts the given image at the cursor in a content editable text box using
 		 * the insertimage command on the document instance.
@@ -13970,18 +13970,18 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				var tmp = this.cellEditor.textarea.getElementsByTagName('img');
 				var oldImages = [];
-				
+
 				for (var i = 0; i < tmp.length; i++)
 				{
 					oldImages.push(tmp[i]);
 				}
-				
+
 				// LATER: Fix inserting link/image in IE8/quirks after focus lost
 				document.execCommand('insertimage', false, newValue);
-				
+
 				// Sets size of new image
 				var newImages = this.cellEditor.textarea.getElementsByTagName('img');
-				
+
 				if (newImages.length == oldImages.length + 1)
 				{
 					// Inverse order in favor of appended images
@@ -13992,14 +13992,14 @@ if (typeof mxVertexHandler !== 'undefined')
 							// Workaround for lost styles during undo and redo is using attributes
 							newImages[i].setAttribute('width', w);
 							newImages[i].setAttribute('height', h);
-							
+
 							break;
 						}
 					}
 				}
 			}
 		};
-				
+
 		/**
 		 * Inserts the given image at the cursor in a content editable text box using
 		 * the insertimage command on the document instance.
@@ -14019,17 +14019,17 @@ if (typeof mxVertexHandler !== 'undefined')
 					// to remove all inner links inside the new outer link
 					var tmp = this.cellEditor.textarea.getElementsByTagName('a');
 					var oldLinks = [];
-					
+
 					for (var i = 0; i < tmp.length; i++)
 					{
 						oldLinks.push(tmp[i]);
 					}
-					
+
 					document.execCommand('createlink', false, mxUtils.trim(value));
-					
+
 					// Finds the new link element
 					var newLinks = this.cellEditor.textarea.getElementsByTagName('a');
-					
+
 					if (newLinks.length == oldLinks.length + 1)
 					{
 						// Inverse order in favor of appended links
@@ -14040,19 +14040,19 @@ if (typeof mxVertexHandler !== 'undefined')
 								// Removes all inner links from the new link and
 								// moves the children to the inner link parent
 								var tmp = newLinks[i].getElementsByTagName('a');
-								
+
 								while (tmp.length > 0)
 								{
 									var parent = tmp[0].parentNode;
-									
+
 									while (tmp[0].firstChild != null)
 									{
 										parent.insertBefore(tmp[0].firstChild, tmp[0]);
 									}
-									
+
 									parent.removeChild(tmp[0]);
 								}
-								
+
 								break;
 							}
 						}
@@ -14065,9 +14065,9 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
-		 * 
+		 *
 		 * @param cell
 		 * @returns {Boolean}
 		 */
@@ -14075,20 +14075,20 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var result = mxGraph.prototype.isCellResizable.apply(this, arguments);
 			var style = this.getCurrentCellStyle(cell);
-				
+
 			return !this.isTableCell(cell) && !this.isTableRow(cell) && (result ||
 				(mxUtils.getValue(style, mxConstants.STYLE_RESIZABLE, '1') != '0' &&
 				style[mxConstants.STYLE_WHITE_SPACE] == 'wrap'));
 		};
-		
+
 		/**
 		 * Function: distributeCells
-		 * 
+		 *
 		 * Distribuets the centers of the given cells equally along the available
 		 * horizontal or vertical space.
-		 * 
+		 *
 		 * Parameters:
-		 * 
+		 *
 		 * horizontal - Boolean that specifies the direction of the distribution.
 		 * cells - Optional array of <mxCells> to be distributed. Edges are ignored.
 		 */
@@ -14098,26 +14098,26 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				cells = this.getSelectionCells();
 			}
-			
+
 			if (cells != null && cells.length > 1)
 			{
 				var vertices = [];
 				var max = null;
 				var min = null;
 				var cellsSize = 0;
-				
+
 				for (var i = 0; i < cells.length; i++)
 				{
 					if (this.getModel().isVertex(cells[i]))
 					{
 						var state = this.view.getState(cells[i]);
-						
+
 						if (state != null)
 						{
 							var tmp = (horizontal) ? state.getCenterX() : state.getCenterY();
 							max = (max != null) ? Math.max(max, tmp) : tmp;
 							min = (min != null) ? Math.min(min, tmp) : tmp;
-							
+
 							if (spacing)
 							{
 								cellsSize += (horizontal) ? state.width : state.height;
@@ -14127,14 +14127,14 @@ if (typeof mxVertexHandler !== 'undefined')
 						}
 					}
 				}
-				
+
 				if (vertices.length > 2)
 				{
 					vertices.sort(function(a, b)
 					{
 						return (horizontal) ? a.x - b.x : a.y - b.y;
 					});
-		
+
 					if (spacing)
 					{
 						cellsSize -= (horizontal? (vertices[0].width / 2 + vertices[vertices.length - 1].width / 2) :
@@ -14143,26 +14143,26 @@ if (typeof mxVertexHandler !== 'undefined')
 
 					var t = this.view.translate;
 					var s = this.view.scale;
-					
+
 					min = min / s - ((horizontal) ? t.x : t.y);
 					max = max / s - ((horizontal) ? t.x : t.y);
-					
+
 					this.getModel().beginUpdate();
 					try
 					{
 						var dt = (max - min - cellsSize) / (vertices.length - 1);
 						var t0 = min + (spacing? (horizontal? vertices[0].width / 2 : vertices[0].height / 2) : 0);
-						
+
 						for (var i = 1; i < vertices.length - 1; i++)
 						{
 							var pstate = this.view.getState(this.model.getParent(vertices[i].cell));
 							var geo = this.getCellGeometry(vertices[i].cell);
 							t0 += dt;
-							
+
 							if (geo != null && pstate != null)
 							{
 								geo = geo.clone();
-								
+
 								if (horizontal)
 								{
 									geo.x = Math.round(t0 - (spacing? 0 : geo.width / 2)) - pstate.origin.x;
@@ -14171,7 +14171,7 @@ if (typeof mxVertexHandler !== 'undefined')
 								{
 									geo.y = Math.round(t0 - (spacing? 0 : geo.height / 2)) - pstate.origin.y;
 								}
-								
+
 								this.getModel().setGeometry(vertices[i].cell, geo);
 							}
 
@@ -14187,10 +14187,10 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-			
+
 			return cells;
 		};
-		
+
 		/**
 		 * Adds meta-drag an Mac.
 		 * @param evt
@@ -14203,14 +14203,14 @@ if (typeof mxVertexHandler !== 'undefined')
 
 		/**
 		 * Translates this point by the given vector.
-		 * 
+		 *
 		 * @param {number} dx X-coordinate of the translation.
 		 * @param {number} dy Y-coordinate of the translation.
 		 */
 		Graph.prototype.createSvgImageExport = function(includeCellId)
 		{
 			var exp = new mxImageExport();
-			
+
 			// Adds cell IDs and cell heirarchy
 			exp.addCellData = function(cell, group, includeValue)
 			{
@@ -14241,7 +14241,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 				return group;
 			};
-			
+
 			// Maps cell hierarchy to SVG group structure
 			var visitStatesRecursive = exp.visitStatesRecursive;
 			exp.visitStatesRecursive = function(state, canvas, visitor)
@@ -14274,7 +14274,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 			return exp;
 		};
-		
+
 		/**
 		 * Parses the given background image.
 		 */
@@ -14290,7 +14290,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 			return result;
 		};
-		
+
 		/**
 		 * Parses the given background image.
 		 */
@@ -14301,7 +14301,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 		/**
 		 * Translates this point by the given vector.
-		 * 
+		 *
 		 * @param {number} dx X-coordinate of the translation.
 		 * @param {number} dy Y-coordinate of the translation.
 		 */
@@ -14310,30 +14310,30 @@ if (typeof mxVertexHandler !== 'undefined')
 			theme, exportType, cells, noCssClass, disableLinks)
 		{
 			var lookup = null;
-			
+
 			if (cells != null)
 			{
 				lookup = new mxDictionary();
-				
+
 				for (var i = 0; i < cells.length; i++)
-		    	{
-		    		lookup.put(cells[i], true);
+			{
+				lookup.put(cells[i], true);
 		        }
 			}
-			
+
 			// Disables CSS Transforms
 			var origUseCssTrans = this.useCssTransforms;
 			var origEnabledFlowAnimation = this.enableFlowAnimation;
 			this.enableFlowAnimation = false;
-			
-			if (origUseCssTrans) 
+
+			if (origUseCssTrans)
 			{
 				this.useCssTransforms = false;
 				this.view.revalidate();
 				this.sizeDidChange();
 			}
 
-			try 
+			try
 			{
 				scale = (scale != null) ? scale : 1;
 				border = (border != null) ? border : 0;
@@ -14342,7 +14342,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				showText = (showText != null) ? showText : true;
 				hasShadow = (hasShadow != null) ? hasShadow : false;
 				linkTarget = (linkTarget != null) ? linkTarget : this.defaultExportLinkTarget;
-	
+
 				var bounds = (exportType == 'page') ? this.view.getBackgroundPageBounds() :
 					(((ignoreSelection && lookup == null) || nocrop ||
 					exportType == 'diagram') ? this.getGraphBounds() :
@@ -14357,9 +14357,9 @@ if (typeof mxVertexHandler !== 'undefined')
 					bounds = mxRectangle.fromRectangle(bounds);
 					bounds.add(new mxRectangle((tr.x + bgImg.x) * vs,
 						(tr.y + bgImg.y) * vs, bgImg.width * vs,
-					 	bgImg.height * vs));
+						bgImg.height * vs));
 				}
-	
+
 				if (bounds == null)
 				{
 					throw Error(mxResources.get('drawingEmpty'));
@@ -14371,7 +14371,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					((hasShadow && border == 0) ? 5 : 0);
 				var h = Math.max(1, Math.ceil(bounds.height * s) + 2 * border) +
 					((hasShadow && border == 0) ? 5 : 0);
-				
+
 				// Converts CSS background color as it is excluded from the filter
 				var cssBackground = mxUtils.getLightDarkColor(background);
 				var root = Graph.createSvgNode(0, 0, w, h, cssBackground);
@@ -14402,10 +14402,10 @@ if (typeof mxVertexHandler !== 'undefined')
 				svgCanvas.translate(Math.floor(border / scale - bounds.x / vs),
 					Math.floor(border / scale - bounds.y / vs));
 				svgCanvas.idPrefix = 'drawio-svg-' + Editor.guid();
-				
+
 				// Convert HTML entities
 				var htmlConverter = document.createElement('div');
-				
+
 				// Adds simple text fallback for viewers with no support for foreignObjects
 				var getAlternateText = svgCanvas.getAlternateText;
 				svgCanvas.getAlternateText = function(fo, x, y, w, h, str,
@@ -14425,17 +14425,17 @@ if (typeof mxVertexHandler !== 'undefined')
 								htmlConverter.innerHTML = str;
 								str = mxUtils.extractTextWithWhitespace(htmlConverter.childNodes);
 							}
-							
+
 							// Workaround for substring breaking double byte UTF
 							var exp = Math.ceil(2 * w / this.state.fontSize);
 							var result = [];
 							var length = 0;
 							var index = 0;
-							
+
 							while ((exp == 0 || length < exp) && index < str.length)
 							{
 								var char = str.charCodeAt(index);
-								
+
 								if (char == 10 || char == 13)
 								{
 									if (length > 0)
@@ -14452,16 +14452,16 @@ if (typeof mxVertexHandler !== 'undefined')
 										length++;
 									}
 								}
-								
+
 								index++;
 							}
-							
+
 							// Uses result and adds ellipsis if more than 1 char remains
 							if (result.length < str.length && str.length - result.length > 1)
 							{
 								str = mxUtils.trim(result.join('')) + '...';
 							}
-							
+
 							return str;
 						}
 						catch (e)
@@ -14474,7 +14474,7 @@ if (typeof mxVertexHandler !== 'undefined')
 						return getAlternateText.apply(this, arguments);
 					}
 				};
-				
+
 				// Paints background image
 				if (bgImg != null && bgImg.width != null && bgImg.height != null)
 				{
@@ -14482,7 +14482,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					var tmp = new mxRectangle((bgImg.x + tr.x) * s2,
 						(bgImg.y + tr.y) * s2, bgImg.width * s2,
 						bgImg.height * s2);
-					
+
 					// Checks if visible
 					if (mxUtils.intersects(bounds, tmp))
 					{
@@ -14490,22 +14490,22 @@ if (typeof mxVertexHandler !== 'undefined')
 							bgImg.width, bgImg.height, bgImg.src, true);
 					}
 				}
-				
+
 				svgCanvas.scale(s);
 				svgCanvas.textEnabled = showText;
-				
+
 				imgExport = (imgExport != null) ? imgExport : this.createSvgImageExport();
 
 				// Ignores custom links
 				var imgExportGetLinkForCellState = imgExport.getLinkForCellState;
-				
+
 				imgExport.getLinkForCellState = function(state, canvas)
 				{
 					var result = state.view.graph.getAbsoluteUrl(imgExportGetLinkForCellState.apply(this, arguments));
-					
+
 					return (result != null && !state.view.graph.isCustomLink(result)) ? result : null;
 				};
-				
+
 				imgExport.getLinkTargetForCellState = function(state, canvas)
 				{
 					return state.view.graph.getLinkTargetForCell(state.cell);
@@ -14536,7 +14536,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					var selected = (lookup != null) ? lookup.get(state.cell) :
 						graph.isCellSelected(state.cell);
 					var parent = graph.model.getParent(state.cell);
-					
+
 					// Checks if parent cell is selected
 					while ((!ignoreSelection || lookup != null) &&
 						!selected && parent != null)
@@ -14559,7 +14559,7 @@ if (typeof mxVertexHandler !== 'undefined')
 								return origEnabledFlowAnimation && graph.model.isEdge(state.cell) &&
 									mxUtils.getValue(state.style, 'flowAnimation', '0') == '1';
 							};
-							
+
 							state.shape.addFlowAnimationToShape = function()
 							{
 								graph.addFlowAnimationToNode(this.getFlowAnimationPath(),
@@ -14580,7 +14580,7 @@ if (typeof mxVertexHandler !== 'undefined')
 						}
 					}
 				};
-				
+
 				var viewRoot = (this.view.currentRoot != null) ?
 					this.view.currentRoot : this.model.root;
 				imgExport.drawState(this.getView().getState(viewRoot), svgCanvas);
@@ -14595,14 +14595,14 @@ if (typeof mxVertexHandler !== 'undefined')
 				{
 					this.updateSvgLinks(root, linkTarget, true);
 				}
-				
+
 				return root;
 			}
 			finally
 			{
 				this.enableFlowAnimation = origEnabledFlowAnimation;
 
-				if (origUseCssTrans) 
+				if (origUseCssTrans)
 				{
 					this.useCssTransforms = true;
 					this.view.revalidate();
@@ -14610,7 +14610,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Adds warning for truncated labels in older viewers.
 		 */
@@ -14623,7 +14623,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				g1.setAttribute('requiredFeatures', 'http://www.w3.org/TR/SVG11/feature#Extensibility');
 				var a = canvas.createElement('a');
 				a.setAttribute('transform', 'translate(0,-5)');
-				
+
 				// Workaround for implicit namespace handling in HTML5 export, IE adds NS1 namespace so use code below
 				// in all IE versions except quirks mode. KNOWN: Adds xlink namespace to each image tag in output.
 				if (a.setAttributeNS == null || (root.ownerDocument != document && document.documentMode == null))
@@ -14636,37 +14636,37 @@ if (typeof mxVertexHandler !== 'undefined')
 					a.setAttributeNS(mxConstants.NS_XLINK, 'xlink:href', Graph.foreignObjectWarningLink);
 					a.setAttributeNS(mxConstants.NS_XLINK, 'target', '_blank');
 				}
-				
+
 				var text = canvas.createElement('text');
 				text.setAttribute('text-anchor', 'middle');
 				text.setAttribute('font-size', '10px');
 				text.setAttribute('x', '50%');
 				text.setAttribute('y', '100%');
 				mxUtils.write(text, Graph.foreignObjectWarningText);
-				
+
 				sw.appendChild(g1);
 				a.appendChild(text);
 				sw.appendChild(a);
 				root.appendChild(sw);
 			}
 		};
-			
+
 		/**
 		 * Hook for creating the canvas used in getSvg.
 		 */
 		Graph.prototype.disableSvgLinks = function(node, visit)
 		{
 			var links = node.getElementsByTagName('a');
-			
+
 			for (var i = 0; i < links.length; i++)
 			{
 				var href = links[i].getAttribute('href');
-				
+
 				if (href == null)
 				{
 					href = links[i].getAttribute('xlink:href');
 				}
-				
+
 				if (href != null)
 				{
 					links[i].style.pointerEvents = 'none';
@@ -14679,25 +14679,25 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Hook for creating the canvas used in getSvg.
 		 */
 		Graph.prototype.updateSvgLinks = function(node, target, removeCustom)
 		{
 			var links = node.getElementsByTagName('a');
-			
+
 			for (var i = 0; i < links.length; i++)
 			{
 				if (links[i].getAttribute('target') == null)
 				{
 					var href = links[i].getAttribute('href');
-					
+
 					if (href == null)
 					{
 						href = links[i].getAttribute('xlink:href');
 					}
-					
+
 					if (href != null)
 					{
 						if (target != null && /^https?:\/\//.test(href))
@@ -14712,7 +14712,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Hook for creating the canvas used in getSvg.
 		 */
@@ -14722,21 +14722,21 @@ if (typeof mxVertexHandler !== 'undefined')
 			canvas.minStrokeWidth = this.cellRenderer.minSvgStrokeWidth;
 			canvas.adaptiveColors = this.getAdaptiveColors();
 			canvas.pointerEvents = true;
-			
+
 			return canvas;
 		};
-		
+
 		/**
 		 * Returns the first ancestor of the current selection with the given name.
 		 */
 		Graph.prototype.getSelectedElement = function()
 		{
 			var node = null;
-			
+
 			if (window.getSelection)
 			{
 				var sel = window.getSelection();
-				
+
 			    if (sel.getRangeAt && sel.rangeCount)
 			    {
 			        var range = sel.getRangeAt(0);
@@ -14747,17 +14747,17 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				node = document.selection.createRange().parentElement();
 			}
-			
+
 			return node;
 		};
-			
+
 		/**
 		 * Returns the text editing element.
 		 */
 		Graph.prototype.getSelectedEditingElement = function()
 		{
 			var node = null;
-			
+
 			if (this.cellEditor.textarea != null)
 			{
 				node = this.getSelectedElement();
@@ -14767,10 +14767,10 @@ if (typeof mxVertexHandler !== 'undefined')
 					node = node.parentNode;
 				}
 			}
-			
+
 			return node;
 		};
-		
+
 		/**
 		 * Returns the first ancestor of the current selection with the given name.
 		 */
@@ -14782,18 +14782,18 @@ if (typeof mxVertexHandler !== 'undefined')
 				{
 					return node;
 				}
-		
+
 				if (node == stopAt)
 				{
 					return null;
 				}
-				
+
 				node = node.parentNode;
 			}
-			
+
 			return node;
 		};
-		
+
 		/**
 		 * Returns the first ancestor of the current selection with the given name.
 		 */
@@ -14805,33 +14805,33 @@ if (typeof mxVertexHandler !== 'undefined')
 				{
 					return node;
 				}
-		
+
 				if (node == stopAt)
 				{
 					return null;
 				}
-				
+
 				node = node.parentNode;
 			}
-			
+
 			return node;
 		};
-		
+
 		/**
 		 * Selects the given node.
 		 */
 		Graph.prototype.selectNode = function(node)
 		{
 			var sel = null;
-			
+
 		    // IE9 and non-IE
 			if (window.getSelection)
 		    {
-		    	sel = window.getSelection();
-		    	
+			sel = window.getSelection();
+
 		        if (sel.getRangeAt && sel.rangeCount)
 		        {
-		        	var range = document.createRange();
+			var range = document.createRange();
 		            range.selectNode(node);
 		            sel.removeAllRanges();
 		            sel.addRange(range);
@@ -14847,7 +14847,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		        range.select();
 		    }
 		};
-		
+
 		/**
 		 * Flips the given cells horizontally or vertically.
 		 */
@@ -14895,7 +14895,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.model.setGeometry(cell, geo);
 			}
 		};
-		
+
 		/**
 		 * Flips the given cells horizontally or vertically.
 		 */
@@ -14932,7 +14932,7 @@ if (typeof mxVertexHandler !== 'undefined')
 							}
 
 							this.model.setGeometry(child, geo);
-						}	
+						}
 					}
 				}
 			}
@@ -14941,14 +14941,14 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.model.endUpdate();
 			}
 		};
-				
+
 		/**
 		 * Function: getConnectionPoint
 		 *
 		 * Overrides the mxGraph method to add legacy support for anchor points.
-		 * 
+		 *
 		 * Parameters:
-		 * 
+		 *
 		 * vertex - <mxCellState> that represents the vertex.
 		 * constraint - <mxConnectionConstraint> that represents the connection point
 		 * constraint as returned by <getConnectionConstraint>.
@@ -14975,9 +14975,9 @@ if (typeof mxVertexHandler !== 'undefined')
 		 * Function: getLegacyConnectionPoint
 		 *
 		 * Returns the connection point using the legacy method.
-		 * 
+		 *
 		 * Parameters:
-		 * 
+		 *
 		 * vertex - <mxCellState> that represents the vertex.
 		 * constraint - <mxConnectionConstraint> that represents the connection point
 		 * constraint as returned by <getConnectionConstraint>.
@@ -14986,14 +14986,14 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			round = (round != null) ? round : true;
 			var point = null;
-			
+
 			if (vertex != null && constraint.point != null)
 			{
 				var bounds = this.view.getPerimeterBounds(vertex);
 				var cx = new mxPoint(bounds.getCenterX(), bounds.getCenterY());
 				var direction = vertex.style[mxConstants.STYLE_DIRECTION];
 				var r1 = 0;
-				
+
 				// Bounds need to be rotated by 90 degrees for further computation
 				if (direction != null && mxUtils.getValue(vertex.style,
 					mxConstants.STYLE_ANCHOR_POINT_DIRECTION, 1) == 1)
@@ -15022,10 +15022,10 @@ if (typeof mxVertexHandler !== 'undefined')
 				var scale = this.view.scale;
 				point = new mxPoint(bounds.x + constraint.point.x * bounds.width + constraint.dx * scale,
 						bounds.y + constraint.point.y * bounds.height + constraint.dy * scale);
-				
+
 				// Rotation for direction before projection on perimeter
 				var r2 = vertex.style[mxConstants.STYLE_ROTATION] || 0;
-				
+
 				if (constraint.perimeter)
 				{
 					if (r1 != 0)
@@ -15033,7 +15033,7 @@ if (typeof mxVertexHandler !== 'undefined')
 						// Only 90 degrees steps possible here so no trig needed
 						var cos = 0;
 						var sin = 0;
-						
+
 						if (r1 == 90)
 						{
 							sin = 1;
@@ -15046,28 +15046,28 @@ if (typeof mxVertexHandler !== 'undefined')
 						{
 							sin = -1;
 						}
-						
+
 						point = mxUtils.getRotatedPoint(point, cos, sin, cx);
 					}
-			
+
 					point = this.view.getPerimeterPoint(vertex, point, false);
 				}
 				else
 				{
 					r2 += r1;
-					
+
 					if (this.getModel().isVertex(vertex.cell))
 					{
 						var flipH = vertex.style[mxConstants.STYLE_FLIPH] == 1;
 						var flipV = vertex.style[mxConstants.STYLE_FLIPV] == 1;
-						
+
 						// Legacy support for stencilFlipH/V
 						if (vertex.shape != null && vertex.shape.stencil != null)
 						{
 							flipH = (mxUtils.getValue(vertex.style, 'stencilFlipH', 0) == 1) || flipH;
 							flipV = (mxUtils.getValue(vertex.style, 'stencilFlipV', 0) == 1) || flipV;
 						}
-						
+
 						if (direction == mxConstants.DIRECTION_NORTH ||
 							direction == mxConstants.DIRECTION_SOUTH)
 						{
@@ -15075,12 +15075,12 @@ if (typeof mxVertexHandler !== 'undefined')
 							flipH = flipV
 							flipV = temp;
 						}
-						
+
 						if (flipH)
 						{
 							point.x = 2 * bounds.getCenterX() - point.x;
 						}
-						
+
 						if (flipV)
 						{
 							point.y = 2 * bounds.getCenterY() - point.y;
@@ -15094,11 +15094,11 @@ if (typeof mxVertexHandler !== 'undefined')
 					var rad = mxUtils.toRadians(r2);
 					var cos = Math.cos(rad);
 					var sin = Math.sin(rad);
-					
+
 					point = mxUtils.getRotatedPoint(point, cos, sin, cx);
 				}
 			}
-			
+
 			if (round && point != null)
 			{
 				point.x = Math.round(point.x);
@@ -15118,7 +15118,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				cells = this.model.getTopmostCells(cells);
 				var vertices = [];
-				
+
 				for (var i = 0; i < cells.length; i++)
 				{
 					if (this.model.isEdge(cells[i]))
@@ -15150,7 +15150,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 				this.toggleCellStyles(horizontal ? mxConstants.STYLE_FLIPH :
 					mxConstants.STYLE_FLIPV, false, vertices);
-				
+
 				// Disables legacy anchor points for flipped cells
 				this.setCellStyles('legacyAnchorPoints', '0', vertices);
 			}
@@ -15159,7 +15159,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.model.endUpdate();
 			}
 		};
-	
+
 		/**
 		 * Deletes the given cells  and returns the cells to be selected.
 		 */
@@ -15172,16 +15172,16 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.model.beginUpdate();
 				try
 				{
-					// Shrinks tables	
+					// Shrinks tables
 					for (var i = 0; i < cells.length; i++)
 					{
 						var parent = this.model.getParent(cells[i]);
-						
+
 						if (this.isTable(parent))
 						{
 							var row = this.getCellGeometry(cells[i]);
 							var table = this.getCellGeometry(parent);
-							
+
 							if (row != null && table != null)
 							{
 								table = table.clone();
@@ -15190,7 +15190,7 @@ if (typeof mxVertexHandler !== 'undefined')
 							}
 						}
 					}
-					
+
 					var parents = (this.selectParentAfterDelete) ? this.model.getParents(cells) : null;
 					this.removeCells(cells, includeEdges);
 				}
@@ -15198,12 +15198,12 @@ if (typeof mxVertexHandler !== 'undefined')
 				{
 					this.model.endUpdate();
 				}
-	
+
 				// Selects parents for easier editing of groups
 				if (parents != null)
 				{
 					select = [];
-					
+
 					for (var i = 0; i < parents.length; i++)
 					{
 						if (this.model.contains(parents[i]) &&
@@ -15215,10 +15215,10 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-			
+
 			return select;
 		};
-		
+
 		/**
 		 * Inserts a column in the table for the given cell.
 		 */
@@ -15226,12 +15226,12 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var model = this.getModel();
 			model.beginUpdate();
-			
+
 			try
 			{
 				var table = cell;
 				var index = 0;
-				
+
 				if (this.isTableCell(cell))
 				{
 					var row = model.getParent(cell);
@@ -15248,16 +15248,16 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						cell = model.getChildCells(table, true)[0];
 					}
-					
+
 					if (!before)
 					{
 						index = model.getChildCells(cell, true).length - 1;
 					}
 				}
-				
+
 				var rows = model.getChildCells(table, true);
 				var dw = Graph.minTableColumnWidth;
-				
+
 				for (var i = 0; i < rows.length; i++)
 				{
 					var child = model.getChildCells(rows[i], true)[index];
@@ -15287,7 +15287,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 						dw = geo.width;
 						var rowGeo = this.getCellGeometry(rows[i]);
-						
+
 						if (rowGeo != null)
 						{
 							geo.height = rowGeo.height;
@@ -15296,14 +15296,14 @@ if (typeof mxVertexHandler !== 'undefined')
 
 					model.add(rows[i], clone, index + ((before) ? 0 : 1));
 				}
-				
+
 				var tableGeo = this.getCellGeometry(table);
-				
+
 				if (tableGeo != null)
 				{
 					tableGeo = tableGeo.clone();
 					tableGeo.width += dw;
-					
+
 					model.setGeometry(table, tableGeo);
 				}
 			}
@@ -15320,7 +15320,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var model = this.getModel();
 			model.beginUpdate();
-			
+
 			try
 			{
 				var pool = null;
@@ -15365,7 +15365,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var model = this.getModel();
 			model.beginUpdate();
-			
+
 			try
 			{
 				var pool = null;
@@ -15393,7 +15393,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				model.endUpdate();
 			}
 		};
-		
+
 		/**
 		 * Inserts a row in the table for the given cell.
 		 */
@@ -15401,12 +15401,12 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var model = this.getModel();
 			model.beginUpdate();
-			
+
 			try
 			{
 				var table = cell;
 				var row = cell;
-				
+
 				if (this.isTableCell(cell))
 				{
 					row = model.getParent(cell);
@@ -15511,24 +15511,24 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var model = this.getModel();
 			model.beginUpdate();
-			
+
 			try
 			{
 				var table = cell;
 				var row = cell;
-				
+
 				if (this.isTableCell(cell))
 				{
 					row = model.getParent(cell);
 				}
-				
+
 				if (this.isTableRow(row))
 				{
 					table = model.getParent(row);
 				}
-				
+
 				var rows = model.getChildCells(table, true);
-				
+
 				if (rows.length == 0)
 				{
 					model.remove(table);
@@ -15539,9 +15539,9 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						row = rows[0];
 					}
-					
+
 					var cells = model.getChildCells(row, true);
-					
+
 					if (cells.length <= 1)
 					{
 						model.remove(table);
@@ -15549,34 +15549,34 @@ if (typeof mxVertexHandler !== 'undefined')
 					else
 					{
 						var index = cells.length - 1;
-						
+
 						if (this.isTableCell(cell))
 						{
 							index = mxUtils.indexOf(cells, cell);
 						}
 
 						var width = 0;
-		
+
 						for (var i = 0; i < rows.length; i++)
 						{
 							var child = model.getChildCells(rows[i], true)[index];
 							model.remove(child);
-							
+
 							var geo = this.getCellGeometry(child);
-							
+
 							if (geo != null)
 							{
 								width = Math.max(width, geo.width);
 							}
 						}
-						
+
 						var tableGeo = this.getCellGeometry(table);
-						
+
 						if (tableGeo != null)
 						{
 							tableGeo = tableGeo.clone();
 							tableGeo.width -= width;
-							
+
 							model.setGeometry(table, tableGeo);
 						}
 					}
@@ -15587,33 +15587,33 @@ if (typeof mxVertexHandler !== 'undefined')
 				model.endUpdate();
 			}
 		};
-		
+
 		/**
-		 * 
+		 *
 		 */
 		Graph.prototype.deleteTableRow = function(cell)
 		{
 			var model = this.getModel();
 			model.beginUpdate();
-			
+
 			try
 			{
 				var table = cell;
 				var row = cell;
-				
+
 				if (this.isTableCell(cell))
 				{
 					row = model.getParent(cell);
 					cell = row;
 				}
-				
+
 				if (this.isTableRow(cell))
 				{
 					table = model.getParent(row);
 				}
-				
+
 				var rows = model.getChildCells(table, true);
-				
+
 				if (rows.length <= 1)
 				{
 					model.remove(table);
@@ -15623,25 +15623,25 @@ if (typeof mxVertexHandler !== 'undefined')
 					if (!this.isTableRow(row))
 					{
 						row = rows[rows.length - 1];
-					}	
-					
+					}
+
 					model.remove(row);
 					var height = 0;
-					
+
 					var geo = this.getCellGeometry(row);
-					
+
 					if (geo != null)
 					{
 						height = geo.height;
 					}
-					
+
 					var tableGeo = this.getCellGeometry(table);
-					
+
 					if (tableGeo != null)
 					{
 						tableGeo = tableGeo.clone();
 						tableGeo.height -= height;
-						
+
 						model.setGeometry(table, tableGeo);
 					}
 				}
@@ -15660,24 +15660,24 @@ if (typeof mxVertexHandler !== 'undefined')
 			var bd = table.tBodies[0];
 			var cells = bd.rows[0].cells;
 			var cols = 0;
-			
+
 			// Counts columns including colspans
 			for (var i = 0; i < cells.length; i++)
 			{
 				var colspan = cells[i].getAttribute('colspan');
 				cols += (colspan != null) ? parseInt(colspan) : 1;
 			}
-			
+
 			var row = bd.insertRow(index);
-			
+
 			for (var i = 0; i < cols; i++)
 			{
 				mxUtils.br(row.insertCell(-1));
 			}
-			
+
 			return row.cells[0];
 		};
-		
+
 		/**
 		 * Deletes the given column.
 		 */
@@ -15685,14 +15685,14 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			table.tBodies[0].deleteRow(index);
 		};
-		
+
 		/**
 		 * Deletes the given column.
 		 */
 		Graph.prototype.insertColumn = function(table, index)
 		{
 			var hd = table.tHead;
-			
+
 			if (hd != null)
 			{
 				// TODO: use colIndex
@@ -15703,18 +15703,18 @@ if (typeof mxVertexHandler !== 'undefined')
 					mxUtils.br(th);
 				}
 			}
-		
+
 			var bd = table.tBodies[0];
-			
+
 			for (var i = 0; i < bd.rows.length; i++)
 			{
 				var cell = bd.rows[i].insertCell(index);
 				mxUtils.br(cell);
 			}
-			
+
 			return bd.rows[0].cells[(index >= 0) ? index : bd.rows[0].cells.length - 1];
 		};
-		
+
 		/**
 		 * Deletes the given column.
 		 */
@@ -15724,7 +15724,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				var bd = table.tBodies[0];
 				var rows = bd.rows;
-				
+
 				for (var i = 0; i < rows.length; i++)
 				{
 					if (rows[i].cells.length > index)
@@ -15734,47 +15734,47 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		/**
 		 * Inserts the given HTML at the caret position (no undo).
 		 */
 		Graph.prototype.pasteHtmlAtCaret = function(html)
 		{
 		    var sel, range;
-		
+
 			// IE9 and non-IE
 		    if (window.getSelection)
 		    {
 		        sel = window.getSelection();
-		        
+
 		        if (sel.getRangeAt && sel.rangeCount)
 		        {
 		            range = sel.getRangeAt(0);
 		            range.deleteContents();
-		
+
 		            // Range.createContextualFragment() would be useful here but is
 		            // only relatively recently standardized and is not supported in
 		            // some browsers (IE9, for one)
 		            var el = document.createElement("div");
 		            el.innerHTML = html;
 		            var frag = document.createDocumentFragment(), node;
-		            
+
 		            while ((node = el.firstChild))
 		            {
 		                lastNode = frag.appendChild(node);
 		            }
-		            
+
 		            range.insertNode(frag);
 		        }
 		    }
 		    // IE < 9
 		    else if ((sel = document.selection) && sel.type != "Control")
 		    {
-		    	// FIXME: Does not work if selection is empty
+			// FIXME: Does not work if selection is empty
 		        sel.createRange().pasteHTML(html);
 		    }
 		};
-	
+
 		/**
 		 * Creates an anchor elements for handling the given link in the
 		 * hint that is shown when the cell is selected.
@@ -15803,24 +15803,24 @@ if (typeof mxVertexHandler !== 'undefined')
 					str = str.substring(0, Math.round(max / 2)) + '...' +
 						str.substring(str.length - Math.round(max / 4));
 				}
-				
+
 				return str;
 			};
-			
+
 			var a = document.createElement('a');
 			a.setAttribute('rel', this.linkRelation);
 			a.setAttribute('href', this.getAbsoluteUrl(link));
 			a.setAttribute('title', short((this.isCustomLink(link)) ?
 				this.getLinkTitle(link) : link, 80));
-			
+
 			if (this.linkTarget != null)
 			{
 				a.setAttribute('target', this.linkTarget);
 			}
-			
+
 			// Adds shortened label to link
 			mxUtils.write(a, short(label, 40));
-			
+
 			// Handles custom links
 			if (this.isCustomLink(link))
 			{
@@ -15830,10 +15830,10 @@ if (typeof mxVertexHandler !== 'undefined')
 					mxEvent.consume(evt);
 				}));
 			}
-			
+
 			return a;
 		};
-		
+
 		/**
 		 * Customized graph for touch devices.
 		 */
@@ -15844,23 +15844,23 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				return this.graph.connectionHandler.first != null;
 			};
-		
+
 			// Hides menu when editing starts
 			this.addListener(mxEvent.START_EDITING, function(sender, evt)
 			{
 				this.popupMenuHandler.hideMenu();
 			});
-		
+
 			// Adds custom hit detection if native hit detection found no cell
 			var graphUpdateMouseEvent = this.updateMouseEvent;
 			this.updateMouseEvent = function(me)
 			{
 				me = graphUpdateMouseEvent.apply(this, arguments);
-	
+
 				if (mxEvent.isTouchEvent(me.getEvent()) && me.getState() == null)
 				{
 					var cell = this.getCellAt(me.graphX, me.graphY);
-		
+
 					if (cell != null && this.isSwimlane(cell) && this.hitsSwimlaneContent(cell, me.graphX, me.graphY))
 					{
 						cell = null;
@@ -15868,42 +15868,42 @@ if (typeof mxVertexHandler !== 'undefined')
 					else
 					{
 						me.state = this.view.getState(cell);
-						
+
 						if (me.state != null && me.state.shape != null)
 						{
 							this.container.style.cursor = me.state.shape.node.style.cursor;
 						}
 					}
 				}
-				
+
 				if (me.getState() == null && this.isEnabled())
 				{
 					this.container.style.cursor = 'default';
 				}
-				
+
 				return me;
 			};
-		
+
 			// Context menu trigger implementation depending on current selection state
 			// combined with support for normal popup trigger.
 			var cellSelected = false;
 			var selectionEmpty = false;
 			var menuShowing = false;
-			
+
 			var oldFireMouseEvent = this.fireMouseEvent;
-			
+
 			this.fireMouseEvent = function(evtName, me, sender)
 			{
 				if (evtName == mxEvent.MOUSE_DOWN)
 				{
 					// For hit detection on edges
 					me = this.updateMouseEvent(me);
-					
+
 					cellSelected = this.isCellSelected(me.getCell());
 					selectionEmpty = this.isSelectionEmpty();
 					menuShowing = this.popupMenuHandler.isMenuShowing();
 				}
-				
+
 				oldFireMouseEvent.apply(this, arguments);
 			};
 
@@ -15939,7 +15939,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			});
 		};
-		
+
 		/**
 		 * Hook for blocking delayed popup menu on touch devices.
 		 */
@@ -15947,14 +15947,14 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			return true;
 		};
-		
+
 		/**
 		 * HTML in-place editor
 		 */
 		mxCellEditor.prototype.isContentEditing = function()
 		{
 			var state = this.graph.view.getState(this.editingCell);
-			
+
 			return state != null && state.style['html'] == 1;
 		};
 
@@ -15967,7 +15967,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.graph.getSelectedElement(),
 				'TABLE', this.textarea) != null;
 		};
-		
+
 		/**
 		 * Returns true if text is selected.
 		 */
@@ -15978,7 +15978,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		    if (window.getSelection)
 			{
 		        txt = window.getSelection();
-		    } 
+		    }
 			else if (document.getSelection)
 			{
 		        txt = document.getSelection();
@@ -16003,16 +16003,16 @@ if (typeof mxVertexHandler !== 'undefined')
 			var tabNode = Graph.createTabNode(spaces);
 			range.insertNode(tabNode);
 	        range.setStartAfter(tabNode);
-	        range.setEndAfter(tabNode); 
+	        range.setEndAfter(tabNode);
 	        sel.removeAllRanges();
 	        sel.addRange(range);
 		};
-		
+
 		/**
 		 * Sets the alignment of the current selected cell. This sets the
 		 * alignment in the cell style, removes all alignment within the
 		 * text and invokes the built-in alignment function.
-		 * 
+		 *
 		 * Only the built-in function is invoked if shift is pressed or
 		 * if table cells are selected and shift is not pressed.
 		 */
@@ -16026,12 +16026,12 @@ if (typeof mxVertexHandler !== 'undefined')
 					mxConstants.DEFAULT_TEXT_DIRECTION);
 				var vertical = dir != null && dir.substring(0, 9) == 'vertical-';
 				var shiftPressed = evt != null && mxEvent.isShiftDown(evt);
-				
+
 				if (shiftPressed || (window.getSelection != null &&
 					window.getSelection().containsNode != null))
 				{
 					var allSelected = true;
-					
+
 					this.graph.processElements(this.textarea, function(node)
 					{
 						if (shiftPressed || vertical ||
@@ -16045,20 +16045,20 @@ if (typeof mxVertexHandler !== 'undefined')
 							allSelected = false;
 						}
 					});
-					
+
 					if (allSelected || vertical)
 					{
 						this.graph.cellEditor.setAlign(align);
 					}
 				}
-				
+
 				if (!vertical)
 				{
 					document.execCommand('justify' + align.toLowerCase(), false, null);
 				}
 			}
 		};
-		
+
 		/**
 		 * Creates the keyboard event handler for the current graph and history.
 		 */
@@ -16067,16 +16067,16 @@ if (typeof mxVertexHandler !== 'undefined')
 		    if (window.getSelection)
 		    {
 		        var sel = window.getSelection();
-		        
+
 		        if (sel.getRangeAt && sel.rangeCount)
 		        {
 		            var ranges = [];
-		            
+
 		            for (var i = 0, len = sel.rangeCount; i < len; ++i)
 		            {
 		                ranges.push(sel.getRangeAt(i));
 		            }
-		            
+
 		            return ranges;
 		        }
 		    }
@@ -16084,10 +16084,10 @@ if (typeof mxVertexHandler !== 'undefined')
 		    {
 		        return document.selection.createRange();
 		    }
-		    
+
 		    return null;
 		};
-	
+
 		/**
 		 * Creates the keyboard event handler for the current graph and history.
 		 */
@@ -16101,7 +16101,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					{
 						sel = window.getSelection();
 						sel.removeAllRanges();
-		
+
 						for (var i = 0, len = savedSel.length; i < len; ++i)
 						{
 							sel.addRange(savedSel[i]);
@@ -16131,10 +16131,10 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				state.text.replaceLinefeeds = mxUtils.getValue(state.style, 'nl2Br', '1') != '0';
 			}
-			
+
 			mxCellRendererInitializeLabel.apply(this, arguments);
 		};
-	
+
 		var mxConstraintHandlerUpdate = mxConstraintHandler.prototype.update;
 		mxConstraintHandler.prototype.update = function(me, source)
 		{
@@ -16147,17 +16147,17 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.reset();
 			}
 		};
-	
+
 		/**
 		 * No dashed shapes.
 		 */
 		mxGuide.prototype.createGuideShape = function(horizontal)
 		{
 			var guide = new mxPolyline([], mxConstants.GUIDE_COLOR, mxConstants.GUIDE_STROKEWIDTH);
-			
+
 			return guide;
 		};
-		
+
 		/**
 		 * HTML in-place editor
 		 */
@@ -16197,13 +16197,13 @@ if (typeof mxVertexHandler !== 'undefined')
 			this.textarea.style.colorScheme =
 				(this.graph.getAdaptiveColors() == 'none') ?
 					'light' : '';
-			
+
 			// Toggles markup vs wysiwyg mode
 			this.codeViewMode = false;
-			
+
 			// Stores current selection range when switching between markup and code
 			this.switchSelectionState = null;
-			
+
 			// Selects editing cell
 			this.graph.setSelectionCell(cell);
 
@@ -16216,16 +16216,16 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.resize();
 			}
 		}
-		
+
 		mxCellEditor.prototype.toggleViewMode = function()
 		{
 			var state = this.graph.view.getState(this.editingCell);
-			
+
 			if (state != null)
 			{
 				var nl2Br = state != null && mxUtils.getValue(state.style, 'nl2Br', '1') != '0';
 				var tmp = this.saveSelection();
-				
+
 				if (!this.codeViewMode)
 				{
 					// Clears the initial empty label on the first keystroke
@@ -16234,24 +16234,24 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.clearOnChange = false;
 						this.textarea.innerText = '';
 					}
-					
+
 					// Removes newlines from HTML and converts breaks to newlines
 					// to match the HTML output in plain text
 					Graph.removeLightDarkColors(this.textarea, Graph.backupStyleAttribute);
 					var content = mxUtils.htmlEntities(this.textarea.innerHTML);
-		
+
 				    // Workaround for trailing line breaks being ignored in the editor
 					if (document.documentMode != 8)
 					{
 						content = mxUtils.replaceTrailingNewlines(content, '<div><br></div>');
 					}
-					
+
 				    content = Graph.sanitizeHtml((nl2Br) ? content.replace(/\n/g, '').
 						replace(/&lt;br\s*.?&gt;/g, '<br>') : content, true);
 					this.textarea.className = 'mxCellEditor mxPlainTextEditor';
-					
+
 					var size = mxConstants.DEFAULT_FONTSIZE;
-					
+
 					this.textarea.style.lineHeight = (mxConstants.ABSOLUTE_LINE_HEIGHT) ?
 						Math.round(size * mxConstants.LINE_HEIGHT) + 'px' : mxConstants.LINE_HEIGHT;
 					this.textarea.style.fontSize = Math.round(size) + 'px';
@@ -16261,31 +16261,31 @@ if (typeof mxVertexHandler !== 'undefined')
 					this.textarea.style.fontFamily = mxConstants.DEFAULT_FONTFAMILY;
 					this.textarea.style.textAlign = 'left';
 					this.textarea.style.width = '';
-					
+
 					// Adds padding to make cursor visible with borders
 					this.textarea.style.padding = '2px';
-					
+
 					if (this.textarea.innerHTML != content)
 					{
 						this.textarea.innerHTML = content;
 					}
-		
+
 					this.codeViewMode = true;
 				}
 				else
 				{
 					Graph.removeLightDarkColors(this.textarea, Graph.backupStyleAttribute);
 					var content = mxUtils.extractTextWithWhitespace(this.textarea.childNodes);
-				    
+
 					// Strips trailing line break
 				    if (content.length > 0 && content.charAt(content.length - 1) == '\n')
 				    {
-				    	content = content.substring(0, content.length - 1);
+					content = content.substring(0, content.length - 1);
 				    }
-				    
+
 					content = Graph.sanitizeHtml((nl2Br) ? content.replace(/\n/g, '<br/>') : content, true)
 					this.textarea.className = 'mxCellEditor geContentEditable';
-					
+
 					var size = mxUtils.getValue(state.style, mxConstants.STYLE_FONTSIZE, mxConstants.DEFAULT_FONTSIZE);
 					var family = mxUtils.getValue(state.style, mxConstants.STYLE_FONTFAMILY, mxConstants.DEFAULT_FONTFAMILY);
 					var align = mxUtils.getValue(state.style, mxConstants.STYLE_ALIGN, mxConstants.ALIGN_LEFT);
@@ -16294,19 +16294,19 @@ if (typeof mxVertexHandler !== 'undefined')
 					var italic = (mxUtils.getValue(state.style, mxConstants.STYLE_FONTSTYLE, 0) &
 							mxConstants.FONT_ITALIC) == mxConstants.FONT_ITALIC;
 					var txtDecor = [];
-					
+
 					if ((mxUtils.getValue(state.style, mxConstants.STYLE_FONTSTYLE, 0) &
 							mxConstants.FONT_UNDERLINE) == mxConstants.FONT_UNDERLINE)
 					{
 						txtDecor.push('underline');
 					}
-					
+
 					if ((mxUtils.getValue(state.style, mxConstants.STYLE_FONTSTYLE, 0) &
 							mxConstants.FONT_STRIKETHROUGH) == mxConstants.FONT_STRIKETHROUGH)
 					{
 						txtDecor.push('line-through');
 					}
-					
+
 					this.textarea.style.lineHeight = (mxConstants.ABSOLUTE_LINE_HEIGHT) ? Math.round(size * mxConstants.LINE_HEIGHT) + 'px' : mxConstants.LINE_HEIGHT;
 					this.textarea.style.fontSize = Math.round(size) + 'px';
 					this.textarea.style.textDecoration = txtDecor.join(' ');
@@ -16315,87 +16315,87 @@ if (typeof mxVertexHandler !== 'undefined')
 					this.textarea.style.fontFamily = family;
 					this.textarea.style.textAlign = align;
 					this.textarea.style.padding = '0px';
-					
+
 					if (this.textarea.innerHTML != content)
 					{
 						this.textarea.innerHTML = content;
-						
+
 						if (this.textarea.innerHTML.length == 0)
 						{
 							this.textarea.innerHTML = this.getEmptyLabelText();
 							this.clearOnChange = this.textarea.innerHTML.length > 0;
 						}
 					}
-		
+
 					Graph.addLightDarkColors(this.textarea, Graph.backupStyleAttribute,
 						this.graph.getAdaptiveColors() == 'simple')
 					this.codeViewMode = false;
 				}
-				
+
 				this.textarea.focus();
-			
+
 				if (this.switchSelectionState != null)
 				{
 					this.restoreSelection(this.switchSelectionState);
 				}
-				
+
 				this.switchSelectionState = tmp;
 				this.resize();
 			}
 		};
-		
+
 		var mxCellEditorResize = mxCellEditor.prototype.resize;
 		mxCellEditor.prototype.resize = function(state, trigger)
 		{
 			if (this.textarea != null)
 			{
 				var state = this.graph.getView().getState(this.editingCell);
-				
+
 				if (this.codeViewMode && state != null)
 				{
 					var scale = state.view.scale;
 					this.bounds = mxRectangle.fromRectangle(state);
-					
+
 					// General placement of code editor if cell has no size
 					// LATER: Fix HTML editor bounds for edge labels
 					if (this.bounds.width == 0 && this.bounds.height == 0)
 					{
 						this.bounds.width = 160 * scale;
 						this.bounds.height = 60 * scale;
-						
+
 						var m = (state.text != null) ? state.text.margin : null;
-						
+
 						if (m == null)
 						{
 							m = mxUtils.getAlignmentAsPoint(mxUtils.getValue(state.style, mxConstants.STYLE_ALIGN, mxConstants.ALIGN_CENTER),
 									mxUtils.getValue(state.style, mxConstants.STYLE_VERTICAL_ALIGN, mxConstants.ALIGN_MIDDLE));
 						}
-						
+
 						this.bounds.x += m.x * this.bounds.width;
 						this.bounds.y += m.y * this.bounds.height;
 					}
-		
+
 					this.textarea.style.width = Math.round((this.bounds.width - 4) / scale) + 'px';
 					this.textarea.style.height = Math.round((this.bounds.height - 4) / scale) + 'px';
 					this.textarea.style.overflow = 'auto';
-		
+
 					// Adds scrollbar offset if visible
 					if (this.textarea.clientHeight < this.textarea.offsetHeight)
 					{
 						this.textarea.style.height = Math.round((this.bounds.height / scale)) + (this.textarea.offsetHeight - this.textarea.clientHeight) + 'px';
 						this.bounds.height = parseInt(this.textarea.style.height) * scale;
 					}
-					
+
 					if (this.textarea.clientWidth < this.textarea.offsetWidth)
 					{
 						this.textarea.style.width = Math.round((this.bounds.width / scale)) + (this.textarea.offsetWidth - this.textarea.clientWidth) + 'px';
 						this.bounds.width = parseInt(this.textarea.style.width) * scale;
 					}
-									
+
 					this.textarea.style.left = Math.round(this.bounds.x) + 'px';
 					this.textarea.style.top = Math.round(this.bounds.y) + 'px';
-		
-					mxUtils.setPrefixedStyle(this.textarea.style, 'transform', 'scale(' + scale + ',' + scale + ')');	
+
+					mxUtils.setPrefixedStyle(this.textarea.style, 'transform', 'scale(' + scale + ',' + scale + ')');
 				}
 				else if (state != null && this.graph.isAutosizeTextState(state))
 				{
@@ -16541,12 +16541,12 @@ if (typeof mxVertexHandler !== 'undefined')
 			else
 			{
 				var result = this.graph.getEditingValue(state.cell, trigger)
-			
+
 				if (mxUtils.getValue(state.style, 'nl2Br', '1') == '1')
 				{
 					result = result.replace(/\n/g, '<br/>');
 				}
-				
+
 				return Graph.sanitizeHtml(result, true);
 			}
 		};
@@ -16562,7 +16562,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					this.graph.getAdaptiveColors() == 'simple')
 			}
 		};
-		
+
 		mxCellEditorGetCurrentValue = mxCellEditor.prototype.getCurrentValue;
 		mxCellEditor.prototype.getCurrentValue = function(state)
 		{
@@ -16595,11 +16595,11 @@ if (typeof mxVertexHandler !== 'undefined')
 				{
 					result = result.replace(/\r\n/g, '').replace(/\n/g, '');
 				}
-				
+
 				return result;
 			}
 		};
-	
+
 		var mxCellEditorStopEditing = mxCellEditor.prototype.stopEditing;
 		mxCellEditor.prototype.stopEditing = function(cancel)
 		{
@@ -16608,13 +16608,13 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				this.toggleViewMode();
 			}
-			
+
 			mxCellEditorStopEditing.apply(this, arguments);
-			
+
 			// Tries to move focus back to container after editing if possible
 			this.focusContainer();
 		};
-		
+
 		mxCellEditor.prototype.focusContainer = function()
 		{
 			try
@@ -16626,17 +16626,17 @@ if (typeof mxVertexHandler !== 'undefined')
 				// ignore
 			}
 		};
-	
+
 		var mxCellEditorApplyValue = mxCellEditor.prototype.applyValue;
 		mxCellEditor.prototype.applyValue = function(state, value)
 		{
 			// Removes empty relative child labels in edges
 			this.graph.getModel().beginUpdate();
-			
+
 			try
 			{
 				mxCellEditorApplyValue.apply(this, arguments);
-				
+
 				if (value == '' && this.graph.isCellDeletable(state.cell) &&
 					this.graph.model.getChildCount(state.cell) == 0 &&
 					this.graph.isTransparentState(state))
@@ -16649,7 +16649,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.graph.getModel().endUpdate();
 			}
 		};
-		
+
 		/**
 		 * Returns the background color to be used for the editing box. This returns
 		 * the label background for edge labels and null for all other cases.
@@ -16662,10 +16662,10 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				color = null;
 			}
-			
+
 			return color;
 		};
-				
+
 		/**
 		 * Returns the border color to be used for the editing box. This returns
 		 * the label border for edge labels and null for all other cases.
@@ -16678,20 +16678,20 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				color = null;
 			}
-			
+
 			return color;
 		};
-		
+
 		/**
 		 * Returns the minimum editing size.
 		 */
 		mxCellEditor.prototype.getMinimumSize = function(state)
 		{
 			var scale = this.graph.getView().scale;
-			
+
 			return new mxRectangle(0, 0, (state.text == null) ? 30 :  state.text.size * scale + 20, 30);
 		};
-		
+
 		/**
 		 * Hold Alt to ignore drop target.
 		 */
@@ -16711,36 +16711,36 @@ if (typeof mxVertexHandler !== 'undefined')
 			hint.className = 'geHint';
 			hint.style.whiteSpace = 'nowrap';
 			hint.style.position = 'absolute';
-			
+
 			return hint;
 		};
-		
+
 		/**
 		 * Format pixels in the given unit
 		 */
-		function formatHintText(pixels, unit) 
+		function formatHintText(pixels, unit)
 		{
-		    switch(unit) 
+		    switch(unit)
 		    {
 		        case mxConstants.POINTS:
 		            return pixels;
 		        case mxConstants.MILLIMETERS:
 		            return (pixels / mxConstants.PIXELS_PER_MM).toFixed(1);
 				case mxConstants.METERS:
-            		return (pixels / (mxConstants.PIXELS_PER_MM * 1000)).toFixed(4);
+		return (pixels / (mxConstants.PIXELS_PER_MM * 1000)).toFixed(4);
 		        case mxConstants.INCHES:
 		            return (pixels / mxConstants.PIXELS_PER_INCH).toFixed(3);
 		    }
 		};
-		
+
 		/**
 		 * Format pixels in the given unit
 		 */
-		mxGraphView.prototype.formatUnitText = function(pixels) 
+		mxGraphView.prototype.formatUnitText = function(pixels)
 		{
 			return pixels? formatHintText(pixels, this.unit) : pixels;
 		};
-		
+
 		/**
 		 * Updates the hint for the current operation.
 		 */
@@ -16753,22 +16753,22 @@ if (typeof mxVertexHandler !== 'undefined')
 					this.hint = createHint();
 					this.graph.container.appendChild(this.hint);
 				}
-	
+
 				var t = this.graph.view.translate;
 				var s = this.graph.view.scale;
 				var x = this.roundLength((this.bounds.x + this.currentDx) / s - t.x);
 				var y = this.roundLength((this.bounds.y + this.currentDy) / s - t.y);
 				var unit = this.graph.view.unit;
-				
+
 				this.hint.innerHTML = formatHintText(x, unit) + ', ' + formatHintText(y, unit);
-				
+
 				this.hint.style.left = (this.pBounds.x + this.currentDx +
 					Math.round((this.pBounds.width - this.hint.clientWidth) / 2)) + 'px';
 				this.hint.style.top = (this.pBounds.y + this.currentDy +
 					this.pBounds.height + Editor.hintOffset) + 'px';
 			}
 		};
-	
+
 		/**
 		 * Updates the hint for the current operation.
 		 */
@@ -16784,7 +16784,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.hint = null;
 			}
 		};
-		
+
 		/**
 		 * Overridden to allow for shrinking pools when lanes are resized.
 		 */
@@ -16793,23 +16793,23 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			stackLayoutResizeCell.apply(this, arguments);
 			var style = this.graph.getCellStyle(cell);
-				
+
 			if (style['childLayout'] == null)
 			{
 				var parent = this.graph.model.getParent(cell);
 				var geo = (parent != null) ? this.graph.getCellGeometry(parent) : null;
-			
+
 				if (geo != null)
 				{
 					style = this.graph.getCellStyle(parent);
-					
+
 					if (style['childLayout'] == 'stackLayout')
 					{
 						var border = parseFloat(mxUtils.getValue(style, 'stackBorder', mxStackLayout.prototype.border));
 						var horizontal = mxUtils.getValue(style, 'horizontalStack', '1') == '1';
 						var start = this.graph.getActualStartSize(parent);
 						geo = geo.clone();
-						
+
 						if (horizontal)
 						{
 							geo.height = bounds.height + start.y + start.height + 2 * border;
@@ -16818,8 +16818,8 @@ if (typeof mxVertexHandler !== 'undefined')
 						{
 							geo.width = bounds.width + start.x + start.width + 2 * border;
 						}
-						
-						this.graph.model.setGeometry(parent, geo);			
+
+						this.graph.model.setGeometry(parent, geo);
 					}
 				}
 			}
@@ -16835,7 +16835,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			var dict = new mxDictionary();
 			var model = this.graph.model;
 			var result = [];
-			
+
 			function addCell(cell)
 			{
 				if (!dict.get(cell))
@@ -16844,11 +16844,11 @@ if (typeof mxVertexHandler !== 'undefined')
 					result.push(cell);
 				}
 			};
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				var cell = cells[i];
-				
+
 				if (this.graph.isTableCell(cell))
 				{
 					addCell(model.getParent(model.getParent(cell)));
@@ -16857,10 +16857,10 @@ if (typeof mxVertexHandler !== 'undefined')
 				{
 					addCell(model.getParent(cell));
 				}
-				
+
 				addCell(cell);
 			}
-			
+
 			return result;
 		};
 
@@ -16874,7 +16874,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				!mxEvent.isControlDown(me.getEvent()) &&
 				!mxEvent.isShiftDown(me.getEvent());
 		};
-		
+
 		/**
 		 * Forces preview for title size in tables, table rows, table cells and swimlanes.
 		 */
@@ -16893,13 +16893,13 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxVertexHandler.prototype.createParentHighlightShape = function(bounds)
 		{
 			var shape = vertexHandlerCreateParentHighlightShape.apply(this, arguments);
-			
+
 			shape.stroke = '#C0C0C0';
 			shape.strokewidth = 1;
-			
+
 			return shape;
 		};
-		
+
 		/**
 		 * Creates the shape used to draw the selection border.
 		 */
@@ -16907,10 +16907,10 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxEdgeHandler.prototype.createParentHighlightShape = function(bounds)
 		{
 			var shape = edgeHandlerCreateParentHighlightShape.apply(this, arguments);
-			
+
 			shape.stroke = '#C0C0C0';
 			shape.strokewidth = 1;
-			
+
 			return shape;
 		};
 
@@ -16921,11 +16921,11 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxVertexHandler.prototype.getRotationHandlePosition = function()
 		{
 			var padding = this.getHandlePadding();
-			
+
 			return new mxPoint(this.bounds.x + this.bounds.width - this.rotationHandleVSpacing + padding.x / 2,
 				this.bounds.y + this.rotationHandleVSpacing - padding.y / 2)
 		};
-	
+
 		/**
 		 * Enables recursive resize for groups.
 		 */
@@ -16934,7 +16934,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			return this.graph.isRecursiveVertexResize(state) &&
 				!mxEvent.isAltDown(me.getEvent());
 		};
-		
+
 		/**
 		 * Enables centered resize events.
 		 */
@@ -17005,7 +17005,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				!this.graph.isTableCell(this.state.cell) &&
 				!this.graph.isTableRow(this.state.cell);
 		};
-		
+
 		/**
 		 * Hides rotation handle for table cells and rows.
 		 */
@@ -17017,14 +17017,14 @@ if (typeof mxVertexHandler !== 'undefined')
 				(!this.graph.isTable(this.state.cell) ||
 				this.graph.isCellSelected(this.state.cell)));
 		};
-				
+
 		/**
 		 * Adds selection border inset for table cells and rows.
 		 */
 		mxVertexHandler.prototype.getSelectionBorderInset = function()
 		{
 			var result = 0;
-			
+
 			if (this.graph.isTableRow(this.state.cell))
 			{
 				result = 1;
@@ -17033,10 +17033,10 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				result = 2;
 			}
-			
+
 			return result;
 		};
-		
+
 		/**
 		 * Adds custom handles for table cells.
 		 */
@@ -17046,7 +17046,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			return vertexHandlerGetSelectionBorderBounds.apply(this, arguments).grow(
 					-this.getSelectionBorderInset());
 		};
-		
+
 		var TableLineShape = null;
 
 		/**
@@ -17062,7 +17062,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			}
 
 			var handles = vertexHandlerCreateCustomHandles.apply(this, arguments);
-			
+
 			if (this.graph.isTable(this.state.cell) && this.graph.isCellMovable(this.state.cell))
 			{
 				var self = this;
@@ -17073,7 +17073,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				var sel = this.selectionBorder;
 				var x0 = this.state.origin.x + graph.view.translate.x;
 				var y0 = this.state.origin.y + graph.view.translate.y;
-				
+
 				if (handles == null)
 				{
 					handles = [];
@@ -17092,7 +17092,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 					return result;
 				};
-				
+
 				// Adds handles for rows and columns
 				var rows = graph.view.getCellStates(model.getChildCells(this.state.cell, true));
 
@@ -17101,7 +17101,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					var cols = model.getChildCells(rows[0].cell, true);
 					var colLines = graph.getTableLines(this.state.cell, false, true);
 					var rowLines = graph.getTableLines(this.state.cell, true, false);
-					
+
 					// Adds row height handles
 					for (var i = 0; i < rows.length; i++)
 					{
@@ -17115,7 +17115,7 @@ if (typeof mxVertexHandler !== 'undefined')
 								var nextRow = (index < rows.length - 1) ? rows[index + 1] : null;
 								var ngeo = (nextRow != null) ? graph.getCellGeometry(nextRow.cell) : null;
 								var ng = (ngeo != null && ngeo.alternateBounds != null) ? ngeo.alternateBounds : ngeo;
-								
+
 								var shape = (rowLines[index] != null) ?
 									new TableLineShape(rowLines[index], mxConstants.NONE, 1) :
 									new mxLine(new mxRectangle(), mxConstants.NONE, 1, false);
@@ -17125,10 +17125,10 @@ if (typeof mxVertexHandler !== 'undefined')
 								handle = new mxHandle(rowState, 'row-resize', null, shape);
 								handle.tableHandle = true;
 								var dy = 0;
-		
+
 								handle.shape.node.parentNode.insertBefore(handle.shape.node,
 									handle.shape.node.parentNode.firstChild);
-								
+
 								handle.redraw = function()
 								{
 									if (this.shape != null)
@@ -17154,7 +17154,7 @@ if (typeof mxVertexHandler !== 'undefined')
 										this.shape.redraw();
 									}
 								};
-								
+
 								handle.setPosition = function(bounds, pt, me)
 								{
 									dy = Math.max(Graph.minTableRowHeight - bounds.height,
@@ -17197,13 +17197,13 @@ if (typeof mxVertexHandler !== 'undefined')
 
 									dy = 0;
 								};
-								
+
 								handle.reset = function()
 								{
 									dy = 0;
 								};
 							}
-							
+
 							handles.push(handle);
 						}))(i);
 					}
@@ -17231,7 +17231,7 @@ if (typeof mxVertexHandler !== 'undefined')
 							var nextCol = (index < cols.length - 1) ? cols[index + 1] : null;
 							var ngeo = (nextCol != null) ? graph.getCellGeometry(nextCol) : null;
 							var ng = (ngeo != null && ngeo.alternateBounds != null) ? ngeo.alternateBounds : ngeo;
-							
+
 							var shape = (colLines[index] != null) ?
 								new TableLineShape(colLines[index], mxConstants.NONE, 1) :
 								new mxLine(new mxRectangle(), mxConstants.NONE, 1, true);
@@ -17242,7 +17242,7 @@ if (typeof mxVertexHandler !== 'undefined')
 							var handle = new mxHandle(colState, 'col-resize', null, shape);
 							handle.tableHandle = true;
 							var dx = 0;
-							
+
 							handle.shape.node.parentNode.insertBefore(handle.shape.node,
 								handle.shape.node.parentNode.firstChild);
 
@@ -17267,11 +17267,11 @@ if (typeof mxVertexHandler !== 'undefined')
 										this.shape.bounds.height = tableState.height - ((index == cols.length - 1) ?
 											0 : (start.height + start.y) * s);
 									}
-									
+
 									this.shape.redraw();
 								}
 							};
-							
+
 							handle.setPosition = function(bounds, pt, me)
 							{
 								dx = Math.max(Graph.minTableColumnWidth - g.width,
@@ -17320,18 +17320,18 @@ if (typeof mxVertexHandler !== 'undefined')
 							{
 								// do nothing
 							};
-							
+
 							handle.reset = function()
 							{
 								dx = 0;
 							};
-							
+
 							handles.push(handle);
 						}))(i);
 					}
 				}
 			}
-			
+
 			// Adds lock-toggle handle whenever the lockedGroup style key is
 			// present (renders a lock icon when locked, unlock icon when not).
 			if (this.graph.hasLockedGroupStyle(this.state.cell) &&
@@ -17432,7 +17432,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-			
+
 			if (this.cornerHandles != null)
 			{
 				for (var i = 0; i < this.cornerHandles.length; i++)
@@ -17444,7 +17444,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 		/**
 		 * Function: isMoveHandlesVisible
-		 * 
+		 *
 		 * Initializes the shapes required for this vertex handler.
 		 */
 		mxVertexHandler.prototype.isMoveHandlesVisible = function()
@@ -17479,12 +17479,12 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.moveHandles[i].parentNode.removeChild(this.moveHandles[i]);
 					}
 				}
-				
+
 				this.moveHandles = null;
 			}
 
 		};
-		
+
 		/**
 		 * Creates or updates special handles for moving rows.
 		 */
@@ -17493,7 +17493,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			var graph = this.graph;
 			var model = graph.model;
 			var handles = [];
-			
+
 			for (var i = 0; i < model.getChildCount(this.state.cell); i++)
 			{
 				(mxUtils.bind(this, function(rowState)
@@ -17513,13 +17513,13 @@ if (typeof mxVertexHandler !== 'undefined')
 						{
 							this.graph.popupMenuHandler.hideMenu();
 							this.graph.stopEditing(false);
-							
+
 							if (this.graph.isToggleEvent(evt) ||
 								!this.graph.isCellSelected(rowState.cell))
 							{
 								this.graph.selectCellForEvent(rowState.cell, evt);
 							}
-							
+
 							if (!mxEvent.isPopupTrigger(evt))
 							{
 								this.graph.graphHandler.start(this.state.cell,
@@ -17529,7 +17529,7 @@ if (typeof mxVertexHandler !== 'undefined')
 								this.graph.isMouseTrigger = mxEvent.isMouseEvent(evt);
 								this.graph.isMouseDown = true;
 							}
-							
+
 							mxEvent.consume(evt);
 						}), null, mxUtils.bind(this, function(evt)
 						{
@@ -17540,7 +17540,7 @@ if (typeof mxVertexHandler !== 'undefined')
 								mxEvent.consume(evt);
 							}
 						}));
-						
+
 						handles.push(moveHandle);
 					}
 					else
@@ -17555,7 +17555,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 		/**
 		 * Function: destroyMoveHandles
-		 * 
+		 *
 		 * Destroys the handler and all its resources and DOM nodes.
 		 */
 		mxVertexHandler.prototype.destroyMoveHandles = function()
@@ -17569,14 +17569,14 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.moveHandles[i].destroy();
 					}
 				}
-				
+
 				this.moveHandles = null;
 			}
 		};
 
 		/**
 		 * Function: destroyCornerHandles
-		 * 
+		 *
 		 * Destroys the handler and all its resources and DOM nodes.
 		 */
 		mxVertexHandler.prototype.destroyCornerHandles = function()
@@ -17591,7 +17591,7 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.cornerHandles[i].node.parentNode.removeChild(this.cornerHandles[i].node);
 					}
 				}
-				
+
 				this.cornerHandles = null;
 			}
 		};
@@ -17618,7 +17618,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				(this.graph.isTableCell(this.state.cell) ||
 				this.graph.isTableRow(this.state.cell)))
 			{
-				this.cornerHandles = []; 
+				this.cornerHandles = [];
 
 				for (var i = 0; i < 4; i++)
 				{
@@ -17635,7 +17635,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				this.refreshMoveHandles();
 			}
-			
+
 			var link = this.graph.getLinkForCell(this.state.cell);
 			var links = this.graph.getLinksForState(this.state);
 			this.updateLinkHint(link, links);
@@ -17656,11 +17656,11 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				name = mxConstants.SHAPE_RECTANGLE;
 			}
-			
+
 			// Checks if custom handles are overlapping with the shape border
 			var handlePadding = this.graph.isTable(this.state.cell) ||
 				this.graph.cellEditor.getEditingCell() == this.state.cell;
-			
+
 			if (!handlePadding)
 			{
 				if (this.customHandles != null)
@@ -17674,7 +17674,7 @@ if (typeof mxVertexHandler !== 'undefined')
 							var b = this.customHandles[i].shape.bounds;
 							var px = b.getCenterX();
 							var py = b.getCenterY();
-							
+
 							if ((Math.abs(this.state.x - px) < b.width / 2) ||
 								(Math.abs(this.state.y - py) < b.height / 2) ||
 								(Math.abs(this.state.x + this.state.width - px) < b.width / 2) ||
@@ -17687,18 +17687,18 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-			
+
 			if (handlePadding && this.sizers != null &&
 				this.sizers.length > 0 && this.sizers[0] != null)
 			{
 				tol /= 2;
-				
+
 				// Makes room for row move handle
 				if (this.graph.isTable(this.state.cell))
 				{
 					tol += 7;
 				}
-				
+
 				result.x = this.sizers[0].bounds.width + tol;
 				result.y = this.sizers[0].bounds.height + tol;
 			}
@@ -17706,7 +17706,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				result = vertexHandlerGetHandlePadding.apply(this, arguments);
 			}
-			
+
 			return result;
 		};
 
@@ -17722,7 +17722,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					this.hint = createHint();
 					this.state.view.graph.container.appendChild(this.hint);
 				}
-	
+
 				if (this.index == mxEvent.ROTATION_HANDLE)
 				{
 					this.hint.innerHTML = this.currentAlpha + '&deg;';
@@ -17731,35 +17731,35 @@ if (typeof mxVertexHandler !== 'undefined')
 				{
 					var s = this.state.view.scale;
 					var unit = this.state.view.unit;
-					this.hint.innerHTML = formatHintText(this.roundLength(this.bounds.width / s), unit) + ' x ' + 
+					this.hint.innerHTML = formatHintText(this.roundLength(this.bounds.width / s), unit) + ' x ' +
 						formatHintText(this.roundLength(this.bounds.height / s), unit);
 				}
-				
+
 				var rot = (this.currentAlpha != null) ? this.currentAlpha : this.state.style[mxConstants.STYLE_ROTATION] || '0';
 				var bb = mxUtils.getBoundingBox(this.bounds, rot);
-				
+
 				if (bb == null)
 				{
 					bb = this.bounds;
 				}
-				
+
 				this.hint.style.left = bb.x + Math.round((bb.width - this.hint.clientWidth) / 2) + 'px';
 				this.hint.style.top = (bb.y + bb.height + Editor.hintOffset) + 'px';
-				
+
 				if (this.linkHint != null)
 				{
 					this.linkHint.style.display = 'none';
 				}
 			}
 		};
-	
+
 		/**
 		 * Updates the hint for the current operation.
 		 */
 		mxVertexHandler.prototype.removeHint = function()
 		{
 			mxGraphHandler.prototype.removeHint.apply(this, arguments);
-			
+
 			if (this.linkHint != null)
 			{
 				this.linkHint.style.display = '';
@@ -17786,14 +17786,14 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxEdgeHandler.prototype.mouseMove = function(sender, me)
 		{
 			edgeHandlerMouseMove.apply(this, arguments);
-			
+
 			if (this.linkHint != null && this.linkHint.style.display != 'none' &&
 				this.graph.graphHandler != null && this.graph.graphHandler.first != null)
 			{
 				this.linkHint.style.display = 'none';
 			}
 		}
-		
+
 		/**
 		 * Hides link hint while moving cells.
 		 */
@@ -17801,14 +17801,14 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxEdgeHandler.prototype.mouseUp = function(sender, me)
 		{
 			edgeHandlerMouseUp.apply(this, arguments);
-			
+
 			if (this.linkHint != null && this.linkHint.style.display == 'none' &&
 				this.graph.getSelectionCount() == 1)
 			{
 				this.linkHint.style.display = '';
 			}
 		}
-	
+
 		/**
 		 * Updates the hint for the current operation.
 		 */
@@ -17819,7 +17819,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.hint = createHint();
 				this.state.view.graph.container.appendChild(this.hint);
 			}
-	
+
 			var t = this.graph.view.translate;
 			var s = this.graph.view.scale;
 			var x = this.roundLength(point.x / s - t.x);
@@ -17835,7 +17835,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.hint.innerHTML += ' (' + ((unit == mxConstants.POINTS) ?
 					Math.round(edge.length / s) : formatHintText(
 						edge.length / s, unit)) + ')';
-			}			
+			}
 
 			if (this.isSource || this.isTarget)
 			{
@@ -17851,10 +17851,10 @@ if (typeof mxVertexHandler !== 'undefined')
 					this.hint.style.visibility = 'hidden';
 				}
 			}
-			
+
 			this.hint.style.left = Math.round(me.getGraphX() - this.hint.clientWidth / 2) + 'px';
 			this.hint.style.top = (Math.max(me.getGraphY(), point.y) + Editor.hintOffset) + 'px';
-			
+
 			if (this.linkHint != null)
 			{
 				this.linkHint.style.display = 'none';
@@ -17882,7 +17882,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		 * Updates the hint for the current operation.
 		 */
 		mxEdgeHandler.prototype.removeHint = mxVertexHandler.prototype.removeHint;
-	
+
 		/**
 		 * Defines the handles for the UI. Uses data-URIs to speed-up loading time where supported.
 		 */
@@ -17917,7 +17917,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			'<path stroke="' + HoverIcons.prototype.arrowFill + '" stroke-width="0.7" fill="' + HoverIcons.prototype.arrowFill +
 				'" d="M18 8h-1V6c0-2.76-2.24-5-5-5-2.28 0-4.27 .54-4.84 2.75-.14.54.18 1.08.72 1.22.53.14 1.08-.18 1.22-.72C9.44 3.93 10.63 3 12 3c1.65 0 3 1.35 3 3v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>',
 				24, 24);
-	
+
 		mxConstraintHandler.prototype.pointImage = Graph.createSvgImage(5, 5,
 			'<path d="m 0 0 L 5 5 M 0 5 L 5 0" stroke-width="2" style="stroke-opacity:0.4" stroke="#ffffff"/>' +
 			'<path d="m 0 0 L 5 5 M 0 5 L 5 0" stroke="' + HoverIcons.prototype.arrowFill + '"/>');
@@ -17928,7 +17928,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxVertexHandler.prototype.rowHandleImage = Graph.createSvgImage(14, 12,
 			'<rect x="2" y="2" width="10" height="3" stroke-width="1" stroke="#ffffff" fill="' + HoverIcons.prototype.arrowFill + '"/>' +
 			'<rect x="2" y="7" width="10" height="3" stroke-width="1" stroke="#ffffff" fill="' + HoverIcons.prototype.arrowFill + '"/>');
-		
+
 		mxEdgeHandler.prototype.handleImage = HoverIcons.prototype.mainHandle;
 		mxEdgeHandler.prototype.endHandleImage = HoverIcons.prototype.endMainHandle;
 		mxEdgeHandler.prototype.terminalHandleImage = HoverIcons.prototype.terminalHandle;
@@ -17938,7 +17938,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxEdgeHandler.prototype.endFixedHandleImage = HoverIcons.prototype.endFixedHandle;
 		mxEdgeHandler.prototype.labelHandleImage = HoverIcons.prototype.secondaryHandle;
 		mxOutline.prototype.sizerImage = HoverIcons.prototype.mainHandle;
-		
+
 		if (window.Sidebar != null)
 		{
 			Sidebar.prototype.triangleUp = HoverIcons.prototype.triangleUp;
@@ -17955,15 +17955,15 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxVertexHandler.prototype.livePreview = true;
 		mxGraphHandler.prototype.maxLivePreview = 32;
 		mxGraphHandler.prototype.previewColor = 'light-dark(#000000, #cccccc)';
-		
+
 		// Increases default rubberband opacity (default is 20)
 		mxRubberband.prototype.defaultOpacity = 30;
-		
+
 		// Enables connections along the outline, virtual waypoints, parent highlight etc
 		mxConnectionHandler.prototype.outlineConnect = true;
 		mxCellHighlight.prototype.keepOnTop = true;
 		mxVertexHandler.prototype.parentHighlightEnabled = true;
-		
+
 		mxEdgeHandler.prototype.parentHighlightEnabled = true;
 		mxEdgeHandler.prototype.dblClickRemoveEnabled = true;
 		mxEdgeHandler.prototype.straightRemoveEnabled = true;
@@ -17971,19 +17971,19 @@ if (typeof mxVertexHandler !== 'undefined')
 		mxEdgeHandler.prototype.mergeRemoveEnabled = true;
 		mxEdgeHandler.prototype.manageLabelHandle = true;
 		mxEdgeHandler.prototype.outlineConnect = true;
-		
+
 		// Disables adding waypoints if shift is pressed
 		mxEdgeHandler.prototype.isAddVirtualBendEvent = function(me)
 		{
 			return !mxEvent.isShiftDown(me.getEvent());
 		};
-	
+
 		// Disables custom handles if shift is pressed
 		mxEdgeHandler.prototype.isCustomHandleEvent = function(me)
 		{
 			return !mxEvent.isShiftDown(me.getEvent());
 		};
-		
+
 		/**
 		 * Implements touch style
 		 */
@@ -17996,9 +17996,9 @@ if (typeof mxVertexHandler !== 'undefined')
 				mxVertexHandler.prototype.tolerance = 12;
 				mxEdgeHandler.prototype.tolerance = 12;
 				Graph.prototype.tolerance = 12;
-				
+
 				mxVertexHandler.prototype.rotationHandleVSpacing = -16;
-				
+
 				// Implements a smaller tolerance for mouse events and a larger tolerance for touch
 				// events on touch devices. The default tolerance (4px) is used for mouse events.
 				mxConstraintHandler.prototype.getTolerance = function(me)
@@ -18006,15 +18006,15 @@ if (typeof mxVertexHandler !== 'undefined')
 					return (mxEvent.isMouseEvent(me.getEvent())) ? 4 : this.graph.getTolerance();
 				};
 			}
-				
+
 			// One finger pans (no rubberband selection) must start regardless of mouse button
 			mxPanningHandler.prototype.isPanningTrigger = function(me)
 			{
 				var evt = me.getEvent();
-				
-			 	return (me.getState() == null && !mxEvent.isMouseEvent(evt)) ||
-			 		(mxEvent.isPopupTrigger(evt) && (me.getState() == null ||
-			 		mxEvent.isControlDown(evt) || mxEvent.isShiftDown(evt)));
+
+				return (me.getState() == null && !mxEvent.isMouseEvent(evt)) ||
+					(mxEvent.isPopupTrigger(evt) && (me.getState() == null ||
+					mxEvent.isControlDown(evt) || mxEvent.isShiftDown(evt)));
 			};
 		}
 		else
@@ -18023,7 +18023,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			mxPanningHandler.prototype.isPanningTrigger = function(me)
 			{
 				var evt = me.getEvent();
-				
+
 				return (mxEvent.isLeftMouseButton(evt) && ((this.useLeftButtonForPanning &&
 						me.getState() == null) || (mxEvent.isControlDown(evt) &&
 						!mxEvent.isShiftDown(evt)))) || (this.usePopupTrigger &&
@@ -18063,31 +18063,31 @@ if (typeof mxVertexHandler !== 'undefined')
 			else
 			{
 				var execute = this.div != null && this.div.style.display != 'none';
-	
+
 				var x0 = null;
 				var y0 = null;
 				var dx = null;
 				var dy = null;
-	
+
 				if (this.first != null && this.currentX != null && this.currentY != null)
 				{
 					x0 = this.first.x;
 					y0 = this.first.y;
 					dx = (this.currentX - x0) / this.graph.view.scale;
 					dy = (this.currentY - y0) / this.graph.view.scale;
-	
+
 					if (!mxEvent.isAltDown(me.getEvent()))
 					{
 						dx = this.graph.snap(dx);
 						dy = this.graph.snap(dy);
-						
+
 						if (!this.graph.isGridEnabled())
 						{
 							if (Math.abs(dx) < this.graph.tolerance)
 							{
 								dx = 0;
 							}
-							
+
 							if (Math.abs(dy) < this.graph.tolerance)
 							{
 								dy = 0;
@@ -18095,9 +18095,9 @@ if (typeof mxVertexHandler !== 'undefined')
 						}
 					}
 				}
-				
+
 				this.reset();
-				
+
 				if (execute)
 				{
 					if (this.isSpaceEvent(me))
@@ -18106,14 +18106,14 @@ if (typeof mxVertexHandler !== 'undefined')
 						try
 						{
 							var cells = this.graph.getCellsBeyond(x0, y0, this.graph.getDefaultParent(), true, true);
-	
+
 							for (var i = 0; i < cells.length; i++)
 							{
 								if (this.graph.isCellMovable(cells[i]))
 								{
 									var tmp = this.graph.view.getState(cells[i]);
 									var geo = this.graph.getCellGeometry(cells[i]);
-									
+
 									if (tmp != null && geo != null)
 									{
 										geo = geo.clone();
@@ -18133,12 +18133,12 @@ if (typeof mxVertexHandler !== 'undefined')
 						var rect = new mxRectangle(this.x, this.y, this.width, this.height);
 						this.graph.selectRegion(rect, me.getEvent());
 					}
-					
+
 					me.consume();
 				}
 			}
 		};
-		
+
 		// Handles preview for creating/removing space in diagram
 		mxRubberband.prototype.mouseMove = function(sender, me)
 		{
@@ -18153,54 +18153,54 @@ if (typeof mxVertexHandler !== 'undefined')
 				var dx = this.first.x - x;
 				var dy = this.first.y - y;
 				var tol = this.graph.tolerance;
-				
+
 				if (this.div != null || Math.abs(dx) > tol ||  Math.abs(dy) > tol)
 				{
 					if (this.div == null)
 					{
 						this.div = this.createShape();
 					}
-					
+
 					// Clears selection while rubberbanding. This is required because
 					// the event is not consumed in mouseDown.
 					mxUtils.clearSelection();
 					this.update(x, y);
-					
+
 					if (this.isSpaceEvent(me))
 					{
 						var right = this.x + this.width;
 						var bottom = this.y + this.height;
 						var scale = this.graph.view.scale;
-						
+
 						if (!mxEvent.isAltDown(me.getEvent()))
 						{
 							this.width = this.graph.snap(this.width / scale) * scale;
 							this.height = this.graph.snap(this.height / scale) * scale;
-							
+
 							if (!this.graph.isGridEnabled())
 							{
 								if (this.width < this.graph.tolerance)
 								{
 									this.width = 0;
 								}
-								
+
 								if (this.height < this.graph.tolerance)
 								{
 									this.height = 0;
 								}
 							}
-							
+
 							if (this.x < this.first.x)
 							{
 								this.x = right - this.width;
 							}
-							
+
 							if (this.y < this.first.y)
 							{
 								this.y = bottom - this.height;
 							}
 						}
-						
+
 						this.div.style.borderStyle = 'dashed';
 						this.div.style.backgroundColor = 'white';
 						this.div.style.left = this.x + 'px';
@@ -18208,13 +18208,13 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.div.style.width = Math.max(0, this.width) + 'px';
 						this.div.style.height = this.graph.container.clientHeight + 'px';
 						this.div.style.borderWidth = (this.width <= 0) ? '0px 1px 0px 0px' : '0px 1px 0px 1px';
-						
+
 						if (this.secondDiv == null)
 						{
 							this.secondDiv = this.div.cloneNode(true);
 							this.div.parentNode.appendChild(this.secondDiv);
 						}
-						
+
 						this.secondDiv.style.left = this.x + 'px';
 						this.secondDiv.style.top = this.y + 'px';
 						this.secondDiv.style.width = this.graph.container.clientWidth + 'px';
@@ -18227,7 +18227,7 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.div.style.backgroundColor = '';
 						this.div.style.borderWidth = '';
 						this.div.style.borderStyle = '';
-						
+
 						if (this.secondDiv != null)
 						{
 							this.secondDiv.parentNode.removeChild(this.secondDiv);
@@ -18239,7 +18239,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				}
 			}
 		};
-		
+
 		// Removes preview
 		var mxRubberbandReset = mxRubberband.prototype.reset;
 		mxRubberband.prototype.reset = function()
@@ -18249,36 +18249,36 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.secondDiv.parentNode.removeChild(this.secondDiv);
 				this.secondDiv = null;
 			}
-			
+
 			mxRubberbandReset.apply(this, arguments);
 		};
-		
+
 	    // Timer-based activation of outline connect in connection handler
 	    var startTime = new Date().getTime();
 	    var timeOnTarget = 0;
-	    
+
 		var mxEdgeHandlerUpdatePreviewState = mxEdgeHandler.prototype.updatePreviewState;
-		
+
 		mxEdgeHandler.prototype.updatePreviewState = function(edge, point, terminalState, me)
 		{
 			mxEdgeHandlerUpdatePreviewState.apply(this, arguments);
-			
-	    	if (terminalState != this.currentTerminalState)
-	    	{
-	    		startTime = new Date().getTime();
-	    		timeOnTarget = 0;
-	    	}
-	    	else
-	    	{
-		    	timeOnTarget = new Date().getTime() - startTime;
-	    	}
-			
+
+		if (terminalState != this.currentTerminalState)
+		{
+			startTime = new Date().getTime();
+			timeOnTarget = 0;
+		}
+		else
+		{
+			timeOnTarget = new Date().getTime() - startTime;
+		}
+
 			this.currentTerminalState = terminalState;
 		};
-	
+
 		// Timer-based outline connect
 		var mxEdgeHandlerIsOutlineConnectEvent = mxEdgeHandler.prototype.isOutlineConnectEvent;
-		
+
 		mxEdgeHandler.prototype.isOutlineConnectEvent = function(me)
 		{
 			if (mxEvent.isShiftDown(me.getEvent()) && mxEvent.isAltDown(me.getEvent()))
@@ -18292,7 +18292,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					mxEdgeHandlerIsOutlineConnectEvent.apply(this, arguments));
 			}
 		};
-		
+
 		// Shows secondary handle for fixed connection points
 		mxEdgeHandler.prototype.createHandleShape = function(index, virtual, target)
 		{
@@ -18306,29 +18306,29 @@ if (typeof mxVertexHandler !== 'undefined')
 			var img = (pt != null) ? (!target ? this.fixedHandleImage : this.endFixedHandleImage) :
 				((c != null && terminalState != null) ? (!target ? this.terminalHandleImage : this.endTerminalHandleImage) :
 					(!target ? this.handleImage : this.endHandleImage));
-			
+
 			if (img != null)
 			{
 				var shape = new mxImageShape(new mxRectangle(0, 0, img.width, img.height), img.src);
-				
+
 				// Allows HTML rendering of the images
 				shape.preserveImageAspect = false;
-	
+
 				return shape;
 			}
 			else
 			{
 				var s = mxConstants.HANDLE_SIZE;
-				
+
 				if (this.preferHtml)
 				{
 					s -= 1;
 				}
-				
+
 				return new mxRectangleShape(new mxRectangle(0, 0, s, s), mxConstants.HANDLE_FILLCOLOR, mxConstants.HANDLE_STROKECOLOR);
 			}
 		};
-	
+
 		var vertexHandlerCreateSizerShape = mxVertexHandler.prototype.createSizerShape;
 		mxVertexHandler.prototype.createSizerShape = function(bounds, index, fillColor, image)
 		{
@@ -18338,7 +18338,7 @@ if (typeof mxVertexHandler !== 'undefined')
 
 			return vertexHandlerCreateSizerShape.apply(this, arguments);
 		};
-		
+
 		// Adds the connect handle to the sizers
 		var vertexHandlerCreateSizers = mxVertexHandler.prototype.createSizers;
 		mxVertexHandler.prototype.createSizers = function()
@@ -18430,11 +18430,11 @@ if (typeof mxVertexHandler !== 'undefined')
 				var model = this.graph.getModel();
 				var parent = model.getParent(cells[0]);
 				var geo = this.graph.getCellGeometry(cells[0]);
-				
+
 				if (model.isEdge(parent) && geo != null && geo.relative)
 				{
 					var state = this.graph.view.getState(cells[0]);
-					
+
 					if (state != null && state.width < 2 && state.height < 2 && state.text != null &&
 						state.text.boundingBox != null)
 					{
@@ -18442,18 +18442,18 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-			
+
 			return mxGraphHandlerGetBoundingBox.apply(this, arguments);
 		};
 
 		// Ignores child cells with part style as guides
 		var mxGraphHandlerGetGuideStates = mxGraphHandler.prototype.getGuideStates;
-		
+
 		mxGraphHandler.prototype.getGuideStates = function()
 		{
 			var states = mxGraphHandlerGetGuideStates.apply(this, arguments);
 			var result = [];
-			
+
 			// NOTE: Could do via isStateIgnored hook
 			for (var i = 0; i < states.length; i++)
 			{
@@ -18462,7 +18462,7 @@ if (typeof mxVertexHandler !== 'undefined')
 					result.push(states[i]);
 				}
 			}
-			
+
 			return result;
 		};
 
@@ -18473,11 +18473,11 @@ if (typeof mxVertexHandler !== 'undefined')
 			var model = this.graph.getModel();
 			var parent = model.getParent(state.cell);
 			var geo = this.graph.getCellGeometry(state.cell);
-			
+
 			if (model.isEdge(parent) && geo != null && geo.relative && state.width < 2 && state.height < 2 && state.text != null && state.text.boundingBox != null)
 			{
 				var bbox = state.text.unrotatedBoundingBox || state.text.boundingBox;
-				
+
 				return new mxRectangle(Math.round(bbox.x), Math.round(bbox.y), Math.round(bbox.width), Math.round(bbox.height));
 			}
 			else
@@ -18485,7 +18485,7 @@ if (typeof mxVertexHandler !== 'undefined')
 				return mxVertexHandlerGetSelectionBounds.apply(this, arguments);
 			}
 		};
-	
+
 		// Redirects moving of edge labels to mxGraphHandler by not starting here.
 		// This will use the move preview of mxGraphHandler (see above).
 		var mxVertexHandlerMouseDown = mxVertexHandler.prototype.mouseDown;
@@ -18494,7 +18494,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			var model = this.graph.getModel();
 			var parent = model.getParent(this.state.cell);
 			var geo = this.graph.getCellGeometry(this.state.cell);
-			
+
 			// Lets rotation and connect events through
 			var handle = this.getHandleForEvent(me);
 
@@ -18511,7 +18511,7 @@ if (typeof mxVertexHandler !== 'undefined')
 		{
 			var stroke = mxUtils.getValue(this.state.style, mxConstants.STYLE_STROKECOLOR, mxConstants.NONE);
 			var fill = mxUtils.getValue(this.state.style, mxConstants.STYLE_FILLCOLOR, mxConstants.NONE);
-			
+
 			if (this.state.view.graph.model.isVertex(this.state.cell) &&
 				stroke == mxConstants.NONE && fill == mxConstants.NONE)
 			{
@@ -18627,7 +18627,7 @@ if (typeof mxVertexHandler !== 'undefined')
 			// Resets state after gesture
 			this.blockDelayedSelection = null;
 		};
-		
+
 		mxVertexHandler.prototype.updateLinkHint = function(link, links)
 		{
 			try
@@ -18668,7 +18668,7 @@ if (typeof mxVertexHandler !== 'undefined')
 						this.linkHint.style.padding = '6px 8px 6px 8px';
 						this.linkHint.style.opacity = '1';
 						this.linkHint.style.filter = '';
-						
+
 						this.graph.container.appendChild(this.linkHint);
 
 						mxEvent.addListener(this.linkHint, 'mouseenter', mxUtils.bind(this, function()
@@ -18676,9 +18676,9 @@ if (typeof mxVertexHandler !== 'undefined')
 							this.graph.tooltipHandler.hide();
 						}));
 					}
-	
+
 					this.linkHint.innerText = '';
-					
+
 					if (link != null)
 					{
 						var wrapper = document.createElement('div');
@@ -18687,13 +18687,13 @@ if (typeof mxVertexHandler !== 'undefined')
 						wrapper.appendChild(this.graph.createLinkForHint(link, null, this.state.cell));
 
 						this.linkHint.appendChild(wrapper);
-						
+
 						if (this.graph.isEnabled() && typeof this.graph.editLink === 'function' &&
 							!this.graph.isCellLocked(this.state.cell))
 						{
 							var changeLink = img.cloneNode(true);
 							wrapper.appendChild(changeLink);
-							
+
 							mxEvent.addListener(changeLink, 'click', mxUtils.bind(this, function(evt)
 							{
 								this.graph.setSelectionCell(this.state.cell);
@@ -18711,7 +18711,7 @@ if (typeof mxVertexHandler !== 'undefined')
 							}));
 						}
 					}
-	
+
 					if (links != null)
 					{
 						for (var i = 0; i < links.length; i++)
@@ -18726,10 +18726,10 @@ if (typeof mxVertexHandler !== 'undefined')
 									currentLink.getAttribute('href'),
 									mxUtils.getTextContent(currentLink),
 									this.state.cell));
-								
+
 								var changeLink = img.cloneNode(true);
 								div.appendChild(changeLink);
-								
+
 								var updateLink = mxUtils.bind(this, function(value)
 								{
 									var tmp = document.createElement('div');
@@ -18747,7 +18747,7 @@ if (typeof mxVertexHandler !== 'undefined')
 												anchor.parentNode.insertBefore(child.cloneNode(true), anchor);
 												child = child.nextSibling;
 											}
-		
+
 											anchor.parentNode.removeChild(anchor);
 										}
 										else
@@ -18758,14 +18758,14 @@ if (typeof mxVertexHandler !== 'undefined')
 										this.graph.labelChanged(this.state.cell, tmp.innerHTML);
 									}
 								});
-								
+
 								mxEvent.addListener(changeLink, 'click', mxUtils.bind(this, function(evt)
 								{
 									this.graph.showLinkDialog(currentLink.getAttribute('href') || '',
 										mxResources.get('ok'), updateLink);
 									mxEvent.consume(evt);
 								}));
-								
+
 								var trashLink = trash.cloneNode(true);
 								div.appendChild(trashLink);
 
@@ -18774,7 +18774,7 @@ if (typeof mxVertexHandler !== 'undefined')
 									updateLink();
 									mxEvent.consume(evt);
 								}));
-								
+
 								this.linkHint.appendChild(div);
 							}))(links[i], i);
 						}
@@ -18805,22 +18805,22 @@ if (typeof mxVertexHandler !== 'undefined')
 			{
 				return this.state.view.graph.connectionHandler.isEnabled();
 			});
-			
+
 			return handler;
 		};
-	
+
 		// Disables connection points
 		var connectionHandlerInit = mxConnectionHandler.prototype.init;
 		mxConnectionHandler.prototype.init = function()
 		{
 			connectionHandlerInit.apply(this, arguments);
-			
+
 			this.constraintHandler.isEnabled = mxUtils.bind(this, function()
 			{
 				return this.graph.connectionHandler.isEnabled();
 			});
 		};
-	
+
 		// Updates special handles
 		var vertexHandlerRedrawHandles = mxVertexHandler.prototype.redrawHandles;
 		mxVertexHandler.prototype.redrawHandles = function()
@@ -18839,14 +18839,14 @@ if (typeof mxVertexHandler !== 'undefined')
 					}
 				}
 			}
-			
+
 			if (this.cornerHandles != null)
 			{
 				var inset = this.getSelectionBorderInset();
 				var ch = this.cornerHandles;
 				var w = ch[0].bounds.width / 2;
 				var h = ch[0].bounds.height / 2;
-				
+
 				ch[0].bounds.x = this.state.x - w + inset;
 				ch[0].bounds.y = this.state.y - h + inset;
 				ch[0].redraw();
@@ -18859,13 +18859,13 @@ if (typeof mxVertexHandler !== 'undefined')
 				ch[3].bounds.x = ch[1].bounds.x;
 				ch[3].bounds.y = ch[2].bounds.y;
 				ch[3].redraw();
-				
+
 				for (var i = 0; i < this.cornerHandles.length; i++)
 				{
 					this.cornerHandles[i].node.style.display = (this.graph.getSelectionCount() == 1) ? '' : 'none';
 				}
 			}
-			
+
 			// Shows rotation handle only if one vertex is selected
 			if (this.rotationShape != null && this.rotationShape.node != null)
 			{
@@ -18926,25 +18926,25 @@ if (typeof mxVertexHandler !== 'undefined')
 				var rs = (bb != null) ? mxUtils.getBoundingBox(this.state,
 					this.state.style[mxConstants.STYLE_ROTATION] || '0') : this.state;
 				var tb = (this.state.text != null) ? this.state.text.boundingBox : null;
-				
+
 				if (bb == null)
 				{
 					bb = this.state;
 				}
-				
+
 				var b = bb.y + bb.height;
-				
+
 				if (tb != null)
 				{
 					b = Math.max(b, tb.y + tb.height);
 				}
-				
+
 				this.linkHint.style.left = (rs.x + rs.width / 2) + 'px';
 				this.linkHint.style.top = Math.round(b + this.verticalOffset / 2 + Editor.hintOffset) + 'px';
 				this.linkHint.style.display = (this.graph.getSelectionCount() > 1) ? 'none' : '';
 			}
 		};
-		
+
 		// Destroys special handles
 		var vertexHandlerDestroy = mxVertexHandler.prototype.destroy;
 		mxVertexHandler.prototype.destroy = function()
@@ -18953,14 +18953,14 @@ if (typeof mxVertexHandler !== 'undefined')
 
 			this.destroyMoveHandles();
 			this.destroyCornerHandles();
-			
+
 			if (this.linkHint != null)
 			{
 				if (this.linkHint.parentNode != null)
 				{
 					this.linkHint.parentNode.removeChild(this.linkHint);
 				}
-				
+
 				this.linkHint = null;
 			}
 
@@ -18970,14 +18970,14 @@ if (typeof mxVertexHandler !== 'undefined')
 				this.graph.getModel().removeListener(this.changeHandler);
 				this.changeHandler = null;
 			}
-			
+
 			if  (this.editingHandler != null)
 			{
 				this.graph.removeListener(this.editingHandler);
 				this.editingHandler = null;
 			}
 		};
-		
+
 		var edgeHandlerRedrawHandles = mxEdgeHandler.prototype.redrawHandles;
 		mxEdgeHandler.prototype.redrawHandles = function()
 		{
@@ -18986,46 +18986,46 @@ if (typeof mxVertexHandler !== 'undefined')
 			if (this.marker != null)
 			{
 				edgeHandlerRedrawHandles.apply(this);
-		
+
 				if (this.state != null && this.linkHint != null)
 				{
 					var b = this.state;
-					
+
 					if (this.state.text != null && this.state.text.bounds != null)
 					{
 						b = new mxRectangle(b.x, b.y, b.width, b.height);
 						b.add(this.state.text.bounds);
 					}
-					
+
 					this.linkHint.style.left = (b.x + b.width / 2) + 'px';
 					this.linkHint.style.top = Math.round(b.y + b.height + Editor.hintOffset) + 'px';
 					this.linkHint.style.display = (this.graph.getSelectionCount() > 1) ? 'none' : '';
 				}
 			}
 		};
-	
+
 		var edgeHandlerReset = mxEdgeHandler.prototype.reset;
 		mxEdgeHandler.prototype.reset = function()
 		{
 			edgeHandlerReset.apply(this, arguments);
-			
+
 			if (this.linkHint != null)
 			{
 				this.linkHint.style.visibility = '';
 			}
 		};
-		
+
 		var edgeHandlerDestroy = mxEdgeHandler.prototype.destroy;
 		mxEdgeHandler.prototype.destroy = function()
 		{
 			edgeHandlerDestroy.apply(this, arguments);
-			
+
 			if (this.linkHint != null)
 			{
 				this.linkHint.parentNode.removeChild(this.linkHint);
 				this.linkHint = null;
 			}
-	
+
 			if  (this.changeHandler != null)
 			{
 				this.graph.getModel().removeListener(this.changeHandler);

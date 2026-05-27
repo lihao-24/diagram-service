@@ -9,14 +9,14 @@ Draw.loadPlugin(function(ui)
 {
 	// Adds resource for action
 	mxResources.parse('exploreFromHere=Explore from here...');
-	
+
 	var uiCreatePopupMenu = ui.menus.createPopupMenu;
 	ui.menus.createPopupMenu = function(menu, cell, evt)
 	{
 		uiCreatePopupMenu.apply(this, arguments);
-		
+
 		var graph = ui.editor.graph;
-		
+
 		if (graph.getEdges(graph.getSelectionCell()).length > 0)
 		{
 			this.addMenuItems(menu, ['-', 'exploreFromHere'], null, evt);
@@ -28,7 +28,7 @@ Draw.loadPlugin(function(ui)
 	{
 		Graph.exploreFromCell(ui.editor.graph, ui.editor.graph.getSelectionCell());
 	});
-	
+
 	// Click handler for chromeless mode
 	if (ui.editor.isChromelessView())
 	{

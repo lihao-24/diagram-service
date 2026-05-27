@@ -15,7 +15,7 @@
 
 		mxPopupMenuShowMenu.apply(this, arguments);
 	};
-	
+
 	Menus.prototype.createHelpLink = function(href)
 	{
 		return this.editorUi.createHelpIcon(href);
@@ -43,7 +43,7 @@
 				this.editorUi.fireEvent(
 					new mxEventObject('customFontsChanged',
 					'customFonts', this.customFonts));
-				
+
 				break;
 			}
 		}
@@ -66,7 +66,7 @@
 		for (var i = 0; i < this.defaultFonts.length; i++)
 		{
 			var value = this.defaultFonts[i];
-			
+
 			if ((typeof value !== 'string' &&
 				value.fontFamily == name &&
 				value.fontUrl == url) ||
@@ -101,7 +101,7 @@
 		var editorUi = this.editorUi;
 		var graph = editorUi.editor.graph;
 		var isGraphEnabled = mxUtils.bind(graph, graph.isEnabled);
-		
+
 		if (urlParams['noFileMenu'] == '1')
 		{
 			this.defaultMenuItems = this.defaultMenuItems.filter(function(m)
@@ -113,7 +113,7 @@
 		editorUi.actions.addAction('new...', function()
 		{
 			var compact = editorUi.isOffline();
-			
+
 			var dlg = new NewDialog(editorUi, compact, !(editorUi.mode == App.MODE_DEVICE && 'chooseFileSystemEntries' in window));
 
 			editorUi.showDialog(dlg.container, (compact) ? 350 : 620, (compact) ? 70 : 460, true, true, function(cancel)
@@ -122,16 +122,16 @@
 				{
 					editorUi.sidebar.hideTooltip();
 				}
-				
+
 				if (cancel && editorUi.getCurrentFile() == null)
 				{
 					editorUi.showSplash();
 				}
 			});
-			
+
 			dlg.init();
 		});
-		
+
 		editorUi.actions.put('insertTemplate', new Action('template' + '...', function()
 		{
 			editorUi.openTemplateDialog();
@@ -166,44 +166,44 @@
 			var page = editorUi.currentPage;
 			editorUi.duplicatePage(page, mxResources.get('copyOf', [page.getName()]));
 		})).isEnabled = function() { return editorUi.currentPage != null; };
-		
+
 		var shareCursorAction = editorUi.actions.addAction('shareCursor', function()
 		{
 			editorUi.setShareCursorPosition(!editorUi.isShareCursorPosition());;
 		});
-		
+
 		shareCursorAction.setToggleAction(true);
 		shareCursorAction.setSelectedCallback(function() { return editorUi.isShareCursorPosition(); });
-		
+
 		var showRemoteCursorsAction = editorUi.actions.addAction('showRemoteCursors', function()
 		{
 			editorUi.setShowRemoteCursors(!editorUi.isShowRemoteCursors());;
 		});
-		
+
 		showRemoteCursorsAction.setToggleAction(true);
 		showRemoteCursorsAction.setSelectedCallback(function() { return editorUi.isShowRemoteCursors(); });
-		
+
 		var pointAction = editorUi.actions.addAction('points', function()
 		{
 			editorUi.editor.graph.view.setUnit(mxConstants.POINTS);
 		});
-		
+
 		pointAction.setToggleAction(true);
 		pointAction.setSelectedCallback(function() { return editorUi.editor.graph.view.unit == mxConstants.POINTS; });
-		
+
 		var inchAction = editorUi.actions.addAction('inches', function()
 		{
 			editorUi.editor.graph.view.setUnit(mxConstants.INCHES);
 		});
-		
+
 		inchAction.setToggleAction(true);
 		inchAction.setSelectedCallback(function() { return editorUi.editor.graph.view.unit == mxConstants.INCHES; });
-		
+
 		var mmAction = editorUi.actions.addAction('millimeters', function()
 		{
 			editorUi.editor.graph.view.setUnit(mxConstants.MILLIMETERS);
 		});
-		
+
 		mmAction.setToggleAction(true);
 		mmAction.setSelectedCallback(function() { return editorUi.editor.graph.view.unit == mxConstants.MILLIMETERS; });
 
@@ -211,16 +211,16 @@
 		{
 			editorUi.editor.graph.view.setUnit(mxConstants.METERS);
 		});
-		
+
 		meterAction.setToggleAction(true);
 		meterAction.setSelectedCallback(function() { return editorUi.editor.graph.view.unit == mxConstants.METERS; });
 
 		this.put('units', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			this.addMenuItems(menu, ['points', 'inches', 'millimeters', 'meters'], parent);
-		
+
 			if (Editor.currentTheme == 'min' ||
-				Editor.currentTheme == 'simple' ||	
+				Editor.currentTheme == 'simple' ||
 				Editor.currentTheme == 'sketch')
 			{
 				editorUi.menus.addMenuItems(menu, ['-', 'pageScale'], parent);
@@ -231,10 +231,10 @@
 		{
 			editorUi.setTabContainerVisible(!editorUi.isTabContainerVisible(), true);
 		});
-		
+
 		pagesAction.setToggleAction(true);
 		pagesAction.setSelectedCallback(function() { return editorUi.isTabContainerVisible(); });
-		
+
 		var rulerAction = editorUi.actions.addAction('ruler', function()
 		{
 			editorUi.setRulerVisible(!editorUi.isRulerVisible());
@@ -243,7 +243,7 @@
 		rulerAction.setEnabled(Editor.canvasSupported && document.documentMode != 9);
 		rulerAction.setToggleAction(true);
 		rulerAction.setSelectedCallback(function() { return editorUi.isRulerVisible(); });
-		
+
         var fullscreenAction = editorUi.actions.addAction('fullscreen', function()
 		{
 			if (urlParams['embedInline'] == '1')
@@ -254,7 +254,7 @@
 			{
 				var node = (mxUtils.isAncestorNode(document.body, editorUi.container)) ?
 					editorUi.container : editorUi.editor.graph.container;
-			
+
 				if (node != null)
 				{
 					if (document.fullscreenElement == null)
@@ -275,10 +275,10 @@
 			(window == window.top && document.fullscreenEnabled &&
 			document.body.requestFullscreen != null);
 		fullscreenAction.setToggleAction(true);
-		
+
 		fullscreenAction.setSelectedCallback(function()
 		{
-			return urlParams['embedInline'] == '1' ? 
+			return urlParams['embedInline'] == '1' ?
 				Editor.inlineFullscreen :
 				document.fullscreenElement != null;
 		});
@@ -293,7 +293,7 @@
 		{
 			return !editorUi.isAutoDarkMode(true) && !Editor.isDarkMode();
 		});
-		
+
         var darkModeAction = editorUi.actions.put('darkMode', new Action('dark', function(e)
         {
 			editorUi.setAndPersistDarkMode(true);
@@ -304,7 +304,7 @@
 		{
 			return !editorUi.isAutoDarkMode(true) && Editor.isDarkMode();
 		});
-		
+
         var autoModeAction = editorUi.actions.put('autoMode', new Action('automatic', function(e)
         {
 			editorUi.setAndPersistDarkMode('auto');
@@ -315,7 +315,7 @@
 		{
 			return editorUi.isAutoDarkMode(true);
 		});
-		
+
 		editorUi.actions.addAction('properties...', function()
 		{
 			editorUi.getPublicUrl(editorUi.getCurrentFile(), function(url)
@@ -325,7 +325,7 @@
 				dlg.init();
 			});
 		}).isEnabled = isGraphEnabled;
-	
+
 		if (window.mxFreehand)
 		{
 			var freehandAction = editorUi.actions.put('insertFreehand', new Action('freehand', function()
@@ -350,7 +350,7 @@
 							editorUi.restoreWindowState('freehand', editorUi.freehandWindow);
 						}
 					}
-					
+
 					if (graph.freehand.isDrawing())
 					{
 						graph.freehand.stopDrawing();
@@ -359,11 +359,11 @@
 					{
 						graph.freehand.startDrawing();
 					}
-					
+
 					editorUi.freehandWindow.window.setVisible(graph.freehand.isDrawing());
 				}
 			}, null, null, 'X'));
-			
+
 			freehandAction.isEnabled = function()
 			{
 				return isGraphEnabled();
@@ -376,7 +376,7 @@
 				return editorUi.freehandWindow != null && editorUi.freehandWindow.window.isVisible();
 			});
 		}
-		
+
 		editorUi.actions.put('exportXml', new Action('formatXml' + '...', function()
 		{
 			var div = document.createElement('div');
@@ -418,7 +418,7 @@
 
 			editorUi.showDialog(dlg.container, 300, 200, true, true);
 		}));
-		
+
 		if (Editor.enableExportUrl)
 		{
 			editorUi.actions.put('exportUrl', new Action('url' + '...', function()
@@ -444,7 +444,7 @@
 					}, null, true, true);
 			}));
 		}
-		
+
 		editorUi.actions.put('exportHtml', new Action('formatHtmlEmbedded' + '...', function()
 		{
 			editorUi.getPublicUrl(editorUi.getCurrentFile(), function(url)
@@ -466,7 +466,7 @@
 				});
 			});
 		}));
-		
+
 		editorUi.actions.put('exportPdf', new Action('formatPdf' + '...', function()
 		{
 			editorUi.showPrintDialog(mxResources.get('formatPdf'),
@@ -480,11 +480,11 @@
 						var pageRange = (!args.allPages && (args.pagesFrom != currentPage || args.pagesTo != currentPage)) ?
 							{from: Math.max(0, Math.min(pageCount - 1, args.pagesFrom - 1)),
 								to: Math.max(0, Math.min(pageCount - 1, args.pagesTo - 1))} : null;
-						
+
 						editorUi.downloadFile('pdf', null, null, !args.selection, noPages ||
 							(!args.allPages && args.pagesFrom == currentPage && args.pagesTo == currentPage), !args.crop,
 							args.transparent, args.scale, null, args.grid, args.includeCopy, pageRange, args.border,
-							args.fit, args.sheetsAcross, args.sheetsDown, args.shadows);					
+							args.fit, args.sheetsAcross, args.sheetsDown, args.shadows);
 					}), mxResources.get('export'));
 		}));
 
@@ -492,22 +492,22 @@
 		{
 			editorUi.pickFile();
 		});
-		
+
 		editorUi.actions.addAction('close', function()
 		{
 			var currentFile = editorUi.getCurrentFile();
-			
+
 			function fn()
 			{
 				if (currentFile != null)
 				{
 					currentFile.removeDraft();
 				}
-				
+
 				editorUi.fileLoaded(new LocalFile(editorUi,
 					editorUi.emptyDiagramXml, null, true));
 			};
-			
+
 			if (currentFile != null && currentFile.isModified())
 			{
 				editorUi.confirm(mxResources.get('allChangesLost'), null, fn,
@@ -518,24 +518,24 @@
 				fn();
 			}
 		});
-		
+
 		editorUi.actions.addAction('editShape...', mxUtils.bind(this, function()
 		{
 			if (graph.getSelectionCount() == 1)
 			{
 				var cell = graph.getSelectionCell();
 				var state = graph.view.getState(cell);
-				
+
 				if (state != null && state.shape != null && state.shape.stencil != null)
 				{
-			    	var dlg = new EditShapeDialog(editorUi, cell, mxResources.get('editShape'));
+				var dlg = new EditShapeDialog(editorUi, cell, mxResources.get('editShape'));
 					editorUi.showDialog(dlg.container, 640, 480, true, false,
 						null, null, null, new mxRectangle(0, 0, 300, 200));
 					dlg.init();
 				}
 			}
 		}));
-		
+
 		editorUi.actions.addAction('revisionHistory...', function()
 		{
 			if (!editorUi.isRevisionHistorySupported())
@@ -556,27 +556,27 @@
 				}));
 			}
 		});
-		
+
 		editorUi.actions.addAction('createRevision', function()
 		{
 			editorUi.actions.get('save').funct();
 		}, null, null, Editor.ctrlKey + '+S');
-		
+
 		var action = editorUi.actions.addAction('synchronize', function()
 		{
 			editorUi.synchronizeCurrentFile(DrawioFile.SYNC == 'none');
 		}, null, null, Editor.altKey + '+' + Editor.shiftKey + '+S');
-		
+
 		// Changes the label if synchronization is disabled
 		if (DrawioFile.SYNC == 'none')
 		{
 			action.label = mxResources.get('refresh');
 		}
-		
+
 		editorUi.actions.addAction('upload...', function()
 		{
 			var file = editorUi.getCurrentFile();
-			
+
 			if (file != null)
 			{
 				// Data is pulled from global variable after tab loads
@@ -597,10 +597,10 @@
 				change.ignoreColor = true;
 				change.ignoreImage = true;
 				change.mathEnabled = !editorUi.isMathEnabled();
-				
+
 				graph.model.execute(change);
 			});
-			
+
 			action.setToggleAction(true);
 			action.setSelectedCallback(function() { return editorUi.isMathEnabled(); });
 			action.isEnabled = isGraphEnabled;
@@ -614,7 +614,7 @@
 			change.ignoreColor = true;
 			change.ignoreImage = true;
 			change.adaptiveColors = 'default';
-			
+
 			graph.model.execute(change);
 		}));
 
@@ -632,7 +632,7 @@
 			change.ignoreColor = true;
 			change.ignoreImage = true;
 			change.adaptiveColors = 'auto';
-			
+
 			graph.model.execute(change);
 		}));
 
@@ -645,7 +645,7 @@
 			change.ignoreColor = true;
 			change.ignoreImage = true;
 			change.adaptiveColors = 'simple';
-			
+
 			graph.model.execute(change);
 		}));
 
@@ -658,7 +658,7 @@
 			change.ignoreColor = true;
 			change.ignoreImage = true;
 			change.adaptiveColors = 'none';
-			
+
 			graph.model.execute(change);
 		}));
 
@@ -680,7 +680,7 @@
 				urlParams['splash'] = (mxSettings.getShowStartScreen()) ? '1' : '0';
 				mxSettings.save();
 			});
-			
+
 			action.setToggleAction(true);
 			action.setSelectedCallback(function() { return mxSettings.getShowStartScreen(); });
 		}
@@ -689,18 +689,18 @@
 		{
 			editorUi.editor.setAutosave(!editorUi.editor.autosave);
 		});
-		
+
 		autosaveAction.setToggleAction(true);
 		autosaveAction.setSelectedCallback(function()
 		{
 			return autosaveAction.isEnabled() && editorUi.editor.autosave;
 		});
-		
+
 		editorUi.actions.addAction('editGeometry...', function()
 		{
 			var cells = graph.getSelectionCells();
 			var vertices = [];
-			
+
 			for (var i = 0; i < cells.length; i++)
 			{
 				if (graph.getModel().isVertex(cells[i]))
@@ -708,7 +708,7 @@
 					vertices.push(cells[i]);
 				}
 			}
-			
+
 			if (vertices.length > 0)
 			{
 				var dlg = new EditGeometryDialog(editorUi, vertices);
@@ -716,7 +716,7 @@
 				dlg.init();
 			}
 		}, null, null, Editor.ctrlKey + '+' + Editor.shiftKey + '+M');
-		
+
 		editorUi.actions.addAction('copyStyle', function()
 		{
 			if (graph.isEnabled() && graph.getSelectionCount() == 1)
@@ -732,7 +732,7 @@
 					values.push(style[key]);
 					keys.push(key);
 				}
-				
+
 				graph.copyCellStyles([cell], keys, values,
 					editorUi.copiedStyle, editorUi.copiedStyle,
 					null, null, null, true);
@@ -780,7 +780,7 @@
 					editorUi.copiedTextStyle);
 			}
 		}, null, null, Editor.altKey + '+' + Editor.shiftKey + '+V');
-		
+
 		editorUi.actions.put('exportSvg', new Action('formatSvg' + '...', function()
 		{
 			editorUi.showExportDialog(mxResources.get('formatSvg'), true, mxResources.get('export'),
@@ -791,7 +791,7 @@
 				{
 					var val = parseInt(scale);
 					editorUi.lastExportSvgEditable = editable;
-					
+
 					if (!isNaN(val) && val > 0)
 					{
 						editorUi.exportSvg(val / 100, transparentBackground, ignoreSelection,
@@ -837,7 +837,7 @@
 				}), false, true);
 			}
 		};
-		
+
 		editorUi.actions.put('exportPng', new Action('formatPng' + '...', function()
 		{
 			exportImage('png', editorUi.lastExportPngEditable, function(scale,
@@ -846,12 +846,12 @@
 				editorUi.lastExportPngEditable = editable;
 			});
 		}));
-		
+
 		editorUi.actions.put('exportJpg', new Action('formatJpg' + '...', function()
 		{
 			exportImage('jpeg');
 		}));
-		
+
 		editorUi.actions.put('exportWebp', new Action('formatWebp' + '...', function()
 		{
 			exportImage('webp');
@@ -903,7 +903,7 @@
 				}
 			}
 		}));
-		
+
 		editorUi.actions.addAction('support...', function()
 		{
 			if (EditorUi.isElectronApp)
@@ -940,7 +940,7 @@
 				editorUi.openLink('https://app.diagrams.net/shortcuts.svg');
 			}
 		});
-		
+
 		editorUi.actions.addAction('quickStart...', function()
 		{
 			if ('ac.draw.io' === window.location.hostname)
@@ -952,7 +952,7 @@
 				editorUi.openLink('https://www.youtube.com/watch?v=Z0D96ZikMkc');
 			}
 		});
-		
+
 		action = editorUi.actions.addAction('tags', mxUtils.bind(this, function()
 		{
 			if (this.tagsWindow == null)
@@ -992,7 +992,7 @@
 		}), null, null, Editor.ctrlKey + '+K');
 		action.setToggleAction(true);
 		action.setSelectedCallback(mxUtils.bind(this, function() { return this.tagsWindow != null && this.tagsWindow.window.isVisible(); }));
-		
+
 		// Shown on aj/ac domains
 		if ((EditorUi.isElectronApp ||
 			(Editor.enableAi || ((Editor.config == null ||
@@ -1038,16 +1038,16 @@
 				return editorUi.chatWindow != null && editorUi.chatWindow.window.isVisible();
 			});
 		}
-		
+
 		action = editorUi.actions.addAction('findReplace', mxUtils.bind(this, function(arg1, evt)
 		{
 			editorUi.showSearchWindow(graph.isEnabled() && (evt == null || !mxEvent.isShiftDown(evt)));
 		}), null, null, Editor.ctrlKey + '+F');
-		
+
 		var exportVsdxAction = new Action('exportVsdx', function()
 		{
 			var noPages = editorUi.pages == null || editorUi.pages.length <= 1;
-			
+
 			if (noPages)
 			{
 				editorUi.exportVisio();
@@ -1112,14 +1112,14 @@
 					mxEvent.addListener(showSplash, 'click', function(evt)
 					{
 						if (mxEvent.getSource(evt) != splashCb)
-						{	
+						{
 							splashCb.checked = !splashCb.checked;
 						}
 					});
 
 					header = showSplash;
 				}
-				
+
 				var buttons = [[mxResources.get('reset'), function()
 				{
 					editorUi.confirm(mxResources.get('areYouSure'), function()
@@ -1136,7 +1136,7 @@
 						}
 					});
 				}]];
-				
+
 				if (!editorUi.isOfflineApp() && isLocalStorage && editorUi.mode != App.MODE_ATLAS)
 				{
 					var pluginsAction = editorUi.actions.get('plugins');
@@ -1148,7 +1148,7 @@
 						buttons.push([mxResources.get('plugins'), pluginsAction.funct]);
 					}
 				}
-				
+
 				if (!EditorUi.isElectronApp)
 				{
 					buttons.push([mxResources.get('link'), function(evt, input)
@@ -1167,7 +1167,7 @@
 							}
 							catch (e)
 							{
-								editorUi.handleError(e);	
+								editorUi.handleError(e);
 							}
 						}
 						else
@@ -1201,7 +1201,7 @@
 							}]]);
 					}]);
 				}
-				
+
 				editorUi.showConfigurationEditorDialog(mxResources.get('configuration') + ':', Editor.configurationKey,
 					buttons, splashCb.parentNode, 'https://www.drawio.com/doc/faq/configure-diagram-editor',
 					function()
@@ -1214,7 +1214,7 @@
 					});
 			});
 		}
-		
+
 		// Adds language menu to options only if localStorage is available for
 		// storing the choice. We do not want to use cookies for older browsers.
 		// Note that the URL param lang=XX is available for setting the language
@@ -1229,39 +1229,39 @@
 				{
 					currentLanguage = mxSettings.settings.language;
 				}
-				
+
 				var addLangItem = mxUtils.bind(this, function (id)
 				{
 					var lang = (id == '') ? mxResources.get('automatic') : mxLanguageMap[id];
 					var item = null;
-					
+
 					if (lang != '')
 					{
 						item = menu.addItem(lang, null, mxUtils.bind(this, function()
 						{
 							editorUi.setAndPersistLanguage(id);
 						}), parent);
-						
+
 						if (id == currentLanguage || (id == '' && currentLanguage == null))
 						{
 							menu.addCheckmark(item, Editor.checkmarkImage);
 						}
 					}
-					
+
 					return item;
 				});
-				
+
 				addLangItem('');
 				menu.addSeparator(parent);
 
 				// LATER: Sort menu by language name
-				for(var langId in mxLanguageMap) 
+				for(var langId in mxLanguageMap)
 				{
 					addLangItem(langId);
 				}
 			})));
 		}
-		
+
 		editorUi.customLayoutConfig = [{'layout': 'mxHierarchicalLayout',
 			'config':
 			{'orientation': 'west',
@@ -1269,11 +1269,11 @@
 			'interRankCellSpacing': 100,
 			'interHierarchySpacing': 60,
 			'parallelEdgeSpacing': 10}}];
-		
+
 		// Adds action for running layouts
 		editorUi.actions.addAction('runLayout', function()
 		{
-	    	editorUi.showCustomLayoutDialog(JSON.stringify(
+		editorUi.showCustomLayoutDialog(JSON.stringify(
 				editorUi.customLayoutConfig, null, 2));
 		});
 
@@ -1292,20 +1292,20 @@
 		// Adds fullscreen toggle to zoom menu in sketch and min
         var viewZoomMenu = this.get('viewZoom');
 		var viewZoomMenuFunct = viewZoomMenu.funct;
-		
+
 		viewZoomMenu.funct = mxUtils.bind(this, function(menu, parent)
 		{
 			viewZoomMenuFunct.apply(this, arguments);
-			
+
 			if (Editor.currentTheme == 'sketch' || Editor.currentTheme == 'min')
 			{
 				this.addMenuItems(menu, ['-', 'outline', 'fullscreen'], parent);
 			}
 		});
-		
+
 		var layoutMenu = this.get('layout');
 		var layoutMenuFunct = layoutMenu.funct;
-		
+
 		layoutMenu.funct = function(menu, parent)
 		{
 			layoutMenuFunct.apply(this, arguments);
@@ -1313,7 +1313,7 @@
 			menu.addItem(mxResources.get('orgChart'), null, function()
 			{
 				var branchOptimizer = null, parentChildSpacingVal = 20, siblingSpacingVal = 20;
-				
+
 				// Invoked when orgchart code was loaded
 				var delayed = function()
 				{
@@ -1325,31 +1325,31 @@
 							var orgChartLayout = new mxOrgChartLayout(graph,
 								branchOptimizer, parentChildSpacingVal, siblingSpacingVal);
 							var cell = graph.getDefaultParent();
-							
+
 							if (graph.model.getChildCount(graph.getSelectionCell()) > 1)
 							{
 								cell = graph.getSelectionCell();
 							}
-							
+
 							orgChartLayout.execute(cell);
 						}));
 					}
 				};
 
 				var div = document.createElement('div');
-				
+
 				var title = document.createElement('div');
 				title.style.marginTop = '6px';
 				title.style.display = 'inline-block';
 				title.style.width = '180px';
 				mxUtils.write(title, mxResources.get('orgChartType') + ': ');
-				
+
 				div.appendChild(title);
-				
+
 				var typeSelect = document.createElement('select');
 				typeSelect.style.width = '160px';
 				typeSelect.style.boxSizing = 'border-box';
-				
+
 				//Types are hardcoded here since the code is not loaded yet
 				var typesArr = [mxResources.get('linear'),
 					mxResources.get('hanger2'),
@@ -1360,61 +1360,61 @@
 					mxResources.get('1ColumnRight'),
 					mxResources.get('smart')
 				];
-				
+
 				for (var i = 0; i < typesArr.length; i++)
 				{
 					var option = document.createElement('option');
 					mxUtils.write(option, typesArr[i]);
 					option.value = i;
-					
+
 					if (i == 2)
 					{
 						option.setAttribute('selected', 'selected');
 					}
-					
+
 					typeSelect.appendChild(option);
 				}
-					
+
 				mxEvent.addListener(typeSelect, 'change', function()
 				{
 					branchOptimizer = typeSelect.value;
 				});
-				
+
 				div.appendChild(typeSelect);
-				
+
 				title = document.createElement('div');
 				title.style.marginTop = '6px';
 				title.style.display = 'inline-block';
 				title.style.width = '180px';
 				mxUtils.write(title, mxResources.get('parentChildSpacing') + ': ');
 				div.appendChild(title);
-				
+
 				var parentChildSpacing = document.createElement('input');
 				parentChildSpacing.type = 'number';
 				parentChildSpacing.value = parentChildSpacingVal;
 				parentChildSpacing.style.width = '160px';
 				parentChildSpacing.style.boxSizing = 'border-box';
 				div.appendChild(parentChildSpacing);
-				
+
 				mxEvent.addListener(parentChildSpacing, 'change', function()
 				{
 					parentChildSpacingVal = parentChildSpacing.value;
 				});
-				
+
 				title = document.createElement('div');
 				title.style.marginTop = '6px';
 				title.style.display = 'inline-block';
 				title.style.width = '180px';
 				mxUtils.write(title, mxResources.get('siblingSpacing') + ': ');
 				div.appendChild(title);
-				
+
 				var siblingSpacing = document.createElement('input');
 				siblingSpacing.type = 'number';
 				siblingSpacing.value = siblingSpacingVal;
 				siblingSpacing.style.width = '160px';
 				siblingSpacing.style.boxSizing = 'border-box';
 				div.appendChild(siblingSpacing);
-				
+
 				mxEvent.addListener(siblingSpacing, 'change', function()
 				{
 					siblingSpacingVal = siblingSpacing.value;
@@ -1434,7 +1434,7 @@
 					editorUi.showCustomLayoutDialog(
 						JSON.stringify(value, null, 2));
 				});
-				
+
 				customBtn.className = 'geBtn';
 
 				var dlg = new CustomDialog(editorUi, div, function()
@@ -1443,15 +1443,15 @@
 					{
 						branchOptimizer = 2;
 					}
-					
+
 					editorUi.loadOrgChartLayouts(delayed);
 				}, null, null, null, customBtn);
 
 				editorUi.showDialog(dlg.container, 355, 140, true, true);
 			}, parent, null, isGraphEnabled());
-			
+
 			menu.addSeparator(parent);
-			
+
 			menu.addItem(mxResources.get('parallels'), null, mxUtils.bind(this, function()
 			{
 				editorUi.tryAndHandle(mxUtils.bind(this, function()
@@ -1474,11 +1474,11 @@
 					}));
 				}));
 			}), parent);
-			
+
 			menu.addSeparator(parent);
 			editorUi.menus.addMenuItem(menu, 'runLayout', parent, null, null, mxResources.get('custom') + '...');
 		};
-		
+
 		this.put('help', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			if (!mxClient.IS_CHROMEAPP && (editorUi.isOffline() || navigator.standalone))
@@ -1491,7 +1491,7 @@
 				var item = menu.addItem(mxResources.get('search') + ':',
 					null, null, parent, null, null, false);
 				item.style.cursor = 'default';
-				
+
 				var input = document.createElement('input');
 				input.setAttribute('type', 'text');
 				input.setAttribute('size', '25');
@@ -1501,12 +1501,12 @@
 				mxEvent.addListener(input, 'keydown', mxUtils.bind(this, function(e)
 				{
 					var term = mxUtils.trim(input.value);
-					
+
 					if (e.keyCode == 13 && term.length > 0)
 					{
 						this.editorUi.searchHelp(term);
 						input.value = '';
-						
+
 						window.setTimeout(mxUtils.bind(this, function()
 						{
 							this.editorUi.hideCurrentMenu();
@@ -1517,16 +1517,16 @@
 	                    input.value = '';
 	                }
 				}));
-				
+
 				item.firstChild.nextSibling.appendChild(input);
-				
+
 				mxEvent.addGestureListeners(input, function(evt)
 				{
 					if (document.activeElement != input)
 					{
 						input.focus();
 					}
-					
+
 					mxEvent.consume(evt);
 				}, function(evt)
 				{
@@ -1535,7 +1535,7 @@
 				{
 					mxEvent.consume(evt);
 				});
-				
+
 				window.setTimeout(function()
 				{
 					input.focus();
@@ -1547,7 +1547,7 @@
 					{
 						editorUi.openLink('https://www.drawio.com');
 					});
-					
+
 					editorUi.actions.addAction('check4Updates', function()
 					{
 						editorUi.checkForUpdates();
@@ -1586,18 +1586,18 @@
 						'about'], parent);
 				}
 			}
-			
+
 			if (urlParams['test'] == '1')
 			{
 				menu.addSeparator(parent);
 				this.addSubmenu('testDevelop', menu, parent);
 			}
 		})));
-		
+
 		editorUi.actions.addAction('languageCode...', function()
 		{
 			var lang = Graph.diagramLanguage || '';
-					
+
 			var dlg = new FilenameDialog(editorUi, lang, mxResources.get('ok'),
 				mxUtils.bind(this, function(newLang)
 			{
@@ -1612,7 +1612,7 @@
 			editorUi.showDialog(dlg.container, 340, 80, true, true);
 			dlg.init();
 		});
-		
+
 		this.put('diagramLanguage', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			this.addMenuItems(menu, ['languageCode', '-'], parent);
@@ -1653,13 +1653,13 @@
 					var cells = graph.cloneCells(graph.getSelectionCells());
 					var bbox = graph.getBoundingBoxFromGeometry(cells, true);
 					cells = graph.moveCells(cells, -bbox.x, -bbox.y);
-					
+
 					editorUi.showTextDialog('Create Sidebar Entry', 'this.addDataEntry(\'tag1 tag2\', ' +
 						bbox.width + ', ' + bbox.height + ', \'The Title\', \'' +
 						Graph.compress(mxUtils.getXml(graph.encodeCells(cells))) + '\'),');
 				}
 			}));
-	
+
 			editorUi.actions.addAction('showBoundingBox', mxUtils.bind(this, function()
 			{
 				var b = (graph.isSelectionEmpty()) ? graph.getGraphBounds() :
@@ -1707,14 +1707,14 @@
 
 				console.log('states checked', count, 'invalid', invalid);
 			}));
-	
+
 			editorUi.actions.addAction('testCheckFile', mxUtils.bind(this, function()
 			{
 				var xml = (editorUi.pages != null && editorUi.getCurrentFile() != null) ?
 					editorUi.getCurrentFile().getAnonymizedXmlForPages(editorUi.pages) : '';
 
-		    	var dlg = new TextareaDialog(editorUi, 'Paste Data:', xml,
-		    		function(newValue)
+			var dlg = new TextareaDialog(editorUi, 'Paste Data:', xml,
+				function(newValue)
 				{
 					if (newValue.length > 0)
 					{
@@ -1726,10 +1726,10 @@
 								mxLog.debug('See console for uncompressed XML');
 								console.log('xml', newValue);
 							}
-							
+
 							var doc = mxUtils.parseXml(newValue);
 							var pages = editorUi.getPagesForNode(doc.documentElement, 'mxGraphModel');
-							
+
 							if (pages != null && pages.length > 0)
 							{
 								try
@@ -1756,18 +1756,18 @@
 								var childs = {};
 								var root = null;
 								var dups = {};
-								
+
 								for (var i = 0; i < all.length; i++)
 								{
 									var el = all[i];
-									
+
 									if (el.id != null && el.id.length > 0)
 									{
 										if (allIds[el.id] == null)
 										{
 											allIds[el.id] = el.id;
 											var pid = el.getAttribute('parent');
-											
+
 											if (pid == null)
 											{
 												if (root != null)
@@ -1785,7 +1785,7 @@
 												{
 													childs[pid] = [];
 												}
-												
+
 												childs[pid].push(el.id);
 											}
 										}
@@ -1797,7 +1797,7 @@
 								}
 
 								var keys = Object.keys(dups);
-								
+
 								if (keys.length > 0)
 								{
 									var log = pageId + ': ' + keys.length +
@@ -1808,16 +1808,16 @@
 								{
 									mxLog.debug(pageId + ': Checked');
 								}
-								
+
 								// Checks tree for cycles
 								var visited = {};
-								
+
 								function visit(id)
 								{
 									if (visited[id] == null)
 									{
 										visited[id] = true;
-										
+
 										if (childs[id] != null)
 										{
 											while (childs[id].length > 0)
@@ -1825,7 +1825,7 @@
 												var temp = childs[id].pop();
 												visit(temp);
 											}
-											
+
 											delete childs[id];
 										}
 									}
@@ -1834,7 +1834,7 @@
 										mxLog.debug(pageId + ': Visited: ' + id);
 									}
 								};
-								
+
 								if (root == null)
 								{
 									mxLog.debug(pageId + ': No root');
@@ -1842,7 +1842,7 @@
 								else
 								{
 									visit(root);
-									
+
 									if (Object.keys(visited).length != Object.keys(allIds).length)
 									{
 										mxLog.debug(pageId + ': Invalid tree: (see console)');
@@ -1850,20 +1850,20 @@
 									}
 								}
 							};
-							
+
 							var roots = doc.getElementsByTagName('root');
-							
+
 							for (var i = 0; i < roots.length; i++)
 							{
 								checkModel(roots[i]);
 							}
-							
+
 							mxLog.show();
 						}
 						catch (e)
 						{
 							editorUi.handleError(e);
-							
+
 							if (window.console != null)
 							{
 								console.error(e);
@@ -1871,13 +1871,13 @@
 						}
 					}
 				});
-		    	
+
 				editorUi.showDialog(dlg.container, 620, 460, true, true, null, null, null, new mxRectangle(0, 0, 440, 280));
 				dlg.init();
 			}));
-	
+
 			var snapshot = null;
-			
+
 			editorUi.actions.addAction('testDiff', mxUtils.bind(this, function()
 			{
 				if (editorUi.pages != null)
@@ -1906,12 +1906,12 @@
 							editorUi.handleError(e);
 						}
 					}]];
-					
-			    	var dlg = new TextareaDialog(editorUi, 'Diff/Sync:', '',
-			    		function(newValue)
+
+				var dlg = new TextareaDialog(editorUi, 'Diff/Sync:', '',
+					function(newValue)
 					{
 						var file = editorUi.getCurrentFile();
-						
+
 						if (newValue.length > 0 && file != null)
 						{
 							try
@@ -1926,7 +1926,7 @@
 							}
 						}
 					}, null, 'Close', null, null, null, true, null, 'Patch', null, buttons);
-			    	
+
 					if (snapshot == null)
 					{
 						try
@@ -1945,7 +1945,7 @@
 						dlg.textarea.value = JSON.stringify(editorUi.diffPages(
 							snapshot, editorUi.pages), null, 2);
 					}
-					
+
 					editorUi.showDialog(dlg.container, 620, 460, true, true, null, null, null, new mxRectangle(0, 0, 440, 280));
 					dlg.init();
 				}
@@ -1974,16 +1974,16 @@
 							var descChecksum = latestFile.getDescriptorChecksum(
 								latestFile.getDescriptor());
 							var remoteRev = latestFile.getCurrentRevisionId();
-							
+
 							console.log('Local File', [file],
 								'modified', file.isModified(),
 								'checksum', localChecksum);
-							
+
 							console.log('Remote File', [latestFile],
 								'rev', remoteRev == localRev,
 								'desc', descChecksum == remoteChecksum,
 								'checksum', remoteChecksum);
-							
+
 							editorUi.alert('Checksums ' +
 								(remoteChecksum == localChecksum ?
 								'match' : 'no not match'));
@@ -2018,7 +2018,7 @@
 							file.theirPages));
 
 					var shadow = file.getShadowPages();
-					
+
 					if (shadow != null)
 					{
 						console.log('Checksum shadowPages',
@@ -2076,7 +2076,7 @@
 							editorUi.pages));
 				}
 			}));
-			
+
 			editorUi.actions.addAction('testFixPages', mxUtils.bind(this, function()
 			{
 				console.log('editorUi', editorUi);
@@ -2135,48 +2135,48 @@
 					graph.model.endUpdate();
 				}
 			}));
-	
+
 			editorUi.actions.addAction('testInspect', mxUtils.bind(this, function()
 			{
 				console.log(editorUi, graph.getModel());
 			}));
-			
+
 			editorUi.actions.addAction('testXmlImageExport', mxUtils.bind(this, function()
 			{
 				var scale = 1;
 				var b = 1;
-				
+
 				var imgExport = new mxImageExport();
 				var bounds = graph.getGraphBounds();
 				var vs = graph.view.scale;
-				
-	        	// New image export
+
+		// New image export
 				var xmlDoc = mxUtils.createXmlDocument();
 				var root = xmlDoc.createElement('output');
 				xmlDoc.appendChild(root);
-				
+
 			    // Renders graph. Offset will be multiplied with state's scale when painting state.
 				var xmlCanvas = new mxXmlCanvas2D(root);
 				xmlCanvas.translate(Math.floor((b / scale - bounds.x) / vs),
 					Math.floor((b / scale - bounds.y) / vs));
 				xmlCanvas.scale(scale / vs);
-				
+
 				var stateCounter = 0;
-				
+
 				var canvasSave = xmlCanvas.save;
 				xmlCanvas.save = function()
 				{
 					stateCounter++;
 					canvasSave.apply(this, arguments);
 				};
-				
+
 				var canvasRestore = xmlCanvas.restore;
 				xmlCanvas.restore = function()
 				{
 					stateCounter--;
 					canvasRestore.apply(this, arguments);
 				};
-				
+
 				var exportDrawShape = imgExport.drawShape;
 				imgExport.drawShape = function(state)
 				{
@@ -2184,13 +2184,13 @@
 					exportDrawShape.apply(this, arguments);
 					mxLog.debug('leaving shape', state, stateCounter);
 				};
-				
+
 			    imgExport.drawState(graph.getView().getState(graph.model.root), xmlCanvas);
-			    
+
 				// Puts request data together
 				var w = Math.ceil(bounds.width * scale / vs + 2 * b);
 				var h = Math.ceil(bounds.height * scale / vs + 2 * b);
-				
+
 				mxLog.show();
 				mxLog.debug(mxUtils.getXml(root));
 				mxLog.debug('stateCounter', stateCounter);
@@ -2206,10 +2206,10 @@
 				{
 					mxLog.window.fit();
 				}
-				
+
 				mxLog.window.div.style.zIndex = mxPopupMenu.prototype.zIndex - 2;
 			});
-			
+
 
 			// Adds logging for performance
 			var prevRevalidate = null;
@@ -2239,7 +2239,7 @@
 						EditorUi.debug('[Performance] mxGraphView.revalidate',
 							[this], 'time', (Date.now() - t0) + ' ms',
 							'args', arguments);
-						
+
 						return result;
 					};
 				}
@@ -2260,7 +2260,7 @@
 						EditorUi.debug('[Performance] EditorUi.selectPage',
 							[this], 'time', (Date.now() - t0) + ' ms',
 							'args', arguments);
-						
+
 						return result;
 					};
 				}
@@ -2281,7 +2281,7 @@
 						EditorUi.debug('[Performance] EditorUi.diffPages',
 							[this], 'time', (Date.now() - t0) + ' ms',
 							'args', arguments);
-						
+
 						return result;
 					};
 				}
@@ -2302,7 +2302,7 @@
 						EditorUi.debug('[Performance] EditorUi.patchPages',
 							[this], 'time', (Date.now() - t0) + ' ms',
 							'args', arguments);
-						
+
 						return result;
 					};
 				};
@@ -2323,7 +2323,7 @@
 						EditorUi.debug('[Performance] EditorUi.clonePages',
 							[this], 'time', (Date.now() - t0) + ' ms',
 							'args', arguments);
-						
+
 						return result;
 					};
 				};
@@ -2344,7 +2344,7 @@
 						EditorUi.debug('[Performance] EditorUi.getHashValueForPages',
 							[this], 'time', (Date.now() - t0) + ' ms',
 							'args', arguments);
-						
+
 						return result;
 					};
 				}
@@ -2405,7 +2405,7 @@
 				{
 					editorUi.actions.get('testPerformance').funct();
 				}, parent);
-				
+
 				if (prevRevalidate != null)
 				{
 					menu.addCheckmark(item, Editor.checkmarkImage);
@@ -2414,7 +2414,7 @@
 				this.addMenuItems(menu, ['-', 'testShowConsole'], parent);
 			})));
 		}
-		
+
 		editorUi.actions.put('shapes', new Action('moreShapes' + '...', function(evt)
 		{
 			if (mxClient.IS_CHROMEAPP || !editorUi.isOffline())
@@ -2436,7 +2436,7 @@
 				var cell = new mxCell('', new mxGeometry(0, 0, 120, 120),
 					editorUi.defaultCustomShapeStyle);
 				cell.vertex = true;
-				
+
 				var dlg = new EditShapeDialog(editorUi, cell, mxResources.get('editShape'));
 				editorUi.showDialog(dlg.container, 640, 480, true, false,
 					null, null, null, new mxRectangle(0, 0, 300, 200),
@@ -2463,7 +2463,7 @@
 					link.style.cursor = 'pointer';
 					mxUtils.write(link, mxResources.get('getNotionChromeExtension'));
 					footer.appendChild(link);
-					
+
 					mxUtils.setPrefixedStyle(link.style, 'transition', 'all 1s ease');
 					mxUtils.setOpacity(link, 0);
 
@@ -2471,13 +2471,13 @@
 					{
 						mxUtils.setOpacity(link, 100);
 					}, 300);
-					
+
 					mxEvent.addListener(link, 'click', function(evt)
 					{
 						editorUi.openLink('https://chrome.google.com/webstore/detail/drawio-for-notion/plhaalebpkihaccllnkdaokdoeaokmle');
 						mxEvent.consume(evt);
 					});
-					
+
 					editorUi.getPublicUrl(editorUi.getCurrentFile(), function(publicUrl)
 					{
 						editorUi.showPublishLinkDialog(mxResources.get('notion'), null, null, true,
@@ -2527,7 +2527,7 @@
 									try
 									{
 										var wnd = window.open();
-										
+
 										if (wnd != null && wnd.document != null)
 										{
 											var doc = wnd.document;
@@ -2536,24 +2536,24 @@
 											{
 												doc.writeln('<!DOCTYPE html>');
 											}
-											
+
 											doc.writeln('<html>');
 											doc.writeln('<head><title>' + encodeURIComponent(mxResources.get('preview')) +
 												'</title><meta charset="utf-8"></head>');
 											doc.writeln('<body>');
 											doc.writeln(html);
-											
+
 											var direct = mxClient.IS_EDGE;
-											
+
 											if (direct)
 											{
 												doc.writeln(scriptTag);
 											}
-											
+
 											doc.writeln('</body>');
 											doc.writeln('</html>');
 											doc.close();
-											
+
 											// Adds script tag after closing page and delay to fix timing issues
 											if (!direct)
 											{
@@ -2567,16 +2567,16 @@
 													'/' + IMAGE_PATH + '/spin.gif');
 												img.style.marginLeft = '6px';
 												info.appendChild(img);
-												
+
 												wnd.document.body.insertBefore(info, wnd.document.body.firstChild);
-												
+
 												window.setTimeout(function()
 												{
 													var script = document.createElement('script');
 													script.type = 'text/javascript';
 													script.src = /<script.*?src="(.*?)"/.exec(scriptTag)[1];
 													doc.body.appendChild(script);
-													
+
 													info.parentNode.removeChild(info);
 												}, 20);
 											}
@@ -2597,11 +2597,11 @@
 					});
 				});
 			}));
-			
+
 			editorUi.actions.put('liveImage', new Action('Live image...', function()
 			{
 				var current = editorUi.getCurrentFile();
-				
+
 				if (current != null)
 				{
 					editorUi.getPublicUrl(current, function(url)
@@ -2620,7 +2620,7 @@
 					});
 				}
 			}));
-			
+
 			editorUi.actions.put('embedImage', new Action('image' + '...', function()
 			{
 				editorUi.showEmbedImageDialog(function(fit, shadow, retina, lightbox, editLink, layers)
@@ -2664,13 +2664,13 @@
 				}, mxResources.get('formatSvg'), mxResources.get('image'),
 					true, 'https://www.drawio.com/doc/faq/embed-svg.html');
 			}));
-			
+
 			editorUi.actions.put('embedIframe', new Action('iframe' + '...', function()
 			{
 				editorUi.getPublicUrl(editorUi.getCurrentFile(), function(publicUrl)
 				{
 					var bounds = graph.getGraphBounds();
-					
+
 					editorUi.showPublishLinkDialog(mxResources.get('iframe'), '100%',
 						Math.ceil(Math.max(100, bounds.height / graph.view.scale)) + 2, null, null, null,
 						publicUrl, editorUi.getCurrentFile(), function(linkTarget, linkColor,
@@ -2731,13 +2731,13 @@
 			{
 				editorUi.toggleScratchpad();
 			});
-			
+
 			action.setToggleAction(true);
 			action.setSelectedCallback(function()
 			{
 				return editorUi.scratchpad != null;
 			});
-			
+
 			if (urlParams['plugins'] != '0')
 			{
 				editorUi.actions.addAction('plugins...', function()
@@ -2753,7 +2753,7 @@
 			{
 				editorUi.setAndPersistHighContrast(!editorUi.isHighContrast());
 			});
-			
+
 			action.setToggleAction(true);
 			action.setSelectedCallback(function()
 			{
@@ -2767,7 +2767,7 @@
 			{
 				var visible = editorUi.sidebar.isEntryVisible('search');
 				editorUi.sidebar.showPalette('search', !visible);
-				
+
 				if (Editor.isSettingsEnabled())
 				{
 					mxSettings.settings.search = !visible;
@@ -2775,7 +2775,7 @@
 				}
 			}
 		});
-		
+
 		action.label = mxResources.get('searchShapes');
 		action.setToggleAction(true);
 		action.setSelectedCallback(function() { return editorUi.sidebar != null &&
@@ -2793,54 +2793,54 @@
 				}
 			}
 		};
-		
+
 		if (urlParams['embed'] == '1')
 		{
 			editorUi.actions.get('saveAs').setEnabled(false);
-			
+
 			editorUi.actions.get('save').funct = function(exit)
 			{
 				if (graph.isEditing())
 				{
 					graph.stopEditing();
 				}
-				
+
 				var data = (urlParams['pages'] != '0' || (editorUi.pages != null && editorUi.pages.length > 1)) ?
 					editorUi.getFileData(true) : mxUtils.getXml(editorUi.editor.getGraphXml());
-				
+
 				if (urlParams['proto'] == 'json')
 				{
 					var msg = editorUi.createLoadMessage('save');
 					msg.xml = data;
-					
+
 					if (exit === true && (urlParams['saveAndExit'] == '1' ||
 						urlParams['publishClose'] == '1'))
 					{
 						msg.exit = true;
 					}
-					
+
 					data = JSON.stringify(msg);
 				}
-				
+
 				var parent = window.opener || window.parent;
 				parent.postMessage(data, '*');
-				
+
 				if (urlParams['modified'] != '0' && urlParams['keepmodified'] != '1')
 				{
 					editorUi.editor.modified = false;
 					editorUi.clearStatus();
 				}
-				
+
 				//Add support to saving files if embedded mode is running with files
 				var file = editorUi.getCurrentFile();
-				
+
 				if (file != null && file.constructor != EmbedFile &&
 					(file.constructor != LocalFile || file.mode != null))
 				{
 					editorUi.saveFile();
 				}
 			};
-	
+
 			var saveAndExitAction = editorUi.actions.addAction('saveAndExit', function()
 			{
 				if (urlParams['toSvg'] == '1')
@@ -2852,10 +2852,10 @@
 					editorUi.actions.get('save').funct(true);
 				}
 			}, null, null, Editor.ctrlKey + '+S');
-			
+
 			saveAndExitAction.label = urlParams['publishClose'] == '1' ?
 				mxResources.get('publish') : mxResources.get('saveAndExit');
-			
+
 			editorUi.actions.addAction('exit', function()
 			{
 				if (urlParams['embedInline'] == '1')
@@ -2872,7 +2872,7 @@
 						var parent = window.opener || window.parent;
 						parent.postMessage(msg, '*');
 					}
-					
+
 					if (!editorUi.editor.modified)
 					{
 						fn();
@@ -2885,13 +2885,13 @@
 				}
 			}, null, null, (urlParams['embedInline'] == '1') ? 'Escape' : null);
 		}
-		
+
 		this.put('exportAs', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			if (editorUi.editor.isExportToCanvas())
 			{
 				this.addMenuItems(menu, ['exportPng'], parent);
-				
+
 				if (Editor.jpgSupported)
 				{
 					this.addMenuItems(menu, ['exportJpg'], parent);
@@ -2902,7 +2902,7 @@
 					this.addMenuItems(menu, ['exportWebp'], parent);
 				}
 			}
-			
+
 			// Disabled for standalone mode in iOS because new tab cannot be closed
 			else if (!editorUi.isOffline() && (!mxClient.IS_IOS || !navigator.standalone))
 			{
@@ -2915,7 +2915,7 @@
 			}
 
 			this.addMenuItems(menu, ['exportSvg', '-'], parent);
-			
+
 			// Redirects export to PDF to print in Chrome App
 			if (editorUi.isOffline() || editorUi.printPdfExport)
 			{
@@ -2939,7 +2939,7 @@
 			{
 				exportItems.push('exportUrl');
 			}
-			
+
 			this.addMenuItems(menu, exportItems, parent);
 
 			if (!editorUi.isOffline())
@@ -2976,40 +2976,40 @@
 				if (data.substring(0, 11) == 'data:image/')
 				{
 					editorUi.loadImage(data, mxUtils.bind(this, function(img)
-	    			{
-			    		var resizeImages = true;
-			    		
-			    		var doInsert = mxUtils.bind(this, function()
-			    		{
-		    				editorUi.resizeImage(img, data, mxUtils.bind(this, function(data2, w2, h2)
-	    	    			{
-	    		    			var s = (resizeImages) ? Math.min(1, Math.min(editorUi.maxImageSize / w2, editorUi.maxImageSize / h2)) : 1;
-	
-    							editorUi.importFile(data, mime, x, y, Math.round(w2 * s), Math.round(h2 * s), filename, function(cells)
-    							{
-    								editorUi.spinner.stop();
-    								graph.setSelectionCells(cells);
-    								graph.scrollCellToVisible(graph.getSelectionCell());
-    							});
-	    	    			}), resizeImages);
-			    		});
-			    		
-			    		if (data.length > editorUi.resampleThreshold)
-			    		{
-			    			editorUi.confirmImageResize(function(doResize)
-	    					{
-	    						resizeImages = doResize;
-	    						doInsert();
-	    					});
-			    		}
-			    		else
-		    			{
-			    			doInsert();
-		    			}
-	    			}), mxUtils.bind(this, function()
-	    			{
-	    				editorUi.handleError({message: mxResources.get('cannotOpenFile')});
-	    			}));
+				{
+					var resizeImages = true;
+
+					var doInsert = mxUtils.bind(this, function()
+					{
+						editorUi.resizeImage(img, data, mxUtils.bind(this, function(data2, w2, h2)
+					{
+						var s = (resizeImages) ? Math.min(1, Math.min(editorUi.maxImageSize / w2, editorUi.maxImageSize / h2)) : 1;
+
+							editorUi.importFile(data, mime, x, y, Math.round(w2 * s), Math.round(h2 * s), filename, function(cells)
+							{
+								editorUi.spinner.stop();
+								graph.setSelectionCells(cells);
+								graph.scrollCellToVisible(graph.getSelectionCell());
+							});
+					}), resizeImages);
+					});
+
+					if (data.length > editorUi.resampleThreshold)
+					{
+						editorUi.confirmImageResize(function(doResize)
+						{
+							resizeImages = doResize;
+							doInsert();
+						});
+					}
+					else
+					{
+						doInsert();
+					}
+				}), mxUtils.bind(this, function()
+				{
+					editorUi.handleError({message: mxResources.get('cannotOpenFile')});
+				}));
 				}
 				else
 				{
@@ -3021,11 +3021,11 @@
 					});
 				}
 			});
-			
+
 			var getMimeType = mxUtils.bind(this, function(filename)
 			{
 				var mime = 'text/xml';
-				
+
 				if (/\.png$/i.test(filename))
 				{
 					mime = 'image/png';
@@ -3042,10 +3042,10 @@
 				{
 					mime = 'application/pdf';
 				}
-				
+
 				return mime;
 			});
-			
+
 			function pickFileFromService(service)
 			{
 				// Drive requires special arguments for libraries and bypassing realtime
@@ -3059,14 +3059,14 @@
 						service.getFile(id, function(file)
 						{
 							var mime = (file.getData().substring(0, 11) == 'data:image/') ? getMimeType(file.getTitle()) : 'text/xml';
-							
+
 							// Imports SVG as images
 							if (/\.svg$/i.test(file.getTitle()) && !editorUi.editor.isDataSvg(file.getData()))
 							{
 								file.setData(Editor.createSvgDataUri(file.getData()));
 								mime = 'image/svg+xml';
 							}
-							
+
 							doImportFile(file.getData(), mime, file.getTitle());
 						},
 						function(resp)
@@ -3076,7 +3076,7 @@
 					}
 				}, true);
 			};
-		
+
 			if (typeof(google) != 'undefined' && typeof(google.picker) != 'undefined')
 			{
 				if (editorUi.drive != null)
@@ -3125,9 +3125,9 @@
 					// do nothing
 				}, parent, null, false);
 			}
-			
+
 			menu.addSeparator(parent);
-			
+
 			if (editorUi.isModeReady(App.MODE_GITHUB))
 			{
 				menu.addItem(mxResources.get('github') + '...', null, function()
@@ -3135,7 +3135,7 @@
 					pickFileFromService(editorUi.gitHub);
 				}, parent);
 			}
-			
+
 			if (editorUi.isModeReady(App.MODE_GITLAB))
 			{
 				menu.addItem(mxResources.get('gitlab') + '...', null, function()
@@ -3158,7 +3158,7 @@
 					// do nothing
 				}, parent, null, false);
 			}
-			
+
 			menu.addSeparator(parent);
 
 			if (isLocalStorage && urlParams['browser'] != '0')
@@ -3176,11 +3176,11 @@
 					editorUi.importLocalFile(true);
 				}, parent);
 			}
-			
+
 			if (!editorUi.isOffline())
 			{
 				menu.addSeparator(parent);
-				
+
 				menu.addItem(mxResources.get('url') + '...', null, function()
 				{
 					var dlg = new FilenameDialog(editorUi, '', mxResources.get('import'), function(fileUrl)
@@ -3188,7 +3188,7 @@
 						if (fileUrl != null && fileUrl.length > 0 && editorUi.spinner.spin(document.body, mxResources.get('loading')))
 						{
 							var mime = (/(\.png)($|\?)/i.test(fileUrl)) ? 'image/png' : 'text/xml';
-							
+
 							// Uses proxy to avoid CORS issues
 							editorUi.editor.loadUrl(PROXY_URL + '?url=' + encodeURIComponent(fileUrl), function(data)
 							{
@@ -3247,7 +3247,7 @@
 				}
 			}
 		})));
-		
+
 		this.put('appearance', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			if (editorUi.isAutoDarkModeSupported())
@@ -3289,12 +3289,12 @@
 		this.put('theme', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			var theme = (urlParams['sketch'] == '1') ? 'sketch' : mxSettings.getUi();
-			
+
 			var autoItem = menu.addItem(mxResources.get('automatic'), null, function()
 			{
 				editorUi.setCurrentTheme('');
 			}, parent);
-			
+
 			var item = menu.addItem(mxResources.get('classic'), null, function()
 			{
 				editorUi.setCurrentTheme('kennedy');
@@ -3323,14 +3323,14 @@
 						menu.addCheckmark(item, Editor.checkmarkImage);
 						themeFound = true;
 					}
-					
+
 					if (key == 'simple')
 					{
 						menu.addSeparator(parent);
 					}
 				})(Editor.themes[i]));
 			}
-			
+
 			if (!themeFound)
 			{
 				menu.addCheckmark(autoItem, Editor.checkmarkImage);
@@ -3340,7 +3340,7 @@
 		var renameAction = this.editorUi.actions.addAction('rename...', mxUtils.bind(this, function()
 		{
 			var file = this.editorUi.getCurrentFile();
-			
+
 			if (file != null)
 			{
 				if (file.constructor == LocalFile && file.fileHandle != null)
@@ -3357,7 +3357,7 @@
 				else
 				{
 					var filename = (file.getTitle() != null) ? file.getTitle() : this.editorUi.defaultFilename;
-					
+
 					var dlg = new FilenameDialog(this.editorUi, filename, mxResources.get('rename'), mxUtils.bind(this, function(title)
 					{
 						if (title != null && title.length > 0 && file != null && title != file.getTitle() &&
@@ -3380,9 +3380,9 @@
 						{
 							return true;
 						}
-						
+
 						editorUi.showError(mxResources.get('error'), mxResources.get('invalidName'), mxResources.get('ok'));
-						
+
 						return false;
 					}, null, FilenameDialog.filenameHelpLink, null, null, editorUi.editor.fileExtensions);
 					this.editorUi.showDialog(dlg.container, 340, 100, true, true);
@@ -3390,18 +3390,18 @@
 				}
 			}
 		}));
-		
+
 		renameAction.isEnabled = function()
 		{
 			return this.enabled && isGraphEnabled.apply(this, arguments);
 		}
-		
+
 		renameAction.visible = urlParams['embed'] != '1';
-		
+
 		editorUi.actions.addAction('makeCopy...', mxUtils.bind(this, function()
 		{
 			var file = editorUi.getCurrentFile();
-			
+
 			if (file != null)
 			{
 				var title = editorUi.getCopyFilename(file);
@@ -3426,7 +3426,7 @@
 							editorUi.handleError(resp);
 						}), input.value);
 					}), null, null, null, null, null, null, [App.MODE_GOOGLE], mxResources.get('ok'));
-					
+
 					editorUi.showDialog(dlg.container, 420, 150, true, false, mxUtils.bind(this, function()
 					{
 						editorUi.hideDialog();
@@ -3459,7 +3459,7 @@
 		};
 
 		editorUi.actions.put('openFolder', openFolderAction);
-		
+
 		editorUi.actions.addAction('openFile...', mxUtils.bind(this, function()
 		{
 			var file = editorUi.getCurrentFile();
@@ -3469,11 +3469,11 @@
 				editorUi.openLink(file.getFileUrl());
 			}
 		}));
-		
+
 		editorUi.actions.addAction('moveToFolder...', mxUtils.bind(this, function()
 		{
 			var file = editorUi.getCurrentFile();
-			
+
 			if (file.getMode() == App.MODE_GOOGLE || file.getMode() == App.MODE_ONEDRIVE)
 			{
 				var dlg = new SaveDialog(editorUi, '', mxUtils.bind(this, function(input, mode, folderId)
@@ -3481,26 +3481,26 @@
 					editorUi.hideDialog();
 
 					if (editorUi.spinner.spin(document.body, mxResources.get('moving')))
-	            	{
-	            	    file.move(folderId, mxUtils.bind(this, function(resp)
-	            		{
-	            	    	editorUi.spinner.stop();
-	        			}), mxUtils.bind(this, function(resp)
-	        			{
-	        				editorUi.handleError(resp);
-	        			}));
-	            	}
+		{
+		    file.move(folderId, mxUtils.bind(this, function(resp)
+			{
+			editorUi.spinner.stop();
+				}), mxUtils.bind(this, function(resp)
+				{
+					editorUi.handleError(resp);
+				}));
+		}
 				}), null, null, null, null, null, file.getMode());
 
 				editorUi.showDialog(dlg.container, 420, 70, true, false, mxUtils.bind(this, function()
 				{
 					editorUi.hideDialog();
 				}));
-				
+
 				dlg.init();
 			}
 		}));
-		
+
 		this.put('publish', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			this.addMenuItems(menu, ['publishLink', 'presentationMode'], parent);
@@ -3721,13 +3721,13 @@
 				}
 			}, 0);
 		}));
-		
+
 		this.editorUi.actions.addAction('share...', mxUtils.bind(this, function()
 		{
 			try
 			{
 				var file = editorUi.getCurrentFile();
-				
+
 				if (file != null)
 				{
 					file.share();
@@ -3742,27 +3742,27 @@
 		this.put('embed', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			var file = editorUi.getCurrentFile();
-			
+
 			if (file != null && (file.getMode() == App.MODE_GOOGLE ||
 				file.getMode() == App.MODE_GITHUB) && /(\.png)$/i.test(file.getTitle()))
 			{
 				this.addMenuItems(menu, ['liveImage', '-'], parent);
 			}
-			
+
 			this.addMenuItems(menu, ['embedImage', 'embedSvg', '-', 'embedHtml'], parent);
-			
+
 			if (!navigator.standalone && !editorUi.isOffline())
 			{
 				this.addMenuItems(menu, ['embedIframe'], parent);
 			}
-			
+
 			this.addMenuItems(menu, ['-', 'microsoftOffice', '-', 'embedNotion'], parent);
 		})));
 
 		var addInsertAction = function(method)
 		{
 			var title = mxResources.get(method) + '...';
-			
+
 			editorUi.actions.put(method, new Action(title, function(evt)
 			{
 				if (method == 'fromText' || method == 'formatSql' ||
@@ -3828,46 +3828,46 @@
 		{
 			addInsertAction('plantUml');
 		}
-		
+
 		var insertCell = function(cell)
 		{
-    		graph.getModel().beginUpdate();
-    		try
-    	    {
-    			cell = graph.addCell(cell);
-    	    	graph.fireEvent(new mxEventObject('cellsInserted', 'cells', [cell]));
+		graph.getModel().beginUpdate();
+		try
+	    {
+			cell = graph.addCell(cell);
+		graph.fireEvent(new mxEventObject('cellsInserted', 'cells', [cell]));
 
 				if (graph.model.isVertex(cell) && graph.isAutoSizeCell(cell))
 				{
 					graph.updateCellSize(cell);
 				}
-    	    }
-    		finally
-    		{
-    			graph.getModel().endUpdate();
-    		}
-		
-    		graph.scrollCellToVisible(cell);
-    		graph.setSelectionCell(cell);
-    		graph.container.focus();
+	    }
+		finally
+		{
+			graph.getModel().endUpdate();
+		}
 
-    		if (graph.editAfterInsert)
-    		{
-    	        graph.startEditing(cell);
-    		}
-    		
-    		// Async call is workaroun for touch events resetting hover icons
-    		window.setTimeout(function()
-    		{
-	    		if (editorUi.hoverIcons != null)
+		graph.scrollCellToVisible(cell);
+		graph.setSelectionCell(cell);
+		graph.container.focus();
+
+		if (graph.editAfterInsert)
+		{
+	        graph.startEditing(cell);
+		}
+
+		// Async call is workaroun for touch events resetting hover icons
+		window.setTimeout(function()
+		{
+			if (editorUi.hoverIcons != null)
 				{
 					editorUi.hoverIcons.update(graph.view.getState(cell));
 				}
-    		}, 0);
-    		
-	    	return cell;
+		}, 0);
+
+		return cell;
 		};
-		
+
 		var insertVertex = function(value, w, h, style, pt)
 		{
 			var cell = new mxCell(value, new mxGeometry(0, 0, w, h), style);
@@ -3879,11 +3879,11 @@
 			}
 
 			cell.geometry.x = pt.x;
-    	    cell.geometry.y = pt.y;
+	    cell.geometry.y = pt.y;
 
 			return insertCell(cell);
 		};
-		
+
 		var insertEdge  = function(value, length, style, pt)
 		{
 			if (pt == null)
@@ -3900,33 +3900,33 @@
 
 			return insertCell(cell);
 		};
-		
+
 		editorUi.actions.put('insertText', new Action('text', function(evt)
 		{
 			if (graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent()))
 			{
-    			graph.startEditingAtCell(insertVertex('Text', 60, 30, graph.appendFontSize(
+			graph.startEditingAtCell(insertVertex('Text', 60, 30, graph.appendFontSize(
 					Editor.defaultTextStyle, graph.vertexFontSize), (evt != null &&
 					!mxEvent.isControlDown(evt) && !mxEvent.isMetaDown(evt) &&
 					graph.isMouseInsertPoint()) ? graph.getInsertPoint() : null));
 			}
 		}, null, null, 'A')).isEnabled = isGraphEnabled;
-		
+
 		editorUi.actions.put('insertRectangle', new Action('rectangle', function(evt)
 		{
 			if (graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent()))
 			{
-    	    	insertVertex('', 120, 60, 'whiteSpace=wrap;html=1;', (evt != null &&
+		insertVertex('', 120, 60, 'whiteSpace=wrap;html=1;', (evt != null &&
 					!mxEvent.isControlDown(evt) && !mxEvent.isMetaDown(evt) &&
 					graph.isMouseInsertPoint()) ? graph.getInsertPoint() : null);
 			}
 		}, null, null, 'D')).isEnabled = isGraphEnabled;
-		
+
 		editorUi.actions.put('insertNote', new Action('note', function(evt)
 		{
 			if (graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent()))
 			{
-    	    	insertVertex('', 160, 160, Editor.defaultNoteStyle,
+		insertVertex('', 160, 160, Editor.defaultNoteStyle,
 					(evt != null && !mxEvent.isControlDown(evt) && !mxEvent.isMetaDown(evt) &&
 					graph.isMouseInsertPoint()) ? graph.getInsertPoint() : null);
 			}
@@ -3936,17 +3936,17 @@
 		{
 			if (graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent()))
 			{
-    	    	insertVertex('', 80, 80, 'ellipse;whiteSpace=wrap;html=1;', (evt != null &&
+		insertVertex('', 80, 80, 'ellipse;whiteSpace=wrap;html=1;', (evt != null &&
 					!mxEvent.isControlDown(evt) && !mxEvent.isMetaDown(evt) &&
 					graph.isMouseInsertPoint()) ? graph.getInsertPoint() : null);
 			}
 		}, null, null, 'F')).isEnabled = isGraphEnabled;
-		
+
 		editorUi.actions.put('insertRhombus', new Action('rhombus', function(evt)
 		{
 			if (graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent()))
 			{
-    	    	insertVertex('', 80, 80, 'rhombus;whiteSpace=wrap;html=1;', (evt != null &&
+		insertVertex('', 80, 80, 'rhombus;whiteSpace=wrap;html=1;', (evt != null &&
 					!mxEvent.isControlDown(evt) && !mxEvent.isMetaDown(evt) &&
 					graph.isMouseInsertPoint()) ? graph.getInsertPoint() : null);
 			}
@@ -3956,7 +3956,7 @@
 		{
 			if (graph.isEnabled() && !graph.isCellLocked(graph.getDefaultParent()))
 			{
-    	    	insertEdge('', graph.defaultEdgeLength, 'edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;',
+		insertEdge('', graph.defaultEdgeLength, 'edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;',
 					(evt != null && !mxEvent.isControlDown(evt) && !mxEvent.isMetaDown(evt) &&
 					graph.isMouseInsertPoint()) ? graph.getInsertPoint() : null);
 			}
@@ -4013,7 +4013,7 @@
 			return (editorUi.sidebarWindow != null && editorUi.sidebarWindow.window.isVisible()) ||
 				(editorUi.sidebarWindow == null && editorUi.hsplitPosition > 0);
 		}));
-		
+
 		// Shape picker action for passiveScroll mode (shows inline shape picker instead of shapes panel)
 		editorUi.actions.put('showShapePicker', new Action(mxResources.get('shapes') + '...', function()
 		{
@@ -4128,13 +4128,13 @@
 			}
 
 			this.addMenuItems(menu, insertMenuItems, parent);
-			
+
 			if (Editor.currentTheme == 'simple' || Editor.currentTheme == 'min')
 			{
 				this.addMenuItems(menu, ['-', 'createShape', 'editDiagram'], parent);
 			}
         })));
-        
+
 		this.put('openRecent', new Menu(function(menu, parent)
 		{
 			var recent = editorUi.getRecent();
@@ -4146,7 +4146,7 @@
 					(function(entry)
 					{
 						var modeKey = entry.mode;
-						
+
 						// Google and oneDrive use different keys
 						if (modeKey == App.MODE_GOOGLE)
 						{
@@ -4156,7 +4156,7 @@
 						{
 							modeKey = 'oneDrive';
 						}
-						
+
 						menu.addItem(entry.title + ' (' + mxResources.get(modeKey) + ')', null, function()
 						{
 							editorUi.loadFile(entry.id);
@@ -4172,7 +4172,7 @@
 				editorUi.resetRecent();
 			}, parent);
 		}));
-		
+
 		this.put('openFrom', new Menu(function(menu, parent)
 		{
 			if (editorUi.drive != null)
@@ -4189,7 +4189,7 @@
 					// do nothing
 				}, parent, null, false);
 			}
-			
+
 			if (editorUi.isModeReady(App.MODE_ONEDRIVE))
 			{
 				menu.addItem(mxResources.get('oneDrive') + '...', null, function()
@@ -4236,7 +4236,7 @@
 			}
 
 			menu.addSeparator(parent);
-			
+
 			if (editorUi.isModeReady(App.MODE_GITHUB))
 			{
 				menu.addItem(mxResources.get('github') + '...', null, function()
@@ -4244,7 +4244,7 @@
 					editorUi.pickFile(App.MODE_GITHUB);
 				}, parent);
 			}
-			
+
 			if (editorUi.isModeReady(App.MODE_GITLAB))
 			{
 				menu.addItem(mxResources.get('gitlab') + '...', null, function()
@@ -4267,7 +4267,7 @@
 					// do nothing
 				}, parent, null, false);
 			}
-			
+
 			menu.addSeparator(parent);
 
 			if (isLocalStorage && urlParams['browser'] != '0')
@@ -4277,7 +4277,7 @@
 					editorUi.pickFile(App.MODE_BROWSER);
 				}, parent);
 			}
-			
+
 			//if (!mxClient.IS_IOS)
 			if (urlParams['noDevice'] != '1')
 			{
@@ -4290,7 +4290,7 @@
 			if (!editorUi.isOffline())
 			{
 				menu.addSeparator(parent);
-				
+
 				menu.addItem(mxResources.get('url') + '...', null, function()
 				{
 					var dlg = new FilenameDialog(editorUi, '', mxResources.get('open'), function(fileUrl)
@@ -4314,7 +4314,7 @@
 				}, parent);
 			}
 		}));
-		
+
 		if (Editor.enableCustomLibraries)
 		{
 			this.put('newLibrary', new Menu(function(menu, parent)
@@ -4366,9 +4366,9 @@
 						// do nothing
 					}, parent, null, false);
 				}
-				
+
 				menu.addSeparator(parent);
-				
+
 				if (editorUi.isModeReady(App.MODE_GITHUB))
 				{
 					menu.addItem(mxResources.get('github') + '...', null, function()
@@ -4376,7 +4376,7 @@
 						editorUi.showLibraryDialog(null, null, null, null, App.MODE_GITHUB);
 					}, parent);
 				}
-				
+
 				if (editorUi.isModeReady(App.MODE_GITLAB))
 				{
 					menu.addItem(mxResources.get('gitlab') + '...', null, function()
@@ -4399,9 +4399,9 @@
 						// do nothing
 					}, parent, null, false);
 				}
-				
+
 				menu.addSeparator(parent);
-	
+
 				if (isLocalStorage && urlParams['browser'] != '0')
 				{
 					menu.addItem(mxResources.get('browser') + '...', null, function()
@@ -4409,7 +4409,7 @@
 						editorUi.showLibraryDialog(null, null, null, null, App.MODE_BROWSER);
 					}, parent);
 				}
-				
+
 				//if (!mxClient.IS_IOS)
 				if (urlParams['noDevice'] != '1')
 				{
@@ -4427,7 +4427,7 @@
 					}, parent);
 				}
 			}));
-	
+
 			this.put('openLibraryFrom', new Menu(function(menu, parent)
 			{
 				if (typeof(google) != 'undefined' && typeof(google.picker) != 'undefined')
@@ -4477,9 +4477,9 @@
 						// do nothing
 					}, parent, null, false);
 				}
-				
+
 				menu.addSeparator(parent);
-				
+
 				if (editorUi.isModeReady(App.MODE_GITHUB))
 				{
 					menu.addItem(mxResources.get('github') + '...', null, function()
@@ -4487,7 +4487,7 @@
 						editorUi.pickLibrary(App.MODE_GITHUB);
 					}, parent);
 				}
-				
+
 				if (editorUi.isModeReady(App.MODE_GITLAB))
 				{
 					menu.addItem(mxResources.get('gitlab') + '...', null, function()
@@ -4510,9 +4510,9 @@
 						// do nothing
 					}, parent, null, false);
 				}
-				
+
 				menu.addSeparator(parent);
-	
+
 				if (isLocalStorage && urlParams['browser'] != '0')
 				{
 					menu.addItem(mxResources.get('browser') + '...', null, function()
@@ -4520,7 +4520,7 @@
 						editorUi.pickLibrary(App.MODE_BROWSER);
 					}, parent);
 				}
-				
+
 				//if (!mxClient.IS_IOS)
 				if (urlParams['noDevice'] != '1')
 				{
@@ -4529,11 +4529,11 @@
 						editorUi.pickLibrary(App.MODE_DEVICE);
 					}, parent);
 				}
-	
+
 				if (!editorUi.isOffline())
 				{
 					menu.addSeparator(parent);
-					
+
 					menu.addItem(mxResources.get('url') + '...', null, function()
 					{
 						var dlg = new FilenameDialog(editorUi, '', mxResources.get('open'), function(fileUrl)
@@ -4541,19 +4541,19 @@
 							if (fileUrl != null && fileUrl.length > 0 && editorUi.spinner.spin(document.body, mxResources.get('loading')))
 							{
 								var realUrl = fileUrl;
-								
+
 								if (!editorUi.editor.isCorsEnabledForUrl(fileUrl))
 								{
 									realUrl = PROXY_URL + '?url=' + encodeURIComponent(fileUrl);
 								}
-								
+
 								// Uses proxy to avoid CORS issues
 								mxUtils.get(realUrl, function(req)
 								{
 									if (req.getStatus() >= 200 && req.getStatus() <= 299)
 									{
 										editorUi.spinner.stop();
-										
+
 										try
 										{
 											editorUi.loadLibrary(new UrlLibrary(
@@ -4581,11 +4581,11 @@
 						dlg.init();
 					}, parent);
 				}
-				
+
 				if (urlParams['confLib'] == '1')
 				{
 					menu.addSeparator(parent);
-					
+
 					menu.addItem(mxResources.get('confluenceCloud') + '...', null, function()
 					{
 						editorUi.showRemotelyStoredLibrary(mxResources.get('libraries'));
@@ -4663,10 +4663,10 @@
 				this.commentsWindow = null;
 			}
 		}));
-		
+
 		// Extends toolbar dropdown
 		var viewPanelsMenu = this.get('viewPanels');
-		
+
 		viewPanelsMenu.funct = function(menu, parent)
 		{
 			var file = editorUi.getCurrentFile();
@@ -4677,7 +4677,7 @@
 			{
 				editorUi.menus.addMenuItems(menu, ['-', 'comments'], parent);
 			}
-			
+
 			if (file != null && file.isRealtimeEnabled() && file.isRealtimeSupported())
 			{
 				editorUi.menus.addMenuItems(menu, ['-', 'showRemoteCursors', 'shareCursor'], parent);
@@ -4693,7 +4693,7 @@
 			{
 				var file = editorUi.getCurrentFile();
 				editorUi.menus.addMenuItems(menu, ['toggleShapes', 'format'], parent);
-	
+
 				if (editorUi.isPageMenuVisible())
 				{
 					editorUi.menus.addMenuItems(menu, ['pageTabs'], parent);
@@ -4704,21 +4704,21 @@
 				if (isLocalStorage || mxClient.IS_CHROMEAPP)
 				{
 					var item = editorUi.menus.addMenuItem(menu, 'scratchpad', parent);
-					
+
 					if (!editorUi.isOffline() || mxClient.IS_CHROMEAPP || EditorUi.isElectronApp)
 					{
 						editorUi.menus.addLinkToItem(item, 'https://www.drawio.com/doc/faq/scratchpad');
 					}
 				}
-				
+
 				editorUi.menus.addMenuItems(menu, ['-', 'findReplace',
 					'layers', 'tags', 'outline', '-'], parent);
-				
+
 				if (editorUi.commentsSupported())
 				{
 					editorUi.menus.addMenuItems(menu, ['comments'], parent);
 				}
-				
+
 				if (file != null && file.isRealtimeEnabled() && file.isRealtimeSupported())
 				{
 					this.addMenuItems(menu, ['showRemoteCursors'], parent);
@@ -4731,19 +4731,19 @@
 				this.addMenuItems(menu, (['format', 'outline', 'layers', 'tags']).
 					concat((editorUi.commentsSupported()) ?
 					['comments', '-'] : ['-']));
-				
+
 				this.addMenuItems(menu, ['-', 'search'], parent);
-				
+
 				if (isLocalStorage || mxClient.IS_CHROMEAPP)
 				{
 					var item = this.addMenuItem(menu, 'scratchpad', parent);
-					
+
 					if (!editorUi.isOffline() || mxClient.IS_CHROMEAPP || EditorUi.isElectronApp)
 					{
 						this.addLinkToItem(item, 'https://www.drawio.com/doc/faq/scratchpad');
 					}
 				}
-				
+
 				this.addMenuItems(menu, ['toggleShapes', '-', 'pageView', 'pageScale']);
 				this.addSubmenu('units', menu, parent);
 				menu.addSeparator(parent);
@@ -4772,7 +4772,7 @@
 				'editData', 'copyData', 'pasteData', '-', 'editPolygon', 'editConnectionPoints',
 				'editGeometry', '-', 'editTooltip', 'editStyle', '-', 'edit'], parent);
 		})));
-				
+
 		// Current page menu
 		this.put('currentPage', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
@@ -4812,7 +4812,7 @@
 			{
 				this.addMenuItems(menu, ['insertPage', '-'], parent);
 			}
-			
+
 			if (editorUi.pages != null)
 			{
 				for (var i = 0; i < editorUi.pages.length; i++)
@@ -4840,7 +4840,7 @@
 						item.setAttribute('title', editorUi.pages[index].getName() +
 							' (' + (index + 1) + '/' + editorUi.pages.length + ')' +
 							((id != null) ? ' [' + id + ']' : ''));
-						
+
 						// Adds checkmark to current page
 						if (editorUi.pages[index] == page)
 						{
@@ -4853,9 +4853,9 @@
 
 				menu.addItem(mxResources.get('deleteAll'), null, mxUtils.bind(this, function()
 				{
-					graph.getModel().beginUpdate();	
+					graph.getModel().beginUpdate();
 					try
-					{	
+					{
 						for (var i = editorUi.pages.length; i >= 0; i--)
 						{
 							editorUi.removePage(editorUi.pages[i]);
@@ -4874,7 +4874,7 @@
 				}), parent, null, editorUi.editor.graph.isEnabled());
 			}
 		})));
-		
+
 		if (EditorUi.isElectronApp)
 		{
 			var enableSpellCheck = urlParams['enableSpellCheck'] == '1';
@@ -4885,7 +4885,7 @@
 				enableSpellCheck = !enableSpellCheck;
 				editorUi.alert(mxResources.get('restartForChangeRequired'));
 			});
-			
+
 			spellCheckAction.setToggleAction(true);
 			spellCheckAction.setSelectedCallback(function() { return enableSpellCheck; });
 
@@ -4896,12 +4896,12 @@
 				editorUi.toggleStoreBkp();
 				enableStoreBkp = !enableStoreBkp;
 			});
-			
+
 			storeBkpAction.setToggleAction(true);
 			storeBkpAction.setSelectedCallback(function() { return enableStoreBkp; });
 
 			var enableGoogleFonts = urlParams['isGoogleFontsEnabled'] == '1';
-			
+
 			var googleFontsAction = editorUi.actions.addAction('googleFonts', function()
 			{
 				editorUi.toggleGoogleFonts();
@@ -4923,20 +4923,20 @@
 					mxResources.get('apply'), mxUtils.bind(this, function(newValue)
 				{
 					var val = parseInt(newValue);
-					
+
 					if (val >= 0)
 					{
 						EditorUi.draftSaveDelay = val * 1000;
 						EditorUi.enableDrafts = val > 0;  //Disable if zero
 						mxSettings.setDraftSaveDelay(val);
-						mxSettings.save();		
+						mxSettings.save();
 					}
 				}), mxResources.get('draftSaveInt'));
 				editorUi.showDialog(dlg.container, 320, 80, true, true);
 				dlg.init();
 			});
 		}
-		
+
 		var langMenu = this.get('language');
 
 		this.put('extras', new Menu(mxUtils.bind(this, function(menu, parent)
@@ -4951,12 +4951,12 @@
 				{
 					editorUi.menus.addSubmenu('theme', menu, parent);
 				}
-				
+
 				if (langMenu != null && (urlParams['embed'] != '1' || urlParams['lang'] == null))
 				{
 					editorUi.menus.addSubmenu('language', menu, parent);
 				}
-				
+
 				if ((urlParams['embed'] != '1' || urlParams['atlas'] == '1') &&
 					urlParams['extAuth'] != '1' && urlParams['embedInline'] != '1')
 				{
@@ -4977,7 +4977,7 @@
 					{
 						this.addMenuItems(menu, ['showRemoteCursors'], parent);
 					}
-					
+
 					editorUi.menus.addMenuItems(menu, ['ruler', '-'], parent);
 				}
 
@@ -5009,7 +5009,7 @@
 				{
 					this.addSubmenu('language', menu, parent);
 				}
-				
+
 				if (urlParams['embed'] != '1' || urlParams['atlas'] == '1')
 				{
 					editorUi.menus.addSubmenu('appearance', menu, parent);
@@ -5019,19 +5019,19 @@
 				{
 					this.addMenuItems(menu, ['-', 'googleFonts', 'spellCheck', 'autoBkp', 'drafts', '-'], parent);
 				}
-				
+
 				menu.addSeparator(parent);
 
 				if (typeof(MathJax) !== 'undefined')
 				{
 					var item = this.addMenuItem(menu, 'mathematicalTypesetting', parent);
-					
+
 					if (!editorUi.isOffline() || mxClient.IS_CHROMEAPP || EditorUi.isElectronApp)
 					{
 						this.addLinkToItem(item, 'https://www.drawio.com/doc/faq/math-typesetting');
 					}
 				}
-				
+
 				if (urlParams['embed'] != '1')
 				{
 					var file = editorUi.getCurrentFile();
@@ -5042,7 +5042,7 @@
 					}
 
 					menu.addSeparator(parent);
-					
+
 					if (isLocalStorage || mxClient.IS_CHROMEAPP)
 					{
 						this.addMenuItems(menu, ['showStartScreen'], parent);
@@ -5059,7 +5059,7 @@
 				{
 					this.addMenuItem(menu, 'plugins', parent);
 				}
-	
+
 				this.addMenuItems(menu, ['configuration'], parent);
 			}
 		})));
@@ -5133,7 +5133,7 @@
 			// Compatiblity code for live UI switch and static UI
 			var sketchTheme = Editor.currentTheme == 'simple' ||
 				Editor.currentTheme == 'sketch';
-			
+
 			if (mxClient.IS_CHROMEAPP || EditorUi.isElectronApp)
 			{
 				editorUi.menus.addMenuItems(menu, ['new', 'open'], parent);
@@ -5149,19 +5149,19 @@
 				{
 					editorUi.menus.addMenuItems(menu, ['-', 'save'], parent);
 				}
-				
-				if (urlParams['saveAndExit'] == '1' || 
+
+				if (urlParams['saveAndExit'] == '1' ||
 					(urlParams['noSaveBtn'] == '1' &&
 					urlParams['saveAndExit'] != '0') || editorUi.mode == App.MODE_ATLAS)
 				{
 					editorUi.menus.addMenuItems(menu, ['saveAndExit'], parent);
-					
+
 					if (file != null && file.isRevisionHistorySupported())
 					{
 						editorUi.menus.addMenuItems(menu, ['revisionHistory'], parent);
 					}
 				}
-				
+
 				menu.addSeparator(parent);
 			}
 			else if (editorUi.mode == App.MODE_ATLAS)
@@ -5177,18 +5177,18 @@
 				{
 					editorUi.menus.addMenuItems(menu, ['toggleShapes', 'format',
 						'layers', 'tags', '-', 'findReplace'], parent);
-			
+
 					if (editorUi.commentsSupported())
 					{
 						editorUi.menus.addMenuItems(menu, ['comments'], parent);
 					}
-					
+
 					menu.addSeparator(parent);
 				}
 			}
-			
+
 			editorUi.menus.addSubmenu('exportAs', menu, parent);
-			
+
 			if (mxClient.IS_CHROMEAPP || EditorUi.isElectronApp || editorUi.getServiceName() == 'atlassian')
 			{
 				editorUi.menus.addMenuItems(menu, ['import'], parent);
@@ -5197,11 +5197,11 @@
 			{
 				editorUi.menus.addSubmenu('importFrom', menu, parent);
 			}
-	
+
 			if (Editor.currentTheme != 'simple' && Editor.currentTheme != 'min')
 			{
 				editorUi.menus.addMenuItems(menu, ['-',  'findReplace'], parent);
-		
+
 				if (editorUi.commentsSupported())
 				{
 					editorUi.menus.addMenuItems(menu, ['comments', '-'], parent);
@@ -5235,23 +5235,23 @@
 			{
 				editorUi.menus.addMenuItems(menu, ['print'], parent);
 			}
-	
+
 			if (!sketchTheme && Editor.currentTheme != 'min')
 			{
 				if (file != null && editorUi.fileNode != null && urlParams['embedInline'] != '1')
 				{
 					var filename = (file.getTitle() != null) ?
 						file.getTitle() : editorUi.defaultFilename;
-					
+
 					if (!/(\.html)$/i.test(filename))
 					{
 						this.addMenuItems(menu, ['-', 'properties']);
 					}
 				}
 			}
-	
+
 			menu.addSeparator(parent);
-			
+
 			if (Editor.currentTheme == 'simple')
 			{
 				editorUi.menus.addSubmenu('extras', menu, parent, mxResources.get('settings'));
@@ -5268,13 +5268,13 @@
 				{
 					editorUi.menus.addMenuItems(menu, ['save'], parent);
 				}
-				
-				if (urlParams['saveAndExit'] == '1' || 
+
+				if (urlParams['saveAndExit'] == '1' ||
 					(urlParams['noSaveBtn'] == '1' &&
 					urlParams['saveAndExit'] != '0'))
 				{
 					editorUi.menus.addMenuItems(menu, ['saveAndExit'], parent);
-					
+
 					if (file != null && file.isRevisionHistorySupported())
 					{
 						editorUi.menus.addMenuItems(menu, ['revisionHistory'], parent);
@@ -5289,7 +5289,7 @@
 					editorUi.menus.addMenuItems(menu, ['exit'], parent);
 				}
 			}
-			
+
 			if (urlParams['embed'] != '1' && file != null && typeof AtlasFile == 'undefined') // Exclude Atlasian plugin
 			{
 				editorUi.menus.addMenuItems(menu, ['-', 'close'], parent);
@@ -5299,7 +5299,7 @@
 		this.put('save', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
 			var file = editorUi.getCurrentFile();
-			
+
 			if (file != null && (file.constructor == DriveFile || file.constructor == OneDriveFile))
 			{
 				editorUi.menus.addMenuItems(menu, ['save', 'makeCopy', '-', 'rename', 'moveToFolder'], parent);
@@ -5309,9 +5309,9 @@
 				editorUi.menus.addMenuItems(menu, ['save', 'saveAs', '-', 'rename'], parent);
 				this.addMenuItems(menu, [(editorUi.isOfflineApp()) ? 'upload' : 'makeCopy'], parent);
 			}
-			
+
 			editorUi.menus.addMenuItems(menu, ['-', 'autosave'], parent);
-	
+
 			if (file != null && file.isRevisionHistorySupported())
 			{
 				editorUi.menus.addMenuItems(menu, ['-', 'revisionHistory'], parent);
@@ -5337,14 +5337,14 @@
 					this.addSubmenu('newLibrary', menu, parent);
 					this.addSubmenu('openLibraryFrom', menu, parent);
 				}
-				
+
 				if (editorUi.isRevisionHistorySupported())
 				{
 					this.addMenuItems(menu, ['-', 'revisionHistory'], parent);
 				}
-				
+
 				this.addMenuItems(menu, ['-', 'pageSetup', 'print', '-', 'rename'], parent);
-				
+
 				if (urlParams['embedInline'] != '1')
 				{
 					if (urlParams['noSaveBtn'] == '1')
@@ -5357,14 +5357,14 @@
 					else
 					{
 						this.addMenuItems(menu, ['save'], parent);
-						
+
 						if (urlParams['saveAndExit'] == '1')
 						{
 							this.addMenuItems(menu, ['saveAndExit'], parent);
 						}
 					}
 				}
-				
+
 				if (urlParams['noExitBtn'] != '1')
 				{
 					this.addMenuItems(menu, ['exit'], parent);
@@ -5380,7 +5380,7 @@
 				{
 					this.addSubmenu('openRecent', menu, parent);
 				}
-				
+
 				menu.addSeparator(parent);
 				editorUi.menus.addMenuItems(menu, ['-', 'save'], parent);
 
@@ -5429,7 +5429,7 @@
 				{
 					this.addMenuItems(menu, ['rename'], parent);
 				}
-				
+
 				if (editorUi.isOfflineApp())
 				{
 					this.addMenuItems(menu, ['upload'], parent);
@@ -5459,7 +5459,7 @@
 						}
 					}
 				}
-				
+
 				menu.addSeparator(parent);
 
 				if (file != null && file.isRevisionHistorySupported())
@@ -5487,37 +5487,37 @@
 			else
 			{
 				var file = this.editorUi.getCurrentFile();
-				
+
 				if (file != null && file.constructor == DriveFile)
 				{
 					if (file.isRestricted())
 					{
 						this.addMenuItems(menu, ['exportOptionsDisabled'], parent);
 					}
-					
+
 					this.addMenuItems(menu, ['save', '-', 'share'], parent);
-					
+
 					var item = this.addMenuItem(menu, 'synchronize', parent);
-					
+
 					if (!editorUi.isOffline() || mxClient.IS_CHROMEAPP || EditorUi.isElectronApp)
 					{
 						this.addLinkToItem(item, 'https://www.drawio.com/doc/faq/synchronize');
 					}
-					
+
 					menu.addSeparator(parent);
 				}
 				else
 				{
 					this.addMenuItems(menu, ['new'], parent);
 				}
-				
+
 				this.addSubmenu('openFrom', menu, parent);
 
 				if (isLocalStorage)
 				{
 					this.addSubmenu('openRecent', menu, parent);
 				}
-				
+
 				if (file != null && file.constructor == DriveFile)
 				{
 					this.addMenuItems(menu, ['new', '-', 'rename', 'makeCopy',
@@ -5528,30 +5528,30 @@
 					if (!mxClient.IS_CHROMEAPP && !EditorUi.isElectronApp &&
 						file != null && (file.constructor != LocalFile ||
 						file.fileHandle != null))
-					{	
+					{
 						menu.addSeparator(parent);
 						var item = this.addMenuItem(menu, 'synchronize', parent);
-						
+
 						if (!editorUi.isOffline() || mxClient.IS_CHROMEAPP || EditorUi.isElectronApp)
 						{
 							this.addLinkToItem(item, 'https://www.drawio.com/doc/faq/synchronize');
 						}
 					}
-					
+
 					this.addMenuItems(menu, ['-', 'save', 'saveAs', '-'], parent);
-					
+
 					if (!mxClient.IS_CHROMEAPP && !EditorUi.isElectronApp &&
 						editorUi.getServiceName() == 'draw.io' &&
 						!editorUi.isOfflineApp() && file != null)
 					{
 						this.addMenuItems(menu, ['share', '-'], parent);
 					}
-					
+
 					if (file != null && file.isRenamable())
 					{
 						this.addMenuItems(menu, ['rename'], parent);
 					}
-					
+
 					if (editorUi.isOfflineApp())
 					{
 						this.addMenuItems(menu, ['upload'], parent);
@@ -5574,7 +5574,7 @@
 						}
 					}
 				}
-				
+
 				menu.addSeparator(parent);
 				this.addSubmenu('importFrom', menu, parent);
 				this.addSubmenu('exportAs', menu, parent);
@@ -5594,21 +5594,21 @@
 				{
 					this.addMenuItems(menu, ['-', 'revisionHistory'], parent);
 				}
-				
+
 				if (file != null && editorUi.fileNode != null && urlParams['embedInline'] != '1')
 				{
 					var filename = (file.getTitle() != null) ?
 						file.getTitle() : editorUi.defaultFilename;
-					
+
 					if ((file.constructor == DriveFile && file.sync != null &&
 						file.sync.isConnected()) || !/(\.html)$/i.test(filename))
 					{
 						this.addMenuItems(menu, ['-', 'properties']);
 					}
 				}
-				
+
 				this.addMenuItems(menu, ['-', 'pageSetup'], parent);
-				
+
 				// Cannot use print in standalone mode on iOS as we cannot open new windows
 				if (!mxClient.IS_IOS || !navigator.standalone)
 				{
@@ -5618,7 +5618,7 @@
 				this.addMenuItems(menu, ['-', 'close']);
 			}
 		})));
-		
+
 		//Replace the default font family menu
 		this.put('fontFamily', new Menu(mxUtils.bind(this, function(menu, parent)
 		{
@@ -5642,14 +5642,14 @@
 					{
 						elt.removeAttribute('face');
 						elt.style.fontFamily = null;
-						
+
 						if (elt.nodeName == 'PRE')
 						{
 							graph.replaceElement(elt, 'div');
 						}
 					});
 				});
-				
+
 				if (deletable)
 				{
 					var img = document.createElement('img');
@@ -5664,7 +5664,7 @@
 					img.style.cursor = 'default';
 					img.style.margin = '0 3px';
 					tr.firstChild.nextSibling.nextSibling.appendChild(img);
-					
+
 					mxEvent.addListener(img, (mxClient.IS_POINTER) ? 'pointerup' : 'mouseup', mxUtils.bind(this, function(evt)
 					{
 						this.removeCustomFont(fontName, fontUrl);
@@ -5672,12 +5672,12 @@
 						mxEvent.consume(evt);
 					}));
 				}
-				
+
 				Graph.addFont(fontName, fontUrl);
 				tr.firstChild.nextSibling.style.fontFamily = fontName;
-				
+
 				var tooltip = (fontLabel != null) ? fontLabel : fontName;
-						
+
 				if (fontUrl != null)
 				{
 					tooltip += ' (' + fontUrl + ')';
@@ -5685,13 +5685,13 @@
 
 				tr.setAttribute('title', tooltip);
 			});
-			
+
 			var reserved = {};
 
 			for (var i = 0; i < this.defaultFonts.length; i++)
 			{
 				var value = this.defaultFonts[i];
-				
+
 				if (typeof value === 'string')
 				{
 					addItem(value);
@@ -5705,29 +5705,29 @@
 			}
 
 			menu.addSeparator(parent);
-		
+
 			// Special entries in the font menu are composed of custom fonts
 			// from the local storage and actual used fonts in the file
 			var duplicates = {};
 			var fontNames = {};
 			var entries = [];
-			
+
 			function addEntry(entry)
 			{
 				var key = encodeURIComponent(entry.name) +
 					((entry.url == null) ? '' :
 					'@' + encodeURIComponent(entry.url));
-					
+
 				if (!reserved[key])
 				{
 					var label = entry.name;
 					var counter = 0;
-					
+
 					while (fontNames[label.toLowerCase()] != null)
 					{
 						label = entry.name + ' (' + (++counter) + ')';
 					}
-					
+
 					if (duplicates[key] == null)
 					{
 						entries.push({name: entry.name, url: entry.url,
@@ -5737,13 +5737,13 @@
 					}
 				}
 			};
-			
+
 			// Adds custom user-defined fonts from local storage
 			for (var i = 0; i < this.customFonts.length; i++)
 			{
 				addEntry(this.customFonts[i]);
 			}
-			
+
 			// Sorts by label
 			entries.sort(function(a, b)
 			{
@@ -5760,7 +5760,7 @@
 					return 0;
 				}
 			});
-			
+
 			if (entries.length > 0)
 			{
 				for (var i = 0; i < entries.length; i++)
@@ -5771,15 +5771,15 @@
 
 				menu.addSeparator(parent);
 			}
-			
+
 			menu.addItem(mxResources.get('reset'), null, mxUtils.bind(this, function()
 			{
 				this.customFonts = [];
 				editorUi.fireEvent(new mxEventObject('customFontsChanged'));
 			}), parent);
-			
+
 			menu.addSeparator(parent);
-			
+
 			menu.addItem(mxResources.get('custom') + '...', null, mxUtils.bind(this, function()
 			{
 				var graph = this.editorUi.editor.graph;
@@ -5787,7 +5787,7 @@
 					[mxConstants.STYLE_FONTFAMILY];
 				var curType = 's';
 				var curUrl = null;
-				
+
 				// Handles in-place editing custom fonts via font family lookup
 				if (graph.isEditing())
 				{
@@ -5805,10 +5805,10 @@
 							// with a data-font-src attribute or the fontSource attribute from the cell
 							var state = graph.getView().getState(graph.cellEditor.getEditingCell());
 							var curUrl = (state != null) ? state.style['fontSource'] : null;
-			    			
-			    			if (curUrl != null)
-			    			{
-				    			curUrl = decodeURIComponent(curUrl);
+
+						if (curUrl != null)
+						{
+							curUrl = decodeURIComponent(curUrl);
 							}
 
 							var temp = node;
@@ -5832,7 +5832,7 @@
 
 								temp = temp.parentNode;
 							}
-							
+
 							if (curUrl != null)
 							{
 								if (Graph.isGoogleFontUrl(curUrl))
@@ -5850,17 +5850,17 @@
 				}
 				else
 				{
-			    	var state = graph.getView().getState(graph.getSelectionCell());
-			    	
-			    	if (state != null)
-			    	{
-			    		curFontName = state.style[mxConstants.STYLE_FONTFAMILY] || curFontName;
+				var state = graph.getView().getState(graph.getSelectionCell());
+
+				if (state != null)
+				{
+					curFontName = state.style[mxConstants.STYLE_FONTFAMILY] || curFontName;
 						var temp = state.style['fontSource'];
-						
+
 						if (temp != null)
 						{
 							temp = decodeURIComponent(temp);
-							
+
 							if (Graph.isGoogleFontUrl(temp))
 							{
 								curType = 'g';
@@ -5871,22 +5871,22 @@
 								curUrl = temp;
 							}
 						}
-			    	}
 				}
-		    	
-    			if (curUrl != null && curUrl.substring(0, PROXY_URL.length) == PROXY_URL)
+				}
+
+			if (curUrl != null && curUrl.substring(0, PROXY_URL.length) == PROXY_URL)
 				{
-    				curUrl = decodeURIComponent(curUrl.substr((PROXY_URL + '?url=').length));
+				curUrl = decodeURIComponent(curUrl.substr((PROXY_URL + '?url=').length));
 				}
-		    	
-		    	// Saves the current selection state
-		    	var selState = null;
-		    	
-		    	if (document.activeElement == graph.cellEditor.textarea)
+
+			// Saves the current selection state
+			var selState = null;
+
+			if (document.activeElement == graph.cellEditor.textarea)
 				{
 					selState = graph.cellEditor.saveSelection();
 				}
-				
+
 				var dlg = new FontDialog(this.editorUi, curFontName, curUrl, curType, mxUtils.bind(this, function(fontName, fontUrl, type)
 				{
 					// Restores the selection state
@@ -5895,7 +5895,7 @@
 						graph.cellEditor.restoreSelection(selState);
 						selState = null;
 					}
-					
+
 					if (fontName != null && fontName.length > 0)
 					{
 						this.addCustomFont(fontName, fontUrl);
@@ -5907,7 +5907,7 @@
 						else
 						{
 							graph.getModel().beginUpdate();
-							
+
 							try
 							{
 								graph.stopEditing(false);

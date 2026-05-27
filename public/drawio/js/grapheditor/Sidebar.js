@@ -24,7 +24,7 @@ function Sidebar(editorUi, container)
 	this.initialDefaultEdgeStyle = mxUtils.clone(editorUi.editor.graph.defaultEdgeStyle);
 	this.ignoredStyles = ['html', 'whiteSpace', 'aspect', 'points', 'verticalLabelPosition',
 		'labelPosition', 'outlineConnect'].concat(Graph.cellStyles);
-	
+
 	// Wrapper for entries and footer
 	this.wrapper = document.createElement('div');
 	this.container.appendChild(this.wrapper);
@@ -33,7 +33,7 @@ function Sidebar(editorUi, container)
 	this.container.appendChild(title);
 
 	document.body.appendChild(this.graph.container);
-	
+
 	this.pointerUpHandler = mxUtils.bind(this, function()
 	{
 		if (this.tooltipCloseImage == null || this.tooltipCloseImage.style.display == 'none')
@@ -58,17 +58,17 @@ function Sidebar(editorUi, container)
 			this.tooltipCloseImage.style.display == 'none'))
 		{
 			var src = mxEvent.getSource(evt);
-			
+
 			while (src != null)
 			{
 				if (src == this.currentElt)
 				{
 					return;
 				}
-				
+
 				src = src.parentNode;
 			}
-			
+
 			this.hideTooltip();
 		}
 	});
@@ -81,7 +81,7 @@ function Sidebar(editorUi, container)
 			this.hideTooltip();
 		}
 	});
-	
+
 	// Adds listeners in capture phase to bypass blocking in other listeners
 	if (window.addEventListener)
 	{
@@ -132,26 +132,26 @@ function Sidebar(editorUi, container)
 Sidebar.prototype.init = function()
 {
 	var dir = STENCIL_PATH;
-	
+
 	this.addSearchPalette(true);
 	this.addGeneralPalette(true);
 	this.addMiscPalette(false);
 	this.addAdvancedPalette(false);
 	this.addBasicPalette(dir);
-	
+
 	this.setCurrentSearchEntryLibrary('arrows');
 	this.addStencilPalette('arrows', mxResources.get('arrows'), dir + '/arrows.xml',
 		';whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2');
 	this.setCurrentSearchEntryLibrary();
-	
+
 	this.addUmlPalette(false);
 	this.addBpmnPalette(dir, false);
-	
+
 	this.setCurrentSearchEntryLibrary('flowchart');
 	this.addStencilPalette('flowchart', 'Flowchart', dir + '/flowchart.xml',
 		';whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2');
 	this.setCurrentSearchEntryLibrary();
-	
+
 	this.setCurrentSearchEntryLibrary('clipart');
 	this.addImagePalette('clipart', mxResources.get('clipart'), dir + '/clipart/', '_128x128.png',
 		['Earth_globe', 'Empty_Folder', 'Full_Folder', 'Gear', 'Lock', 'Software', 'Virus', 'Email',
@@ -323,7 +323,7 @@ Sidebar.prototype.refresh = function()
 
 	// Restores scrollbar position
 	window.setTimeout(mxUtils.bind(this, function()
-	{	
+	{
 		this.wrapper.scrollTop = scrollTop;
 	}), 0);
 };
@@ -372,10 +372,10 @@ Sidebar.prototype.getTooltipOffset = function(elt, bounds)
 		var d = document.documentElement;
 		var bottom = Math.max(b.clientHeight || 0, d.clientHeight);
 		var height = bounds.height + 2 * this.tooltipBorder;
-		
+
 		return new mxPoint(this.container.offsetWidth + 2 + this.editorUi.container.offsetLeft,
 			Math.min(bottom - height - 20 /*status bar*/, Math.max(0, (this.editorUi.container.offsetTop +
-				this.container.offsetTop + elt.offsetTop - this.wrapper.scrollTop - height / 2 + 16))));	
+				this.container.offsetTop + elt.offsetTop - this.wrapper.scrollTop - height / 2 + 16))));
 	}
 	else
 	{
@@ -401,7 +401,7 @@ Sidebar.prototype.createMoreShapes = function()
 		mxUtils.write(title, mxResources.get('moreShapes'));
 		title.setAttribute('title', mxResources.get('moreShapes'));
 	}));
-	
+
 	mxEvent.addListener(title, 'click', mxUtils.bind(this, function(evt)
 	{
 		this.editorUi.actions.get('shapes').funct();
@@ -410,7 +410,7 @@ Sidebar.prototype.createMoreShapes = function()
 
 	mxEvent.preventDefault(title);
 	div.appendChild(title);
-	
+
 	return div;
 };
 
@@ -436,7 +436,7 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 		{
 			this.hideTooltip();
 		}), this.tooltip);
-		
+
 		this.graph2 = new Graph(this.tooltip, null, null, this.editorUi.editor.graph.getStylesheet());
 		this.graph2.shapeBackgroundColor = this.graph.shapeBackgroundColor;
 		this.graph2.resetViewOnRootChange = false;
@@ -452,7 +452,7 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 		if (this.graph2.dialect == mxConstants.DIALECT_SVG)
 		{
 			var root = this.graph2.view.getDrawPane().ownerSVGElement;
-			
+
 			if (root != null)
 			{
 				root.style.overflow = 'visible';
@@ -462,20 +462,20 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 		{
 			this.graph2.view.canvas.style.overflow = 'visible';
 		}
-		
+
 		// Blocks all links
 		this.graph2.openLink = mxUtils.bind(this, function()
 		{
 			this.hideTooltip();
 		});
-		
+
 		mxEvent.addGestureListeners(this.tooltip, mxUtils.bind(this, function(evt)
 		{
 			if (this.tooltipMouseDown != null)
 			{
 				this.tooltipMouseDown(evt);
 			}
-			
+
 			window.setTimeout(mxUtils.bind(this, function()
 			{
 				if (this.tooltipCloseImage == null || this.tooltipCloseImage.style.display == 'none')
@@ -487,25 +487,25 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 		{
 			this.hideTooltip();
 		}));
-		
+
 		var close = document.createElement('img');
 		close.setAttribute('src', Editor.crossImage);
 		close.setAttribute('title', mxResources.get('close'));
 		close.className = 'geButton';
 		this.tooltip.appendChild(close);
 		this.tooltipCloseImage = close;
-		
+
 		mxEvent.addListener(close, 'click', mxUtils.bind(this, function(evt)
 		{
 			this.hideTooltip();
 			mxEvent.consume(evt);
 		}));
 	}
-	
+
 	this.tooltipCloseImage.style.display = (closable) ? '' : 'none';
 	this.graph2.model.clear();
 	this.graph2.view.setTranslate(this.tooltipBorder, this.tooltipBorder);
-	
+
 	if (!maxSize && (w > this.maxTooltipWidth || h > this.maxTooltipHeight))
 	{
 		this.graph2.view.scale = Math.round(Math.min(this.maxTooltipWidth / w, this.maxTooltipHeight / h) * 100) / 100;
@@ -514,12 +514,12 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 	{
 		this.graph2.view.scale = 1;
 	}
-	
+
 	this.tooltip.style.display = 'block';
 	this.graph2.labelsVisible = (showLabel == null || showLabel);
 	var fo = mxClient.NO_FO;
 	mxClient.NO_FO = Editor.prototype.originalNoForeignObject;
-	
+
 	// Applies current style for preview
 	if (cells != null)
 	{
@@ -533,12 +533,12 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 
 	mxClient.NO_FO = fo;
 	var bounds = this.graph2.getGraphBounds();
-	
+
 	// Maximum size applied with transform for faster repaint
 	if (maxSize && w > 0 && h > 0 && (bounds.width > w || bounds.height > h))
 	{
 		var s = Math.round(Math.min(w / bounds.width, h / bounds.height) * 100) / 100;
-		
+
 		if (!mxClient.NO_FO)
 		{
 			this.graph2.view.getDrawPane().ownerSVGElement.style.transform = 'scale(' + s + ')';
@@ -558,14 +558,14 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 	{
 		this.graph2.view.getDrawPane().ownerSVGElement.style.transform = '';
 	}
-	
+
 	var width = bounds.width + 2 * this.tooltipBorder + 4;
 	var height = bounds.height + 2 * this.tooltipBorder;
-	
+
 	this.tooltip.style.overflow = 'visible';
 	this.tooltip.style.width = width + 'px';
 	var w2 = width;
-	
+
 	// Adds title for entry
 	if (this.tooltipTitles && title != null && title.length > 0)
 	{
@@ -587,16 +587,16 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 		{
 			this.tooltipTitle.innerText = '';
 		}
-		
+
 		this.tooltipTitle.style.display = '';
 		mxUtils.write(this.tooltipTitle, title);
 		this.tooltipTitle.setAttribute('title', title);
-		
+
 		// Allows for wider labels
 		w2 = Math.min(this.maxTooltipWidth, Math.max(width, this.tooltipTitle.scrollWidth + 4));
 		var ddy = this.tooltipTitle.offsetHeight + 10;
 		height += ddy;
-		
+
 		this.tooltipTitle.style.marginTop = (2 - ddy) + 'px';
 	}
 	else if (this.tooltipTitle != null && this.tooltipTitle.parentNode != null)
@@ -609,7 +609,7 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 	{
 		this.tooltip.style.width = w2 + 'px';
 	}
-	
+
 	this.tooltip.style.height = height + 'px';
 	var x0 = -Math.round(bounds.x - this.tooltipBorder) +
 		((w2 > width) ? (w2 - width) / 2 : 0);
@@ -617,7 +617,7 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 	off = (off != null) ? off : this.getTooltipOffset(elt, bounds);
 	var left = off.x;
 	var top = off.y;
-	
+
 	if (x0 != 0 || y0 != 0)
 	{
 		this.graph2.view.canvas.setAttribute('transform', 'translate(' + x0 + ',' + y0 + ')');
@@ -626,13 +626,13 @@ Sidebar.prototype.createTooltip = function(elt, cells, w, h, title, showLabel, o
 	{
 		this.graph2.view.canvas.removeAttribute('transform');
 	}
-	
+
 	// Workaround for ignored position CSS style in IE9
 	// (changes to relative without the following line)
 	this.tooltip.style.position = 'absolute';
 	this.tooltip.style.left = Math.max(0, left) + 'px';
 	this.tooltip.style.top = Math.max(0, top) + 'px';
-	
+
 	mxUtils.fit(this.tooltip, this.tooltipBorder);
 	this.lastCreated = Date.now();
 };
@@ -651,7 +651,7 @@ Sidebar.prototype.showTooltip = function(elt, cells, w, h, title, showLabel)
 				window.clearTimeout(this.thread);
 				this.thread = null;
 			}
-			
+
 			var show = mxUtils.bind(this, function()
 			{
 				this.createTooltip(elt, cells, w, h, title, showLabel);
@@ -681,13 +681,13 @@ Sidebar.prototype.hideTooltip = function()
 		window.clearTimeout(this.thread);
 		this.thread = null;
 	}
-	
+
 	if (this.tooltip != null)
 	{
 		this.tooltip.style.display = 'none';
 		this.currentElt = null;
 	}
-	
+
 	this.tooltipMouseDown = null;
 };
 
@@ -708,7 +708,7 @@ Sidebar.prototype.addDataEntry = function(tags, width, height, title, data)
 
 	return this.addEntry(tags, mxUtils.bind(this, function()
 	{
-	   	return this.createVertexTemplateFromData(data, width, height, title);
+		return this.createVertexTemplateFromData(data, width, height, title);
 	}));
 };
 
@@ -723,7 +723,7 @@ Sidebar.prototype.addEntries = function(images, defaultTags)
 		{
 			var data = img.data;
 			var tags = (img.title != null) ? img.title : '';
-			
+
 			if (img.tags != null)
 			{
 				tags += ' ' + img.tags;
@@ -740,12 +740,12 @@ Sidebar.prototype.addEntries = function(images, defaultTags)
 				{
 					data = this.editorUi.convertDataUri(data);
 					var s = 'shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=0;';
-					
+
 					if (img.aspect == 'fixed')
 					{
 						s += 'aspect=fixed;'
 					}
-					
+
 					return this.createVertexTemplate(s + 'image=' +
 						data, img.w, img.h, '', img.title || '', false, false, true)
 				}));
@@ -779,7 +779,7 @@ Sidebar.prototype.setCurrentSearchEntryLibrary = function(id, lib)
 Sidebar.prototype.getKeyStyle = function(style)
 {
 	var newStyle = [];
-	
+
 	if (typeof style === 'string')
 	{
 		var tokens = style.split(';');
@@ -837,7 +837,7 @@ Sidebar.prototype.addEntry = function(tags, fn)
 	{
 		var self = this;
 		var createVertexTemplateFromCells = this.createVertexTemplateFromCells;
-		
+
 		this.createVertexTemplateFromCells = function(cells, width, height, title, allowCellsInserted)
 		{
 			if (cells != null)
@@ -859,7 +859,7 @@ Sidebar.prototype.addEntry = function(tags, fn)
 			this.createVertexTemplateFromCells = createVertexTemplateFromCells;
 		}
 	}
-	
+
 	if (this.taglist != null && typeof tags === 'string' && tags.length > 0)
 	{
 		if (this.currentSearchEntryLibrary != null)
@@ -880,7 +880,7 @@ Sidebar.prototype.addEntry = function(tags, fn)
 				hash[tmp[i]] = true;
 				tagList.push(tmp[i]);
 			}
-			
+
 			// Adds additional entry with removed trailing numbers
 			var normalized = Editor.soundex(tmp[i].replace(/\.*\d*$/, ''));
 
@@ -893,7 +893,7 @@ Sidebar.prototype.addEntry = function(tags, fn)
 				}
 			}
 		}
-		
+
 		for (var i = 0; i < tagList.length; i++)
 		{
 			this.addEntryForTag(tagList[i], fn);
@@ -911,7 +911,7 @@ Sidebar.prototype.addEntryForTag = function(tag, fn)
 	if (tag != null && tag.length > 1)
 	{
 		var entry = this.taglist[tag];
-		
+
 		if (typeof entry !== 'object')
 		{
 			entry = {entries: []};
@@ -1233,7 +1233,7 @@ Sidebar.prototype.filterTags = function(tags)
 		var arr = tags.split(' ');
 		var result = [];
 		var hash = {};
-		
+
 		// Ignores tags with leading numbers, strips trailing numbers
 		for (var i = 0; i < arr.length; i++)
 		{
@@ -1244,10 +1244,10 @@ Sidebar.prototype.filterTags = function(tags)
 				result.push(arr[i]);
 			}
 		}
-		
+
 		return result.join(' ');
 	}
-	
+
 	return null;
 };
 
@@ -1257,12 +1257,12 @@ Sidebar.prototype.filterTags = function(tags)
 Sidebar.prototype.cloneCell = function(cell, value)
 {
 	var clone = cell.clone();
-	
+
 	if (value != null)
 	{
 		clone.value = value;
 	}
-	
+
 	return clone;
 };
 
@@ -1284,7 +1284,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 	var elt = document.createElement('div');
 	elt.style.visibility = 'hidden';
 	this.appendChild(elt);
-		
+
 	var div = document.createElement('div');
 	div.className = 'geSidebar geSearchSidebar';
 
@@ -1292,7 +1292,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 	{
 		div.style.display = 'none';
 	}
-	
+
 	var inner = document.createElement('div');
 	inner.style.whiteSpace = 'nowrap';
 	inner.style.textOverflow = 'clip';
@@ -1371,17 +1371,17 @@ Sidebar.prototype.addSearchPalette = function(expand)
 
 	var hiddenActions = ['about', 'deleteAll', 'showBoundingBox',
 		'createSidebarEntry', 'downloadDesktop', 'toggleGoogleFonts'];
-	
+
 	var findAction = mxUtils.bind(this, function(value)
 	{
 		var bestMatch = null;
-		
+
 		for (var key in editorUi.actions.actions)
 		{
 			var action = (hiddenActions.indexOf(key) < 0 &&
 				key.substring(0, 4) != 'test') ?
 				editorUi.actions.get(key) : null;
-			
+
 			if (action != null && action.isEnabled() &&
 				action.visible)
 			{
@@ -1512,7 +1512,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 			editorUi.showSearchWindow(true, input.value);
 			input.value = '';
 		}), parent);
-		
+
 		if (Editor.enableAi &&
 			!editorUi.isOffline() &&
 			editorUi.isOwnGDriveDomain() &&
@@ -1649,7 +1649,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 				})(matchingPages[i], i == 0);
 			}
 		}
-		
+
 		// Finds first matching library
 		if (lc.length > 0 && editorUi.sidebar != null &&
 			editorUi.sidebar.entries != null)
@@ -1674,7 +1674,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 								var elts = editorUi.sidebar.showPalettes(config.prefix || '',
 									config.libs || [config.id], true);
 								input.value = '';
-								
+
 								if (elts != null && elts.length > 1)
 								{
 									if (elts[1].firstChild != null &&
@@ -1708,7 +1708,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 				}
 			}
 		}
-		
+
 	}), null, true);
 
 	var center = document.createElement('div');
@@ -1721,15 +1721,15 @@ Sidebar.prototype.addSearchPalette = function(expand)
 	{
 		find();
 	});
-	
+
 	button.setAttribute('title', mxResources.get('moreResults'));
 	button.className = 'geBtn gePrimaryBtn';
 	button.style.borderRadius = '16px';
 	button.style.padding = '8px 12px';
-	
+
 	center.appendChild(button);
 	div.appendChild(center);
-	
+
 	var searchTerm = '';
 	var active = false;
 	var complete = false;
@@ -1738,22 +1738,22 @@ Sidebar.prototype.addSearchPalette = function(expand)
 
 	// Count is dynamically updated below
 	var count = 12;
-	
+
 	var clearDiv = mxUtils.bind(this, function()
 	{
 		active = false;
 		this.currentSearch = null;
 		var child = div.firstChild;
-		
+
 		while (child != null)
 		{
 			var next = child.nextSibling;
-			
+
 			if (child != inner && child != center)
 			{
 				child.parentNode.removeChild(child);
 			}
-			
+
 			child = next;
 		}
 	});
@@ -1767,7 +1767,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 		searchTerm = '';
 		clearDiv();
 	};
-		
+
 	mxEvent.addListener(cross, 'click', function()
 	{
 		if (cross.getAttribute('src') != Editor.magnifyImage)
@@ -1947,7 +1947,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 		input.value = value;
 		find();
 	};
-	
+
 	mxEvent.addListener(input, 'keydown', mxUtils.bind(this, function(evt)
 	{
 		if (evt.keyCode == 13 /* Enter */ && evt.shiftKey)
@@ -2039,7 +2039,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 				cross.setAttribute('src', Editor.crossImage);
 				cross.setAttribute('title', mxResources.get('reset'));
 			}
-			
+
 			if (input.value == '')
 			{
 				complete = true;
@@ -2063,7 +2063,7 @@ Sidebar.prototype.addSearchPalette = function(expand)
 			}
 		}), 0);
 	});
-	
+
 	mxEvent.addListener(input, 'keyup', searchChanged);
 	mxEvent.addListener(input, 'paste', searchChanged);
 	mxEvent.addListener(input, 'cut', searchChanged);
@@ -2071,29 +2071,29 @@ Sidebar.prototype.addSearchPalette = function(expand)
     // Workaround for blocked text selection in Editor
     mxEvent.addListener(input, 'mousedown', function(evt)
     {
-    	if (evt.stopPropagation)
-    	{
-    		evt.stopPropagation();
-    	}
-    	
-    	evt.cancelBubble = true;
+	if (evt.stopPropagation)
+	{
+		evt.stopPropagation();
+	}
+
+	evt.cancelBubble = true;
     });
-    
+
     // Workaround for blocked text selection in Editor
     mxEvent.addListener(input, 'selectstart', function(evt)
     {
-    	if (evt.stopPropagation)
-    	{
-    		evt.stopPropagation();
-    	}
-    	
-    	evt.cancelBubble = true;
+	if (evt.stopPropagation)
+	{
+		evt.stopPropagation();
+	}
+
+	evt.cancelBubble = true;
     });
 
 	var outer = document.createElement('div');
     outer.appendChild(div);
     this.appendChild(outer);
-	
+
     // Keeps references to the DOM nodes
 	this.palettes['search'] = [elt, outer];
 };
@@ -2127,7 +2127,7 @@ Sidebar.prototype.addGeneralPalette = function(expand)
 	var temp = parseInt(this.initialDefaultVertexStyle['fontSize']);
 	var fontSize = !isNaN(temp) ? 'fontSize=' + Math.min(16, temp) + ';' : '';
 	var edgeLabelStyle = graph.appendFontSize('edgeLabel;resizable=0;html=1;', graph.edgeFontSize);
-	
+
 	// Reusable cells
 	var field = new mxCell('List Item', new mxGeometry(0, 0, 80, 30),
 		'text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;' +
@@ -2136,49 +2136,49 @@ Sidebar.prototype.addGeneralPalette = function(expand)
 	field.vertex = true;
 
 	var fns = [
-	 	this.createVertexTemplateEntry('rounded=0;whiteSpace=wrap;html=1;', 120, 60, '', 'Rectangle', null, null, 'rect rectangle box'),
-	 	this.createVertexTemplateEntry('rounded=1;whiteSpace=wrap;html=1;', 120, 60, '', 'Rounded Rectangle', null, null, 'rounded rect rectangle box'),
-	 	this.createVertexTemplateEntry(graph.appendFontSize(Editor.defaultTextStyle, graph.vertexFontSize),
+		this.createVertexTemplateEntry('rounded=0;whiteSpace=wrap;html=1;', 120, 60, '', 'Rectangle', null, null, 'rect rectangle box'),
+		this.createVertexTemplateEntry('rounded=1;whiteSpace=wrap;html=1;', 120, 60, '', 'Rounded Rectangle', null, null, 'rounded rect rectangle box'),
+		this.createVertexTemplateEntry(graph.appendFontSize(Editor.defaultTextStyle, graph.vertexFontSize),
 			60, 30, 'Text', 'Text', null, null, 'text textbox textarea label'),
-	 	this.createVertexTemplateEntry('text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;', 180, 120,
+		this.createVertexTemplateEntry('text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;', 180, 120,
 			'<h1 style="margin-top: 0px;">Heading</h1><p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ' +
 			'ut labore et dolore magna aliqua.</p>', 'Textbox', null, null, 'text textbox textarea'),
- 		this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;', 120, 80, '', 'Ellipse', null, null, 'oval ellipse state'),
+		this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;', 120, 80, '', 'Ellipse', null, null, 'oval ellipse state'),
 		this.createVertexTemplateEntry('whiteSpace=wrap;html=1;aspect=fixed;', 80, 80, '', 'Square', null, null, 'square'),
 		this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;aspect=fixed;', 80, 80, '', 'Circle', null, null, 'circle'),
-	 	this.createVertexTemplateEntry('shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;', 120, 60, '', 'Process', null, null, 'process task'),
-	 	this.createVertexTemplateEntry('rhombus;whiteSpace=wrap;html=1;', 80, 80, '', 'Diamond', null, null, 'diamond rhombus if condition decision conditional question test'),
-	 	this.createVertexTemplateEntry('shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;', 120, 60, '', 'Parallelogram'),
-	 	this.createVertexTemplateEntry('shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;', 120, 80, '', 'Hexagon', null, null, 'hexagon preparation'),
-	 	this.createVertexTemplateEntry('triangle;whiteSpace=wrap;html=1;', 60, 80, '', 'Triangle', null, null, 'triangle logic inverter buffer'),
-	 	this.createVertexTemplateEntry('shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;', 60, 80, '', 'Cylinder', null, null, 'cylinder data database'),
-	 	this.createVertexTemplateEntry('ellipse;shape=cloud;whiteSpace=wrap;html=1;', 120, 80, '', 'Cloud', null, null, 'cloud network'),
-	 	this.createVertexTemplateEntry('shape=document;whiteSpace=wrap;html=1;boundedLbl=1;', 120, 80, '', 'Document'),
-	 	this.createVertexTemplateEntry('shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Internal Storage'),
-	 	this.createVertexTemplateEntry('shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;', 120, 80, '', 'Cube'),
-	 	this.createVertexTemplateEntry('shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;', 120, 80, '', 'Step'),
-	 	this.createVertexTemplateEntry('shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;', 120, 60, '', 'Trapezoid'),
-	 	this.createVertexTemplateEntry('shape=tape;whiteSpace=wrap;html=1;', 120, 100, '', 'Tape'),
-	 	this.createVertexTemplateEntry('shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;', 80, 100, '', 'Note'),
+		this.createVertexTemplateEntry('shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;', 120, 60, '', 'Process', null, null, 'process task'),
+		this.createVertexTemplateEntry('rhombus;whiteSpace=wrap;html=1;', 80, 80, '', 'Diamond', null, null, 'diamond rhombus if condition decision conditional question test'),
+		this.createVertexTemplateEntry('shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;', 120, 60, '', 'Parallelogram'),
+		this.createVertexTemplateEntry('shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;', 120, 80, '', 'Hexagon', null, null, 'hexagon preparation'),
+		this.createVertexTemplateEntry('triangle;whiteSpace=wrap;html=1;', 60, 80, '', 'Triangle', null, null, 'triangle logic inverter buffer'),
+		this.createVertexTemplateEntry('shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;', 60, 80, '', 'Cylinder', null, null, 'cylinder data database'),
+		this.createVertexTemplateEntry('ellipse;shape=cloud;whiteSpace=wrap;html=1;', 120, 80, '', 'Cloud', null, null, 'cloud network'),
+		this.createVertexTemplateEntry('shape=document;whiteSpace=wrap;html=1;boundedLbl=1;', 120, 80, '', 'Document'),
+		this.createVertexTemplateEntry('shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Internal Storage'),
+		this.createVertexTemplateEntry('shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;', 120, 80, '', 'Cube'),
+		this.createVertexTemplateEntry('shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;', 120, 80, '', 'Step'),
+		this.createVertexTemplateEntry('shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;', 120, 60, '', 'Trapezoid'),
+		this.createVertexTemplateEntry('shape=tape;whiteSpace=wrap;html=1;', 120, 100, '', 'Tape'),
+		this.createVertexTemplateEntry('shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;', 80, 100, '', 'Note'),
 	    this.createVertexTemplateEntry('shape=card;whiteSpace=wrap;html=1;', 80, 100, '', 'Card'),
 	    this.createVertexTemplateEntry('shape=callout;whiteSpace=wrap;html=1;perimeter=calloutPerimeter;', 120, 80, '', 'Callout', null, null, 'bubble chat thought speech message'),
-	 	this.createVertexTemplateEntry('shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;', 30, 60, 'Actor', 'Actor', false, null, 'user person human stickman'),
-	 	this.createVertexTemplateEntry('shape=xor;whiteSpace=wrap;html=1;', 60, 80, '', 'Or', null, null, 'logic or'),
-	 	this.createVertexTemplateEntry('shape=or;whiteSpace=wrap;html=1;', 60, 80, '', 'And', null, null, 'logic and'),
-	 	this.createVertexTemplateEntry('shape=dataStorage;whiteSpace=wrap;html=1;fixedSize=1;', 100, 80, '', 'Data Storage'),
+		this.createVertexTemplateEntry('shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;', 30, 60, 'Actor', 'Actor', false, null, 'user person human stickman'),
+		this.createVertexTemplateEntry('shape=xor;whiteSpace=wrap;html=1;', 60, 80, '', 'Or', null, null, 'logic or'),
+		this.createVertexTemplateEntry('shape=or;whiteSpace=wrap;html=1;', 60, 80, '', 'And', null, null, 'logic and'),
+		this.createVertexTemplateEntry('shape=dataStorage;whiteSpace=wrap;html=1;fixedSize=1;', 100, 80, '', 'Data Storage'),
 		this.createVertexTemplateEntry('swimlane;startSize=0;', 200, 200, '', 'Container', null, null, 'container swimlane lane pool group'),
 		this.createVertexTemplateEntry('swimlane;whiteSpace=wrap;html=1;', 200, 200, 'Vertical Container', 'Container', null, null, 'container swimlane lane pool group'),
 		this.createVertexTemplateEntry('swimlane;horizontal=0;whiteSpace=wrap;html=1;', 200, 200, 'Horizontal Container', 'Horizontal Container', null, null, 'container swimlane lane pool group'),
 		this.addEntry('list group erd table', function()
 		{
 			var cell = new mxCell('List', new mxGeometry(0, 0, 140, 120),
-		    	'swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;' +
-		    	'resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;');
+			'swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;' +
+			'resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;');
 			cell.vertex = true;
 			cell.insert(sb.cloneCell(field, 'Item 1'));
 			cell.insert(sb.cloneCell(field, 'Item 2'));
 			cell.insert(sb.cloneCell(field, 'Item 3'));
-			
+
 			return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'List');
 		}),
 		this.addEntry('list item entry value group erd table', function()
@@ -2186,38 +2186,38 @@ Sidebar.prototype.addGeneralPalette = function(expand)
 			return sb.createVertexTemplateFromCells([sb.cloneCell(field, 'List Item')], field.geometry.width, field.geometry.height, 'List Item');
 		}),
 		this.addEntry('curve', mxUtils.bind(this, function()
-	 	{
+		{
 			var cell = new mxCell('', new mxGeometry(0, 0, 50, 50), 'curved=1;endArrow=classic;html=1;');
 			cell.geometry.setTerminalPoint(new mxPoint(0, 50), true);
 			cell.geometry.setTerminalPoint(new mxPoint(50, 0), false);
 			cell.geometry.points = [new mxPoint(50, 50), new mxPoint(0, 0)];
 			cell.geometry.relative = true;
 			cell.edge = true;
-			
+
 		    return this.createEdgeTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Curve');
-	 	})),
-	 	this.createEdgeTemplateEntry('shape=flexArrow;endArrow=classic;startArrow=classic;html=1;', 100, 100, '', 'Bidirectional Arrow', null, lineTags + 'bidirectional'),
-	 	this.createEdgeTemplateEntry('shape=flexArrow;endArrow=classic;html=1;', 50, 50, '', 'Arrow', null, lineTags + 'directional directed'),
-	 	this.createEdgeTemplateEntry('endArrow=none;dashed=1;html=1;', 50, 50, '', 'Dashed Line', null, lineTags + 'dashed undirected no'),
-	 	this.createEdgeTemplateEntry('endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;', 50, 50, '', 'Dotted Line', null, lineTags + 'dotted undirected no'),
-	 	this.createEdgeTemplateEntry('endArrow=none;html=1;', 50, 50, '', 'Line', null, lineTags + 'simple undirected plain blank no'),
-	 	this.createEdgeTemplateEntry('endArrow=classic;startArrow=classic;html=1;', 50, 50, '', 'Bidirectional Connector', null, lineTags + 'bidirectional'),
-	 	this.createEdgeTemplateEntry('endArrow=classic;html=1;', 50, 50, '', 'Directional Connector', null, lineTags + 'directional directed'),
-	 	this.createEdgeTemplateEntry('shape=link;html=1;', 100, 0, '', 'Link', null, lineTags + 'link'),
-	 	this.addEntry(lineTags + 'edge title', mxUtils.bind(this, function()
+		})),
+		this.createEdgeTemplateEntry('shape=flexArrow;endArrow=classic;startArrow=classic;html=1;', 100, 100, '', 'Bidirectional Arrow', null, lineTags + 'bidirectional'),
+		this.createEdgeTemplateEntry('shape=flexArrow;endArrow=classic;html=1;', 50, 50, '', 'Arrow', null, lineTags + 'directional directed'),
+		this.createEdgeTemplateEntry('endArrow=none;dashed=1;html=1;', 50, 50, '', 'Dashed Line', null, lineTags + 'dashed undirected no'),
+		this.createEdgeTemplateEntry('endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;', 50, 50, '', 'Dotted Line', null, lineTags + 'dotted undirected no'),
+		this.createEdgeTemplateEntry('endArrow=none;html=1;', 50, 50, '', 'Line', null, lineTags + 'simple undirected plain blank no'),
+		this.createEdgeTemplateEntry('endArrow=classic;startArrow=classic;html=1;', 50, 50, '', 'Bidirectional Connector', null, lineTags + 'bidirectional'),
+		this.createEdgeTemplateEntry('endArrow=classic;html=1;', 50, 50, '', 'Directional Connector', null, lineTags + 'directional directed'),
+		this.createEdgeTemplateEntry('shape=link;html=1;', 100, 0, '', 'Link', null, lineTags + 'link'),
+		this.addEntry(lineTags + 'edge title', mxUtils.bind(this, function()
 		{
 			var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'endArrow=classic;html=1;');
 			edge.geometry.setTerminalPoint(new mxPoint(0, 0), true);
 			edge.geometry.setTerminalPoint(new mxPoint(100, 0), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
-	    	var cell0 = new mxCell('Label', new mxGeometry(0, 0, 0, 0), edgeLabelStyle + ';align=center;verticalAlign=middle;');
-	    	cell0.geometry.relative = true;
-	    	cell0.setConnectable(false);
-	    	cell0.vertex = true;
-	    	edge.insert(cell0);
-			
+
+		var cell0 = new mxCell('Label', new mxGeometry(0, 0, 0, 0), edgeLabelStyle + ';align=center;verticalAlign=middle;');
+		cell0.geometry.relative = true;
+		cell0.setConnectable(false);
+		cell0.vertex = true;
+		edge.insert(cell0);
+
 			return this.createEdgeTemplateFromCells([edge], 100, 0, 'Connector with Label');
 		})),
 		this.addEntry(lineTags + 'edge title multiplicity', mxUtils.bind(this, function()
@@ -2228,18 +2228,18 @@ Sidebar.prototype.addGeneralPalette = function(expand)
 			edge.geometry.relative = true;
 			edge.edge = true;
 
-	    	var cell0 = new mxCell('Label', new mxGeometry(0, 0, 0, 0), edgeLabelStyle + ';align=center;verticalAlign=middle;');
-	    	cell0.geometry.relative = true;
-	    	cell0.setConnectable(false);
-	    	cell0.vertex = true;
-	    	edge.insert(cell0);
-	    	
-	    	var cell1 = new mxCell('Source', new mxGeometry(-1, 0, 0, 0), edgeLabelStyle + ';align=left;verticalAlign=bottom;');
-	    	cell1.geometry.relative = true;
-	    	cell1.setConnectable(false);
-	    	cell1.vertex = true;
-	    	edge.insert(cell1);
-			
+		var cell0 = new mxCell('Label', new mxGeometry(0, 0, 0, 0), edgeLabelStyle + ';align=center;verticalAlign=middle;');
+		cell0.geometry.relative = true;
+		cell0.setConnectable(false);
+		cell0.vertex = true;
+		edge.insert(cell0);
+
+		var cell1 = new mxCell('Source', new mxGeometry(-1, 0, 0, 0), edgeLabelStyle + ';align=left;verticalAlign=bottom;');
+		cell1.geometry.relative = true;
+		cell1.setConnectable(false);
+		cell1.vertex = true;
+		edge.insert(cell1);
+
 			return this.createEdgeTemplateFromCells([edge], 160, 0, 'Connector with 2 Labels');
 		})),
 		this.addEntry(lineTags + 'edge title multiplicity', mxUtils.bind(this, function()
@@ -2249,45 +2249,45 @@ Sidebar.prototype.addGeneralPalette = function(expand)
 			edge.geometry.setTerminalPoint(new mxPoint(160, 0), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
-	    	var cell0 = new mxCell('Label', new mxGeometry(0, 0, 0, 0), edgeLabelStyle + ';align=center;verticalAlign=middle;');
-	    	cell0.geometry.relative = true;
-	    	cell0.setConnectable(false);
-	    	cell0.vertex = true;
-	    	edge.insert(cell0);
-	    	
-	    	var cell1 = new mxCell('Source', new mxGeometry(-1, 0, 0, 0), edgeLabelStyle + ';align=left;verticalAlign=bottom;');
-	    	cell1.geometry.relative = true;
-	    	cell1.setConnectable(false);
-	    	cell1.vertex = true;
-	    	edge.insert(cell1);
-			
-	    	var cell2 = new mxCell('Target', new mxGeometry(1, 0, 0, 0), edgeLabelStyle + ';align=right;verticalAlign=bottom;');
-	    	cell2.geometry.relative = true;
-	    	cell2.setConnectable(false);
-	    	cell2.vertex = true;
-	    	edge.insert(cell2);
-	    	
+
+		var cell0 = new mxCell('Label', new mxGeometry(0, 0, 0, 0), edgeLabelStyle + ';align=center;verticalAlign=middle;');
+		cell0.geometry.relative = true;
+		cell0.setConnectable(false);
+		cell0.vertex = true;
+		edge.insert(cell0);
+
+		var cell1 = new mxCell('Source', new mxGeometry(-1, 0, 0, 0), edgeLabelStyle + ';align=left;verticalAlign=bottom;');
+		cell1.geometry.relative = true;
+		cell1.setConnectable(false);
+		cell1.vertex = true;
+		edge.insert(cell1);
+
+		var cell2 = new mxCell('Target', new mxGeometry(1, 0, 0, 0), edgeLabelStyle + ';align=right;verticalAlign=bottom;');
+		cell2.geometry.relative = true;
+		cell2.setConnectable(false);
+		cell2.vertex = true;
+		edge.insert(cell2);
+
 			return this.createEdgeTemplateFromCells([edge], 160, 0, 'Connector with 3 Labels');
 		})),
-	 	this.addEntry(lineTags + 'edge shape symbol message mail email', mxUtils.bind(this, function()
+		this.addEntry(lineTags + 'edge shape symbol message mail email', mxUtils.bind(this, function()
 		{
 			var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'endArrow=classic;html=1;');
 			edge.geometry.setTerminalPoint(new mxPoint(0, 0), true);
 			edge.geometry.setTerminalPoint(new mxPoint(100, 0), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
-	    	var cell = new mxCell('', new mxGeometry(0, 0, 20, 14), 'shape=message;html=1;outlineConnect=0;');
-	    	cell.geometry.relative = true;
-	    	cell.vertex = true;
-	    	cell.geometry.offset = new mxPoint(-10, -7);
-	    	edge.insert(cell);
+
+		var cell = new mxCell('', new mxGeometry(0, 0, 20, 14), 'shape=message;html=1;outlineConnect=0;');
+		cell.geometry.relative = true;
+		cell.vertex = true;
+		cell.geometry.offset = new mxPoint(-10, -7);
+		edge.insert(cell);
 
 			return this.createEdgeTemplateFromCells([edge], 100, 0, 'Connector with Symbol');
 		}))
 	];
-	
+
 	this.addPaletteFunctions('general', mxResources.get('general'), (expand != null) ? expand : true, fns);
 	this.setCurrentSearchEntryLibrary();
 };
@@ -2301,105 +2301,105 @@ Sidebar.prototype.addMiscPalette = function(expand)
 	var lineTags = 'line lines connector connectors connection connections arrow arrows '
 	this.setCurrentSearchEntryLibrary('general', 'misc');
 	var graph = this.editorUi.editor.graph;
-	
+
 	var fns = [
 		this.createVertexTemplateEntry(mxUtils.setStyle(mxUtils.setStyle(graph.appendFontSize(Editor.defaultTextStyle, graph.vertexFontSize), 'autosize', '1'), 'resizable', '0'),
 			60, 30, 'Text', 'Autosize Text', null, null, 'autosize text'),
-   	 	this.createVertexTemplateEntry('text;strokeColor=none;fillColor=none;html=1;fontSize=25;fontStyle=1;verticalAlign=middle;align=center;autosizeText=1;',
+		this.createVertexTemplateEntry('text;strokeColor=none;fillColor=none;html=1;fontSize=25;fontStyle=1;verticalAlign=middle;align=center;autosizeText=1;',
 			160, 40, 'Autosize Title', 'Autosize Title', null, null, 'text heading title'),
 		this.addEntry('link url hyperlink text label', mxUtils.bind(this, function()
-	 	{
-	 		var cell = new mxCell('Link', new mxGeometry(0, 0, 60, 40), 'text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;align=center;verticalAlign=middle;fontColor=#0000EE;fontStyle=4;');
-	 		cell.vertex = true;
-	 		this.graph.setLinkForCell(cell, 'https://www.draw.io');
+		{
+			var cell = new mxCell('Link', new mxGeometry(0, 0, 60, 40), 'text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;align=center;verticalAlign=middle;fontColor=#0000EE;fontStyle=4;');
+			cell.vertex = true;
+			this.graph.setLinkForCell(cell, 'https://www.draw.io');
 
-	 		return this.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Link');
-	 	})),
+			return this.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Link');
+		})),
 		this.createVertexTemplateEntry('shape=curvedText;noLabel=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;',
 			70, 50, 'Curved Text', 'Curved Text', null, null, 'text curved arc path'),
 		this.addEntry('variable placeholder metadata hello world text label', mxUtils.bind(this, function()
-	 	{
-	 		var cell = new mxCell('%name% Text', new mxGeometry(0, 0, 80, 20), 'text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;');
-	 		cell.vertex = true;
-	 		this.graph.setAttributeForCell(cell, 'placeholders', '1');
-	 		this.graph.setAttributeForCell(cell, 'name', 'Variable');
+		{
+			var cell = new mxCell('%name% Text', new mxGeometry(0, 0, 80, 20), 'text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;');
+			cell.vertex = true;
+			this.graph.setAttributeForCell(cell, 'placeholders', '1');
+			this.graph.setAttributeForCell(cell, 'name', 'Variable');
 
-	 		return this.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Variable');
-	 	})),
+			return this.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Variable');
+		})),
 		this.addEntry('timestamp date time text label', mxUtils.bind(this, function()
-	 	{
-	 		var cell = new mxCell('%date{ddd mmm dd yyyy HH:MM:ss}%', new mxGeometry(0, 0, 160, 20), 'text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;');
-	 		cell.vertex = true;
-	 		this.graph.setAttributeForCell(cell, 'placeholders', '1');
+		{
+			var cell = new mxCell('%date{ddd mmm dd yyyy HH:MM:ss}%', new mxGeometry(0, 0, 160, 20), 'text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;');
+			cell.vertex = true;
+			this.graph.setAttributeForCell(cell, 'placeholders', '1');
 
-	 		return this.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Timestamp');
-	 	})),
+			return this.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Timestamp');
+		})),
 		this.createVertexTemplateEntry('text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;', 100, 80,
- 			'<ul><li>Value 1</li><li>Value 2</li><li>Value 3</li></ul>', 'Unordered List'),
-	 	this.createVertexTemplateEntry('text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;', 100, 80,
- 			'<ol><li>Value 1</li><li>Value 2</li><li>Value 3</li></ol>', 'Ordered List'),
+			'<ul><li>Value 1</li><li>Value 2</li><li>Value 3</li></ul>', 'Unordered List'),
+		this.createVertexTemplateEntry('text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;', 100, 80,
+			'<ol><li>Value 1</li><li>Value 2</li><li>Value 3</li></ol>', 'Ordered List'),
 		this.addDataEntry('vertical list', 60, 60, 'Vertical List',
 			'7VjbbqMwEP0aXldcQrp9hfSyUvel3R9wwwRba2xkJiX063eMnaRNgxR2V1EUIYHkGWYGzznjI0SQ5NXmwbCa/9QFyCC5C5LcaI1uVW1ykDKIQ1EEySKI45DuIL4feBr1T8OaGVB4SkLsEt6YXIPzOEeDnfSOhrPaLpG9WlfWIDP4It6tLyR7qRUyocCQHfW2lKxuRB/tIriQxRPr9Bq3dbZWtqJsXyyy2SshZa6lttWUVu6FRv+GA6ffNxiEzWDvvcs3/gC6AjQdhbSiQO4i5g6ekIMoOX72scbZ5S5zDyQtPJbHcU1G4vqsW2qKayPeLZzSI3eIddOKSjIFj8CKA1emi26X9REwoTgYYbFGXfsICSv0y1eNqCtvGI9CeJTHwuj6FzMlbEOOkFVrobAHLs3oIijz8FsapNRxTna0t+my4QZzrWjHNEK2LLAGW2gOR2N+KuXxX1Eepf9O+ewL5T8QKvJEg9TTxlEw+QxLZKrsTxfHSvqD1HKB8FKzpQ1tSSLcYVM2ek/KENmagFpJO1YLLooC1HG+xs1Ezy6YuzdwJEcHNBH0GZOipJctXL2soQaEKp9c9fRUHpP/zqMvtgd7dDUmqXfFkM7aWhXNl+HY7fOkeUknibgoieg+k34GxZgPKcbwJEyKMUhrevWKcTMpxiUqRhKeTTG+DylGMinGeMW4uXrFuJ0E4gIEYna+T4ooHFKI2aQQ4xXi9toUgsz9zyUX/vHf0x8='),
- 		this.createVertexTemplateEntry('shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;autosizeText=1;' +
+		this.createVertexTemplateEntry('shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;autosizeText=1;' +
 			'fontColor=#000000;darkOpacity=0.05;fillColor=#FFF9B2;strokeColor=none;fillStyle=solid;fontSize=20;' +
 			'direction=west;gradientDirection=north;gradientColor=#FFF2A1;shadow=1;size=20;pointerEvents=1;',
 			150, 150, 'The size of the font in this note will change so that it fits within the note shape', mxResources.get('note')),
 		this.addDataEntry('table', 180, 120, 'Table 1', '7VnbcpswEP0aXjtcYsd9NUnTh/Yl6Q8o1trSVEiMWAeTr+8KhGlSe2xwJpMSZvCMdtmVteccwY4IkjTb3VmWi5+GgwqS2yBJrTHYjLJdCkoFcSh5kNwEcRzSL4i/Hbkb1XfDnFnQeE5C3CQ8MbWFxtM4CqyUdxSC5W6I7NG5lgUyiw/y2flCsldGI5MaLNlRbSvF8kLW0U2EkIr/YJXZYjtPay3XlO0ni+Zk+/WARdgdral2+YLuwGSAtqKQUnIUPmLR1B0KkBvRpnkwQlY0js0+t4OIBh6lw4glPRG7NyWVJYyVzw4o5TF5jWJRykwxDd+B8VeupeHVPsua35AaZRzaUguw0qGIJvcRCtboh48G0WTesB6G8CBD3Jr8F7MbaEPWUqn2b7TRjvfcSI01cLMlXQRlGn6ZBTOqOCU76my6XLjF1GhaMYnDTQuswBKKwaTHw0i/egPOr87nnFaMkql7WCHTm3rDCMyU3xulkAgPOVu50JJ2fbN/tIvu2DjGsiGE1srp6UZIzkEfJqqfGGpawd4+QcNuNJSf5CQ/8570+Mk6LHvPxhSVphnSHtpqXvzD+X6dZ8lgNslgsAx2L0kbkSrmkyouVcX+xTwiWVxPfcKH6hOql6S/R9uwmJ4Mp+m6Hn3b8HWSwWAZjLdtiMJJFpfKYox9QxRNjcNHbBwW79g4RD2O5T7vsyE6fQz43z8Mepw2TkL4RM3DdCJ5uS5G0D2Q2X0rasL//pT0Bw=='),
- 		this.addDataEntry('table', 180, 120, 'Table 2', '7ZlLc9owEMc/ja8dP3jlimnSQ3pJOr0reMGayFqPvNSQT9+VLUMCOEDbyaTYM2ZGWq9e/99K7MheFGfrOyPy9DsmoLzoqxfFBpHqUraOQSkv9GXiRTMvDH3+eeFty9ugeuvnwoCmcxqEdYNfQq2gttSGgjbKGYpU5LZI4smapillPM1ZwMUylQSPuZjb9yUvgm0FCUOP8sWafK7PUZOQGoxrM0elRF7IqrPaI5UquRcbXFEzTFOz3qtM33P7wnkbLF9XF9y9Gy0YVcMbfIYYFdoBE1iIlbIduXWCIVi3alWZnFB3gBmQ2bBLKRNKncek1tNPQS7TppkT2RdFbVhu2+6k54JT/ziJ6EISD1haGGjki1VYOT325S9KmSmh4RuIZM80xWTjTIS5KylYkCs+IRFmjexuuf5RhInB/IcwS2hcFlKpBoJGbeMmR6mpEmg45Ycli/0vQ2/IK4u5Huzq/Fh3QzFq5snRY7sFUVAJBZ2ELnUKRp4NPfwz6IN/wHxwwPxnVQz9oBU+T52kUA8wJ6GX5+xI3oHaeu9wHaFzWQQga7pQNgJnqUwS0HtQwr+FEp2EMrqQietsp9vFvQlFYLQg3jgrnRQHoLfzPIv9sJV9+8bvNPv1W1JXFAqj1lCI+lB4JxS2/7tXFAvjPg34VGnA5i30j8gKJq3HwaDjx8H46rOCm1b2w559t7KCwG+NhVEfCx1LC4Kgzws+Y14w+cC8IDi8rGsOhHHHD4Tg9M3df38CHF4QNvQnPf2u5QbtN4c3fTBceXLA1d0Hotr99fej3w=='),
+		this.addDataEntry('table', 180, 120, 'Table 2', '7ZlLc9owEMc/ja8dP3jlimnSQ3pJOr0reMGayFqPvNSQT9+VLUMCOEDbyaTYM2ZGWq9e/99K7MheFGfrOyPy9DsmoLzoqxfFBpHqUraOQSkv9GXiRTMvDH3+eeFty9ugeuvnwoCmcxqEdYNfQq2gttSGgjbKGYpU5LZI4smapillPM1ZwMUylQSPuZjb9yUvgm0FCUOP8sWafK7PUZOQGoxrM0elRF7IqrPaI5UquRcbXFEzTFOz3qtM33P7wnkbLF9XF9y9Gy0YVcMbfIYYFdoBE1iIlbIduXWCIVi3alWZnFB3gBmQ2bBLKRNKncek1tNPQS7TppkT2RdFbVhu2+6k54JT/ziJ6EISD1haGGjki1VYOT325S9KmSmh4RuIZM80xWTjTIS5KylYkCs+IRFmjexuuf5RhInB/IcwS2hcFlKpBoJGbeMmR6mpEmg45Ycli/0vQ2/IK4u5Huzq/Fh3QzFq5snRY7sFUVAJBZ2ELnUKRp4NPfwz6IN/wHxwwPxnVQz9oBU+T52kUA8wJ6GX5+xI3oHaeu9wHaFzWQQga7pQNgJnqUwS0HtQwr+FEp2EMrqQietsp9vFvQlFYLQg3jgrnRQHoLfzPIv9sJV9+8bvNPv1W1JXFAqj1lCI+lB4JxS2/7tXFAvjPg34VGnA5i30j8gKJq3HwaDjx8H46rOCm1b2w559t7KCwG+NhVEfCx1LC4Kgzws+Y14w+cC8IDi8rGsOhHHHD4Tg9M3df38CHF4QNvQnPf2u5QbtN4c3fTBceXLA1d0Hotr99fej3w=='),
 		this.addDataEntry('table title', 180, 150, 'Table with Title 1', '7VnbbtswDP0avw6WXSfda5yue9he2v6AGjGRMFkyZKZO+vWjbOWyJVluQ9G6BmxApChaOudIIOQozYvFveOl/GkF6Ci9i9LcWYttq1jkoHWUxEpE6ThKkpjeKPl2oJc1vXHJHRg8ZUDSDnjheg6t54k/a2i9FS518FaSl76JTW86qpA7fFSv3pfG5JhYg1wZcORgja01LyvVhI+bCKm0+MGXdo6rRCuL0jn7C3KrrR8vYMrn2vunlDV8hQ3IDrMFh7A4uOLGFZZ7D7YAdEsKqZVAGSJuW1RiCWomV8Oy4ORV65itx24ApEbAcD+e6Q6e/4bywda0LGmdevUA6oDVNryNXatCcwPfgYu/XCMrlutR2ygqI8EpjyLaMkRomGJoPltEWwTDBRjivcwJZ8sn7mawCpkqrVefMdZ4QZRWGWyAy0b0EJR5/CWLMlpxTjbb2PT4cIe5NTRjEo1PC7zCGqqLSU/2k74MtARqj2ng5j9I4OZ0CdACUHH9ABPkZtZsLImFDluolgrhseQTH1rTEdFuM+OjN+QcIt0SYFPt5TWWSggw+3k7TxsNy+DuXqAlm11KV3p0jw7OpCck22B5djauaWmGI22puRHVDufreZ4kg6yXwcUyWPxJWodUMehVca0qWNI9WQz7suE9lg3DNywbbvuT4Thdw86XDV97GVwsg+6WDSzuZXGtLLpYNzDWFw7vsXBg7A0rB7Z7idcfDru3gsevBT/8aXDG7WMvhE9UPfRXktfrogPlA5mbP0tt+PaPp98='),
 		this.addDataEntry('table title', 180, 120, 'Table with Title 2', '7VhNb6MwEP01XFd8NNnmGtLtHrKXptq7Gw9grbGRmZSkv34HbEJ3CdtklaYoqgSSZxgP+L1nPwkvivPtvWFF9kNzkF5050Wx0RrtKN/GIKUX+oJ70cILQ59uL/w28DRonvoFM6DwmAmhnfDM5AZs5pE9SbDZEnfSZcuMFfUQm6fRvERmcCVe6lzkU2KtFTKhwFAiaGIpWVGKpnzRVGRC8iXb6Q22jdponogt8AddlW620dWSmpVuakLNV+5j/ObtRv+CWEtdv45DwjYS2zr7UcGUYrc4MAjbQYCalEPnHnQOaHZUUgmOmau4tSD6GYg0a6c5ZH1W2kS6n9vhTQMH+WH4ox78/0aeIKJlZdqIlxpvucejY6OJK5FLpuA7MP5Xaq75zqVQF24kIUE3fNKIOneBccv1DxLKjS4emUmhLUmElC0pSqtaJ4UWChuAJnO6CLLY/zLxJrSymOKgi+mqyw3GWhG/pKW6LbASKyixR7pQGRjx36SHh0nfOVoctW9pIDqDBG56EggGNUArQMHkA6yRqbTZiBnm0m2aKhMIq4Kt69KKjhS7LVVd3bF2gKTThKAJ2kTWQlxkgnNQLc1g7p7Bsh2cm6/ozU16cyI/rlmH5cndmKQlK4a0pzaKlz3S9995lA4mPR38bIahP3I9MClS0sDC1s5LeqFQ6dLOnA4I5hLi2P5J5evNfF6xHNXuvGqZfhrHGI1jekHj+NqTwLAGRnFQvPs5ML16k7gdNImRc//xJjEgjms2idmnSYzRJGYXNInA72kgGvdJ8e4HwezqXSIIBm1i5OR/vE0MqOOKbILC7v+iLX/9+/E3'),
 		this.addDataEntry('crossfunctional cross-functional cross functional flowchart swimlane table', 400, 400, 'Cross-Functional Flowchart',
-			'7ZnfbpswFMafhstN/EnS7nIhS3fRSlO2F3DhNFhzfJB90iR9+tlgkirgFUXtqjIkItmHY2O+84v1yQRJutnfKFYWd5iDCJJvQZIqRKpbm30KQgRxyPMgWQRxHJpfEC89d6PqblgyBZL6DIjrAY9MbKGOmIdr/Wm5lRlxlMwmLwXusoIpqpM1HYRL1gUrbZPYvQ3Ns4KL/JYdcEtNtOnNNZkZfvInmz8JbTIKwUrNq6ELG1GQbZXmj7ACXSfaKOxLJnPXeUDZTBLNTN+tHxTB3qtBFXIC3ABugNTBpOx4TkWdMQlrncIC+LqgsyDTdWB9HHuS1DScqt0KJy2Fv2aEyoSiv8u5wp15vwIVfzLvbApRC6B3fCOYhO/A8rPQHPODCxGWriXggZo8UvgbUhTm8cmCywIUt5W5RyLcNDVw72/bucLyF1NroOfqu/VWfS5EM59EaREokUuq9JrOzWUUTMPP02Bq3i81/ejUN5dNV5SiNEtjvCoXME070O9MTNxNzKEBox7xEkBR/AoATVoA/SiYhm6AHAm9OTkvqA+RDKWEzP3NfaV/x3ol3fXae+t1LE3vernZV1YGuRZwyXxMECjJyJRgK3PdwuC49F5kTL1kxCMZ/ciIZsNEY+ZFIxnR6IdGfD1MNK68hqRj1xgNyYcwJF3b2Ns5kusWQa+/p7T3Dh8sL+wp/7ZMV/+jD/ky8nAZD0N1H1E4EnEZEUM1HVHkdR0dhnR0HR/CdXTB+nauI2qfVY6bSiOw54Rz2L4jap+tjkT0I2KwzqN9Wjoi0Q+JgVgP0z19PqvTn39d+wM='),		
- 		this.addDataEntry('table', 280, 160, 'Table', '7Zpdc6IwFIZ/DfcksSqX1X7sxe6NdvY+ylEyjYQJsWp//QZIrDXSIkUdcZ3pTDiSNHmfHF5yRo8MF+tnSZPojwiBe+TRI0MphCpai/UQOPewz0KPPHgY+/rPw08l36L8Wz+hEmJVpQMuOrxRvoQicp+moNIinKoNN+FpxHj4m27EMhtX0QkHezWQMF3KlL3BCFL2nnXwdTRVUrzCUHAh8yFI0J/M9AzJYMY434nf94ZBB2c9IhqKlQ5mN5mJgVSwLl1cHjIrewaxACU3+pYVC1VkFtgvBPAjYPPIduuaIE2LwHzb90Mr3TByHZaOOBrp+Sdg1RllKxlEQrJ3ESvKt6pQqcY7Kq3YgtMYfgEN90IDEW5MSInEtDjMlGlOhFJiYS6kWV3WDqVIXqicgw1MBec0SdmE2397GBmsExrbacz0tMdmcS5PFkcgmXJpzvJPVYC4HkBCfs6v42z9F6b0arGP3N0v4himOdcvBayo0XbHU87msY5NtSAg90RH5nqn41P+yfaVWvBjEoV8q3NAjpPZDDbKZInnuW5Hjka5XnNMld7oyzhMHXbbeVbCeVeKE98MzvVn8Xd5dBqlW2G0Zul2S+m6j+GW00X9nov3ypO35+D9b64nM9fNZ6Lfei3+udf2Hb5/8+apvfYj6iTvKmIKxgmdZuOt9At4jUTt1XPVLwStkZh7ozWbmEEpuNO66mXAHemf9TlWGK1ZjsgvBXlaA70oyMpWeUUZidAteyWq7pWP90/4gTTjld27il6Jfu6VyK3J2FTtnClVm8hM9H1t5mDyfKFgjVTcG63hVCSlpO5aQOpIN6wPrsJoDYNzaz8WXLc94Cq73zWlnFvmuSH3u9BJMehWdL8GqrLIrfTY1OydKTX3FT/Ji2uxkVtdkUVuVcei7N8CyvZWY1F5PSe4IbJtrMQit+JzQwZ7oeMlsnW2c5wvcXkpyFaJruPtN6jnoFf0tovdWs8W1bkK56dE1d4Tpn1qHiLnPlCvllwLjpj68uPnVsXtu7/G+gc='),		
- 		this.addDataEntry('table', 180, 140, 'Table', '7ZhNc5swEIZ/DXc+HH9cTdv00F7sTu8yWoOmi8QIOUB+fSUjJXEwMbZzgcl4PKNdIVn7PlovkhfFef0oSZH9FhTQi757USyFUG0rr2NA9EKfUS/65oWhr79e+KOnNzj2+gWRwNWQAWE74IngAVpP6yhVg9aRZAzpL9KIg5lRkR2Cs9YSkoMs2RNsoGTPZoCvvWVGqKissWeIsUAhtc0FB9OvpPgHzumFUeybj+6xqwGpoO6N6Oiy4TyCyEHJRj9SMaoy+8SyjdrPgKWZGzazTlK2jvRl7KtAumE1Oq9XdFkvHX0BTqmN0WGdCcmeBVcEnUKKSLV9o1jFciQcfgKh71xrQRvrUqKwLYS9ss2dUErk1pA2XNOmUhR/iEzBORKBSIqS7dD97Hl8UBeEu2Xs9bK3NrgenIOghbdBmy3uZzbrMPt7bIZ+0N3sgnNIjug+1Oh0C1shzmhDkKVcm4kWArR/XWVMwbYgiZmp0nlvtofKzcYIhmoZXdRyfqWUdrKNCZ2nCNfPRlDHx4nS+/XAadnh87LOQcgeepGd+X8aMbL6VOAJEZz3EoymSDAIp4dw8VXa7iltzSmji5Vufn+lW/Ym3WycSbe4rdJ9IOUNSfZuts9NslUvsodJIbuy0o2IYOD3IpxPEeHgUjcmht2TwFetu77WraKBte4TTnVB9+rCpV33xWUUaRdcvtgY+ytl0L0/cdCW04I23ZNd0H+fspokwwmc7bT5eqfcPv72yvk/'),		
- 		this.addDataEntry('table', 180, 140, 'Table', '7ZhLc5swEMc/DXcejh9X3CY9tBe707uM1qCpkBixDpBPX2GkvLBi7LgHmBw8s1okof3/tF4kL1rn9YMiRfZLUuBe9N2L1kpK7Ky8XgPnXugz6kXfvDD09c8L7x1Pg+NTvyAKBA4ZEHYDHgk/QOfpHCU23DiSjHH6kzTy0M6IZMfBtmIFyUGV7BE2ULKndoCvvWVGqKxMY884X0sulW4LKXSf2LwTFELtXPfRZRb9ADIHVI3uUjGKmemx7GLzM2BpZofNjJOUnSN9HvsigzaMEqdVic6romMswOqxaaONM6nYkxRIuNUBicLtK10qlnMi4AcQ+s4VS9oYF8rCWBz2aMydRJS5aSgTbmtTJYvfRKVgHYnknBQl23H72tOQoC6IsMvY62VvTXAOaCUq+Resk4kMFMOhMMPrYM4Wn2c567H8czRDP+hvdSkEJEekH2rn0uKEbISzVOhmorUA7Y+rjCFsC5K0k1U68dudg3m7Z4KhckZn5ZxfqKaZbNNGL1IOl89GuI5PENRb+SBo2UP0vM5B1O6c1E78QY2bWv1W4wlBnDshRhOFGITTo7j4qn3/o/Y1b9mdLYXzz5fCpTMfZ6PNx8V1pfADNa/Iv3ez3Tb/Vk5qd1OjdmEpHBHEwHdSnE+U4uBaOCaM/TPDVzG8XTFcRQOL4Q3OhUH/6sNmZP+LZywZGZy/NRn752jQv5yx3JaT4zbds2HgvpdZTRXjBE6HuvlyOd11f313/Q8='),
-	 	this.createVertexTemplateEntry('text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;overflow=fill;', 180, 180,
- 			'<table border="1" width="100%" height="100%" cellpadding="4" style="width:100%;height:100%;border-collapse:collapse;">' +
- 			'<tr><th align="center"><b>Title</b></th></tr>' +
- 			'<tr><td align="center">Section 1.1\nSection 1.2\nSection 1.3</td></tr>' +
- 			'<tr><td align="center">Section 2.1\nSection 2.2\nSection 2.3</td></tr></table>', 'HTML Table 4'),
+			'7ZnfbpswFMafhstN/EnS7nIhS3fRSlO2F3DhNFhzfJB90iR9+tlgkirgFUXtqjIkItmHY2O+84v1yQRJutnfKFYWd5iDCJJvQZIqRKpbm30KQgRxyPMgWQRxHJpfEC89d6PqblgyBZL6DIjrAY9MbKGOmIdr/Wm5lRlxlMwmLwXusoIpqpM1HYRL1gUrbZPYvQ3Ns4KL/JYdcEtNtOnNNZkZfvInmz8JbTIKwUrNq6ELG1GQbZXmj7ACXSfaKOxLJnPXeUDZTBLNTN+tHxTB3qtBFXIC3ABugNTBpOx4TkWdMQlrncIC+LqgsyDTdWB9HHuS1DScqt0KJy2Fv2aEyoSiv8u5wp15vwIVfzLvbApRC6B3fCOYhO/A8rPQHPODCxGWriXggZo8UvgbUhTm8cmCywIUt5W5RyLcNDVw72/bucLyF1NroOfqu/VWfS5EM59EaREokUuq9JrOzWUUTMPP02Bq3i81/ejUN5dNV5SiNEtjvCoXME070O9MTNxNzKEBox7xEkBR/AoATVoA/SiYhm6AHAm9OTkvqA+RDKWEzP3NfaV/x3ol3fXae+t1LE3vernZV1YGuRZwyXxMECjJyJRgK3PdwuC49F5kTL1kxCMZ/ciIZsNEY+ZFIxnR6IdGfD1MNK68hqRj1xgNyYcwJF3b2Ns5kusWQa+/p7T3Dh8sL+wp/7ZMV/+jD/ky8nAZD0N1H1E4EnEZEUM1HVHkdR0dhnR0HR/CdXTB+nauI2qfVY6bSiOw54Rz2L4jap+tjkT0I2KwzqN9Wjoi0Q+JgVgP0z19PqvTn39d+wM='),
+		this.addDataEntry('table', 280, 160, 'Table', '7Zpdc6IwFIZ/DfcksSqX1X7sxe6NdvY+ylEyjYQJsWp//QZIrDXSIkUdcZ3pTDiSNHmfHF5yRo8MF+tnSZPojwiBe+TRI0MphCpai/UQOPewz0KPPHgY+/rPw08l36L8Wz+hEmJVpQMuOrxRvoQicp+moNIinKoNN+FpxHj4m27EMhtX0QkHezWQMF3KlL3BCFL2nnXwdTRVUrzCUHAh8yFI0J/M9AzJYMY434nf94ZBB2c9IhqKlQ5mN5mJgVSwLl1cHjIrewaxACU3+pYVC1VkFtgvBPAjYPPIduuaIE2LwHzb90Mr3TByHZaOOBrp+Sdg1RllKxlEQrJ3ESvKt6pQqcY7Kq3YgtMYfgEN90IDEW5MSInEtDjMlGlOhFJiYS6kWV3WDqVIXqicgw1MBec0SdmE2397GBmsExrbacz0tMdmcS5PFkcgmXJpzvJPVYC4HkBCfs6v42z9F6b0arGP3N0v4himOdcvBayo0XbHU87msY5NtSAg90RH5nqn41P+yfaVWvBjEoV8q3NAjpPZDDbKZInnuW5Hjka5XnNMld7oyzhMHXbbeVbCeVeKE98MzvVn8Xd5dBqlW2G0Zul2S+m6j+GW00X9nov3ypO35+D9b64nM9fNZ6Lfei3+udf2Hb5/8+apvfYj6iTvKmIKxgmdZuOt9At4jUTt1XPVLwStkZh7ozWbmEEpuNO66mXAHemf9TlWGK1ZjsgvBXlaA70oyMpWeUUZidAteyWq7pWP90/4gTTjld27il6Jfu6VyK3J2FTtnClVm8hM9H1t5mDyfKFgjVTcG63hVCSlpO5aQOpIN6wPrsJoDYNzaz8WXLc94Cq73zWlnFvmuSH3u9BJMehWdL8GqrLIrfTY1OydKTX3FT/Ji2uxkVtdkUVuVcei7N8CyvZWY1F5PSe4IbJtrMQit+JzQwZ7oeMlsnW2c5wvcXkpyFaJruPtN6jnoFf0tovdWs8W1bkK56dE1d4Tpn1qHiLnPlCvllwLjpj68uPnVsXtu7/G+gc='),
+		this.addDataEntry('table', 180, 140, 'Table', '7ZhNc5swEIZ/DXc+HH9cTdv00F7sTu8yWoOmi8QIOUB+fSUjJXEwMbZzgcl4PKNdIVn7PlovkhfFef0oSZH9FhTQi757USyFUG0rr2NA9EKfUS/65oWhr79e+KOnNzj2+gWRwNWQAWE74IngAVpP6yhVg9aRZAzpL9KIg5lRkR2Cs9YSkoMs2RNsoGTPZoCvvWVGqKissWeIsUAhtc0FB9OvpPgHzumFUeybj+6xqwGpoO6N6Oiy4TyCyEHJRj9SMaoy+8SyjdrPgKWZGzazTlK2jvRl7KtAumE1Oq9XdFkvHX0BTqmN0WGdCcmeBVcEnUKKSLV9o1jFciQcfgKh71xrQRvrUqKwLYS9ss2dUErk1pA2XNOmUhR/iEzBORKBSIqS7dD97Hl8UBeEu2Xs9bK3NrgenIOghbdBmy3uZzbrMPt7bIZ+0N3sgnNIjug+1Oh0C1shzmhDkKVcm4kWArR/XWVMwbYgiZmp0nlvtofKzcYIhmoZXdRyfqWUdrKNCZ2nCNfPRlDHx4nS+/XAadnh87LOQcgeepGd+X8aMbL6VOAJEZz3EoymSDAIp4dw8VXa7iltzSmji5Vufn+lW/Ym3WycSbe4rdJ9IOUNSfZuts9NslUvsodJIbuy0o2IYOD3IpxPEeHgUjcmht2TwFetu77WraKBte4TTnVB9+rCpV33xWUUaRdcvtgY+ytl0L0/cdCW04I23ZNd0H+fspokwwmc7bT5eqfcPv72yvk/'),
+		this.addDataEntry('table', 180, 140, 'Table', '7ZhLc5swEMc/DXcejh9X3CY9tBe707uM1qCpkBixDpBPX2GkvLBi7LgHmBw8s1okof3/tF4kL1rn9YMiRfZLUuBe9N2L1kpK7Ky8XgPnXugz6kXfvDD09c8L7x1Pg+NTvyAKBA4ZEHYDHgk/QOfpHCU23DiSjHH6kzTy0M6IZMfBtmIFyUGV7BE2ULKndoCvvWVGqKxMY884X0sulW4LKXSf2LwTFELtXPfRZRb9ADIHVI3uUjGKmemx7GLzM2BpZofNjJOUnSN9HvsigzaMEqdVic6romMswOqxaaONM6nYkxRIuNUBicLtK10qlnMi4AcQ+s4VS9oYF8rCWBz2aMydRJS5aSgTbmtTJYvfRKVgHYnknBQl23H72tOQoC6IsMvY62VvTXAOaCUq+Resk4kMFMOhMMPrYM4Wn2c567H8czRDP+hvdSkEJEekH2rn0uKEbISzVOhmorUA7Y+rjCFsC5K0k1U68dudg3m7Z4KhckZn5ZxfqKaZbNNGL1IOl89GuI5PENRb+SBo2UP0vM5B1O6c1E78QY2bWv1W4wlBnDshRhOFGITTo7j4qn3/o/Y1b9mdLYXzz5fCpTMfZ6PNx8V1pfADNa/Iv3ez3Tb/Vk5qd1OjdmEpHBHEwHdSnE+U4uBaOCaM/TPDVzG8XTFcRQOL4Q3OhUH/6sNmZP+LZywZGZy/NRn752jQv5yx3JaT4zbds2HgvpdZTRXjBE6HuvlyOd11f313/Q8='),
+		this.createVertexTemplateEntry('text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;overflow=fill;', 180, 180,
+			'<table border="1" width="100%" height="100%" cellpadding="4" style="width:100%;height:100%;border-collapse:collapse;">' +
+			'<tr><th align="center"><b>Title</b></th></tr>' +
+			'<tr><td align="center">Section 1.1\nSection 1.2\nSection 1.3</td></tr>' +
+			'<tr><td align="center">Section 2.1\nSection 2.2\nSection 2.3</td></tr></table>', 'HTML Table 4'),
 		this.createVertexTemplateEntry('rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillWeight=4;hachureGap=8;hachureAngle=45;fillColor=#1ba1e2;sketch=1;', 120, 60, '', 'Rectangle Sketch', true, null, 'rectangle rect box text sketch comic retro'),
 		this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;strokeWidth=2;fillWeight=2;hachureGap=8;fillColor=#990000;fillStyle=dots;sketch=1;', 120, 60, '', 'Ellipse Sketch', true, null, 'ellipse oval sketch comic retro'),
 		this.createVertexTemplateEntry('rhombus;whiteSpace=wrap;html=1;strokeWidth=2;fillWeight=-1;hachureGap=8;fillStyle=cross-hatch;fillColor=#006600;sketch=1;', 120, 60, '', 'Diamond Sketch', true, null, 'diamond sketch comic retro'),
-	 	this.createVertexTemplateEntry('html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;', 90, 100, '', 'Isometric Cube', true, null, 'cube box iso isometric'),
-	 	this.createVertexTemplateEntry('html=1;whiteSpace=wrap;aspect=fixed;shape=isoRectangle;', 150, 90, '', 'Isometric Square', true, null, 'rectangle rect box iso isometric'),
-	 	this.createEdgeTemplateEntry('edgeStyle=isometricEdgeStyle;endArrow=none;html=1;', 50, 100, '', 'Isometric Edge 1'),
-	 	this.createEdgeTemplateEntry('edgeStyle=isometricEdgeStyle;endArrow=none;html=1;elbow=vertical;', 50, 100, '', 'Isometric Edge 2'),
-	 	this.createVertexTemplateEntry('shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;', 20, 120, '', 'Left Curly Bracket'),
+		this.createVertexTemplateEntry('html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;', 90, 100, '', 'Isometric Cube', true, null, 'cube box iso isometric'),
+		this.createVertexTemplateEntry('html=1;whiteSpace=wrap;aspect=fixed;shape=isoRectangle;', 150, 90, '', 'Isometric Square', true, null, 'rectangle rect box iso isometric'),
+		this.createEdgeTemplateEntry('edgeStyle=isometricEdgeStyle;endArrow=none;html=1;', 50, 100, '', 'Isometric Edge 1'),
+		this.createEdgeTemplateEntry('edgeStyle=isometricEdgeStyle;endArrow=none;html=1;elbow=vertical;', 50, 100, '', 'Isometric Edge 2'),
+		this.createVertexTemplateEntry('shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;', 20, 120, '', 'Left Curly Bracket'),
 		this.createVertexTemplateEntry('shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;', 20, 120, '', 'Right Curly Bracket'),
-	 	this.createVertexTemplateEntry('line;strokeWidth=2;html=1;', 160, 10, '', 'Horizontal Line'),
-	 	this.createVertexTemplateEntry('line;strokeWidth=2;direction=south;html=1;', 10, 160, '', 'Vertical Line'),
-	 	this.createVertexTemplateEntry('line;strokeWidth=4;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;', 160, 10, '', 'Horizontal Backbone', false, null, 'backbone bus network'),
-	 	this.createVertexTemplateEntry('line;strokeWidth=4;direction=south;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;', 10, 160, '', 'Vertical Backbone', false, null, 'backbone bus network'),
-	 	this.createVertexTemplateEntry('shape=crossbar;whiteSpace=wrap;html=1;rounded=1;', 120, 20, '', 'Horizontal Crossbar', false, null, 'crossbar distance measure dimension unit'),
+		this.createVertexTemplateEntry('line;strokeWidth=2;html=1;', 160, 10, '', 'Horizontal Line'),
+		this.createVertexTemplateEntry('line;strokeWidth=2;direction=south;html=1;', 10, 160, '', 'Vertical Line'),
+		this.createVertexTemplateEntry('line;strokeWidth=4;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;', 160, 10, '', 'Horizontal Backbone', false, null, 'backbone bus network'),
+		this.createVertexTemplateEntry('line;strokeWidth=4;direction=south;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;', 10, 160, '', 'Vertical Backbone', false, null, 'backbone bus network'),
+		this.createVertexTemplateEntry('shape=crossbar;whiteSpace=wrap;html=1;rounded=1;', 120, 20, '', 'Horizontal Crossbar', false, null, 'crossbar distance measure dimension unit'),
 		this.createVertexTemplateEntry('shape=crossbar;whiteSpace=wrap;html=1;rounded=1;direction=south;', 20, 120, '', 'Vertical Crossbar', false, null, 'crossbar distance measure dimension unit'),
-	 	this.createVertexTemplateEntry('shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=' + this.gearImage, 52, 61, '', 'Image (Fixed Aspect)', false, null, 'fixed image icon symbol'),
-	 	this.createVertexTemplateEntry('shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=0;image=' + this.gearImage, 50, 60, '', 'Image (Variable Aspect)', false, null, 'strechted image icon symbol'),
-	 	this.createVertexTemplateEntry('icon;html=1;image=' + this.gearImage, 60, 60, 'Icon', 'Icon', false, null, 'icon image symbol'),
-	 	this.createVertexTemplateEntry('label;whiteSpace=wrap;html=1;image=' + this.gearImage, 140, 60, 'Label', 'Label 1', null, null, 'label image icon symbol'),
-	 	this.createVertexTemplateEntry('label;whiteSpace=wrap;html=1;align=center;verticalAlign=bottom;spacingLeft=0;spacingBottom=4;imageAlign=center;imageVerticalAlign=top;image=' + this.gearImage, 120, 80, 'Label', 'Label 2', null, null, 'label image icon symbol'),
+		this.createVertexTemplateEntry('shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=' + this.gearImage, 52, 61, '', 'Image (Fixed Aspect)', false, null, 'fixed image icon symbol'),
+		this.createVertexTemplateEntry('shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=0;image=' + this.gearImage, 50, 60, '', 'Image (Variable Aspect)', false, null, 'strechted image icon symbol'),
+		this.createVertexTemplateEntry('icon;html=1;image=' + this.gearImage, 60, 60, 'Icon', 'Icon', false, null, 'icon image symbol'),
+		this.createVertexTemplateEntry('label;whiteSpace=wrap;html=1;image=' + this.gearImage, 140, 60, 'Label', 'Label 1', null, null, 'label image icon symbol'),
+		this.createVertexTemplateEntry('label;whiteSpace=wrap;html=1;align=center;verticalAlign=bottom;spacingLeft=0;spacingBottom=4;imageAlign=center;imageVerticalAlign=top;image=' + this.gearImage, 120, 80, 'Label', 'Label 2', null, null, 'label image icon symbol'),
 		this.addEntry('shape group container', function()
 		{
 		    var cell = new mxCell('Label', new mxGeometry(0, 0, 160, 70),
 				'html=1;whiteSpace=wrap;container=1;recursiveResize=0;collapsible=0;');
 		    cell.vertex = true;
-		    
+
 			var symbol = new mxCell('', new mxGeometry(20, 20, 20, 30), 'triangle;html=1;whiteSpace=wrap;');
 			symbol.vertex = true;
 			cell.insert(symbol);
-	    	
-    		return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Shape Group');
+
+		return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Shape Group');
 		}),
-	 	this.createVertexTemplateEntry('shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;', 120, 60, '', 'Partial Rectangle'),
+		this.createVertexTemplateEntry('shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=none;', 120, 60, '', 'Partial Rectangle'),
 		this.createVertexTemplateEntry('shape=partialRectangle;whiteSpace=wrap;html=1;bottom=0;top=0;fillColor=none;', 120, 60, '', 'Partial Rectangle'),
 		this.createVertexTemplateEntry('shape=partialRectangle;whiteSpace=wrap;html=1;bottom=1;right=1;left=1;top=0;fillColor=none;routingCenterX=-0.5;', 120, 60, '', 'Partial Rectangle'),
 		this.createVertexTemplateEntry('shape=waypoint;sketch=0;fillStyle=solid;size=6;pointerEvents=1;points=[];fillColor=none;resizable=0;rotatable=0;perimeter=centerPerimeter;snapToPoint=1;', 20, 20, '', 'Waypoint'),
 		this.createEdgeTemplateEntry('edgeStyle=segmentEdgeStyle;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;', 50, 50, '', 'Manual Line', null, lineTags + 'manual'),
-	 	this.createEdgeTemplateEntry('shape=filledEdge;curved=0;rounded=0;fixDash=1;endArrow=none;strokeWidth=10;fillColor=#ffffff;edgeStyle=orthogonalEdgeStyle;html=1;', 60, 40, '', 'Filled Edge'),
-	 	this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;elbow=horizontal;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;', 50, 50, '', 'Horizontal Elbow', null, lineTags + 'elbow horizontal'),
-	 	this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;elbow=vertical;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;', 50, 50, '', 'Vertical Elbow', null, lineTags + 'elbow vertical'),
-	 	this.createVertexTemplateEntry('shape=mxgraph.basic.arc;html=1;startAngle=0.3;endAngle=0.1;endArrow=classic;endFill=1;', 50, 50, '', 'Arc', null, null, 'arc curve'),
-	 	this.createVertexTemplateEntry('shape=zigzag;html=1;fillColor=none;', 160, 20, '', 'Zigzag', null, null, 'zigzag wave sawtooth')
+		this.createEdgeTemplateEntry('shape=filledEdge;curved=0;rounded=0;fixDash=1;endArrow=none;strokeWidth=10;fillColor=#ffffff;edgeStyle=orthogonalEdgeStyle;html=1;', 60, 40, '', 'Filled Edge'),
+		this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;elbow=horizontal;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;', 50, 50, '', 'Horizontal Elbow', null, lineTags + 'elbow horizontal'),
+		this.createEdgeTemplateEntry('edgeStyle=elbowEdgeStyle;elbow=vertical;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;', 50, 50, '', 'Vertical Elbow', null, lineTags + 'elbow vertical'),
+		this.createVertexTemplateEntry('shape=mxgraph.basic.arc;html=1;startAngle=0.3;endAngle=0.1;endArrow=classic;endFill=1;', 50, 50, '', 'Arc', null, null, 'arc curve'),
+		this.createVertexTemplateEntry('shape=zigzag;html=1;fillColor=none;', 160, 20, '', 'Zigzag', null, null, 'zigzag wave sawtooth')
 	];
 
 	this.addPaletteFunctions('misc', mxResources.get('misc'), (expand != null) ? expand : true, fns);
@@ -2446,50 +2446,50 @@ Sidebar.prototype.createAdvancedShapes = function()
 
 	return [
 		this.createVertexTemplateEntry('shape=ext;double=1;rounded=0;whiteSpace=wrap;html=1;', 120, 80, '', 'Double Rectangle', null, null, 'rect rectangle box double'),
-	 	this.createVertexTemplateEntry('shape=ext;double=1;rounded=1;whiteSpace=wrap;html=1;', 120, 80, '', 'Double Rounded Rectangle', null, null, 'rounded rect rectangle box double'),
- 		this.createVertexTemplateEntry('ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;', 100, 60, '', 'Double Ellipse', null, null, 'oval ellipse start end state double'),
+		this.createVertexTemplateEntry('shape=ext;double=1;rounded=1;whiteSpace=wrap;html=1;', 120, 80, '', 'Double Rounded Rectangle', null, null, 'rounded rect rectangle box double'),
+		this.createVertexTemplateEntry('ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;', 100, 60, '', 'Double Ellipse', null, null, 'oval ellipse start end state double'),
 		this.createVertexTemplateEntry('shape=ext;double=1;whiteSpace=wrap;html=1;aspect=fixed;', 80, 80, '', 'Double Square', null, null, 'double square'),
 		this.createVertexTemplateEntry('ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;', 80, 80, '', 'Double Circle', null, null, 'double circle'),
-	 	this.createVertexTemplateEntry('shape=tapeData;whiteSpace=wrap;html=1;perimeter=ellipsePerimeter;', 80, 80, '', 'Tape Data'),
-	 	this.createVertexTemplateEntry('shape=manualInput;boundedLbl=1;whiteSpace=wrap;html=1;', 80, 80, '', 'Manual Input'),
-	 	this.createVertexTemplateEntry('shape=loopLimit;whiteSpace=wrap;html=1;', 100, 80, '', 'Loop Limit'),
-	 	this.createVertexTemplateEntry('shape=offPageConnector;whiteSpace=wrap;html=1;', 80, 80, '', 'Off Page Connector'),
-	 	this.createVertexTemplateEntry('shape=delay;whiteSpace=wrap;html=1;', 80, 40, '', 'Delay'),
-	 	this.createVertexTemplateEntry('shape=display;whiteSpace=wrap;html=1;', 80, 40, '', 'Display'),
-	 	this.createVertexTemplateEntry('shape=singleArrow;direction=west;whiteSpace=wrap;html=1;', 100, 60, '', 'Arrow Left'),
-	 	this.createVertexTemplateEntry('shape=singleArrow;whiteSpace=wrap;html=1;', 100, 60, '', 'Arrow Right'),
-	 	this.createVertexTemplateEntry('shape=singleArrow;direction=north;whiteSpace=wrap;html=1;', 60, 100, '', 'Arrow Up'),
-	 	this.createVertexTemplateEntry('shape=singleArrow;direction=south;whiteSpace=wrap;html=1;', 60, 100, '', 'Arrow Down'),
-	 	this.createVertexTemplateEntry('shape=doubleArrow;whiteSpace=wrap;html=1;', 100, 60, '', 'Double Arrow'),
-	 	this.createVertexTemplateEntry('shape=doubleArrow;direction=south;whiteSpace=wrap;html=1;', 60, 100, '', 'Double Arrow Vertical', null, null, 'double arrow'),
-	 	this.createVertexTemplateEntry('shape=actor;whiteSpace=wrap;html=1;', 40, 60, '', 'User', null, null, 'user person human'),
-	 	this.createVertexTemplateEntry('shape=cross;whiteSpace=wrap;html=1;', 80, 80, '', 'Cross'),
-	 	this.createVertexTemplateEntry('shape=corner;whiteSpace=wrap;html=1;', 80, 80, '', 'Corner'),
-	 	this.createVertexTemplateEntry('shape=tee;whiteSpace=wrap;html=1;', 80, 80, '', 'Tee'),
-	 	this.createVertexTemplateEntry('shape=datastore;whiteSpace=wrap;html=1;', 60, 60, '', 'Data Store', null, null, 'data store cylinder database'),
-	 	this.createVertexTemplateEntry('shape=orEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Or', null, null, 'or circle oval ellipse'),
-	 	this.createVertexTemplateEntry('shape=sumEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Sum', null, null, 'sum circle oval ellipse'),
-	 	this.createVertexTemplateEntry('shape=lineEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Ellipse with horizontal divider', null, null, 'circle oval ellipse'),
-	 	this.createVertexTemplateEntry('shape=lineEllipse;line=vertical;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Ellipse with vertical divider', null, null, 'circle oval ellipse'),
-	 	this.createVertexTemplateEntry('shape=sortShape;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;', 80, 80, '', 'Sort', null, null, 'sort'),
-	 	this.createVertexTemplateEntry('shape=collate;whiteSpace=wrap;html=1;', 80, 80, '', 'Collate', null, null, 'collate'),
-	 	this.createVertexTemplateEntry('shape=switch;whiteSpace=wrap;html=1;', 60, 60, '', 'Switch', null, null, 'switch router'),
+		this.createVertexTemplateEntry('shape=tapeData;whiteSpace=wrap;html=1;perimeter=ellipsePerimeter;', 80, 80, '', 'Tape Data'),
+		this.createVertexTemplateEntry('shape=manualInput;boundedLbl=1;whiteSpace=wrap;html=1;', 80, 80, '', 'Manual Input'),
+		this.createVertexTemplateEntry('shape=loopLimit;whiteSpace=wrap;html=1;', 100, 80, '', 'Loop Limit'),
+		this.createVertexTemplateEntry('shape=offPageConnector;whiteSpace=wrap;html=1;', 80, 80, '', 'Off Page Connector'),
+		this.createVertexTemplateEntry('shape=delay;whiteSpace=wrap;html=1;', 80, 40, '', 'Delay'),
+		this.createVertexTemplateEntry('shape=display;whiteSpace=wrap;html=1;', 80, 40, '', 'Display'),
+		this.createVertexTemplateEntry('shape=singleArrow;direction=west;whiteSpace=wrap;html=1;', 100, 60, '', 'Arrow Left'),
+		this.createVertexTemplateEntry('shape=singleArrow;whiteSpace=wrap;html=1;', 100, 60, '', 'Arrow Right'),
+		this.createVertexTemplateEntry('shape=singleArrow;direction=north;whiteSpace=wrap;html=1;', 60, 100, '', 'Arrow Up'),
+		this.createVertexTemplateEntry('shape=singleArrow;direction=south;whiteSpace=wrap;html=1;', 60, 100, '', 'Arrow Down'),
+		this.createVertexTemplateEntry('shape=doubleArrow;whiteSpace=wrap;html=1;', 100, 60, '', 'Double Arrow'),
+		this.createVertexTemplateEntry('shape=doubleArrow;direction=south;whiteSpace=wrap;html=1;', 60, 100, '', 'Double Arrow Vertical', null, null, 'double arrow'),
+		this.createVertexTemplateEntry('shape=actor;whiteSpace=wrap;html=1;', 40, 60, '', 'User', null, null, 'user person human'),
+		this.createVertexTemplateEntry('shape=cross;whiteSpace=wrap;html=1;', 80, 80, '', 'Cross'),
+		this.createVertexTemplateEntry('shape=corner;whiteSpace=wrap;html=1;', 80, 80, '', 'Corner'),
+		this.createVertexTemplateEntry('shape=tee;whiteSpace=wrap;html=1;', 80, 80, '', 'Tee'),
+		this.createVertexTemplateEntry('shape=datastore;whiteSpace=wrap;html=1;', 60, 60, '', 'Data Store', null, null, 'data store cylinder database'),
+		this.createVertexTemplateEntry('shape=orEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Or', null, null, 'or circle oval ellipse'),
+		this.createVertexTemplateEntry('shape=sumEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Sum', null, null, 'sum circle oval ellipse'),
+		this.createVertexTemplateEntry('shape=lineEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Ellipse with horizontal divider', null, null, 'circle oval ellipse'),
+		this.createVertexTemplateEntry('shape=lineEllipse;line=vertical;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;', 80, 80, '', 'Ellipse with vertical divider', null, null, 'circle oval ellipse'),
+		this.createVertexTemplateEntry('shape=sortShape;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;', 80, 80, '', 'Sort', null, null, 'sort'),
+		this.createVertexTemplateEntry('shape=collate;whiteSpace=wrap;html=1;', 80, 80, '', 'Collate', null, null, 'collate'),
+		this.createVertexTemplateEntry('shape=switch;whiteSpace=wrap;html=1;', 60, 60, '', 'Switch', null, null, 'switch router'),
 
 		this.addEntry('process bar', function()
 		{
 			return sb.createVertexTemplateFromData('1ZVNboMwEIVP42UlfkqabCFtNokUiRO4MAWrBiPbKZDTd2xMSJMgVaraKgskzxs/e+YbS5AwqbqNpE25EzlwEj6TMJFC6GFVdQlwTgKP5SRckyDw8CPBy0zWt1mvoRJq/R1DMBg+KD/AoOylyEApFGMqh6zSPXdZ1bKK0xqjOCsZz7e0Fwdzk9I0ex+juBSSHUWtKTa09lF4Y5wngguJcS2sf9qTGq/bKEGxI+zHBi6lHe1Q9U7qlirthExwThvFXm2tRlFaine4uNYWGguZgxF9b5TShmasLlB78IPxfDocZqqgnBU1rjOswljjRrBaK4Mlikm0RqUtmQZzjvG0OFPTpa5GBg41SA3d7Lis5Ga1AVGBlj1uaVmuSzey1WKwlcCKcrR5w5w9qgahOHmn6ePCPYDbjyG8egyphgYV//odlLQBO3YwXTYgGV5nkRppP8U4+g7yFGflMPwOt+A2t9Hg6PSuUdfpGdUTwHOq0dPPoT7OQQ3uHepq+W9Qozmo4b1D9ZeLv6KK4fSjsbkv/6FP', 296, 100, 'Process Bar');
 		}),
-	 	this.createVertexTemplateEntry('swimlane;', 200, 200, 'Container', 'Container', null, null, 'container swimlane lane pool group'),
+		this.createVertexTemplateEntry('swimlane;', 200, 200, 'Container', 'Container', null, null, 'container swimlane lane pool group'),
 		this.addEntry('list group erd table', function()
 		{
 			var cell = new mxCell('List', new mxGeometry(0, 0, 140, 110),
-		    	'swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;' +
-		    	'resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;');
+			'swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;' +
+			'resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;');
 			cell.vertex = true;
 			cell.insert(sb.cloneCell(field, 'Item 1'));
 			cell.insert(sb.cloneCell(field, 'Item 2'));
 			cell.insert(sb.cloneCell(field, 'Item 3'));
-			
+
 			return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'List');
 		}),
 		this.addEntry('list item entry value group erd table', function()
@@ -2537,46 +2537,46 @@ Sidebar.prototype.addUmlPalette = function(expand)
 	var activationStyle = 'html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;' +
 		'outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;' + sequenceEdgeStyle;
 	var hr = '<hr size="1" style="border-style:solid;"/>';
-	
+
 	// Default tags
 	var dt = 'uml static class ';
 	this.setCurrentSearchEntryLibrary('uml');
-	
+
 	var fns = [
-   		this.createVertexTemplateEntry('html=1;whiteSpace=wrap;', 110, 50, 'Object', 'Object', null, null, dt + 'object instance'),
-   		this.createVertexTemplateEntry('html=1;whiteSpace=wrap;', 110, 50, '&laquo;interface&raquo;<br><b>Name</b>', 'Interface', null, null, dt + 'interface object instance annotated annotation'),
-	 	this.addEntry(dt + 'object instance', function()
+		this.createVertexTemplateEntry('html=1;whiteSpace=wrap;', 110, 50, 'Object', 'Object', null, null, dt + 'object instance'),
+		this.createVertexTemplateEntry('html=1;whiteSpace=wrap;', 110, 50, '&laquo;interface&raquo;<br><b>Name</b>', 'Interface', null, null, dt + 'interface object instance annotated annotation'),
+		this.addEntry(dt + 'object instance', function()
 		{
 			var cell = new mxCell('Classname', new mxGeometry(0, 0, 160, 90),
-		    	'swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;');
+			'swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;');
 			cell.vertex = true;
 			cell.insert(field.clone());
 			cell.insert(divider.clone());
 			cell.insert(sb.cloneCell(field, '+ method(type): type'));
-			
-			return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Class'); 
+
+			return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Class');
 		}),
 		this.addEntry(dt + 'section subsection', function()
 		{
 			var cell = new mxCell('Classname', new mxGeometry(0, 0, 140, 110),
-		    	'swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;');
+			'swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;');
 			cell.vertex = true;
 			cell.insert(field.clone());
 			cell.insert(field.clone());
 			cell.insert(field.clone());
-			
+
 			return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Class 2');
 		}),
 		this.addEntry(dt + 'item member method function variable field attribute label', function()
 		{
 			return sb.createVertexTemplateFromCells([sb.cloneCell(field, '+ item: attribute')], field.geometry.width, field.geometry.height, 'Item 1');
 		}),
-   		this.addEntry(dt + 'item member method function variable field attribute label', function()
+		this.addEntry(dt + 'item member method function variable field attribute label', function()
 		{
-   			var cell = new mxCell('item: attribute', new mxGeometry(0, 0, 120, field.geometry.height), 'label;fontStyle=0;strokeColor=none;fillColor=none;align=left;verticalAlign=top;overflow=hidden;' +
-   				'spacingLeft=28;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;imageWidth=16;imageHeight=16;whiteSpace=wrap;html=1;image=' + sb.gearImage);
-   			cell.vertex = true;
-   			
+			var cell = new mxCell('item: attribute', new mxGeometry(0, 0, 120, field.geometry.height), 'label;fontStyle=0;strokeColor=none;fillColor=none;align=left;verticalAlign=top;overflow=hidden;' +
+				'spacingLeft=28;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;imageWidth=16;imageHeight=16;whiteSpace=wrap;html=1;image=' + sb.gearImage);
+			cell.vertex = true;
+
 			return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Item 2');
 		}),
 		this.addEntry(dt + 'divider hline line separator', function()
@@ -2587,7 +2587,7 @@ Sidebar.prototype.addUmlPalette = function(expand)
 		{
 			var cell = new mxCell('', new mxGeometry(0, 0, 20, 14), 'text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;');
 			cell.vertex = true;
-			
+
 			return sb.createVertexTemplateFromCells([cell.clone()], cell.geometry.width, cell.geometry.height, 'Spacer');
 		}),
 		this.createVertexTemplateEntry('text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;',
@@ -2596,14 +2596,14 @@ Sidebar.prototype.addUmlPalette = function(expand)
 		{
 		    var cell = new mxCell('&laquo;Annotation&raquo;<br/><b>Component</b>', new mxGeometry(0, 0, 180, 90), 'html=1;dropTarget=0;whiteSpace=wrap;');
 		    cell.vertex = true;
-		    
+
 			var symbol = new mxCell('', new mxGeometry(1, 0, 20, 20), 'shape=module;jettyWidth=8;jettyHeight=4;');
 			symbol.vertex = true;
 			symbol.geometry.relative = true;
 			symbol.geometry.offset = new mxPoint(-27, 7);
 			cell.insert(symbol);
-	    	
-	    	return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Component');
+
+		return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Component');
 		}),
 		this.addEntry(dt + 'component', function()
 		{
@@ -2611,20 +2611,20 @@ Sidebar.prototype.addUmlPalette = function(expand)
 				hr + '<p style="margin:0px;margin-left:8px;">+ Attribute1: Type<br/>+ Attribute2: Type</p>', new mxGeometry(0, 0, 180, 90),
 				'align=left;overflow=fill;html=1;dropTarget=0;whiteSpace=wrap;');
 		    cell.vertex = true;
-		    
+
 			var symbol = new mxCell('', new mxGeometry(1, 0, 20, 20), 'shape=component;jettyWidth=8;jettyHeight=4;');
 			symbol.vertex = true;
 			symbol.geometry.relative = true;
 			symbol.geometry.offset = new mxPoint(-24, 4);
 			cell.insert(symbol);
-	    	
-	    	return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Component with Attributes');
+
+		return sb.createVertexTemplateFromCells([cell], cell.geometry.width, cell.geometry.height, 'Component with Attributes');
 		}),
 		this.createVertexTemplateEntry('verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;',
 			180, 120, 'Block', 'Block', null, null, dt + 'block'),
 		this.createVertexTemplateEntry('shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;', 100, 50, 'Module', 'Module', null, null, dt + 'module component'),
 		this.createVertexTemplateEntry('shape=folder;fontStyle=1;spacingTop=10;tabWidth=40;tabHeight=14;tabPosition=left;html=1;whiteSpace=wrap;', 70, 50,
-		   	'package', 'Package', null, null, dt + 'package'),
+			'package', 'Package', null, null, dt + 'package'),
 		this.createVertexTemplateEntry('verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;',
 			160, 90, '<p style="margin:0px;margin-top:4px;text-align:center;text-decoration:underline;"><b>Object:Type</b></p>' + hr +
 			'<p style="margin:0px;margin-left:8px;">field1 = value1<br/>field2 = value2<br>field3 = value3</p>', 'Object',
@@ -2637,44 +2637,44 @@ Sidebar.prototype.addUmlPalette = function(expand)
 		this.addEntry(dt + 'object instance', function()
 		{
 		    var cell = new mxCell('<p style="margin:0px;margin-top:4px;text-align:center;">' +
-	    			'<b>Class</b></p>' +
+				'<b>Class</b></p>' +
 					hr + '<div style="height:2px;"></div>', new mxGeometry(0, 0, 140, 60),
 					'verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;');
 		    cell.vertex = true;
-			
+
 			return sb.createVertexTemplateFromCells([cell.clone()], cell.geometry.width, cell.geometry.height, 'Class 3');
 		}),
 		this.addEntry(dt + 'object instance', function()
 		{
 		    var cell = new mxCell('<p style="margin:0px;margin-top:4px;text-align:center;">' +
-	    			'<b>Class</b></p>' +
+				'<b>Class</b></p>' +
 					hr + '<div style="height:2px;"></div>' + hr + '<div style="height:2px;"></div>', new mxGeometry(0, 0, 140, 60),
 					'verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;');
 		    cell.vertex = true;
-			
+
 			return sb.createVertexTemplateFromCells([cell.clone()], cell.geometry.width, cell.geometry.height, 'Class 4');
 		}),
 		this.addEntry(dt + 'object instance', function()
 		{
 		    var cell = new mxCell('<p style="margin:0px;margin-top:4px;text-align:center;">' +
-	    			'<b>Class</b></p>' + hr + '<p style="margin:0px;margin-left:4px;">+ field: Type</p>' + hr +
+				'<b>Class</b></p>' + hr + '<p style="margin:0px;margin-left:4px;">+ field: Type</p>' + hr +
 					'<p style="margin:0px;margin-left:4px;">+ method(): Type</p>', new mxGeometry(0, 0, 160, 90),
 					'verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;');
 		    cell.vertex = true;
-			
+
 			return sb.createVertexTemplateFromCells([cell.clone()], cell.geometry.width, cell.geometry.height, 'Class 5');
 		}),
 		this.addEntry(dt + 'object instance', function()
 		{
 		    var cell = new mxCell('<p style="margin:0px;margin-top:4px;text-align:center;">' +
-	    			'<i>&lt;&lt;Interface&gt;&gt;</i><br/><b>Interface</b></p>' +
+				'<i>&lt;&lt;Interface&gt;&gt;</i><br/><b>Interface</b></p>' +
 					hr + '<p style="margin:0px;margin-left:4px;">+ field1: Type<br/>' +
 					'+ field2: Type</p>' + hr + '<p style="margin:0px;margin-left:4px;">' +
 					'+ method1(Type): Type<br/>' +
 					'+ method2(Type, Type): Type</p>', new mxGeometry(0, 0, 190, 140),
 					'verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;');
 		    cell.vertex = true;
-			
+
 			return sb.createVertexTemplateFromCells([cell.clone()], cell.geometry.width, cell.geometry.height, 'Interface 2');
 		}),
 		this.createVertexTemplateEntry('shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;sketch=0;', 20, 20, '', 'Provided/Required Interface', null, null, 'uml provided required interface lollipop notation'),
@@ -2693,17 +2693,17 @@ Sidebar.prototype.addUmlPalette = function(expand)
 		this.createVertexTemplateEntry('ellipse;whiteSpace=wrap;html=1;', 140, 70, 'Use Case', 'Use Case', null, null, 'uml use case usecase'),
 		this.addEntry('uml activity state start', function()
 		{
-	    	var cell = new mxCell('', new mxGeometry(0, 0, 30, 30),
-	    		'ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;');
-	    	cell.vertex = true;
-	    	
+		var cell = new mxCell('', new mxGeometry(0, 0, 30, 30),
+			'ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;');
+		cell.vertex = true;
+
 			var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;');
 			edge.geometry.setTerminalPoint(new mxPoint(15, 90), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
+
 			cell.insertEdge(edge, true);
-	    	
+
 			return sb.createVertexTemplateFromCells([cell, edge], 30, 90, 'Start');
 		}),
 		this.addEntry('uml activity state', function()
@@ -2711,14 +2711,14 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			var cell = new mxCell('Activity', new mxGeometry(0, 0, 120, 40),
 				'rounded=1;whiteSpace=wrap;html=1;arcSize=40;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;');
 			cell.vertex = true;
-			
+
 			var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;');
 			edge.geometry.setTerminalPoint(new mxPoint(60, 100), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
+
 			cell.insertEdge(edge, true);
-			
+
 			return sb.createVertexTemplateFromCells([cell, edge], 120, 100, 'Activity');
 		}),
 		this.addEntry('uml activity composite state', function()
@@ -2726,55 +2726,55 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			var cell = new mxCell('Composite State', new mxGeometry(0, 0, 160, 60),
 					'swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=0;resizeLast=1;container=0;fontColor=#000000;collapsible=0;rounded=1;arcSize=30;strokeColor=#ff0000;fillColor=#ffffc0;swimlaneFillColor=#ffffc0;dropTarget=0;');
 			cell.vertex = true;
-			
+
 			var cell1 = new mxCell('Subtitle', new mxGeometry(0, 0, 200, 26), 'text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;fontColor=#000000;');
 			cell1.vertex = true;
 			cell.insert(cell1);
-			
+
 			var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;');
 			edge.geometry.setTerminalPoint(new mxPoint(80, 120), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
+
 			cell.insertEdge(edge, true);
-			
+
 			return sb.createVertexTemplateFromCells([cell, edge], 160, 120, 'Composite State');
 		}),
 		this.addEntry('uml activity condition', function()
 		{
-	    	var cell = new mxCell('Condition', new mxGeometry(0, 0, 80, 40), 'rhombus;whiteSpace=wrap;html=1;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;');
-	    	cell.vertex = true;
-	    	
+		var cell = new mxCell('Condition', new mxGeometry(0, 0, 80, 40), 'rhombus;whiteSpace=wrap;html=1;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;');
+		cell.vertex = true;
+
 			var edge1 = new mxCell('no', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;');
 			edge1.geometry.setTerminalPoint(new mxPoint(180, 20), false);
 			edge1.geometry.relative = true;
 			edge1.geometry.x = -1;
 			edge1.edge = true;
-			
+
 			cell.insertEdge(edge1, true);
-	    	
+
 			var edge2 = new mxCell('yes', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=top;endArrow=open;endSize=8;strokeColor=#ff0000;');
 			edge2.geometry.setTerminalPoint(new mxPoint(40, 100), false);
 			edge2.geometry.relative = true;
 			edge2.geometry.x = -1;
 			edge2.edge = true;
-			
+
 			cell.insertEdge(edge2, true);
-			
+
 			return sb.createVertexTemplateFromCells([cell, edge1, edge2], 180, 100, 'Condition');
 		}),
 		this.addEntry('uml activity fork join', function()
 		{
-	    	var cell = new mxCell('', new mxGeometry(0, 0, 200, 10), 'shape=line;html=1;strokeWidth=6;strokeColor=#ff0000;');
-	    	cell.vertex = true;
-			
+		var cell = new mxCell('', new mxGeometry(0, 0, 200, 10), 'shape=line;html=1;strokeWidth=6;strokeColor=#ff0000;');
+		cell.vertex = true;
+
 			var edge = new mxCell('', new mxGeometry(0, 0, 0, 0), 'edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;');
 			edge.geometry.setTerminalPoint(new mxPoint(100, 80), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
+
 			cell.insertEdge(edge, true);
-		
+
 			return sb.createVertexTemplateFromCells([cell, edge], 200, 80, 'Fork/Join');
 		}),
 		this.createVertexTemplateEntry('ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;', 30, 30, '', 'End', null, null, 'uml activity state end'),
@@ -2788,24 +2788,24 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			30, 30, '', 'Destruction', null, null, 'uml sequence destruction destroy'),
 		this.addEntry('uml sequence invoke invocation call activation bar', function()
 		{
-	    	var cell = new mxCell('', new mxGeometry(0, 0, 10, 80), activationStyle);
-	    	cell.vertex = true;
-	    	
+		var cell = new mxCell('', new mxGeometry(0, 0, 10, 80), activationStyle);
+		cell.vertex = true;
+
 			var edge = new mxCell('dispatch', new mxGeometry(0, 0, 0, 0), 'html=1;verticalAlign=bottom;startArrow=oval;endArrow=block;' +
 				'startSize=8;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;');
 			edge.geometry.setTerminalPoint(new mxPoint(-70, 5), true);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
+
 			cell.insertEdge(edge, false);
-	
+
 			return sb.createVertexTemplateFromCells([cell, edge], 10, 80, 'Found Message');
 		}),
 		this.addEntry('uml sequence invoke call delegation synchronous invocation activation bar', function()
 		{
-	    	var cell = new mxCell('', new mxGeometry(0, 0, 10, 80), activationStyle);
-	    	cell.vertex = true;
-	    	
+		var cell = new mxCell('', new mxGeometry(0, 0, 10, 80), activationStyle);
+		cell.vertex = true;
+
 			var edge1 = new mxCell('dispatch', new mxGeometry(0, 0, 0, 0), 'html=1;verticalAlign=bottom;endArrow=block;' +
 				'curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;');
 			edge1.geometry.setTerminalPoint(new mxPoint(-70, 5), true);
@@ -2813,31 +2813,31 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			edge1.edge = true;
 
 			cell.insertEdge(edge1, false);
-			
+
 			var edge2 = new mxCell('return', new mxGeometry(0, 0, 0, 0), 'html=1;verticalAlign=bottom;endArrow=open;dashed=1;' +
 				'endSize=8;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;');
 			edge2.geometry.setTerminalPoint(new mxPoint(-70, 75), false);
 			edge2.geometry.relative = true;
 			edge2.edge = true;
-			
+
 			cell.insertEdge(edge2, true);
-			
+
 			return sb.createVertexTemplateFromCells([cell, edge1, edge2], 10, 80, 'Synchronous Invocation');
 		}),
 		this.addEntry('uml sequence self call recursion delegation activation bar', function()
 		{
-	    	var cell = new mxCell('', new mxGeometry(-5, 20, 10, 40), activationStyle);
-	    	cell.vertex = true;
-	
+		var cell = new mxCell('', new mxGeometry(-5, 20, 10, 40), activationStyle);
+		cell.vertex = true;
+
 			var edge = new mxCell('self call', new mxGeometry(0, 0, 0, 0), 'html=1;align=left;spacingLeft=2;endArrow=block;' +
 				'rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;');
 			edge.geometry.setTerminalPoint(new mxPoint(0, 0), true);
 			edge.geometry.points = [new mxPoint(30, 30)];
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
+
 			cell.insertEdge(edge, false);
-	
+
 			return sb.createVertexTemplateFromCells([cell, edge], 10, 60, 'Self Call');
 		}),
 		this.addEntry('uml sequence invoke call delegation callback activation bar', function()
@@ -2865,11 +2865,11 @@ Sidebar.prototype.addUmlPalette = function(expand)
 
 		}),
 		this.createVertexTemplateEntry(activationStyle, 10, 80, '', 'Activation Bar', null, null, 'uml sequence activation bar'),
-	 	this.createEdgeTemplateEntry('html=1;verticalAlign=bottom;startArrow=oval;startFill=1;endArrow=block;startSize=8;' +
-		 	'curved=0;rounded=0;', 60, 0, 'dispatch', 'Found Message 1', null, 'uml sequence message call invoke dispatch'),
-	 	this.createEdgeTemplateEntry('html=1;verticalAlign=bottom;startArrow=circle;startFill=1;endArrow=open;startSize=6;endSize=8;' +
+		this.createEdgeTemplateEntry('html=1;verticalAlign=bottom;startArrow=oval;startFill=1;endArrow=block;startSize=8;' +
+			'curved=0;rounded=0;', 60, 0, 'dispatch', 'Found Message 1', null, 'uml sequence message call invoke dispatch'),
+		this.createEdgeTemplateEntry('html=1;verticalAlign=bottom;startArrow=circle;startFill=1;endArrow=open;startSize=6;endSize=8;' +
 			 'curved=0;rounded=0;', 80, 0, 'dispatch', 'Found Message 2', null, 'uml sequence message call invoke dispatch'),
-	 	this.createEdgeTemplateEntry('html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;',
+		this.createEdgeTemplateEntry('html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;',
 			80, 0, 'dispatch', 'Message', null, 'uml sequence message call invoke dispatch'),
 		this.addEntry('uml sequence return message', function()
 		{
@@ -2879,7 +2879,7 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			edge.geometry.setTerminalPoint(new mxPoint(0, 0), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
+
 			return sb.createEdgeTemplateFromCells([edge], 80, 0, 'Return');
 		}),
 		this.addEntry('uml relation', function()
@@ -2890,13 +2890,13 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			edge.geometry.relative = true;
 			edge.geometry.x = -1;
 			edge.edge = true;
-			
-	    	var cell = new mxCell('1', new mxGeometry(-1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;');
-	    	cell.geometry.relative = true;
-	    	cell.setConnectable(false);
-	    	cell.vertex = true;
-	    	edge.insert(cell);
-	    	
+
+		var cell = new mxCell('1', new mxGeometry(-1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;');
+		cell.geometry.relative = true;
+		cell.setConnectable(false);
+		cell.vertex = true;
+		edge.insert(cell);
+
 			return sb.createEdgeTemplateFromCells([edge], 160, 0, 'Relation 1');
 		}),
 		this.addEntry('uml association', function()
@@ -2906,19 +2906,19 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			edge.geometry.setTerminalPoint(new mxPoint(160, 0), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
-	    	var cell1 = new mxCell('parent', new mxGeometry(-1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;');
-	    	cell1.geometry.relative = true;
-	    	cell1.setConnectable(false);
-	    	cell1.vertex = true;
-	    	edge.insert(cell1);
-			
-	    	var cell2 = new mxCell('child', new mxGeometry(1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;');
-	    	cell2.geometry.relative = true;
-	    	cell2.setConnectable(false);
-	    	cell2.vertex = true;
-	    	edge.insert(cell2);
-	    	
+
+		var cell1 = new mxCell('parent', new mxGeometry(-1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;');
+		cell1.geometry.relative = true;
+		cell1.setConnectable(false);
+		cell1.vertex = true;
+		edge.insert(cell1);
+
+		var cell2 = new mxCell('child', new mxGeometry(1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;');
+		cell2.geometry.relative = true;
+		cell2.setConnectable(false);
+		cell2.vertex = true;
+		edge.insert(cell2);
+
 			return sb.createEdgeTemplateFromCells([edge], 160, 0, 'Association 1');
 		}),
 		this.addEntry('uml aggregation', function()
@@ -2930,7 +2930,7 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			edge.geometry.x = -1;
 			edge.geometry.y = 3;
 			edge.edge = true;
-		
+
 			return sb.createEdgeTemplateFromCells([edge], 160, 0, 'Aggregation 1');
 		}),
 		this.addEntry('uml composition', function()
@@ -2942,7 +2942,7 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			edge.geometry.x = -1;
 			edge.geometry.y = 3;
 			edge.edge = true;
-			
+
 			return sb.createEdgeTemplateFromCells([edge], 160, 0, 'Composition 1');
 		}),
 		this.addEntry('uml relation', function()
@@ -2952,32 +2952,32 @@ Sidebar.prototype.addUmlPalette = function(expand)
 			edge.geometry.setTerminalPoint(new mxPoint(160, 0), false);
 			edge.geometry.relative = true;
 			edge.edge = true;
-			
-	    	var cell1 = new mxCell('0..n', new mxGeometry(-1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;');
-	    	cell1.geometry.relative = true;
-	    	cell1.setConnectable(false);
-	    	cell1.vertex = true;
-	    	edge.insert(cell1);
-			
-	    	var cell2 = new mxCell('1', new mxGeometry(1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;');
-	    	cell2.geometry.relative = true;
-	    	cell2.setConnectable(false);
-	    	cell2.vertex = true;
-	    	edge.insert(cell2);
-	    	
+
+		var cell1 = new mxCell('0..n', new mxGeometry(-1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;');
+		cell1.geometry.relative = true;
+		cell1.setConnectable(false);
+		cell1.vertex = true;
+		edge.insert(cell1);
+
+		var cell2 = new mxCell('1', new mxGeometry(1, 0, 0, 0), 'edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;');
+		cell2.geometry.relative = true;
+		cell2.setConnectable(false);
+		cell2.vertex = true;
+		edge.insert(cell2);
+
 			return sb.createEdgeTemplateFromCells([edge], 160, 0, 'Relation 2');
 		}),
 		this.createEdgeTemplateEntry('endArrow=open;endSize=12;dashed=1;html=1;', 160, 0, 'Use', 'Dependency', null, 'uml dependency use'),
 		this.createEdgeTemplateEntry('endArrow=block;endSize=16;endFill=0;html=1;', 160, 0, 'Extends', 'Generalization', null, 'uml generalization extend'),
-	 	this.createEdgeTemplateEntry('endArrow=block;startArrow=block;endFill=1;startFill=1;html=1;', 160, 0, '', 'Association 2', null, 'uml association'),
-	 	this.createEdgeTemplateEntry('endArrow=open;startArrow=circlePlus;endFill=0;startFill=0;endSize=8;html=1;', 160, 0, '', 'Inner Class', null, 'uml inner class'),
-	 	this.createEdgeTemplateEntry('endArrow=open;startArrow=cross;endFill=0;startFill=0;endSize=8;startSize=10;html=1;', 160, 0, '', 'Terminate', null, 'uml terminate'),
-	 	this.createEdgeTemplateEntry('endArrow=block;dashed=1;endFill=0;endSize=12;html=1;', 160, 0, '', 'Implementation', null, 'uml realization implementation'),
-	 	this.createEdgeTemplateEntry('endArrow=diamondThin;endFill=0;endSize=24;html=1;', 160, 0, '', 'Aggregation 2', null, 'uml aggregation'),
-	 	this.createEdgeTemplateEntry('endArrow=diamondThin;endFill=1;endSize=24;html=1;', 160, 0, '', 'Composition 2', null, 'uml composition'),
-	 	this.createEdgeTemplateEntry('endArrow=open;endFill=1;endSize=12;html=1;', 160, 0, '', 'Association 3', null, 'uml association')
+		this.createEdgeTemplateEntry('endArrow=block;startArrow=block;endFill=1;startFill=1;html=1;', 160, 0, '', 'Association 2', null, 'uml association'),
+		this.createEdgeTemplateEntry('endArrow=open;startArrow=circlePlus;endFill=0;startFill=0;endSize=8;html=1;', 160, 0, '', 'Inner Class', null, 'uml inner class'),
+		this.createEdgeTemplateEntry('endArrow=open;startArrow=cross;endFill=0;startFill=0;endSize=8;startSize=10;html=1;', 160, 0, '', 'Terminate', null, 'uml terminate'),
+		this.createEdgeTemplateEntry('endArrow=block;dashed=1;endFill=0;endSize=12;html=1;', 160, 0, '', 'Implementation', null, 'uml realization implementation'),
+		this.createEdgeTemplateEntry('endArrow=diamondThin;endFill=0;endSize=24;html=1;', 160, 0, '', 'Aggregation 2', null, 'uml aggregation'),
+		this.createEdgeTemplateEntry('endArrow=diamondThin;endFill=1;endSize=24;html=1;', 160, 0, '', 'Composition 2', null, 'uml composition'),
+		this.createEdgeTemplateEntry('endArrow=open;endFill=1;endSize=12;html=1;', 160, 0, '', 'Association 3', null, 'uml association')
 	];
-	
+
 	this.addPaletteFunctions('uml', mxResources.get('uml'), expand || false, fns);
 	this.setCurrentSearchEntryLibrary();
 };
@@ -2990,7 +2990,7 @@ Sidebar.prototype.createTitle = function(label)
 	var elt = document.createElement('a');
 	elt.setAttribute('title', mxResources.get('sidebarTooltip'));
 	elt.className = 'geTitle';
-	
+
 	var span = document.createElement('span');
 	mxUtils.write(span, label);
 	elt.appendChild(span);
@@ -3023,7 +3023,7 @@ Sidebar.prototype.createThumb = function(cells, width, height, parent, title, sh
 	}
 
 	var node = null;
-	
+
 	// For supporting HTML labels in IE9 standards mode the container is cloned instead
 	if (this.graph.dialect == mxConstants.DIALECT_SVG && !mxClient.NO_FO &&
 		this.graph.view.getCanvas().ownerSVGElement != null)
@@ -3039,7 +3039,7 @@ Sidebar.prototype.createThumb = function(cells, width, height, parent, title, sh
 	this.graph.getModel().clear();
 	this.graph.view.scaleAndTranslate(1, 0, 0);
 	mxClient.NO_FO = fo;
-	
+
 	node.style.position = 'relative';
 	node.style.overflow = (scale != null) ? 'visible' : 'hidden';
 	node.style.left = ((border != null) ? border : this.thumbBorder - 1) + 'px';
@@ -3050,15 +3050,15 @@ Sidebar.prototype.createThumb = function(cells, width, height, parent, title, sh
 	node.style.minWidth = '';
 	node.style.minHeight = '';
 	this.disablePointerEvents(node);
-	
+
 	parent.appendChild(node);
-	
+
 	// Adds title for sidebar entries
 	if (this.sidebarTitles && title != null && showTitle != false)
 	{
 		var border = 0;
 		parent.style.height = (this.thumbHeight + border + this.sidebarTitleSize + 8) + 'px';
-		
+
 		var div = document.createElement('div');
 		div.style.color = Editor.isDarkMode() ? '#A0A0A0' : '#303030';
 		div.style.fontSize = this.sidebarTitleSize + 'px';
@@ -3066,7 +3066,7 @@ Sidebar.prototype.createThumb = function(cells, width, height, parent, title, sh
 		div.style.whiteSpace = 'nowrap';
 		div.style.overflow = 'hidden';
 		div.style.textOverflow = 'ellipsis';
-		
+
 		div.style.paddingTop = '4px';
 		mxUtils.write(div, title);
 		parent.appendChild(div);
@@ -3090,9 +3090,9 @@ Sidebar.prototype.createSection = function(title)
 		elt.style.overflow = 'hidden';
 		elt.style.width = '100%';
 		elt.style.padding = '14px 0';
-		
+
 		mxUtils.write(elt, title);
-		
+
 		return elt;
 	});
 };
@@ -3117,15 +3117,15 @@ Sidebar.prototype.createItem = function(cells, title, showLabel, showTitle, widt
 		elt.style.width = (thumbWidth + border) + 'px';
 		elt.style.height = (thumbHeight + border) + 'px';
 	}
-	
+
 	// Blocks default click action
 	mxEvent.addListener(elt, 'click', function(evt)
 	{
 		mxEvent.consume(evt);
 	});
-	
+
 	var bounds = new mxRectangle(0, 0, width, height);
-	
+
 	// Applies default styles
 	if (cells != null && cells.length > 0)
 	{
@@ -3148,14 +3148,14 @@ Sidebar.prototype.createItem = function(cells, title, showLabel, showTitle, widt
 			this.createThumb(originalCells, thumbWidth, thumbHeight,
 				elt, title, showLabel, showTitle, width, height);
 		}
-		
+
 		if (cells.length > 1 || cells[0].vertex)
 		{
 			var ds = this.createDragSource(elt, this.createDropHandler(cells, true, allowCellsInserted,
 				bounds, startEditing, sourceCell), this.createDragPreview(width, height),
 				cells, bounds, startEditing);
 			this.addClickHandler(elt, ds, cells, clickFn, startEditing);
-		
+
 			// Uses guides for vertices only if enabled in graph
 			ds.isGuidesEnabled = mxUtils.bind(this, function()
 			{
@@ -3169,7 +3169,7 @@ Sidebar.prototype.createItem = function(cells, title, showLabel, showTitle, widt
 				cells, bounds, startEditing);
 			this.addClickHandler(elt, ds, cells, clickFn);
 		}
-	
+
 		// Shows a tooltip with the rendered cell
 		if (!mxClient.IS_IOS && showTooltip)
 		{
@@ -3187,7 +3187,7 @@ Sidebar.prototype.createItem = function(cells, title, showLabel, showTitle, widt
 		elt.style.backgroundImage = 'url(' + Editor.svgBrokenImage.src + ')';
 		elt.setAttribute('title', title);
 	}
-	
+
 	return elt;
 };
 
@@ -3231,37 +3231,37 @@ Sidebar.prototype.createDropHandler = function(cells, allowSplit, allowCellsInse
 {
 	allowCellsInserted = (allowCellsInserted != null) ? allowCellsInserted : true;
 	this.prepareCellsForInsert.call(this, cells);
-	
+
 	return mxUtils.bind(this, function(graph, evt, target, x, y, force)
 	{
 		var elt = (force) ? null : ((mxEvent.isTouchEvent(evt) || mxEvent.isPenEvent(evt)) ?
 			document.elementFromPoint(mxEvent.getClientX(evt), mxEvent.getClientY(evt)) :
 			mxEvent.getSource(evt));
-		
+
 		while (elt != null && elt != this.container)
 		{
 			elt = elt.parentNode;
 		}
-		
+
 		if (elt == null && graph.isEnabled())
 		{
 			cells = graph.getImportableCells(cells);
-			
+
 			if (cells.length > 0)
 			{
 				graph.stopEditing();
-				
+
 				// Holding alt while mouse is released ignores drop target
 				var validDropTarget = (target != null && !mxEvent.isAltDown(evt)) ?
 					graph.isValidDropTarget(target, cells, evt) : false;
-					
+
 				var select = null;
 
 				if (target != null && !validDropTarget)
 				{
 					target = null;
 				}
-				
+
 				if (!graph.isCellLocked(target || graph.getDefaultParent()))
 				{
 					graph.model.beginUpdate();
@@ -3269,7 +3269,7 @@ Sidebar.prototype.createDropHandler = function(cells, allowSplit, allowCellsInse
 					{
 						x = Math.round(x);
 						y = Math.round(y);
-						
+
 						// Splits the target edge or inserts into target group
 						if (allowSplit && graph.isSplitTarget(target, cells, evt))
 						{
@@ -3277,7 +3277,7 @@ Sidebar.prototype.createDropHandler = function(cells, allowSplit, allowCellsInse
 							var tr = graph.view.translate;
 							var tx = (x + tr.x) * s;
 							var ty = (y + tr.y) * s;
-							
+
 							var clones = graph.cloneCells(cells);
 							graph.splitEdge(target, clones, null,
 								x - bounds.width / 2, y - bounds.height / 2,
@@ -3287,7 +3287,7 @@ Sidebar.prototype.createDropHandler = function(cells, allowSplit, allowCellsInse
 						else if (cells.length > 0)
 						{
 							select = graph.importCells(cells, x, y, target);
-							
+
 							if (graph.model.isVertex(sourceCell) && select.length == 1 &&
 								graph.model.isVertex(select[0]))
 							{
@@ -3302,19 +3302,19 @@ Sidebar.prototype.createDropHandler = function(cells, allowSplit, allowCellsInse
 								}
 							}
 						}
-						
+
 						// Executes parent layout hooks for position/order
 						if (graph.layoutManager != null)
 						{
 							var layout = graph.layoutManager.getLayout(target);
-							
+
 							if (layout != null)
 							{
 								var s = graph.view.scale;
 								var tr = graph.view.translate;
 								var tx = (x + tr.x) * s;
 								var ty = (y + tr.y) * s;
-								
+
 								for (var i = 0; i < select.length; i++)
 								{
 									layout.moveCell(select[i], tx, ty);
@@ -3344,7 +3344,7 @@ Sidebar.prototype.createDropHandler = function(cells, allowSplit, allowCellsInse
 					{
 						graph.model.endUpdate();
 					}
-	
+
 					if (select != null && select.length > 0)
 					{
 						graph.scrollCellToVisible(select[0]);
@@ -3362,7 +3362,7 @@ Sidebar.prototype.createDropHandler = function(cells, allowSplit, allowCellsInse
 					}
 				}
 			}
-			
+
 			mxEvent.consume(evt);
 		}
 	});
@@ -3377,7 +3377,7 @@ Sidebar.prototype.createDragPreview = function(width, height)
 	elt.className = 'geDragPreview';
 	elt.style.width = width + 'px';
 	elt.style.height = height + 'px';
-	
+
 	return elt;
 };
 
@@ -3389,10 +3389,10 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 	var graph = this.editorUi.editor.graph;
 	var index = (graph.model.isEdge(source) || firstVertex != null) ? firstVertex : freeSourceEdge;
 	var geo = this.getDropAndConnectGeometry(source, targets[index], direction, targets);
-	
+
 	// Targets without the new edge for selection
 	var tmp = [];
-	
+
 	if (geo != null)
 	{
 		var editingCell = null;
@@ -3406,24 +3406,24 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 			// Handles special case where target should be ignored for stack layouts
 			var targetParent = graph.model.getParent(source);
 			var validLayout = true;
-			
+
 			// Ignores parent if it has a stack layout or if it is a table or row
 			if (graph.layoutManager != null)
 			{
 				var layout = graph.layoutManager.getLayout(targetParent);
-			
+
 				// LATER: Use parent of parent if valid layout
 				if (layout != null && layout.constructor == mxStackLayout)
 				{
 					validLayout = false;
 				}
 			}
-			
+
 			// Checks if another container is at the drop location
 			var tmp = (graph.model.isEdge(source)) ? null : graph.view.getState(targetParent);
 			var dx = 0;
 			var dy = 0;
-			
+
 			// Offsets by parent position
 			if (tmp != null)
 			{
@@ -3431,28 +3431,28 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 				dx = offset.x;
 				dy = offset.y;
 			}
-			
+
 			var useParent = !graph.isTableRow(source) && !graph.isTableCell(source) &&
 				(graph.model.isEdge(source) || (sourceGeo != null &&
 				!sourceGeo.relative && validLayout));
-			
+
 			var tempTarget = graph.getCellAt((geo.x + dx + graph.view.translate.x) * graph.view.scale,
 				(geo.y + dy + graph.view.translate.y) * graph.view.scale, null, null, null, function(state, x, y)
 				{
 					return !graph.isContainer(state.cell);
 				});
-			
+
 			if (tempTarget != null && tempTarget != targetParent)
 			{
 				tmp = graph.view.getState(tempTarget);
-			
+
 				// Offsets by new parent position
 				if (tmp != null)
 				{
 					var offset = tmp.origin;
 					targetParent = tempTarget;
 					useParent = true;
-					
+
 					if (!graph.model.isEdge(source))
 					{
 						geo.x -= offset.x - dx;
@@ -3468,14 +3468,14 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 
 			dx = geo2.x;
 			dy = geo2.y;
-			
+
 			// Ignores geometry of edges
 			if (graph.model.isEdge(targets[dropCellIndex]))
 			{
 				dx = 0;
 				dy = 0;
 			}
-			
+
 			targets = graph.importCells(targets, (geo.x - (useParent ? dx : 0)),
 				(geo.y - (useParent ? dy : 0)), (useParent) ? targetParent : null);
 			tmp = targets;
@@ -3486,7 +3486,7 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 				// LATER: Push new terminal out radially from edge start point
 				graph.model.setTerminal(source, targets[dropCellIndex],
 					direction == mxConstants.DIRECTION_NORTH);
-				
+
 				// Replaces the source edge style with the dangling edge and
 				// removes the dangling edge from the graph
 				if (freeSourceEdge != null && firstVertex != null)
@@ -3512,7 +3512,7 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 						{
 							var geo4 = graph.getCellGeometry(targets[i]);
 							var pt = (geo4 != null) ? geo4.getTerminalPoint(true) : null;
-							
+
 							if (pt != null)
 							{
 								if (pt.x == tp.x && pt.y == tp.y)
@@ -3560,7 +3560,7 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 						graph.createCurrentEdgeStyle()));
 				}
 			}
-			
+
 			if (evt == null || !mxEvent.isShiftDown(evt))
 			{
 				graph.fireEvent(new mxEventObject('cellsInserted', 'cells', targets));
@@ -3574,7 +3574,7 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 		{
 			graph.model.endUpdate();
 		}
-		
+
 		if (graph.editAfterInsert && evt != null && mxEvent.isMouseEvent(evt) &&
 			editingCell != null)
 		{
@@ -3591,7 +3591,7 @@ Sidebar.prototype.dropAndConnect = function(source, targets, direction, dropCell
 	{
 		tmp.splice(freeSourceEdge, 1);
 	}
-	
+
 	return tmp;
 };
 
@@ -3616,7 +3616,7 @@ Sidebar.prototype.getDropAndConnectGeometry = function(source, target, direction
 			var pts = state.absolutePoints;
 			var p0 = pts[0];
 			var pe = pts[pts.length - 1];
-			
+
 			if (direction == mxConstants.DIRECTION_NORTH)
 			{
 				geo2.x = p0.x / view.scale - view.translate.x - geo2.width / 2;
@@ -3636,9 +3636,9 @@ Sidebar.prototype.getDropAndConnectGeometry = function(source, target, direction
 				geo.x = (state.x - view.translate.x) / view.scale;
 				geo.y = (state.y - view.translate.y) / view.scale;
 			}
-			
+
 			var length = graph.defaultEdgeLength;
-			
+
 			// Maintains edge length
 			if (graph.model.isEdge(target) && geo2.getTerminalPoint(true) != null &&
 				geo2.getTerminalPoint(false) != null)
@@ -3647,14 +3647,14 @@ Sidebar.prototype.getDropAndConnectGeometry = function(source, target, direction
 				var pe = geo2.getTerminalPoint(false);
 				var dx = pe.x - p0.x;
 				var dy = pe.y - p0.y;
-				
+
 				length = Math.sqrt(dx * dx + dy * dy);
-				
+
 				geo2.x = geo.getCenterX();
 				geo2.y = geo.getCenterY();
 				geo2.width = 1;
 				geo2.height = 1;
-				
+
 				if (direction == mxConstants.DIRECTION_NORTH)
 				{
 					geo2.height = length
@@ -3690,7 +3690,7 @@ Sidebar.prototype.getDropAndConnectGeometry = function(source, target, direction
 					geo2.width = geo2.width * (geo.height / geo2.height);
 					geo2.height = geo.height;
 				}
-	
+
 				geo2.x = geo.x + geo.width / 2 - geo2.width / 2;
 				geo2.y = geo.y + geo.height / 2 - geo2.height / 2;
 
@@ -3710,13 +3710,13 @@ Sidebar.prototype.getDropAndConnectGeometry = function(source, target, direction
 				{
 					geo2.x = geo2.x - geo.width / 2 - geo2.width / 2 - length;
 				}
-				
+
 				// Adds offset to match cells without connecting edge
 				if (graph.model.isEdge(target) && geo2.getTerminalPoint(true) != null &&
 					target.getTerminal(false) != null)
 				{
 					var targetGeo = graph.getCellGeometry(target.getTerminal(false));
-					
+
 					if (targetGeo != null)
 					{
 						if (direction == mxConstants.DIRECTION_NORTH)
@@ -3744,7 +3744,7 @@ Sidebar.prototype.getDropAndConnectGeometry = function(source, target, direction
 			}
 		}
 	}
-	
+
 	return geo2;
 };
 
@@ -3754,18 +3754,18 @@ Sidebar.prototype.getDropAndConnectGeometry = function(source, target, direction
 Sidebar.prototype.isDropStyleEnabled = function(cells, firstVertex)
 {
 	var result = true;
-	
+
 	if (firstVertex != null && cells.length == 1)
 	{
 		var vstyle = this.graph.getCellStyle(cells[firstVertex]);
-		
+
 		if (vstyle != null)
 		{
 			result = mxUtils.getValue(vstyle, mxConstants.STYLE_STROKECOLOR, mxConstants.NONE) != mxConstants.NONE ||
 				mxUtils.getValue(vstyle, mxConstants.STYLE_FILLCOLOR, mxConstants.NONE) != mxConstants.NONE;
 		}
 	}
-	
+
 	return result;
 };
 
@@ -3825,22 +3825,22 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			freeSourceEdge = i;
 		}
-		
+
 		if (firstVertex != null && freeSourceEdge != null)
 		{
 			break;
 		}
 	}
-	
+
 	var dropStyleEnabled = this.isDropStyleEnabled(cells, firstVertex);
-	
+
 	var dragSource = mxUtils.makeDraggable(elt, graph, mxUtils.bind(this, function(graph, evt, target, x, y)
 	{
 		if (this.updateThread != null)
 		{
 			window.clearTimeout(this.updateThread);
 		}
-		
+
 		if (cells != null && currentStyleTarget != null && activeArrow == styleTarget)
 		{
 			var tmp = graph.isCellSelected(currentStyleTarget.cell) ? graph.getSelectionCells() : [currentStyleTarget.cell];
@@ -3856,7 +3856,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			dropHandler.apply(this, arguments);
 		}
-		
+
 		if (this.editorUi.hoverIcons != null)
 		{
 			this.editorUi.hoverIcons.update(graph.view.getState(graph.getSelectionCell()));
@@ -3869,7 +3869,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			return dragSource.createPreviewElement(this.graph);
 		});
-		
+
 		dragSource.createPreviewElement = mxUtils.bind(this, function(targetGraph)
 		{
 			var elt = document.createElement('a');
@@ -3878,7 +3878,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 			var s = targetGraph.view.scale;
 			elt.style.width = (s * Math.max(1, bounds.width)) + 'px';
 			elt.style.height = (s * Math.max(1, bounds.height)) + 'px';
-			
+
 			// Transparency for guides and target highlights
 			mxUtils.setOpacity(elt, 50);
 
@@ -3886,18 +3886,18 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 			this.graph.pasteCellStyles(graph.includeDescendants(clones),
 				graph.currentVertexStyle, graph.currentEdgeStyle,
 				null, graph.pasteEdgeStyle);
-			
+
 			sidebar.createThumb(clones, s * Math.max(1, bounds.width),
 				s * Math.max(1, bounds.height), elt, null, null, null,
 				null, null, graph.shapeBackgroundColor, 0, s);
-			
+
 			return elt;
 		});
 	}
-	
+
 	// Overrides mouseDown to ignore popup triggers
 	var mouseDown = dragSource.mouseDown;
-	
+
 	dragSource.mouseDown = function(evt)
 	{
 		if (!mxEvent.isPopupTrigger(evt) && !mxEvent.isMultiTouchEvent(evt) &&
@@ -3915,16 +3915,16 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		arrow = mxUtils.createImage(img.src);
 		arrow.style.width = img.width + 'px';
 		arrow.style.height = img.height + 'px';
-		
+
 		if (tooltip != null)
 		{
 			arrow.setAttribute('title', tooltip);
 		}
-		
+
 		mxUtils.setOpacity(arrow, (img == this.refreshTarget) ? 30 : 20);
 		arrow.style.position = 'absolute';
 		arrow.style.cursor = 'crosshair';
-		
+
 		return arrow;
 	};
 
@@ -3932,7 +3932,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 	var currentStateHandle = null;
 	var currentStyleTarget = null;
 	var activeTarget = false;
-	
+
 	var arrowUp = createArrow(this.triangleUp, mxResources.get('connect'));
 	var arrowRight = createArrow(this.triangleRight, mxResources.get('connect'));
 	var arrowDown = createArrow(this.triangleDown, mxResources.get('connect'));
@@ -3945,7 +3945,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 	var roundTarget = createArrow(this.roundDrop);
 	var direction = mxConstants.DIRECTION_NORTH;
 	var activeArrow = null;
-	
+
 	function checkArrow(x, y, bounds, arrow)
 	{
 		if (arrow.parentNode != null)
@@ -3960,27 +3960,27 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 				mxUtils.setOpacity(arrow, (arrow == styleTarget) ? 30 : 20);
 			}
 		}
-		
+
 		return bounds;
 	};
-	
+
 	// Hides guides and preview if target is active
 	var dsCreatePreviewElement = dragSource.createPreviewElement;
-	
+
 	// Stores initial size of preview element
 	dragSource.createPreviewElement = function(graph)
 	{
 		var elt = dsCreatePreviewElement.apply(this, arguments);
-		
+
 		this.previewElementWidth = elt.style.width;
 		this.previewElementHeight = elt.style.height;
 
 		// Pass-through events required to tooltip on replace shape
 		elt.style.pointerEvents = 'none';
-				
+
 		return elt;
 	};
-	
+
 	// Shows/hides hover icons
 	var dragEnter = dragSource.dragEnter;
 	dragSource.dragEnter = function(graph, evt)
@@ -3989,10 +3989,10 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			ui.hoverIcons.setDisplay('none');
 		}
-		
+
 		dragEnter.apply(this, arguments);
 	};
-	
+
 	var dragExit = dragSource.dragExit;
 	dragSource.dragExit = function(graph, evt)
 	{
@@ -4000,10 +4000,10 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			ui.hoverIcons.setDisplay('');
 		}
-		
+
 		dragExit.apply(this, arguments);
 	};
-	
+
 	dragSource.dragOver = function(graph, evt)
 	{
 		mxDragSource.prototype.dragOver.apply(this, arguments);
@@ -4017,7 +4017,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			ui.hideShapePicker();
 			var view = graph.view;
-			
+
 			if (currentStyleTarget != null && activeArrow == styleTarget)
 			{
 				this.previewElement.style.display = 'none';
@@ -4028,7 +4028,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 				{
 					dragSource.currentHighlight.hide();
 				}
-				
+
 				var index = (graph.model.isEdge(currentTargetState.cell) || firstVertex != null) ? firstVertex : freeSourceEdge;
 				var geo = sidebar.getDropAndConnectGeometry(currentTargetState.cell, cells[index], direction, cells);
 				var geo2 = (!graph.model.isEdge(currentTargetState.cell)) ? graph.getCellGeometry(currentTargetState.cell) : null;
@@ -4036,15 +4036,15 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 				var parent = graph.model.getParent(currentTargetState.cell);
 				var dx = view.translate.x * view.scale;
 				var dy = view.translate.y * view.scale;
-				
+
 				if (geo2 != null && !geo2.relative && graph.model.isVertex(parent) && parent != view.currentRoot)
 				{
 					var pState = view.getState(parent);
-					
+
 					dx = pState.x;
 					dy = pState.y;
 				}
-				
+
 				var dx2 = geo3.x;
 				var dy2 = geo3.y;
 
@@ -4054,11 +4054,11 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 					dx2 = 0;
 					dy2 = 0;
 				}
-				
+
 				// Shows preview at drop location
 				this.previewElement.style.left = ((geo.x - dx2) * view.scale + dx) + 'px';
 				this.previewElement.style.top = ((geo.y - dy2) * view.scale + dy) + 'px';
-				
+
 				if (cells.length == 1)
 				{
 					this.previewElement.style.width = (geo.width * view.scale) + 'px';
@@ -4071,7 +4071,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 						mxUtils.setOpacity(this.previewElement, 100);
 					}
 				}
-				
+
 				this.previewElement.style.display = '';
 			}
 			else if (dragSource.currentHighlight != null &&
@@ -4099,14 +4099,14 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 			}
 		}
 	};
-	
+
 	var startTime = new Date().getTime();
 	var timeOnTarget = 0;
 	var prev = null;
-	
+
 	// Gets source cell style to compare shape below
 	var sourceCellStyle = this.editorUi.editor.graph.getCellStyle(cells[0]);
-	
+
 	// Allows drop into cell only if target is a valid root
 	dragSource.getDropTarget = mxUtils.bind(this, function(graph, x, y, evt)
 	{
@@ -4118,26 +4118,26 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 				return graph.isContainer(state.cell) && mxUtils.getValue(
 					state.style, 'dropTarget', '1') != '0';
 			}) : null;
-		
+
 		// Uses connectable parent vertex if one exists
 		if (cell != null && !this.graph.isCellConnectable(cell) &&
 			!this.graph.model.isEdge(cell))
 		{
 			var parent = this.graph.getModel().getParent(cell);
-			
+
 			if (this.graph.getModel().isVertex(parent) &&
 				this.graph.isCellConnectable(parent))
 			{
 				cell = parent;
 			}
 		}
-		
+
 		// Ignores locked cells
 		if (graph.isCellLocked(cell))
 		{
 			cell = null;
 		}
-		
+
 		var state = graph.view.getState(cell);
 		activeArrow = null;
 		var bbox = null;
@@ -4153,7 +4153,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 			{
 				window.clearTimeout(this.updateThread);
 			}
-			
+
 			if (state != null)
 			{
 				this.updateThread = window.setTimeout(function()
@@ -4190,16 +4190,16 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 					new mxPoint(state.getCenterX(), state.getCenterY());
 				tmp = new mxRectangle(tmp.x - this.refreshTarget.width / 2, tmp.y - this.refreshTarget.height / 2,
 					this.refreshTarget.width, this.refreshTarget.height);
-				
+
 				styleTarget.style.left = Math.floor(tmp.x) + 'px';
 				styleTarget.style.top = Math.floor(tmp.y) + 'px';
-				
+
 				if (styleTargetParent == null)
 				{
 					graph.container.appendChild(styleTarget);
 					styleTargetParent = styleTarget.parentNode;
 				}
-				
+
 				checkArrow(x, y, tmp, styleTarget);
 			}
 		}
@@ -4208,7 +4208,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 			(timeOnTarget > 1500 && !mxEvent.isShiftDown(evt)))
 		{
 			currentStyleTarget = null;
-			
+
 			if (styleTargetParent != null)
 			{
 				styleTarget.parentNode.removeChild(styleTarget);
@@ -4224,17 +4224,17 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 				this.refreshTarget.width, this.refreshTarget.height);
 			checkArrow(x, y, tmp, styleTarget);
 		}
-		
+
 		// Checks if inside bounds
 		if (activeTarget && currentTargetState != null && !mxEvent.isAltDown(evt) && activeArrow == null)
 		{
 			// LATER: Use hit-detection for edges
 			bbox = mxRectangle.fromRectangle(currentTargetState);
-			
+
 			if (graph.model.isEdge(currentTargetState.cell))
 			{
 				var pts = currentTargetState.absolutePoints;
-				
+
 				if (roundSource.parentNode != null)
 				{
 					var p0 = pts[0];
@@ -4242,7 +4242,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 						p0.y - this.roundDrop.height / 2, this.roundDrop.width,
 						this.roundDrop.height), roundSource));
 				}
-				
+
 				if (roundTarget.parentNode != null)
 				{
 					var pe = pts[pts.length - 1];
@@ -4254,7 +4254,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 			else
 			{
 				var bds = mxRectangle.fromRectangle(currentTargetState);
-				
+
 				// Uses outer bounding box to take rotation into account
 				if (currentTargetState.shape != null && currentTargetState.shape.boundingBox != null)
 				{
@@ -4263,16 +4263,16 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 
 				bds.grow(this.graph.tolerance);
 				bds.grow(HoverIcons.prototype.arrowSpacing);
-				
+
 				var handler = this.graph.selectionCellsHandler.getHandler(currentTargetState.cell);
-				
+
 				if (handler != null)
 				{
 					bds.x -= handler.horizontalOffset / 2;
 					bds.y -= handler.verticalOffset / 2;
 					bds.width += handler.horizontalOffset;
 					bds.height += handler.verticalOffset;
-					
+
 					// Adds bounding box of rotation handle to avoid overlap
 					if (handler.rotationShape != null && handler.rotationShape.node != null &&
 						handler.rotationShape.node.style.visibility != 'hidden' &&
@@ -4282,7 +4282,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 						bds.add(handler.rotationShape.boundingBox);
 					}
 				}
-				
+
 				bbox.add(checkArrow(x, y, new mxRectangle(currentTargetState.getCenterX() - this.triangleUp.width / 2,
 					bds.y - this.triangleUp.height, this.triangleUp.width, this.triangleUp.height), arrowUp));
 				bbox.add(checkArrow(x, y, new mxRectangle(bds.x + bds.width,
@@ -4294,16 +4294,16 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 						currentTargetState.getCenterY() - this.triangleLeft.height / 2,
 						this.triangleLeft.width, this.triangleLeft.height), arrowLeft));
 			}
-			
+
 			// Adds tolerance
 			if (bbox != null)
 			{
 				bbox.grow(10);
 			}
 		}
-		
+
 		direction = mxConstants.DIRECTION_NORTH;
-		
+
 		if (activeArrow == arrowRight)
 		{
 			direction = mxConstants.DIRECTION_EAST;
@@ -4316,7 +4316,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			direction = mxConstants.DIRECTION_WEST;
 		}
-		
+
 		if (currentStyleTarget != null && activeArrow == styleTarget)
 		{
 			state = currentStyleTarget;
@@ -4325,7 +4325,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		var validTarget = (firstVertex == null || graph.isCellConnectable(cells[firstVertex])) &&
 			((graph.model.isEdge(cell) && firstVertex != null) ||
 			(graph.model.isVertex(cell) && graph.isCellConnectable(cell)));
-		
+
 		// Drop arrows shown after this.dropTargetDelay, hidden after 5 secs, switches arrows after 500ms
 		if ((currentTargetState != null && timeOnTarget >= 5000) ||
 			(currentTargetState != state &&
@@ -4339,7 +4339,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 			if (currentTargetState != null && validTarget)
 			{
 				var elts = [roundSource, roundTarget, arrowUp, arrowRight, arrowDown, arrowLeft];
-				
+
 				for (var i = 0; i < elts.length; i++)
 				{
 					if (elts[i].parentNode != null)
@@ -4347,27 +4347,27 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 						elts[i].parentNode.removeChild(elts[i]);
 					}
 				}
-				
+
 				if (graph.model.isEdge(cell))
 				{
 					var pts = state.absolutePoints;
-					
+
 					if (pts != null)
 					{
 						var p0 = pts[0];
 						var pe = pts[pts.length - 1];
-						
+
 						roundSource.style.left = Math.floor(p0.x - this.roundDrop.width / 2) + 'px';
 						roundSource.style.top = Math.floor(p0.y - this.roundDrop.height / 2) + 'px';
-						
+
 						roundTarget.style.left = Math.floor(pe.x - this.roundDrop.width / 2) + 'px';
 						roundTarget.style.top = Math.floor(pe.y - this.roundDrop.height / 2) + 'px';
-						
+
 						if (graph.model.getTerminal(cell, true) == null)
 						{
 							graph.container.appendChild(roundSource);
 						}
-						
+
 						if (graph.model.getTerminal(cell, false) == null)
 						{
 							graph.container.appendChild(roundTarget);
@@ -4377,7 +4377,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 				else
 				{
 					var bds = mxRectangle.fromRectangle(state);
-					
+
 					// Uses outer bounding box to take rotation into account
 					if (state.shape != null && state.shape.boundingBox != null)
 					{
@@ -4386,16 +4386,16 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 
 					bds.grow(this.graph.tolerance);
 					bds.grow(HoverIcons.prototype.arrowSpacing);
-					
+
 					var handler = this.graph.selectionCellsHandler.getHandler(state.cell);
-					
+
 					if (handler != null)
 					{
 						bds.x -= handler.horizontalOffset / 2;
 						bds.y -= handler.verticalOffset / 2;
 						bds.width += handler.horizontalOffset;
 						bds.height += handler.verticalOffset;
-						
+
 						// Adds bounding box of rotation handle to avoid overlap
 						if (handler.rotationShape != null && handler.rotationShape.node != null &&
 							handler.rotationShape.node.style.visibility != 'hidden' &&
@@ -4405,19 +4405,19 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 							bds.add(handler.rotationShape.boundingBox);
 						}
 					}
-					
+
 					arrowUp.style.left = Math.floor(state.getCenterX() - this.triangleUp.width / 2) + 'px';
 					arrowUp.style.top = Math.floor(bds.y - this.triangleUp.height) + 'px';
-					
+
 					arrowRight.style.left = Math.floor(bds.x + bds.width) + 'px';
 					arrowRight.style.top = Math.floor(state.getCenterY() - this.triangleRight.height / 2) + 'px';
-					
+
 					arrowDown.style.left = arrowUp.style.left
 					arrowDown.style.top = Math.floor(bds.y + bds.height) + 'px';
-					
+
 					arrowLeft.style.left = Math.floor(bds.x - this.triangleLeft.width) + 'px';
 					arrowLeft.style.top = arrowRight.style.top;
-					
+
 					if (state.style['portConstraint'] != 'eastwest')
 					{
 						graph.container.appendChild(arrowUp);
@@ -4427,24 +4427,24 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 					graph.container.appendChild(arrowRight);
 					graph.container.appendChild(arrowLeft);
 				}
-				
+
 				// Hides handle for cell under mouse
 				if (state != null)
 				{
 					currentStateHandle = graph.selectionCellsHandler.getHandler(state.cell);
-					
+
 					if (currentStateHandle != null && currentStateHandle.setHandlesVisible != null)
 					{
 						currentStateHandle.setHandlesVisible(false);
 					}
 				}
-				
+
 				activeTarget = true;
 			}
 			else
 			{
 				var elts = [roundSource, roundTarget, arrowUp, arrowRight, arrowDown, arrowLeft];
-				
+
 				for (var i = 0; i < elts.length; i++)
 				{
 					if (elts[i].parentNode != null)
@@ -4459,7 +4459,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			currentStateHandle.setHandlesVisible(true);
 		}
-		
+
 		// Handles drop target
 		var target = ((!mxEvent.isAltDown(evt) || mxEvent.isShiftDown(evt)) &&
 			!(currentStyleTarget != null && activeArrow == styleTarget)) ?
@@ -4470,10 +4470,10 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		{
 			target = graph.getDropTarget(cells, evt, target, true);
 		}
-		
+
 		return target;
 	});
-	
+
 	// Sets active drag source
 	var startDrag = dragSource.startDrag;
 
@@ -4490,7 +4490,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 	{
 		stopDrag.apply(this, arguments);
 		var elts = [roundSource, roundTarget, styleTarget, arrowUp, arrowRight, arrowDown, arrowLeft];
-		
+
 		for (var i = 0; i < elts.length; i++)
 		{
 			if (elts[i].parentNode != null)
@@ -4498,12 +4498,12 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 				elts[i].parentNode.removeChild(elts[i]);
 			}
 		}
-		
+
 		if (currentTargetState != null && currentStateHandle != null)
 		{
 			currentStateHandle.reset();
 		}
-		
+
 		sidebar.activeDragSource = null;
 		currentStateHandle = null;
 		currentTargetState = null;
@@ -4511,7 +4511,7 @@ Sidebar.prototype.createDragSource = function(elt, dropHandler, preview, cells, 
 		styleTargetParent = null;
 		activeArrow = null;
 	};
-	
+
 	return dragSource;
 };
 
@@ -4522,7 +4522,7 @@ Sidebar.prototype.itemClicked = function(cells, ds, evt, elt)
 {
 	var graph = this.editorUi.editor.graph;
 	graph.container.focus();
-	
+
 	// Alt+Click inserts and connects
 	if (mxEvent.isAltDown(evt) && graph.getSelectionCount() == 1)
 	{
@@ -4540,17 +4540,17 @@ Sidebar.prototype.itemClicked = function(cells, ds, evt, elt)
 			{
 				freeSourceEdge = i;
 			}
-			
+
 			if (firstVertex != null && freeSourceEdge != null)
 			{
 				break;
 			}
 		}
-		
+
 		var index = (freeSourceEdge == null) ? firstVertex : freeSourceEdge;
 		graph.setSelectionCells(this.dropAndConnect(graph.getSelectionCell(), cells,
 			(mxEvent.isMetaDown(evt) || mxEvent.isControlDown(evt)) ?
-			(mxEvent.isShiftDown(evt) ? mxConstants.DIRECTION_WEST : mxConstants.DIRECTION_NORTH) : 
+			(mxEvent.isShiftDown(evt) ? mxConstants.DIRECTION_WEST : mxConstants.DIRECTION_NORTH) :
 			(mxEvent.isShiftDown(evt) ? mxConstants.DIRECTION_EAST : mxConstants.DIRECTION_SOUTH),
 			index, evt, firstVertex, freeSourceEdge));
 		graph.scrollCellToVisible(graph.getSelectionCell());
@@ -4623,13 +4623,13 @@ Sidebar.prototype.addClickHandler = function(elt, ds, cells, clickFn)
 		{
 			op = '1';
 		}
-		
+
 		if (this.dragElement != null)
 		{
 			this.dragElement.style.display = 'none';
 		}
 	};
-	
+
 	ds.mouseMove = function(evt)
 	{
 		active = first != null && (Math.abs(first.x - mxEvent.getClientX(evt)) > tol ||
@@ -4640,10 +4640,10 @@ Sidebar.prototype.addClickHandler = function(elt, ds, cells, clickFn)
 		{
 			this.dragElement.style.display = '';
 		}
-		
+
 		oldMouseMove.apply(this, arguments);
 	};
-	
+
 	ds.mouseUp = function(evt)
 	{
 		try
@@ -4661,10 +4661,10 @@ Sidebar.prototype.addClickHandler = function(elt, ds, cells, clickFn)
 					sb.itemClicked(cells, ds, evt, elt);
 				}
 			}
-	
+
 			oldMouseUp.apply(ds, arguments);
 			first = null;
-			
+
 			// Blocks tooltips on this element after single click
 			sb.currentElt = elt;
 		}
@@ -4687,11 +4687,11 @@ Sidebar.prototype.createVertexTemplateEntry = function(style, width, height, val
 	}
 
 	tags = (tags != null && tags.length > 0) ? tags : ((title != null) ? title.toLowerCase() : '');
-	
+
 	return this.addEntry(tags, mxUtils.bind(this, function()
- 	{
- 		return this.createVertexTemplate(style, width, height, value, title, showLabel, showTitle);
- 	}));
+	{
+		return this.createVertexTemplate(style, width, height, value, title, showLabel, showTitle);
+	}));
 }
 
 /**
@@ -4722,14 +4722,14 @@ Sidebar.prototype.createVertexTemplateFromData = function(data, width, height, t
 
 		var model = new mxGraphModel();
 		codec.decode(doc.documentElement, model);
-		
+
 		cells = this.graph.cloneCells(model.root.getChildAt(0).children);
 	}
 	catch (e)
 	{
 		title = mxResources.get('error') + ': ' + e.message;
 	}
-	
+
 	return this.createVertexTemplateFromCells(cells, width, height, title, showLabel, showTitle,
 		allowCellsInserted, showTooltip);
 };
@@ -4748,17 +4748,17 @@ Sidebar.prototype.createVertexTemplateFromCells = function(cells, width, height,
 };
 
 /**
- * 
+ *
  */
 Sidebar.prototype.createEdgeTemplateEntry = function(style, width, height, value, title, showLabel,
 	tags, allowCellsInserted, showTooltip)
 {
 	tags = (tags != null && tags.length > 0) ? tags : title.toLowerCase();
-	
- 	return this.addEntry(tags, mxUtils.bind(this, function()
- 	{
- 		return this.createEdgeTemplate(style, width, height, value, title, showLabel, allowCellsInserted, showTooltip);
- 	}));
+
+	return this.addEntry(tags, mxUtils.bind(this, function()
+	{
+		return this.createEdgeTemplate(style, width, height, value, title, showLabel, allowCellsInserted, showTooltip);
+	}));
 };
 
 /**
@@ -4772,7 +4772,7 @@ Sidebar.prototype.createEdgeTemplate = function(style, width, height, value, tit
 	cell.geometry.setTerminalPoint(new mxPoint(width, 0), false);
 	cell.geometry.relative = true;
 	cell.edge = true;
-	
+
 	return this.createEdgeTemplateFromCells([cell], width, height, title, showLabel, allowCellsInserted, showTooltip);
 };
 
@@ -4812,10 +4812,10 @@ Sidebar.prototype.addPalette = function(id, title, expanded, onInit)
 {
 	var elt = this.createTitle(title);
 	this.appendChild(elt);
-	
+
 	var div = document.createElement('div');
 	div.className = 'geSidebar';
-	
+
 	// Disables built-in pan and zoom on touch devices
 	if (mxClient.IS_POINTER)
 	{
@@ -4831,19 +4831,19 @@ Sidebar.prototype.addPalette = function(id, title, expanded, onInit)
 	{
 		div.style.display = 'none';
 	}
-	
+
     this.addFoldingHandler(elt, div, onInit);
-	
+
 	var outer = document.createElement('div');
     outer.appendChild(div);
     this.appendChild(outer);
-    
+
     // Keeps references to the DOM nodes
     if (id != null)
     {
-    	this.palettes[id] = [elt, outer];
+	this.palettes[id] = [elt, outer];
     }
-    
+
     return div;
 };
 
@@ -4872,7 +4872,7 @@ Sidebar.prototype.addFoldingHandler = function(title, content, funct)
 				if (!initialized)
 				{
 					initialized = true;
-					
+
 					if (funct != null)
 					{
 						// Wait cursor does not show up on Mac
@@ -4880,14 +4880,14 @@ Sidebar.prototype.addFoldingHandler = function(title, content, funct)
 
 						// Captures child nodes
 						var children = [];
-						
+
 						for (var i = 0; i < title.children.length; i++)
 						{
 							children.push(title.children[i]);
 						}
 
 						title.innerHTML = mxResources.get('loading') + '...';
-						
+
 						window.setTimeout(mxUtils.bind(this, function()
 						{
 							this.setContentVisible(content, true);
@@ -4915,7 +4915,7 @@ Sidebar.prototype.addFoldingHandler = function(title, content, funct)
 				{
 					this.setContentVisible(content, true);
 				}
-				
+
 				title.style.backgroundImage = 'url(\'' + Editor.arrowDownImage + '\')';
 			}
 			else
@@ -4923,7 +4923,7 @@ Sidebar.prototype.addFoldingHandler = function(title, content, funct)
 				title.style.backgroundImage = 'url(\'' + Editor.arrowRightImage + '\')';
 				this.setContentVisible(content, false);
 			}
-			
+
 			mxEvent.consume(evt);
 		}
 	}));
@@ -4974,19 +4974,19 @@ Sidebar.prototype.setContentVisible = function(content, visible)
 Sidebar.prototype.removePalette = function(id)
 {
 	var elts = this.palettes[id];
-	
+
 	if (elts != null)
 	{
 		this.palettes[id] = null;
-		
+
 		for (var i = 0; i < elts.length; i++)
 		{
 			this.container.removeChild(elts[i]);
 		}
-		
+
 		return true;
 	}
-	
+
 	return false;
 };
 
@@ -4996,7 +4996,7 @@ Sidebar.prototype.removePalette = function(id)
 Sidebar.prototype.addImagePalette = function(id, title, prefix, postfix, items, titles, tags)
 {
 	var fns = [];
-	
+
 	for (var i = 0; i < items.length; i++)
 	{
 		(mxUtils.bind(this, function(item, title, tmpTags)
@@ -5007,7 +5007,7 @@ Sidebar.prototype.addImagePalette = function(id, title, prefix, postfix, items, 
 				var dot = item.lastIndexOf('.');
 				tmpTags = item.substring((slash >= 0) ? slash + 1 : 0, (dot >= 0) ? dot : item.length).replace(/[-_]/g, ' ');
 			}
-			
+
 			fns.push(this.createVertexTemplateEntry('image;html=1;image=' + prefix + item + postfix,
 				this.defaultImageWidth, this.defaultImageHeight, '', title, title != null, null, this.filterTags(tmpTags)));
 		}))(items[i], (titles != null) ? titles[i] : null, (tags != null) ? tags[items[i]] : null);
@@ -5022,19 +5022,19 @@ Sidebar.prototype.addImagePalette = function(id, title, prefix, postfix, items, 
 Sidebar.prototype.getTagsForStencil = function(packageName, stencilName, moreTags)
 {
 	var tags = packageName.split('.');
-	
+
 	for (var i = 1; i < tags.length; i++)
 	{
 		tags[i] = tags[i].replace(/_/g, ' ')
 	}
-	
+
 	tags.push(stencilName.replace(/_/g, ' '));
-	
+
 	if (moreTags != null)
 	{
 		tags.push(moreTags);
 	}
-	
+
 	return tags.slice(1, tags.length);
 };
 
@@ -5049,7 +5049,7 @@ Sidebar.prototype.addStencilPalette = function(id, title, stencilFile, style, ig
 	{
 		// LATER: Handle asynchronous loading dependency
 		var fns = [];
-		
+
 		if (customFns != null)
 		{
 			for (var i = 0; i < customFns.length; i++)
@@ -5069,13 +5069,13 @@ Sidebar.prototype.addStencilPalette = function(id, title, stencilFile, style, ig
 				{
 					tmp.push(tmpTags);
 				}
-				
+
 				fns.push(this.createVertexTemplateEntry('shape=' + packageName + stencilName.toLowerCase() + style,
 					Math.round(w * scale), Math.round(h * scale), '', stencilName.replace(/_/g, ' '), null, null,
 					this.filterTags(tmp.join(' '))));
 			}
 		}), true, true);
-	
+
 		this.addPaletteFunctions(id, title, false, fns);
 	}
 	else
@@ -5086,12 +5086,12 @@ Sidebar.prototype.addStencilPalette = function(id, title, stencilFile, style, ig
 			{
 				style = '';
 			}
-			
+
 			if (onInit != null)
 			{
 				onInit.call(this, content);
 			}
-			
+
 			if (customFns != null)
 			{
 				for (var i = 0; i < customFns.length; i++)
@@ -5123,7 +5123,7 @@ Sidebar.prototype.destroy = function()
 		{
 			this.graph.container.parentNode.removeChild(this.graph.container);
 		}
-		
+
 		this.graph.destroy();
 		this.graph = null;
 	}
@@ -5133,13 +5133,13 @@ Sidebar.prototype.destroy = function()
 		this.editorUi.editor.graph.removeListener(this.escapeListener);
 		this.escapeListener = null;
 	}
-	
+
 	if (this.refreshListener != null)
 	{
 		this.editorUi.removeListener(this.refreshListener);
 		this.refreshListener = null;
 	}
-	
+
 	if (this.pointerUpHandler != null)
 	{
 		mxEvent.removeListener(document, (mxClient.IS_POINTER) ? 'pointerup' : 'mouseup', this.pointerUpHandler);
@@ -5151,13 +5151,13 @@ Sidebar.prototype.destroy = function()
 		mxEvent.removeListener(document, (mxClient.IS_POINTER) ? 'pointerdown' : 'mousedown', this.pointerDownHandler);
 		this.pointerDownHandler = null;
 	}
-	
+
 	if (this.pointerMoveHandler != null)
 	{
 		mxEvent.removeListener(document, (mxClient.IS_POINTER) ? 'pointermove' : 'mousemove', this.pointerMoveHandler);
 		this.pointerMoveHandler = null;
 	}
-	
+
 	if (this.pointerOutHandler != null)
 	{
 		mxEvent.removeListener(document, (mxClient.IS_POINTER) ? 'pointerout' : 'mouseout', this.pointerOutHandler);

@@ -14,7 +14,7 @@ try
 		write(text);
 		document.getElementById('content').appendChild(document.createElement('br'));
 	};
-	
+
 	writeln('');
 	write('Clearing Cached version ' + EditorUi.VERSION + '...');
 
@@ -35,7 +35,7 @@ try
 			{
 				writeln('OK');
 			}
-			
+
 			writeln('');
 			var link = document.createElement('button');
 			link.style.margin = '4px';

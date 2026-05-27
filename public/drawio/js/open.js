@@ -10,7 +10,7 @@ function handleSubmit()
 		window.parent.openFile.setConsumer(null);
 		window.parent.open(window.parent.baseUrl);
 	}
-	
+
 	// NOTE: File is loaded via JS injection into the iframe, which in turn sets the
 	// file contents in the parent window. The new window asks its opener if any file
 	// contents are available or waits for the contents to become available.
@@ -30,7 +30,7 @@ function fileChanged()
 {
 	var form = window.openForm || document.getElementById('openForm');
 	var openButton = document.getElementById('openButton');
-	
+
 	if (form.upfile.value.length > 0)
 	{
 		openButton.removeAttribute('disabled');
@@ -38,7 +38,7 @@ function fileChanged()
 	else
 	{
 		openButton.setAttribute('disabled', 'disabled');
-	}		
+	}
 };
 
 function main()
@@ -68,7 +68,7 @@ function main()
 					{
 						return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
 					});
-					
+
 					var table = document.createElement('table');
 					var hrow = document.createElement('tr');
 					hrow.style.backgroundColor = (darkMode) ? '#000' : '#D6D6D6';
@@ -96,18 +96,18 @@ function main()
 					for (var i = 0; i < filesInfo.length; i++)
 					{
 						var fileInfo = filesInfo[i];
-						
+
 						if (fileInfo.title.length > 0)
 						{
 							var row = document.createElement('tr');
 							row.style.color = (darkMode) ? '#cccccc' : '';
 							table.appendChild(row);
-							
+
 							if (i & 1 == 1)
 							{
 								row.style.backgroundColor = (darkMode) ? '#000' : '#E6E6E6';
 							}
-								
+
 							var nameTd = document.createElement('td');
 							row.appendChild(nameTd);
 							var link = document.createElement('a');
@@ -115,22 +115,22 @@ function main()
 							window.parent.mxUtils.write(link, fileInfo.title);
 							link.style.cursor = 'pointer';
 							nameTd.appendChild(link);
-							
+
 							var modifiedTd = document.createElement('td');
 							row.appendChild(modifiedTd);
 							var str = window.parent.EditorUi.prototype.timeSince(new Date(fileInfo.lastModified));
-							
+
 							if (str == null)
 							{
 								str = window.parent.mxResources.get('lessThanAMinute');
 							}
-							
+
 							window.parent.mxUtils.write(modifiedTd, window.parent.mxResources.get('timeAgo', [str]));
-							
+
 							var sizeTd = document.createElement('td');
 							row.appendChild(sizeTd);
 							window.parent.mxUtils.write(sizeTd, window.parent.EditorUi.prototype.formatFileSize(fileInfo.size));
-							
+
 							var ctrlTd = document.createElement('td');
 							row.appendChild(ctrlTd);
 							ctrlTd.style.textAlign = 'center';
@@ -141,7 +141,7 @@ function main()
 							img.style.width = '18px';
 							img.setAttribute('title', window.parent.mxResources.get('delete'));
 							ctrlTd.appendChild(img);
-							
+
 							if (darkMode)
 							{
 								img.style.filter = 'invert(100%)';
@@ -155,12 +155,12 @@ function main()
 									{
 										window.parent.deleteBrowserFile(k, function()
 										{
-											window.location.reload();											
+											window.location.reload();
 										});
 									}
 								};
 							})(fileInfo.title));
-		
+
 							window.parent.mxEvent.addListener(link, 'click', (function(k)
 							{
 								return function()
@@ -179,7 +179,7 @@ function main()
 												{
 													of.setData(data, k);
 												});
-											}							
+											}
 										}, function()
 										{
 											//TODO add error
@@ -202,21 +202,21 @@ function main()
 							})(fileInfo.title));
 						}
 					}
-					
+
 					div.appendChild(table);
 				}
-				
+
 				var closeButton = window.parent.mxUtils.button(window.parent.mxResources.get('close'), function()
 				{
 					hideWindow(true);
 				});
-				
+
 				closeButton.className = 'geBtn';
 				closeButton.style.position = 'fixed';
 				closeButton.style.bottom = '0px';
 				closeButton.style.right = '0px';
 				div.appendChild(closeButton);
-				
+
 				document.body.appendChild(div);
 			}
 		});

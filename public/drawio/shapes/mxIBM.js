@@ -27,36 +27,36 @@ mxShapeIBMBox.prototype.cst = {
 };
 
 mxShapeIBMBox.prototype.customProperties = [
-	{name: 'prType', dispName: 'Box Type', defVal: 'cloud', type: 'enum', 
-		enumList: [{val: 'cloud', dispName: 'IBM Cloud'}, 
-				   {val: 'vpc', dispName: 'VPC'}, 
-				   {val: 'region', dispName: 'Region'}, 
-				   {val: 'zone', dispName: 'Zone'}, 
-				   {val: 'subnet', dispName: 'Subnet ACL'}, 
-				   {val: 'public', dispName: 'Public Network'}, 
-				   {val: 'enterprise', dispName: 'Enterprise Network'}, 
+	{name: 'prType', dispName: 'Box Type', defVal: 'cloud', type: 'enum',
+		enumList: [{val: 'cloud', dispName: 'IBM Cloud'},
+				   {val: 'vpc', dispName: 'VPC'},
+				   {val: 'region', dispName: 'Region'},
+				   {val: 'zone', dispName: 'Zone'},
+				   {val: 'subnet', dispName: 'Subnet ACL'},
+				   {val: 'public', dispName: 'Public Network'},
+				   {val: 'enterprise', dispName: 'Enterprise Network'},
 				   {val: 'classic', dispName: 'Classic Infrastructure'}]}
 ];
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeIBMBox.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	c.translate(x, y);
-	
+
 	c.begin();
 	c.rect(0,0, w, h);
 	c.fillAndStroke();
-	
+
 	var strokeColor = mxUtils.getValue(this.state.style, 'strokeColor', 'none');
 	c.setFillColor(strokeColor);
 	c.setStrokeColor('none');
-	
+
 	var prType = mxUtils.getValue(this.state.style, 'prType', '');
-	
+
 	switch(prType)
 	{
 		case 'cloud':

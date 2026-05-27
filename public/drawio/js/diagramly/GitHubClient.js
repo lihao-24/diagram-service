@@ -49,7 +49,7 @@ GitHubClient.prototype.authToken = 'token';
 
 GitHubClient.prototype.setToken = function(token)
 {
-	_token = token;	
+	_token = token;
 };
 
 /**
@@ -58,25 +58,25 @@ GitHubClient.prototype.setToken = function(token)
 GitHubClient.prototype.updateUser = function(success, error, failOnAuth)
 {
 	var acceptResponse = true;
-	
+
 	var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 	{
 		acceptResponse = false;
 		error({code: App.ERROR_TIMEOUT, message: mxResources.get('timeout')});
 	}), this.ui.timeout);
-	
+
 	var userReq = new mxXmlRequest(this.baseUrl + '/user', null, 'GET');
 	var temp = this.authToken + ' ' +  _token;
-	
+
 	userReq.setRequestHeaders = function(request, params)
 	{
 		request.setRequestHeader('Authorization', temp);
 	};
-	
+
 	userReq.send(mxUtils.bind(this, function()
 	{
 		window.clearTimeout(timeoutThread);
-		
+
 		if (acceptResponse)
 		{
 			if (userReq.getStatus() === 401)
@@ -84,7 +84,7 @@ GitHubClient.prototype.updateUser = function(success, error, failOnAuth)
 				if (!failOnAuth)
 				{
 					this.logout();
-					
+
 					this.authenticate(mxUtils.bind(this, function()
 					{
 						this.updateUser(success, error, true);
@@ -124,7 +124,7 @@ GitHubClient.prototype.createUser = function(userInfo)
 GitHubClient.prototype.authenticate = function(success, error)
 {
 	var req = new mxXmlRequest(this.redirectUri + '?getState=1', null, 'GET');
-	
+
 	req.send(mxUtils.bind(this, function(req)
 	{
 		if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -145,13 +145,13 @@ GitHubClient.prototype.authenticateStep2 = function(state, success, error)
 		var auth = mxUtils.bind(this, function()
 		{
 			var acceptAuthResponse = true;
-			
+
 			var authRemembered = this.getPersistentToken(true);
-			
+
 			if (authRemembered != null)
 			{
 				var req = new mxXmlRequest(this.redirectUri + '?state=' + encodeURIComponent('cId=' + this.clientId + '&domain=' + window.location.host + '&token=' + state), null, 'GET'); //To identify which app/domain is used
-				
+
 				req.send(mxUtils.bind(this, function(req)
 				{
 					if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -167,7 +167,7 @@ GitHubClient.prototype.authenticateStep2 = function(state, success, error)
 							error({message: mxResources.get('authFailed'), retry: auth});
 						}
 					}
-					else 
+					else
 					{
 						this.clearPersistentToken();
 						this.setUser(null);
@@ -189,10 +189,10 @@ GitHubClient.prototype.authenticateStep2 = function(state, success, error)
 				this.ui.showAuthDialog(this, true, mxUtils.bind(this, function(remember, authSuccess)
 				{
 					var win = window.open(this.baseHostUrl + '/login/oauth/authorize?client_id=' +
-						this.clientId +  
+						this.clientId +
 						'&state=' + encodeURIComponent('cId=' + this.clientId + //To identify which app/domain is used
 							'&domain=' + window.location.host + '&token=' + state), 'ghauth');
-					
+
 					if (win != null)
 					{
 						window.onGitHubCallback = mxUtils.bind(this, function(newAuthInfo, authWindow)
@@ -201,7 +201,7 @@ GitHubClient.prototype.authenticateStep2 = function(state, success, error)
 							{
 								window.onGitHubCallback = null;
 								acceptAuthResponse = false;
-								
+
 								if (newAuthInfo == null)
 								{
 									error({message: mxResources.get('accessDenied'), retry: auth});
@@ -212,17 +212,17 @@ GitHubClient.prototype.authenticateStep2 = function(state, success, error)
 									{
 										authSuccess();
 									}
-									
+
 									_token = newAuthInfo.access_token;
 									this.setUser(null);
-									
+
 									if (remember)
 									{
 										this.setPersistentToken('remembered');
 									}
-									
+
 									success();
-									
+
 									if (authWindow != null)
 									{
 										authWindow.close();
@@ -250,7 +250,7 @@ GitHubClient.prototype.authenticateStep2 = function(state, success, error)
 				}));
 			}
 		});
-		
+
 		auth();
 	}
 	else
@@ -267,7 +267,7 @@ GitHubClient.prototype.getErrorMessage = function(req, defaultText)
 	try
 	{
 		var temp = JSON.parse(req.getText());
-		
+
 		if (temp != null && temp.message != null)
 		{
 			defaultText = temp.message;
@@ -277,7 +277,7 @@ GitHubClient.prototype.getErrorMessage = function(req, defaultText)
 	{
 		// ignore
 	}
-	
+
 	return defaultText;
 };
 
@@ -306,20 +306,20 @@ GitHubClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 	var doExecute = mxUtils.bind(this, function(failOnAuth)
 	{
 		var acceptResponse = true;
-		
+
 		var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 		{
 			acceptResponse = false;
 			error({code: App.ERROR_TIMEOUT, retry: fn});
 		}), this.ui.timeout);
-		
+
 		var temp = this.authToken + ' ' + _token;
-		
+
 		req.setRequestHeaders = function(request, params)
 		{
 			request.setRequestHeader('Authorization', temp);
 		};
-		
+
 		req.send(mxUtils.bind(this, function()
 		{
 			window.clearTimeout(timeoutThread);
@@ -339,7 +339,7 @@ GitHubClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 					error({name: 'AbortError'});
 				}));
 			});
-			
+
 			if (acceptResponse)
 			{
 				if ((req.getStatus() >= 200 && req.getStatus() <= 299) ||
@@ -370,7 +370,7 @@ GitHubClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 				else if (req.getStatus() === 403)
 				{
 					var tooLarge = false;
-					
+
 					try
 					{
 						var temp = JSON.parse(req.getText());
@@ -418,7 +418,7 @@ GitHubClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 		}), mxUtils.bind(this, function(err)
 		{
 			window.clearTimeout(timeoutThread);
-				    	
+
 			if (acceptResponse)
 			{
 				error(err);
@@ -471,7 +471,7 @@ GitHubClient.prototype.getSha = function(org, repo, path, ref, success, error, r
 	var rnd = '&t=' + new Date().getTime();
 	var req = new mxXmlRequest(this.baseUrl + '/repos/' + org + '/' + repo +
 		'/contents/' + path + '?ref=' + ref + rnd, null, 'HEAD');
-	
+
 	this.executeRequest(req, mxUtils.bind(this, function(req)
 	{
 		try
@@ -491,14 +491,14 @@ GitHubClient.prototype.getSha = function(org, repo, path, ref, success, error, r
 GitHubClient.prototype.getFile = function(path, success, error, asLibrary, checkExists)
 {
 	asLibrary = (asLibrary != null) ? asLibrary : false;
-	
+
 	var tokens = path.split('/');
 	var org = tokens[0];
 	var repo = tokens[1];
 	var ref = tokens[2];
 	path = tokens.slice(3, tokens.length).join('/');
 	var binary = /\.png$/i.test(path);
-	
+
 	// Handles .vsdx, Gliffy and PNG+XML files by creating a temporary file
 	if (!checkExists && (/\.v(dx|sdx?)$/i.test(path) || /\.gliffy$/i.test(path) ||
 		/\.pdf$/i.test(path) || (!Editor.useCanvasForExport && binary)))
@@ -524,7 +524,7 @@ GitHubClient.prototype.getFile = function(path, success, error, asLibrary, check
 		var rnd = '&t=' + new Date().getTime();
 		var req = new mxXmlRequest(this.baseUrl + '/repos/' + org + '/' + repo +
 			'/contents/' + path + '?ref=' + ref + rnd, null, 'GET');
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			try
@@ -539,7 +539,7 @@ GitHubClient.prototype.getFile = function(path, success, error, asLibrary, check
 					this.executeRequest(contentReq, mxUtils.bind(this, function(contentReq)
 					{
 						var contentObject = JSON.parse(contentReq.getText());
-						
+
 						if (contentObject.content != '')
 						{
 							obj.content = contentObject.content;
@@ -568,7 +568,7 @@ GitHubClient.prototype.getFile = function(path, success, error, asLibrary, check
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -578,7 +578,7 @@ GitHubClient.prototype.createGitHubFile = function(org, repo, ref, data, asLibra
 		'path': data.path, 'sha': data.sha, 'html_url': data.html_url,
 		'download_url': data.download_url};
 	var content = data.content;
-	
+
 	if (data.encoding === 'base64')
 	{
 		if (/\.jpe?g$/i.test(data.name))
@@ -594,7 +594,7 @@ GitHubClient.prototype.createGitHubFile = function(org, repo, ref, data, asLibra
 			if (/\.png$/i.test(data.name))
 			{
 				var xml = this.ui.extractGraphModelFromPng(content);
-				
+
 				if (xml != null && xml.length > 0)
 				{
 					content = xml;
@@ -610,13 +610,13 @@ GitHubClient.prototype.createGitHubFile = function(org, repo, ref, data, asLibra
 			}
 		}
 	}
-	
+
 	return (asLibrary) ? new GitHubLibrary(this.ui, content, meta) : new GitHubFile(this.ui, content, meta);
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -627,7 +627,7 @@ GitHubClient.prototype.insertLibrary = function(filename, data, success, error, 
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -645,7 +645,7 @@ GitHubClient.prototype.insertFile = function(filename, data, success, error, asL
 	{
 		path = path + '/';
 	}
-	
+
 	path = path + filename;
 
 	this.checkExists(org + '/' + repo + '/' + ref + '/' + path, true, mxUtils.bind(this, function(checked, sha)
@@ -664,7 +664,7 @@ GitHubClient.prototype.insertFile = function(filename, data, success, error, asL
 				{
 					data = Base64.encode(data);
 				}
-				
+
 				this.showCommitDialog(filename, true, mxUtils.bind(this, function(message)
 				{
 					this.writeFile(org, repo, ref, path, message, data, sha, mxUtils.bind(this, function(req)
@@ -690,13 +690,13 @@ GitHubClient.prototype.insertFile = function(filename, data, success, error, asL
 };
 
 /**
- * 
+ *
  */
 GitHubClient.prototype.showCommitDialog = function(filename, isNew, success, cancel)
 {
 	// Pauses spinner while commit message dialog is shown
 	var resume = this.ui.spinner.pause();
-	
+
 	var dlg = new FilenameDialog(this.ui, mxResources.get((isNew) ? 'addedFile' : 'updateFile',
 		[filename]), mxResources.get('ok'), mxUtils.bind(this, function(message)
 	{
@@ -714,7 +714,7 @@ GitHubClient.prototype.showCommitDialog = function(filename, isNew, success, can
 };
 
 /**
- * 
+ *
  */
 GitHubClient.prototype.writeFile = function(org, repo, ref, path, message, data, sha, success, error)
 {
@@ -732,15 +732,15 @@ GitHubClient.prototype.writeFile = function(org, repo, ref, path, message, data,
 			message: message,
 			content: data
 		};
-		
+
 		if (sha != null)
 		{
 			entity.sha = sha;
 		}
-		
+
 		var req = new mxXmlRequest(this.baseUrl + '/repos/' + org + '/' + repo +
 			'/contents/' + path, JSON.stringify(entity), 'PUT');
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			success(req);
@@ -751,7 +751,7 @@ GitHubClient.prototype.writeFile = function(org, repo, ref, path, message, data,
 				err.helpLink = this.baseHostUrl + '/settings/connections/applications/' + this.clientId;
 				err.code = null;
 			}
-			
+
 			error(err);
 		}));
 	}
@@ -759,7 +759,7 @@ GitHubClient.prototype.writeFile = function(org, repo, ref, path, message, data,
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -770,13 +770,13 @@ GitHubClient.prototype.checkExists = function(path, askReplace, fn)
 	var repo = tokens[1];
 	var ref = tokens[2];
 	path = tokens.slice(3, tokens.length).join('/');
-	
+
 	this.getSha(org, repo, path, ref, mxUtils.bind(this, function(sha)
 	{
 		if (askReplace)
 		{
 			var resume = this.ui.spinner.pause();
-			
+
 			this.ui.confirm(mxResources.get('replaceIt', [path]), function()
 			{
 				resume();
@@ -790,10 +790,10 @@ GitHubClient.prototype.checkExists = function(path, askReplace, fn)
 		else
 		{
 			this.ui.spinner.stop();
-			
+
 			this.ui.showError(mxResources.get('error'), mxResources.get('fileExists'), mxResources.get('ok'), function()
 			{
-				fn(false);						
+				fn(false);
 			});
 		}
 	}), mxUtils.bind(this, function(err)
@@ -804,7 +804,7 @@ GitHubClient.prototype.checkExists = function(path, askReplace, fn)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -814,7 +814,7 @@ GitHubClient.prototype.saveFile = function(file, success, error, overwrite, mess
 	var repo = file.meta.repo;
 	var ref = file.meta.ref;
 	var path = file.meta.path;
-	
+
 	var fn = mxUtils.bind(this, function(sha, data)
 	{
 		this.writeFile(org, repo, ref, path, message, data, sha,
@@ -827,13 +827,13 @@ GitHubClient.prototype.saveFile = function(file, success, error, overwrite, mess
 			error(err);
 		}));
 	});
-	
+
 	var fn2 = mxUtils.bind(this, function()
 	{
 		if (Editor.useCanvasForExport && /(\.png)$/i.test(path))
 		{
 			var p = this.ui.getPngFileProperties(this.ui.fileNode);
-			
+
 			this.ui.getEmbeddedPng(mxUtils.bind(this, function(data)
 			{
 				fn(file.meta.sha, data);
@@ -845,7 +845,7 @@ GitHubClient.prototype.saveFile = function(file, success, error, overwrite, mess
 			fn(file.meta.sha, Base64.encode(file.getData()));
 		}
 	});
-	
+
 	if (overwrite)
 	{
 		this.getSha(org, repo, path, ref, mxUtils.bind(this, function(sha)
@@ -885,12 +885,12 @@ GitHubClient.prototype.pickFile = function(fn)
 	{
 		this.ui.loadFile('H' + encodeURIComponent(path));
 	});
-	
+
 	this.showGitHubDialog(true, fn);
 };
 
 /**
- * 
+ *
  */
 GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesError)
 {
@@ -898,7 +898,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 	var repo = null;
 	var ref = null;
 	var path = null;
-	
+
 	var content = document.createElement('div');
 	content.style.whiteSpace = 'nowrap';
 	content.style.overflow = 'hidden';
@@ -929,14 +929,14 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 	div.style.lineHeight = '1.2em';
 	div.style.height = '290px';
 	content.appendChild(div);
-	
+
 	var listItem = document.createElement('div');
 	listItem.style.textOverflow = 'ellipsis';
 	listItem.style.boxSizing = 'border-box';
 	listItem.style.overflow = 'hidden';
 	listItem.style.padding = '4px';
 	listItem.style.width = '100%';
-	
+
 	var dlg = new CustomDialog(this.ui, content, mxUtils.bind(this, function()
 		{
 			fn(org + '/' + repo + '/' + encodeURIComponent(ref) + '/' + path);
@@ -953,7 +953,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 	{
 		dlg.okButton.parentNode.removeChild(dlg.okButton);
 	}
-	
+
 	var createLink = mxUtils.bind(this, function(label, exec, padding, underline)
 	{
 		var link = document.createElement('a');
@@ -961,35 +961,35 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 		link.style.cursor = 'pointer';
 		mxUtils.write(link,  label);
 		mxEvent.addListener(link, 'click', exec);
-		
+
 		if (underline)
 		{
 			link.style.textDecoration = 'underline';
 		}
-		
+
 		if (padding != null)
 		{
 			var temp = listItem.cloneNode();
 			temp.style.padding = padding;
 			temp.appendChild(link);
-			
+
 			link = temp;
 		}
-		
+
 		return link;
 	});
-	
+
 	var updatePathInfo = mxUtils.bind(this, function(hideRef)
 	{
 		var pathInfo = document.createElement('div');
 		pathInfo.style.marginBottom = '8px';
-		
+
 		pathInfo.appendChild(createLink(org + '/' + repo, mxUtils.bind(this, function()
 		{
 			path = null;
 			selectRepo();
 		}), null, true));
-		
+
 		if (!hideRef)
 		{
 			mxUtils.write(pathInfo, ' / ');
@@ -999,11 +999,11 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 				selectRef();
 			}), null, true));
 		}
-		
+
 		if (path != null && path.length > 0)
 		{
 			var tokens = path.split('/');
-			
+
 			for (var i = 0; i < tokens.length; i++)
 			{
 				(function(index)
@@ -1017,24 +1017,24 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 				})(i);
 			}
 		}
-		
+
 		div.appendChild(pathInfo);
 	});
-	
+
 	var error = mxUtils.bind(this, function(err)
 	{
-		// Pass a dummy notFoundMessage to bypass special handling 
+		// Pass a dummy notFoundMessage to bypass special handling
 		this.ui.handleError(err, null, mxUtils.bind(this, function()
 		{
 			this.ui.spinner.stop();
-			
+
 			if (this.getUser() != null)
 			{
 				org = null;
 				repo = null;
 				ref = null;
 				path = null;
-				
+
 				selectRepo();
 			}
 			else
@@ -1043,7 +1043,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 			}
 		}), null, {});
 	});
-	
+
 	// Adds paging for repos, branches and files (files limited to 1000 by API)
 	var nextPageDiv = null;
 	var scrollFn = null;
@@ -1056,46 +1056,46 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 			div.innerText = '';
 			page = 1;
 		}
-		
+
 		var req = new mxXmlRequest(this.baseUrl + '/repos/' + org + '/' + repo +
 				'/contents/' + path + '?ref=' + encodeURIComponent(ref) +
 				'&per_page=' + pageSize + '&page=' + page, null, 'GET');
 		this.ui.spinner.spin(div, mxResources.get('loading'));
 		dlg.okButton.removeAttribute('disabled');
-		
+
 		if (scrollFn != null)
 		{
 			mxEvent.removeListener(div, 'scroll', scrollFn);
 			scrollFn = null;
 		}
-		
+
 		if (nextPageDiv != null && nextPageDiv.parentNode != null)
 		{
 			nextPageDiv.parentNode.removeChild(nextPageDiv);
 		}
-		
+
 		nextPageDiv = document.createElement('a');
 		nextPageDiv.style.display = 'block';
 		nextPageDiv.style.cursor = 'pointer';
 		mxUtils.write(nextPageDiv, mxResources.get('more') + '...');
-		
+
 		var nextPage = mxUtils.bind(this, function()
 		{
 			selectFile(page + 1);
 		});
-		
+
 		mxEvent.addListener(nextPageDiv, 'click', nextPage);
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			this.ui.tryAndHandle(mxUtils.bind(this, function()
 			{
 				this.ui.spinner.stop();
-				
+
 				if (page == 1)
 				{
 					updatePathInfo();
-					
+
 					div.appendChild(createLink('../ [Up]', mxUtils.bind(this, function()
 					{
 						if (path == '')
@@ -1113,7 +1113,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 				}
 
 				var files = JSON.parse(req.getText());
-				
+
 				if (files == null || files.length == 0)
 				{
 					if (!hideNoFilesError)
@@ -1126,7 +1126,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 				{
 					var gray = true;
 					var count = 0;
-					
+
 					var listFiles = mxUtils.bind(this, function(showFolders)
 					{
 						for (var i = 0; i < files.length; i++)
@@ -1147,7 +1147,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 									typeImg.style.marginTop = '-4px';
 									typeImg.width = 20;
 									temp.appendChild(typeImg);
-									
+
 									temp.appendChild(createLink(file.name + ((file.type == 'dir') ? '/' : ''), mxUtils.bind(this, function()
 									{
 										if (file.type == 'dir')
@@ -1161,26 +1161,26 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 											fn(org + '/' + repo + '/' + encodeURIComponent(ref) + '/' + file.path);
 										}
 									})));
-									
+
 									div.appendChild(temp);
 									count++;
 								}
 							}))(files[i], i);
 						}
 					});
-					
+
 					listFiles(true);
-					
+
 					if (showFiles)
 					{
 						listFiles(false);
 					}
-					
+
 					// LATER: Paging not supported for contents in GitHub
 					// if (count == pageSize)
 					// {
 					// 	div.appendChild(nextPageDiv);
-						
+
 					// 	scrollFn = function()
 					// 	{
 					// 		if (div.scrollTop >= div.scrollHeight - div.offsetHeight)
@@ -1188,7 +1188,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 					// 			nextPage();
 					// 		}
 					// 	};
-						
+
 					// 	mxEvent.addListener(div, 'scroll', scrollFn);
 					// }
 				}
@@ -1203,45 +1203,45 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 			div.innerText = '';
 			page = 1;
 		}
-		
+
 		var req = new mxXmlRequest(this.baseUrl + '/repos/' + org + '/' + repo +
 			'/branches?per_page=' + pageSize + '&page=' + page, null, 'GET');
 		dlg.okButton.setAttribute('disabled', 'disabled');
 		this.ui.spinner.spin(div, mxResources.get('loading'));
-		
+
 		if (scrollFn != null)
 		{
 			mxEvent.removeListener(div, 'scroll', scrollFn);
 			scrollFn = null;
 		}
-		
+
 		if (nextPageDiv != null && nextPageDiv.parentNode != null)
 		{
 			nextPageDiv.parentNode.removeChild(nextPageDiv);
 		}
-		
+
 		nextPageDiv = document.createElement('a');
 		nextPageDiv.style.display = 'block';
 		nextPageDiv.style.cursor = 'pointer';
 		mxUtils.write(nextPageDiv, mxResources.get('more') + '...');
-		
+
 		var nextPage = mxUtils.bind(this, function()
 		{
 			selectRef(page + 1);
 		});
-		
+
 		mxEvent.addListener(nextPageDiv, 'click', nextPage);
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			this.ui.tryAndHandle(mxUtils.bind(this, function()
 			{
 				this.ui.spinner.stop();
-				
+
 				if (page == 1)
 				{
 					updatePathInfo(true);
-					
+
 					div.appendChild(createLink('../ [Up]', mxUtils.bind(this, function()
 					{
 						path = null;
@@ -1250,7 +1250,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 				}
 
 				var branches = JSON.parse(req.getText());
-				
+
 				if (branches == null || branches.length == 0)
 				{
 					mxUtils.br(div);
@@ -1271,22 +1271,22 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 							var temp = listItem.cloneNode();
 							temp.style.backgroundColor = (idx % 2 == 0) ?
 								((Editor.isDarkMode()) ? '#000000' : '#eeeeee') : '';
-							
+
 							temp.appendChild(createLink(branch.name, mxUtils.bind(this, function()
 							{
 								ref = branch.name;
 								path = '';
 								selectFile();
 							})));
-							
+
 							div.appendChild(temp);
 						}))(branches[i], i);
 					}
-					
+
 					if (branches.length == pageSize)
 					{
 						div.appendChild(nextPageDiv);
-						
+
 						scrollFn = function()
 						{
 							if (div.scrollTop >= div.scrollHeight - div.offsetHeight)
@@ -1294,7 +1294,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 								nextPage();
 							}
 						};
-						
+
 						mxEvent.addListener(div, 'scroll', scrollFn);
 					}
 				}
@@ -1309,41 +1309,41 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 			div.innerText = '';
 			page = 1;
 		}
-		
+
 		var req = new mxXmlRequest(this.baseUrl + '/user/repos?per_page=' +
 			pageSize + '&page=' + page, null, 'GET');
 		dlg.okButton.setAttribute('disabled', 'disabled');
 		this.ui.spinner.spin(div, mxResources.get('loading'));
-		
+
 		if (scrollFn != null)
 		{
 			mxEvent.removeListener(div, 'scroll', scrollFn);
 		}
-		
+
 		if (nextPageDiv != null && nextPageDiv.parentNode != null)
 		{
 			nextPageDiv.parentNode.removeChild(nextPageDiv);
 		}
-		
+
 		nextPageDiv = document.createElement('a');
 		nextPageDiv.style.display = 'block';
 		nextPageDiv.style.cursor = 'pointer';
 		mxUtils.write(nextPageDiv, mxResources.get('more') + '...');
-		
+
 		var nextPage = mxUtils.bind(this, function()
 		{
 			selectRepo(page + 1);
 		});
-		
+
 		mxEvent.addListener(nextPageDiv, 'click', nextPage);
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			this.ui.tryAndHandle(mxUtils.bind(this, function()
 			{
 				this.ui.spinner.stop();
 				var repos = JSON.parse(req.getText());
-				
+
 				if (repos == null || repos.length == 0)
 				{
 					mxUtils.br(div);
@@ -1360,25 +1360,25 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 								if (value != null)
 								{
 									var tokens = value.split('/');
-									
+
 									if (tokens.length > 1)
 									{
 										var tmpOrg = tokens[0];
 										var tmpRepo = tokens[1];
-		
+
 										if (tokens.length < 3)
 										{
 											org = tmpOrg;
 											repo = tmpRepo;
 											ref = null;
 											path = null;
-											
+
 											selectRef();
 										}
 										else if (this.ui.spinner.spin(div, mxResources.get('loading')))
 										{
 											var tmpRef = encodeURIComponent(tokens.slice(2, tokens.length).join('/'));
-											
+
 											this.getFile(tmpOrg + '/' + tmpRepo + '/' + tmpRef, mxUtils.bind(this, function(file)
 											{
 												this.ui.spinner.stop();
@@ -1386,7 +1386,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 												repo = file.meta.repo;
 												ref = decodeURIComponent(file.meta.ref);
 												path = '';
-												
+
 												selectFile();
 											}), mxUtils.bind(this, function(err)
 											{
@@ -1405,11 +1405,11 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 							this.ui.showDialog(dlg.container, 300, 80, true, false);
 							dlg.init();
 						})));
-						
+
 						mxUtils.br(div);
 						mxUtils.br(div);
 					}
-					
+
 					for (var i = 0; i < repos.length; i++)
 					{
 						(mxUtils.bind(this, function(repository, idx)
@@ -1417,16 +1417,16 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 							var temp = listItem.cloneNode();
 							temp.style.backgroundColor = (idx % 2 == 0) ?
 								((Editor.isDarkMode()) ? '#000000' : '#eeeeee') : '';
-							
+
 							temp.appendChild(createLink(repository.full_name, mxUtils.bind(this, function()
 							{
 								org = repository.owner.login;
 								repo = repository.name;
 								path = '';
-		
+
 								selectRef(null, true);
 							})));
-							
+
 							div.appendChild(temp);
 						}))(repos[i], i);
 					}
@@ -1435,7 +1435,7 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 				if (repos.length == pageSize)
 				{
 					div.appendChild(nextPageDiv);
-					
+
 					scrollFn = function()
 					{
 						if (div.scrollTop >= div.scrollHeight - div.offsetHeight)
@@ -1443,13 +1443,13 @@ GitHubClient.prototype.showGitHubDialog = function(showFiles, fn, hideNoFilesErr
 							nextPage();
 						}
 					};
-					
+
 					mxEvent.addListener(div, 'scroll', scrollFn);
 				}
 			}));
 		}), error);
 	});
-	
+
 	selectRepo();
 };
 

@@ -324,10 +324,10 @@ mxWebColaAdaptor.prototype.graphToLayout = function(graph, movableVertices)
   var cells = model.cells;
   var view = graph.getView();
   var cellSpacing = 20;
-  
+
   // Ignores cells that have no states
   var tmp = {};
-  
+
   for (var id in cells)
   {
 	  if (view.getState(cells[id]) != null)
@@ -335,9 +335,9 @@ mxWebColaAdaptor.prototype.graphToLayout = function(graph, movableVertices)
 		  tmp[id] = cells[id];
 	  }
   }
-  
+
   cells = tmp;
-  
+
   var nodeCells = {};
   var linkCells = {};
   var cellIds = {};
@@ -502,7 +502,7 @@ mxWebColaAdaptor.prototype.createLink = function(sourceId, targetId, cellIds)
  * @param sourceId ID of the edge's source vertex cell
  * @param targetId ID of the edge's target vertex cell
  * @param cellIds cell ID to WebCola's node ID mapping
- * @returns a WebCola link corresponding to the edge [sourceId, targetId] 
+ * @returns a WebCola link corresponding to the edge [sourceId, targetId]
  * in WebCola node IDs
  */
 {
@@ -522,40 +522,40 @@ mxWebColaAdaptor.prototype.computeVertexDegrees = function()
 {
   var model = this.graph.getModel();
   var cells = model.cells;
-  
+
   // compute individual vertex degrees
   for (var id in cells)
   {
     var cell = cells[id];
     if (cell.isEdge() && cell.source != null && cell.target != null)
     {
-    	  // scan all edges, ignore other types
-    	  var sourceId = cell.source.id;
-    	  var targetId = cell.target.id;
-    	  var source = cells[sourceId];
-    	  var target = cells[targetId];
-    	  
-    	  if (sourceId == targetId)
-      {
-    		 // self-loops are irrelevant
-         continue;    		  
-    	  }
-    	  
-    	  var sourceDegree = this.vertexDegrees.get(source);
-    	  if (typeof sourceDegree == "undefined")
-      {
-    		sourceDegree = 0;
-      }
-    	  sourceDegree++;
-    	  this.vertexDegrees.put(source, sourceDegree);
+	  // scan all edges, ignore other types
+	  var sourceId = cell.source.id;
+	  var targetId = cell.target.id;
+	  var source = cells[sourceId];
+	  var target = cells[targetId];
 
-    	  var targetDegree = this.vertexDegrees.get(target);
-    	  if (typeof targetDegree == "undefined")
+	  if (sourceId == targetId)
       {
-    		  targetDegree = 0;
+		 // self-loops are irrelevant
+         continue;
+	  }
+
+	  var sourceDegree = this.vertexDegrees.get(source);
+	  if (typeof sourceDegree == "undefined")
+      {
+		sourceDegree = 0;
       }
-    	  targetDegree++;
-    	  this.vertexDegrees.put(target, targetDegree);
+	  sourceDegree++;
+	  this.vertexDegrees.put(source, sourceDegree);
+
+	  var targetDegree = this.vertexDegrees.get(target);
+	  if (typeof targetDegree == "undefined")
+      {
+		  targetDegree = 0;
+      }
+	  targetDegree++;
+	  this.vertexDegrees.put(target, targetDegree);
     }
   }
   // compute sub-group degree, i.e. sum of all degrees of children
@@ -568,18 +568,18 @@ mxWebColaAdaptor.prototype.computeVertexDegrees = function()
     var cell = cells[id];
     if (cell.isVertex())
     {
-    	  // scan all vertices, ignore other types
-    	  var vertexDegree = this.vertexDegrees.get(cell);
-    	  if (typeof vertexDegree == "undefined")
-    	  {
-    		vertexDegree = 0;
-    	  }
-      var parent = cell;
-    	  while (parent != null && typeof parent != "undefined")
+	  // scan all vertices, ignore other types
+	  var vertexDegree = this.vertexDegrees.get(cell);
+	  if (typeof vertexDegree == "undefined")
 	  {
-	    	var groupDegree = this.groupDegrees.get(parent);
-	    	if (typeof groupDegree == "undefined")
-	    	{
+		vertexDegree = 0;
+	  }
+      var parent = cell;
+	  while (parent != null && typeof parent != "undefined")
+	  {
+		var groupDegree = this.groupDegrees.get(parent);
+		if (typeof groupDegree == "undefined")
+		{
 	      groupDegree = 0;
 	    }
 	    groupDegree += vertexDegree;

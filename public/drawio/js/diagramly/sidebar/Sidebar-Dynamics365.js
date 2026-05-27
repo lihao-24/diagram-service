@@ -11,7 +11,7 @@
 		var r = 400;
 		var sb = this;
 		var s = 'image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/dynamics365/';
-		
+
 		this.setCurrentSearchEntryLibrary('dynamics365', 'dynamics365App');
 		this.addDynamics365AppPalette(gn, r, sb, s);
 		this.setCurrentSearchEntryLibrary('dynamics365', 'dynamics365Mixed Reality');
@@ -26,7 +26,7 @@
 	Sidebar.prototype.addDynamics365AppPalette = function(gn, r, sb, s)
 	{
 		var dt = 'app ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'BusinessCentral.svg;',
@@ -72,7 +72,7 @@
 			this.createVertexTemplateEntry(s + 'TalentOnboard.svg;',
 				r * 0.17, r * 0.17, '', 'Talent Onboard', null, null, this.getTagsForStencil(gn, 'talent onboard', dt).join(' '))
 		];
-			
+
 		this.addPalette('dynamics365App', 'Dynamics365 / App', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -85,7 +85,7 @@
 	Sidebar.prototype.addDynamics365MixedRealityPalette = function(gn, r, sb, s)
 	{
 		var dt = 'mixed reality ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'ImportTool.svg;',
@@ -101,7 +101,7 @@
 			this.createVertexTemplateEntry(s + 'VoiceAssistant.svg;',
 				r * 0.1519, r * 0.17, '', 'Voice Assistant', null, null, this.getTagsForStencil(gn, 'voice assistant', dt).join(' '))
 		];
-			
+
 		this.addPalette('dynamics365Mixed Reality', 'Dynamics365 / Mixed Reality', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -114,13 +114,13 @@
 	Sidebar.prototype.addDynamics365ProductFamilyPalette = function(gn, r, sb, s)
 	{
 		var dt = 'product family ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'Dynamics365.svg;',
 				r * 0.1253, r * 0.17, '', 'Dynamics 365', null, null, this.getTagsForStencil(gn, 'dynamics 365', dt).join(' '))
 		];
-			
+
 		this.addPalette('dynamics365Product Family', 'Dynamics365 / Product Family', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)
@@ -133,7 +133,7 @@
 	Sidebar.prototype.addDynamics365SubAppPalette = function(gn, r, sb, s)
 	{
 		var dt = 'sub app ';
-		
+
 		var fns =
 		[
 			this.createVertexTemplateEntry(s + 'ProjectTimesheet.svg;',
@@ -145,7 +145,7 @@
 			this.createVertexTemplateEntry(s + 'SCMWarehousing.svg;',
 				r * 0.17, r * 0.17, '', 'SCM Warehousing', null, null, this.getTagsForStencil(gn, 'scm warehousing', dt).join(' '))
 		];
-			
+
 		this.addPalette('dynamics365Sub App', 'Dynamics365 / Sub App', false, mxUtils.bind(this, function(content)
 				{
 					for (var i = 0; i < fns.length; i++)

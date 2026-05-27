@@ -6,7 +6,7 @@
  * Sample plugin.
  */
 Draw.loadPlugin(function(ui) {
-	
+
 	var div = document.createElement('div');
 	div.style.background = Editor.isDarkMode() ? Editor.darkColor : '#ffffff';
 	div.style.border = '1px solid gray';
@@ -15,9 +15,9 @@ Draw.loadPlugin(function(ui) {
 	div.style.paddingTop = '0px';
 	div.style.width = '20%';
 	div.innerHTML = '<p><i>' + mxResources.get('nothingIsSelected') + '</i></p>';
-	
+
 	var graph = ui.editor.graph;
-	
+
 	if (!ui.editor.isChromelessView())
 	{
 		div.style.boxSizing = 'border-box';
@@ -25,7 +25,7 @@ Draw.loadPlugin(function(ui) {
 		div.style.width = '100%';
 
 		var iiw = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-		
+
 		var dataWindow = new mxWindow('Data', div, iiw - 320, 60, 240, 220, true, true);
 		dataWindow.destroyOnClose = false;
 		dataWindow.setMaximizable(false);
@@ -42,14 +42,14 @@ Draw.loadPlugin(function(ui) {
 		{
 			dataWindow.setVisible(!dataWindow.isVisible());
 		});
-		
+
 		var menu = ui.menus.get('extras');
 		var oldFunct = menu.funct;
-		
+
 		menu.funct = function(menu, parent)
 		{
 			oldFunct.apply(this, arguments);
-			
+
 			ui.menus.addMenuItems(menu, ['-', 'extractData'], parent);
 		};
 	}
@@ -62,7 +62,7 @@ Draw.loadPlugin(function(ui) {
 
 		document.body.appendChild(div);
 	}
-	
+
 	// Highlights current cell
 	var highlight = new mxCellHighlight(graph, '#00ff00', 8);
 	var ignored = ['label', 'tooltip', 'placeholders'];
@@ -100,11 +100,11 @@ Draw.loadPlugin(function(ui) {
 			{
 				highlight.highlight(graph.view.getState(cell));
 			}
-	
+
 			if (attrs != null)
 			{
 				var label = Graph.sanitizeHtml(graph.getLabel(cell));
-				
+
 				if (label != null && label.length > 0)
 				{
 					div.innerHTML = '<h1>' + label + '</h1>';
@@ -113,7 +113,7 @@ Draw.loadPlugin(function(ui) {
 				{
 					div.innerText = '';
 				}
-				
+
 				for (var i = 0; i < attrs.length; i++)
 				{
 					if (mxUtils.indexOf(ignored, attrs[i].nodeName) < 0 &&
@@ -132,7 +132,7 @@ Draw.loadPlugin(function(ui) {
 			else
 			{
 				var label = graph.convertValueToString(cell);
-				
+
 				if (label != '')
 				{
 					div.innerHTML = '<h1>' + Graph.sanitizeHtml(label) + '</h1>';
@@ -166,7 +166,7 @@ Draw.loadPlugin(function(ui) {
 		{
 			cellClicked(graph.getSelectionCell());
 		});
-		
+
 		graph.model.addListener(mxEvent.CHANGE, function(sender, evt)
 		{
 			cellClicked(graph.getSelectionCell());

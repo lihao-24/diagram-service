@@ -54,7 +54,7 @@ function MiroImporter()
 
                 if (texts)
                 {
-                    vertex.value = texts.caption? texts.caption.text : 
+                    vertex.value = texts.caption? texts.caption.text :
                         (texts.name? texts.name.text : '');
                 }
 
@@ -71,7 +71,7 @@ function MiroImporter()
 
     function colorNum2Hex(color)
     {
-        return  color == -1 ? 'none' : 
+        return  color == -1 ? 'none' :
                 '#' + ('0' + (color >> 16).toString(16)).slice(-2) +
                 ('0' + ((color >> 8) & 0xFF).toString(16)).slice(-2) +
                 ('0' + (color & 0xFF).toString(16)).slice(-2);
@@ -128,7 +128,7 @@ function MiroImporter()
         21: 'shape=doubleArrow;arrowWidth=0.622;arrowSize=0.277;',
         22: 'ellipse;shape=cloud;',
         23: function(vertex, obj, tags, graph)
-        { 
+        {
             var geo = vertex.geometry;
             var w = geo.width;
             geo.width = 20;
@@ -137,7 +137,7 @@ function MiroImporter()
             vertex.style = vertex.style.replace('strokeColor=none;', '');
         },
         24: function(vertex, obj, tags, graph)
-        { 
+        {
             vertex.geometry.width = 20;
             vertex.style = buildStyleString('shape=curlyBracket;rounded=1;flipH=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;', parseStyles(obj));
             vertex.style = vertex.style.replace('strokeColor=none;', '');
@@ -154,14 +154,14 @@ function MiroImporter()
         {
             var drawPoints = obj.points, w = obj.size.width, h = obj.size.height;
             var drawShape = '<shape strokewidth="inherit"><foreground>';
-            
-            for (var i = 0; i < drawPoints.length; i++) 
+
+            for (var i = 0; i < drawPoints.length; i++)
             {
                 var p = drawPoints[i];
                 drawShape += (i == 0? '<path><move' : '<line') + ' x="' + (p.x / w * 100).toFixed(2) +
                                 '" y="' + (p.y / h * 100).toFixed(2) + '"/>';
             }
-            
+
             drawShape += '</path><stroke/></foreground></shape>';
             style = 'shape=stencil(' + Graph.compress(drawShape) + ');';
         }
@@ -201,7 +201,7 @@ function MiroImporter()
         if (es)
         {
             style[end + 'Arrow'] = es[0];
-            
+
             if (es[1] != null)
             {
                 style[end + 'Fill'] = es[1];
@@ -243,17 +243,17 @@ function MiroImporter()
                     case 'ffn': //Font Family
                         val = fontNameMap[val];
 
-                        if (val) 
+                        if (val)
                         {
                             style['fontFamily'] = val;
                         }
                         break;
                     case 'ta': //Text Align
-                        style['align'] = (val == 't' ? 'left' : 
+                        style['align'] = (val == 't' ? 'left' :
                             (val == 'r'? 'right' : 'center'));
                         break;
                     case 'tav': //Text Vertical Align
-                        style['verticalAlign'] = (val == 't' ? 'top' : 
+                        style['verticalAlign'] = (val == 't' ? 'top' :
                             (val == 'b'? 'bottom' : 'middle'));
                         break;
                     case 'taw': //Text Wrap?
@@ -286,7 +286,7 @@ function MiroImporter()
                         if (val != 2)
                         {
                             style['dashed'] = 1;
-                            
+
                             if (val == 0)
                             {
                                 style['dashPattern'] = '1 4';
@@ -375,7 +375,7 @@ function MiroImporter()
         {
             var style = getTypeStyle(type, obj) || '';
             var scale = obj.scale.scale, //TODO Check this is the correct use of the scale
-            w = obj.size.width, h = obj.size.height, 
+            w = obj.size.width, h = obj.size.height,
             x = obj.position.x, y = obj.position.y;
             var vertex = new mxCell(obj.text, new mxGeometry((x - w / 2 * scale), (y - h / 2 * scale),
                                 w * scale, h * scale), '');
@@ -411,7 +411,7 @@ function MiroImporter()
             var source = vertexes[obj.primary.widgetIndex]; //-1 would be null
             var target = vertexes[obj.secondary.widgetIndex]; //-1 would be null
             var pp = obj.primary.point, sp = obj.secondary.point;
-            var sourcePoint = pp? new mxPoint(pp.x, pp.y) : null, 
+            var sourcePoint = pp? new mxPoint(pp.x, pp.y) : null,
                 targetPoint = sp? new mxPoint(sp.x, sp.y) : null;
 
             if (sourcePoint)
@@ -430,7 +430,7 @@ function MiroImporter()
             {
                 if (target)
                 {
-                
+
                     edgeStyle += 'entryX=' + targetPoint.x + ';entryY=' + targetPoint.y + ';';
                 }
                 else

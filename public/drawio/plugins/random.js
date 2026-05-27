@@ -13,12 +13,12 @@ Draw.loadPlugin(function(ui)
 
 	// Adds resource for action
 	mxResources.parse('randomLabel=Random Label...');
-	
+
 	// Adds action
 	ui.actions.addAction('randomLabel', function()
 	{
 		var cells = graph.getSelectionCells().slice();
-		
+
 		if (cells.length > 0)
 		{
 			var delay = parseInt(prompt('Delay (ms)', defaultDelay));
@@ -36,14 +36,14 @@ Draw.loadPlugin(function(ui)
 					function schedule()
 					{
 						var jitter = 1 + 0.5 * (Math.random() - 0.5);
-						
+
 						window.setTimeout(function()
 						{
 							for (var i = 0; i < cells.length; i++)
 							{
 								graph.labelChanged(cells[i], 'Test ' + Math.round(Math.random() * 100));
 							}
-							
+
 							if (ui.dialog != null)
 							{
 								console.log('random.js: randomLabel halted');
@@ -62,7 +62,7 @@ Draw.loadPlugin(function(ui)
 							}
 						}, delay * jitter);
 					}
-					
+
 					schedule();
 				}
 			}
@@ -72,7 +72,7 @@ Draw.loadPlugin(function(ui)
 			ui.alert(mxResources.get('nothingIsSelected'));
 		}
 	});
-	
+
 	// Adds resource for action
 	mxResources.parse('swapChildren=Swap children...');
 
@@ -80,7 +80,7 @@ Draw.loadPlugin(function(ui)
 	ui.actions.addAction('swapChildren', function()
 	{
 		var cells = graph.getSelectionCells().slice();
-		
+
 		if (cells.length > 1)
 		{
 			var delay = parseInt(prompt('Delay (ms)', defaultDelay));
@@ -94,20 +94,20 @@ Draw.loadPlugin(function(ui)
 				{
 					defaultMax = max;
 					var counter = 0;
-					
+
 					function schedule()
 					{
 						var jitter = 1 + 0.5 * (Math.random() - 0.5);
-						
+
 						window.setTimeout(function()
 						{
 							// assuming parent is the first cell selected
 							var parentA = cells[0];
 							var parentB = cells[1];
-							
+
 							var childrenA = parentA.children;
 							var childrenB = parentB.children;
-							
+
 							if (childrenA != null && childrenB != null)
 							{
 								var numberA = childrenA.length;
@@ -119,7 +119,7 @@ Draw.loadPlugin(function(ui)
 									// permute children
 									var passes = Math.floor(Math.random() * numberA) + 1;
 									console.log('random.js: ' + counter + " - swapping " + passes + " children from parent A to parent B");
-									
+
 									for (var i = 0; i < passes; i++)
 									{
 										// which child to select from parent A
@@ -127,14 +127,14 @@ Draw.loadPlugin(function(ui)
 										// where to insert it to parent B
 										var l = Math.floor(Math.random() * (numberB + 1));
 										graph.model.add(parentB, childrenA[k], l);
-										
+
 										numberA -= 1;
 										numberB += 1;
 									}
 
 									var passes = Math.floor(Math.random() * numberB) + 1;
 									console.log('random.js: ' + counter + " - swapping " + passes + " children from parent B to parent A");
-									
+
 									for (var i = 0; i < passes; i++)
 									{
 										// which child to select from parent A
@@ -151,7 +151,7 @@ Draw.loadPlugin(function(ui)
 									graph.getModel().endUpdate();
 								}
 							}
-							
+
 							if (ui.dialog != null)
 							{
 								console.log('random.js: swapChildren halted');
@@ -170,7 +170,7 @@ Draw.loadPlugin(function(ui)
 							}
 						}, delay * jitter);
 					}
-					
+
 					schedule();
 				}
 			}
@@ -180,7 +180,7 @@ Draw.loadPlugin(function(ui)
 			ui.alert(mxResources.get('nothingIsSelected'));
 		}
 	});
-	
+
 	// Adds resource for action
 	mxResources.parse('placeChildren=Place children...');
 
@@ -189,33 +189,33 @@ Draw.loadPlugin(function(ui)
 	{
 		var graph = ui.editor.graph;
 		var cells = graph.getSelectionCells().slice();
-		
+
 		if (cells.length > 1)
 		{
 
 			var counter = 0;
 			var delay = parseInt(prompt('Delay (ms)', defaultDelay));
 			var max = parseInt(prompt('Cycles', defaultMax));
-			
-			
+
+
 			function schedule()
 			{
 				var jitter = 1 + 0.5 * (Math.random() - 0.5);
-				
+
 				window.setTimeout(function()
 				{
 					// assuming parent is the first cell selected
 					var parentA = cells[0];
 					var parentB = cells[1];
-					
+
 					var childrenA = parentA.children;
 					var childrenB = parentB.children;
-					
+
 					var numberA = (childrenA != null)? childrenA.length: 0;
 					var numberB = (childrenB != null)? childrenB.length: 0;
-					
+
 					var n = 0;
-					
+
 					if (childrenA != null && childrenA.length > 1 || childrenB != null && childrenB.length > 1)
 					{
 						graph.getModel().beginUpdate();
@@ -226,7 +226,7 @@ Draw.loadPlugin(function(ui)
 							childrenB = parentB.children;
 							numberA = (childrenA != null)? childrenA.length: 0;
 							numberB = (childrenB != null)? childrenB.length: 0;
-							
+
 							// 1st parent
 							n = Math.floor(Math.random() * 4); // how many to delete? at least 1 should remain
 							n = Math.min(n, Math.max(0, numberA - 2));
@@ -241,7 +241,7 @@ Draw.loadPlugin(function(ui)
 									parentA.remove(k);
 								}
 							}
-							
+
 							// 2nd parent
 							n = Math.floor(Math.random() * 4); // how many to delete? at least 1 should remain
 							n = Math.min(n, Math.max(0, numberB - 2));
@@ -256,13 +256,13 @@ Draw.loadPlugin(function(ui)
 									parentB.remove(k);
 								}
 							}
-							
+
 							// second, insert a few children to each parent
 							childrenA = parentA.children;
 							childrenB = parentB.children;
 							numberA = (childrenA != null)? childrenA.length: 0;
 							numberB = (childrenB != null)? childrenB.length: 0;
-							
+
 							// 1st parent
 							n = Math.floor(Math.random() * 4); // how many to insert?
 							console.log(counter + " - inserting " + n + " children into parent A");
@@ -280,7 +280,7 @@ Draw.loadPlugin(function(ui)
 									parentA.insert(child, k);
 								}
 							}
-							
+
 							// 2nd parent
 							n = Math.floor(Math.random() * 4); // how many to insert?
 							console.log(counter + " - inserting " + n + " children into parent B");
@@ -298,13 +298,13 @@ Draw.loadPlugin(function(ui)
 									parentB.insert(child, k);
 								}
 							}
-							
+
 							// third, shuffle children in each parent
 							childrenA = parentA.children;
 							childrenB = parentB.children;
 							numberA = (childrenA != null)? childrenA.length: 0;
 							numberB = (childrenB != null)? childrenB.length: 0;
-							
+
 							// 1st parent
 							n = Math.floor(Math.random() * numberA); // how many to shuffle?
 							console.log(counter + " - moving " + n + " children inside parent A");
@@ -320,7 +320,7 @@ Draw.loadPlugin(function(ui)
 									parentA.insert(child, l);
 								}
 							}
-							
+
 							// 2nd parent
 							n = Math.floor(Math.random() * numberB); // how many to shuffle?
 							console.log(counter + " - moving " + n + " children inside parent B");
@@ -336,17 +336,17 @@ Draw.loadPlugin(function(ui)
 									parentB.insert(child, l);
 								}
 							}
-							
+
 							// fourth, exchange a few children between both parents
 							childrenA = parentA.children;
 							childrenB = parentB.children;
 							numberA = (childrenA != null)? childrenA.length: 0;
 							numberB = (childrenB != null)? childrenB.length: 0;
-							
+
 							// permute children
 							var passes = Math.floor(Math.random() * numberA) + 1;
 							console.log(counter + " - swapping " + passes + " children from parent A to parent B");
-							
+
 							for (var i = 0; i < passes; i++)
 							{
 								// which child to select from parent A
@@ -354,14 +354,14 @@ Draw.loadPlugin(function(ui)
 								// where to insert it to parent B
 								var l = Math.floor(Math.random() * (numberB + 1));
 								graph.model.add(parentB, childrenA[k], l);
-								
+
 								numberA -= 1;
 								numberB += 1;
 							}
 
 							var passes = Math.floor(Math.random() * numberB) + 1;
 							console.log(counter + " - swapping " + passes + " children from parent B to parent A");
-							
+
 							for (var i = 0; i < passes; i++)
 							{
 								// which child to select from parent A
@@ -397,7 +397,7 @@ Draw.loadPlugin(function(ui)
 					}
 				}, delay * jitter);
 			}
-			
+
 			schedule();
 		}
 		else
@@ -405,7 +405,7 @@ Draw.loadPlugin(function(ui)
 			ui.alert(mxResources.get('nothingIsSelected'));
 		}
 	});
-	
+
 	// Adds resource for action
 	mxResources.parse('reorderChildren=Reorder children...');
 
@@ -413,7 +413,7 @@ Draw.loadPlugin(function(ui)
 	ui.actions.addAction('reorderChildren', function()
 	{
 		var cells = graph.getSelectionCells().slice();
-		
+
 		if (cells.length > 0)
 		{
 			var delay = parseInt(prompt('Delay (ms)', defaultDelay));
@@ -427,11 +427,11 @@ Draw.loadPlugin(function(ui)
 				{
 					defaultMax = max;
 					var counter = 0;
-					
+
 					function schedule()
 					{
 						var jitter = 1 + 0.3 * (Math.random() - 0.5);
-						
+
 						window.setTimeout(function()
 						{
 							graph.getModel().beginUpdate();
@@ -450,7 +450,7 @@ Draw.loadPlugin(function(ui)
 
 										var passes = Math.floor(Math.random() * number) + 1;
 										console.log('random.js: ' + counter + " - reordering in " + passes + " passes");
-										
+
 										for (var j = 0; j < passes; j++)
 										{
 											var k = Math.floor(Math.random() * number);
@@ -463,7 +463,7 @@ Draw.loadPlugin(function(ui)
 							{
 								graph.getModel().endUpdate();
 							}
-							
+
 							if (ui.dialog != null)
 							{
 								console.log('random.js: reorderChildren halted');
@@ -482,7 +482,7 @@ Draw.loadPlugin(function(ui)
 							}
 						}, delay * jitter);
 					}
-					
+
 					schedule();
 				}
 			}
@@ -492,15 +492,15 @@ Draw.loadPlugin(function(ui)
 			ui.alert(mxResources.get('nothingIsSelected'));
 		}
 	});
-	
+
 	var menu = ui.menus.get((urlParams['test'] == '1') ?
 		'testDevelop' : 'extras');
 	var oldFunct = menu.funct;
-	
+
 	menu.funct = function(menu, parent)
 	{
 		oldFunct.apply(this, arguments);
-		
+
 		ui.menus.addMenuItems(menu, ['-', 'randomLabel', 'reorderChildren', 'swapChildren', 'placeChildren'], parent);
 	};
 });

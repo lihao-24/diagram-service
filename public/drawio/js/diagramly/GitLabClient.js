@@ -69,7 +69,7 @@ GitLabClient.prototype.authenticate = function(success, error)
 	}
 
 	var req = new mxXmlRequest(this.redirectUri + '?getState=1', null, 'GET');
-	
+
 	req.send(mxUtils.bind(this, function(req)
 	{
 		if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -90,13 +90,13 @@ GitLabClient.prototype.authenticateStep2 = function(state, success, error)
 		var auth = mxUtils.bind(this, function()
 		{
 			var acceptAuthResponse = true;
-			
+
 			var authRemembered = this.getPersistentToken(true);
-			
+
 			if (authRemembered != null)
 			{
 				var req = new mxXmlRequest(this.redirectUri + '?state=' + encodeURIComponent('cId=' + this.clientId + '&domain=' + window.location.host + '&token=' + state), null, 'GET'); //To identify which app/domain is used
-				
+
 				req.send(mxUtils.bind(this, function(req)
 				{
 					if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -113,7 +113,7 @@ GitLabClient.prototype.authenticateStep2 = function(state, success, error)
 							error({message: mxResources.get('authFailed'), retry: auth});
 						}
 					}
-					else 
+					else
 					{
 						this.clearPersistentToken();
 						this.setUser(null);
@@ -136,11 +136,11 @@ GitLabClient.prototype.authenticateStep2 = function(state, success, error)
 				this.ui.showAuthDialog(this, true, mxUtils.bind(this, function(remember, authSuccess)
 				{
 					var win = window.open(DRAWIO_GITLAB_URL + '/oauth/authorize?client_id=' +
-						this.clientId + '&scope=' + this.scope + 
+						this.clientId + '&scope=' + this.scope +
 						'&redirect_uri=' + encodeURIComponent(this.redirectUri) +
 						'&response_type=code&state=' + encodeURIComponent('cId=' + this.clientId + //To identify which app/domain is used
-							'&domain=' + window.location.host + '&token=' + state) , 'gitlabauth'); 
-					
+							'&domain=' + window.location.host + '&token=' + state) , 'gitlabauth');
+
 					if (win != null)
 					{
 						window.onGitLabCallback = mxUtils.bind(this, function(newAuthInfo, authWindow)
@@ -149,7 +149,7 @@ GitLabClient.prototype.authenticateStep2 = function(state, success, error)
 							{
 								window.onGitLabCallback = null;
 								acceptAuthResponse = false;
-								
+
 								if (newAuthInfo == null)
 								{
 									error({message: mxResources.get('accessDenied'), retry: auth});
@@ -160,18 +160,18 @@ GitLabClient.prototype.authenticateStep2 = function(state, success, error)
 									{
 										authSuccess();
 									}
-									
+
 									_token = newAuthInfo.access_token;
 									this.setToken(_token);
 									this.setUser(null);
-									
+
 									if (remember)
 									{
 										this.setPersistentToken('remembered');
 									}
-									
+
 									success();
-									
+
 									if (authWindow != null)
 									{
 										authWindow.close();
@@ -188,7 +188,7 @@ GitLabClient.prototype.authenticateStep2 = function(state, success, error)
 					{
 						error({message: mxResources.get('serviceUnavailableOrBlocked'), retry: auth});
 					}
-	
+
 				}), mxUtils.bind(this, function()
 				{
 					if (acceptAuthResponse)
@@ -200,7 +200,7 @@ GitLabClient.prototype.authenticateStep2 = function(state, success, error)
 				}));
 			}
 		});
-		
+
 		auth();
 	}
 	else
@@ -217,26 +217,26 @@ GitLabClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 	var doExecute = mxUtils.bind(this, function(failOnAuth)
 	{
 		var acceptResponse = true;
-		
+
 		var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 		{
 			acceptResponse = false;
 			error({code: App.ERROR_TIMEOUT, message: mxResources.get('timeout')});
 		}), this.ui.timeout);
-		
+
 		var temp = this.authToken + ' ' + _token;
-		
+
 		req.setRequestHeaders = function(request, params)
 		{
 			request.setRequestHeader('Authorization', temp);
 			request.setRequestHeader('PRIVATE_TOKEN', temp);
 			request.setRequestHeader('Content-Type', 'application/json');
 		};
-		
+
 		req.send(mxUtils.bind(this, function()
 		{
 			window.clearTimeout(timeoutThread);
-			
+
 			if (acceptResponse)
 			{
 				if ((req.getStatus() >= 200 && req.getStatus() <= 299) ||
@@ -267,11 +267,11 @@ GitLabClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 				else if (req.getStatus() === 403)
 				{
 					var tooLarge = false;
-					
+
 					try
 					{
 						var temp = JSON.parse(req.getText());
-						
+
 						if (temp != null && temp.errors != null && temp.errors.length > 0)
 						{
 							tooLarge = temp.errors[0].code == 'too_large';
@@ -281,7 +281,7 @@ GitLabClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 					{
 						// ignore
 					}
-					
+
 					error({message: mxResources.get((tooLarge) ? 'drawingTooLarge' : 'forbidden')});
 				}
 				else if (req.getStatus() === 404)
@@ -297,7 +297,7 @@ GitLabClient.prototype.executeRequest = function(req, success, error, ignoreNotF
 		}), mxUtils.bind(this, function(err)
 		{
 			window.clearTimeout(timeoutThread);
-				    	
+
 			if (acceptResponse)
 			{
 				error(err);
@@ -345,7 +345,7 @@ GitLabClient.prototype.getRefIndex = function(tokens, isFolder, success, error, 
 	else
 	{
 		var refPos = tokens.length - 2;
-		
+
 		// Finds ref in token list by checking which URL works
 		var checkUrl = mxUtils.bind(this, function()
 		{
@@ -363,9 +363,9 @@ GitLabClient.prototype.getRefIndex = function(tokens, isFolder, success, error, 
 				var url = this.baseUrl + '/projects/' + encodeURIComponent(org + '/' + repo) + '/repository/' +
 					(!isFolder ? 'files/' + encodeURIComponent(path) + '?ref=' + ref : (checkRepo ?
 					'branches?per_page=1&page=1&ref=' + ref : 'tree?path=' + path + '&ref=' + ref));
-				
+
 				var req = new mxXmlRequest(url, null, 'HEAD');
-				
+
 				this.executeRequest(req, mxUtils.bind(this, function()
 				{
 					if (req.getStatus() == 200)
@@ -390,7 +390,7 @@ GitLabClient.prototype.getRefIndex = function(tokens, isFolder, success, error, 
 				}));
 			}
 		});
-		
+
 		checkUrl();
 	}
 };
@@ -410,7 +410,7 @@ GitLabClient.prototype.getFile = function(path, success, error, asLibrary, check
 		var ref = tokens[refPos];
 		path = tokens.slice(refPos + 1, tokens.length).join('/');
 		var binary = /\.png$/i.test(path);
-		
+
 		// Handles .vsdx, Gliffy and PNG+XML files by creating a temporary file
 		if (!checkExists && (/\.v(dx|sdx?)$/i.test(path) || /\.gliffy$/i.test(path) ||
 			/\.pdf$/i.test(path) || (!Editor.useCanvasForExport && binary)))
@@ -424,11 +424,11 @@ GitLabClient.prototype.getFile = function(path, success, error, asLibrary, check
 					'/repository/files/' + encodeURIComponent(path) + '?ref=' + ref;
 				var tokens = path.split('/');
 				var name = (tokens.length > 0) ? tokens[tokens.length - 1] : path;
-				
+
 				this.ui.convertFile(url + rnd, name, null, this.extension, success, error, mxUtils.bind(this, function(url, cb, err)
 				{
 					var req = new mxXmlRequest(url, null, 'GET');
-					
+
 					this.executeRequest(req, mxUtils.bind(this, function(req)
 					{
 						try
@@ -454,7 +454,7 @@ GitLabClient.prototype.getFile = function(path, success, error, asLibrary, check
 			url = this.baseUrl + '/projects/' + encodeURIComponent(org + '/' + repo) +
 				'/repository/files/' + encodeURIComponent(path) + '?ref=' + ref;
 			var req = new mxXmlRequest(url + rnd, null, 'GET');
-			
+
 			this.executeRequest(req, mxUtils.bind(this, function(req)
 			{
 				try
@@ -472,7 +472,7 @@ GitLabClient.prototype.getFile = function(path, success, error, asLibrary, check
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -480,7 +480,7 @@ GitLabClient.prototype.getFileContent = function(data)
 {
 	var fileName = data.file_name;
 	var content = data.content;
-	
+
 	if (data.encoding === 'base64')
 	{
 		if (/\.jpe?g$/i.test(fileName))
@@ -500,7 +500,7 @@ GitLabClient.prototype.getFileContent = function(data)
 			if (/\.png$/i.test(fileName))
 			{
 				var xml = this.ui.extractGraphModelFromPng(content);
-				
+
 				if (xml != null && xml.length > 0)
 				{
 					content = xml;
@@ -516,13 +516,13 @@ GitLabClient.prototype.getFileContent = function(data)
 			}
 		}
 	}
-	
+
 	return content;
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -537,13 +537,13 @@ GitLabClient.prototype.createGitLabFile = function(org, repo, ref, data, asLibra
 		'path': data.file_path, 'html_url': htmlUrl, 'download_url': downloadUrl,
 		'last_commit_id': data.last_commit_id, 'refPos': refPos};
 	var content = this.getFileContent(data);
-	
+
 	return (asLibrary) ? new GitLabLibrary(this.ui, content, meta) : new GitLabFile(this.ui, content, meta);
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -551,7 +551,7 @@ GitLabClient.prototype.insertFile = function(filename, data, success, error, asL
 {
 	asLibrary = (asLibrary != null) ? asLibrary : false;
 	var tok = folderId.split('/');
-	
+
 	this.getRefIndex(tok, true, mxUtils.bind(this, function(tokens, refPos)
 	{
 		var repoPos = Math.max(refPos - 1, 0);
@@ -559,14 +559,14 @@ GitLabClient.prototype.insertFile = function(filename, data, success, error, asL
 		var repo = tokens[repoPos];
 		var ref = tokens[refPos];
 		path = tokens.slice(refPos + 1, tokens.length).join('/');
-	
+
 		if (path.length > 0)
 		{
 			path = path + '/';
 		}
-		
+
 		path = path + filename;
-	
+
 		this.checkExists(org + '/' + repo + '/' + ref + '/' + path, true, mxUtils.bind(this, function(checked, last_commit_id)
 		{
 			if (checked)
@@ -577,7 +577,7 @@ GitLabClient.prototype.insertFile = function(filename, data, success, error, asL
 					var gitLabUrl = DRAWIO_GITLAB_URL + '/';
 					var htmlUrl = gitLabUrl + org + '/' + repo + '/blob/' + ref + '/' + path;
 					var downloadUrl = gitLabUrl + org + '/' + repo + '/raw/' + ref + '/' + path + '?inline=false';
-					
+
 					success(new GitLabFile(this.ui, data, {'org': org, 'repo': repo, 'ref': ref, 'name': filename,
 						'path': path, 'html_url': htmlUrl, 'download_url': downloadUrl, 'refPos': refPos,
 						'last_commit_id': last_commit_id, isNew: true}));
@@ -588,7 +588,7 @@ GitLabClient.prototype.insertFile = function(filename, data, success, error, asL
 					{
 						data = Base64.encode(data);
 					}
-					
+
 					this.showCommitDialog(filename, true, mxUtils.bind(this, function(message)
 					{
 						this.writeFile(org, repo, ref, path, message, data, last_commit_id, mxUtils.bind(this, function(req)
@@ -620,7 +620,7 @@ GitLabClient.prototype.insertFile = function(filename, data, success, error, asL
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -631,7 +631,7 @@ GitLabClient.prototype.checkExists = function(path, askReplace, fn)
 		if (askReplace)
 		{
 			var resume = this.ui.spinner.pause();
-			
+
 			this.ui.confirm(mxResources.get('replaceIt', [path]), function()
 			{
 				resume();
@@ -645,10 +645,10 @@ GitLabClient.prototype.checkExists = function(path, askReplace, fn)
 		else
 		{
 			this.ui.spinner.stop();
-			
+
 			this.ui.showError(mxResources.get('error'), mxResources.get('fileExists'), mxResources.get('ok'), function()
 			{
-				fn(false);						
+				fn(false);
 			});
 		}
 	}), mxUtils.bind(this, function(err)
@@ -658,7 +658,7 @@ GitLabClient.prototype.checkExists = function(path, askReplace, fn)
 };
 
 /**
- * 
+ *
  */
 GitLabClient.prototype.writeFile = function(org, repo, ref, path, message, data, last_commit_id, success, error)
 {
@@ -670,7 +670,7 @@ GitLabClient.prototype.writeFile = function(org, repo, ref, path, message, data,
 	else
 	{
 		var method = 'POST';
-		
+
 		var entity = {
 			path: encodeURIComponent(path),
 			branch: decodeURIComponent(ref),
@@ -678,17 +678,17 @@ GitLabClient.prototype.writeFile = function(org, repo, ref, path, message, data,
 			content: data,
 			encoding: 'base64'
 		};
-		
+
 		if (last_commit_id != null)
 		{
 			entity.last_commit_id = last_commit_id;
 			method = 'PUT';
 		}
-		
+
 		// See https://docs.gitlab.com/ee/api/repository_files.html#update-existing-file-in-repository
 		var url = this.baseUrl + '/projects/' + encodeURIComponent(org + '/' + repo) + '/repository/files/' + encodeURIComponent(path);
 		var req = new mxXmlRequest(url, JSON.stringify(entity), method);
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			success(req);
@@ -698,7 +698,7 @@ GitLabClient.prototype.writeFile = function(org, repo, ref, path, message, data,
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -714,7 +714,7 @@ GitLabClient.prototype.saveFile = function(file, success, error, overwrite, mess
 		this.writeFile(org, repo, ref, path, message, data, last_commit_id, mxUtils.bind(this, function(req)
 		{
 			delete file.meta.isNew;
-			
+
 			// Response does not return last_commit_id so we have to get the file
 			// to to update last_commit_id and compare data to avoid lost commit
 			this.getFile(org + '/' + repo + '/' + ref + '/' + path, mxUtils.bind(this, function(tempFile)
@@ -730,13 +730,13 @@ GitLabClient.prototype.saveFile = function(file, success, error, overwrite, mess
 			}), error, null, null, file.meta.refPos);
 		}), error);
 	});
-	
+
 	var fn2 = mxUtils.bind(this, function()
 	{
 		if (Editor.useCanvasForExport && /(\.png)$/i.test(path))
 		{
 			var p = this.ui.getPngFileProperties(this.ui.fileNode);
-			
+
 			this.ui.getEmbeddedPng(mxUtils.bind(this, function(data)
 			{
 				fn(file.meta.last_commit_id, data);
@@ -748,7 +748,7 @@ GitLabClient.prototype.saveFile = function(file, success, error, overwrite, mess
 			fn(file.meta.last_commit_id, Base64.encode(file.getData()));
 		}
 	});
-	
+
 	// LATER: Get last_commit_id is currently not possible since HEAD does
 	// not have Access-Control-Expose-Headers for X-Gitlab-Last-Commit-Id
 	if (overwrite)
@@ -757,7 +757,7 @@ GitLabClient.prototype.saveFile = function(file, success, error, overwrite, mess
 		{
 			file.meta.last_commit_id = tempFile.meta.last_commit_id;
 			fn2();
-		}), error);	
+		}), error);
 	}
 	else
 	{
@@ -782,7 +782,7 @@ GitLabClient.prototype.pickFile = function(fn)
 	{
 		this.ui.loadFile('A' + encodeURIComponent(path));
 	});
-	
+
 	this.showGitLabDialog(true, fn);
 };
 
@@ -795,7 +795,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 	var repo = null;
 	var ref = null;
 	var path = null;
-	
+
 	var content = document.createElement('div');
 	content.style.whiteSpace = 'nowrap';
 	content.style.overflow = 'hidden';
@@ -822,18 +822,18 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 	listItem.style.overflow = 'hidden';
 	listItem.style.padding = '4px';
 	listItem.style.width = '100%';
-	
+
 	var dlg = new CustomDialog(this.ui, content, mxUtils.bind(this, function()
 	{
 		fn(org + '/' + repo + '/' + encodeURIComponent(ref) + '/' + path);
 	}));
 	this.ui.showDialog(dlg.container, 420, 370, true, true);
-	
+
 	if (showFiles)
 	{
 		dlg.okButton.parentNode.removeChild(dlg.okButton);
 	}
-	
+
 	var createLink = mxUtils.bind(this, function(label, fn, padding, underline)
 	{
 		var link = document.createElement('a');
@@ -846,30 +846,30 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 		{
 			link.style.textDecoration = 'underline';
 		}
-		
+
 		if (padding != null)
 		{
 			var temp = listItem.cloneNode();
 			temp.style.padding = padding;
 			temp.appendChild(link);
-			
+
 			link = temp;
 		}
-		
+
 		return link;
 	});
-	
+
 	var updatePathInfo = mxUtils.bind(this, function(hideRef)
 	{
 		var pathInfo = document.createElement('div');
 		pathInfo.style.marginBottom = '8px';
-		
+
 		pathInfo.appendChild(createLink(org + '/' + repo, mxUtils.bind(this, function()
 		{
 			path = null;
 			selectRepo();
 		}), null, true));
-		
+
 		if (!hideRef)
 		{
 			mxUtils.write(pathInfo, ' / ');
@@ -879,11 +879,11 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 				selectRef();
 			}), null, true));
 		}
-		
+
 		if (path != null && path.length > 0)
 		{
 			var tokens = path.split('/');
-			
+
 			for (var i = 0; i < tokens.length; i++)
 			{
 				(function(index)
@@ -897,23 +897,23 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 				})(i);
 			}
 		}
-		
+
 		div.appendChild(pathInfo);
 	});
-	
+
 	var error = mxUtils.bind(this, function(err)
 	{
 		this.ui.handleError(err, null, mxUtils.bind(this, function()
 		{
 			this.ui.spinner.stop();
-			
+
 			if (this.getUser() != null)
 			{
 				org = null;
 				repo = null;
 				ref = null;
 				path = null;
-				
+
 				selectRepo();
 			}
 			else
@@ -922,12 +922,12 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 			}
 		}));
 	});
-	
+
 	// Adds paging for repos, branches and files
 	var nextPageDiv = null;
 	var scrollFn = null;
 	var pageSize = 100;
-	
+
 	var selectFile = mxUtils.bind(this, function(page)
 	{
 		if (page == null)
@@ -935,45 +935,45 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 			div.innerText = '';
 			page = 1;
 		}
-		
+
 		var req = new mxXmlRequest(this.baseUrl + '/projects/' + encodeURIComponent(org + '/' + repo) +
 			'/repository/tree?path=' + path + '&ref=' + ref + '&per_page=' + pageSize + '&page=' + page, null, 'GET');
 		this.ui.spinner.spin(div, mxResources.get('loading'));
 		dlg.okButton.removeAttribute('disabled');
-		
+
 		if (scrollFn != null)
 		{
 			mxEvent.removeListener(div, 'scroll', scrollFn);
 			scrollFn = null;
 		}
-		
+
 		if (nextPageDiv != null && nextPageDiv.parentNode != null)
 		{
 			nextPageDiv.parentNode.removeChild(nextPageDiv);
 		}
-		
+
 		nextPageDiv = document.createElement('a');
 		nextPageDiv.style.display = 'block';
 		nextPageDiv.style.cursor = 'pointer';
 		mxUtils.write(nextPageDiv, mxResources.get('more') + '...');
-		
+
 		var nextPage = mxUtils.bind(this, function()
 		{
 			selectFile(page + 1);
 		});
-		
+
 		mxEvent.addListener(nextPageDiv, 'click', nextPage);
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			this.ui.tryAndHandle(mxUtils.bind(this, function()
 			{
 				this.ui.spinner.stop();
-				
+
 				if (page == 1)
 				{
 					updatePathInfo(!ref);
-					
+
 					div.appendChild(createLink('../ [Up]', mxUtils.bind(this, function()
 					{
 						if (path == '' || path == null)
@@ -1004,7 +1004,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 				{
 					var gray = true;
 					var count = 0;
-					
+
 					var listFiles = mxUtils.bind(this, function(showFolders)
 					{
 						for (var i = 0; i < files.length; i++)
@@ -1025,7 +1025,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 									typeImg.style.marginTop = '-4px';
 									typeImg.width = 20;
 									temp.appendChild(typeImg);
-									
+
 									temp.appendChild(createLink(file.name + ((file.type == 'tree') ? '/' : ''), mxUtils.bind(this, function()
 									{
 										if (file.type == 'tree')
@@ -1039,25 +1039,25 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 											fn(org + '/' + repo + '/' + ref + '/' + file.path);
 										}
 									})));
-									
+
 									div.appendChild(temp);
 									count++;
 								}
 							}))(files[i]);
 						}
 					});
-					
+
 					listFiles(true);
-					
+
 					if (showFiles)
 					{
 						listFiles(false);
 					}
-					
+
 					if (count == pageSize)
 					{
 						div.appendChild(nextPageDiv);
-						
+
 						scrollFn = function()
 						{
 							if (div.scrollTop >= div.scrollHeight - div.offsetHeight)
@@ -1065,7 +1065,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 								nextPage();
 							}
 						};
-						
+
 						mxEvent.addListener(div, 'scroll', scrollFn);
 					}
 				}
@@ -1080,45 +1080,45 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 			div.innerText = '';
 			page = 1;
 		}
-		
+
 		var req = new mxXmlRequest(this.baseUrl + '/projects/' + encodeURIComponent(org + '/' + repo) +
 			'/repository/branches?per_page=' + pageSize + '&page=' + page, null, 'GET');
 		dlg.okButton.setAttribute('disabled', 'disabled');
 		this.ui.spinner.spin(div, mxResources.get('loading'));
-		
+
 		if (scrollFn != null)
 		{
 			mxEvent.removeListener(div, 'scroll', scrollFn);
 			scrollFn = null;
 		}
-		
+
 		if (nextPageDiv != null && nextPageDiv.parentNode != null)
 		{
 			nextPageDiv.parentNode.removeChild(nextPageDiv);
 		}
-		
+
 		nextPageDiv = document.createElement('a');
 		nextPageDiv.style.display = 'block';
 		nextPageDiv.style.cursor = 'pointer';
 		mxUtils.write(nextPageDiv, mxResources.get('more') + '...');
-		
+
 		var nextPage = mxUtils.bind(this, function()
 		{
 			selectRef(page + 1);
 		});
-		
+
 		mxEvent.addListener(nextPageDiv, 'click', nextPage);
-		
+
 		this.executeRequest(req, mxUtils.bind(this, function(req)
 		{
 			this.ui.tryAndHandle(mxUtils.bind(this, function()
 			{
 				this.ui.spinner.stop();
-				
+
 				if (page == 1)
 				{
 					updatePathInfo(true);
-					
+
 					div.appendChild(createLink('../ [Up]', mxUtils.bind(this, function()
 					{
 						path = null;
@@ -1127,7 +1127,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 				}
 
 				var branches = JSON.parse(req.getText());
-				
+
 				if (branches == null || branches.length == 0)
 				{
 					mxUtils.br(div);
@@ -1148,22 +1148,22 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 							var temp = listItem.cloneNode();
 							temp.style.backgroundColor = (idx % 2 == 0) ?
 								((Editor.isDarkMode()) ? '#000000' : '#eeeeee') : '';
-							
+
 							temp.appendChild(createLink(branch.name, mxUtils.bind(this, function()
 							{
 								ref = encodeURIComponent(branch.name);
 								path = '';
 								selectFile();
 							})));
-							
+
 							div.appendChild(temp);
 						}))(branches[i], i);
 					}
-					
+
 					if (branches.length == pageSize)
 					{
 						div.appendChild(nextPageDiv);
-						
+
 						scrollFn = function()
 						{
 							if (div.scrollTop >= div.scrollHeight - div.offsetHeight)
@@ -1171,7 +1171,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 								nextPage();
 							}
 						};
-						
+
 						mxEvent.addListener(div, 'scroll', scrollFn);
 					}
 				}
@@ -1181,13 +1181,13 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 
 	dlg.okButton.setAttribute('disabled', 'disabled');
 	this.ui.spinner.spin(div, mxResources.get('loading'));
-	
+
 	var selectRepo = mxUtils.bind(this, function(page)
 	{
 		var spinner = this.ui.spinner;
 		var inFlightRequests = 0;
 		this.ui.spinner.stop();
-		
+
 		var spinnerRequestStarted = function()
 		{
 			spinner.spin(div, mxResources.get('loading'));
@@ -1197,35 +1197,35 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 		var spinnerRequestFinished = function()
 		{
 			inFlightRequests -= 1;
-			
+
 			if (inFlightRequests === 0)
 			{
 				spinner.stop();
 			}
 		}
-		
+
 		if (page == null)
 		{
 			div.innerText = '';
 			page = 1;
 		}
-		
+
 		if (scrollFn != null)
 		{
 			mxEvent.removeListener(div, 'scroll', scrollFn);
 			scrollFn = null;
 		}
-		
+
 		if (nextPageDiv != null && nextPageDiv.parentNode != null)
 		{
 			nextPageDiv.parentNode.removeChild(nextPageDiv);
 		}
-		
+
 		nextPageDiv = document.createElement('a');
 		nextPageDiv.style.display = 'block';
 		nextPageDiv.style.cursor = 'pointer';
 		mxUtils.write(nextPageDiv, mxResources.get('more') + '...');
-		
+
 		var nextPage = mxUtils.bind(this, function()
 		{
 			if (inFlightRequests === 0)
@@ -1233,14 +1233,14 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 				selectRepo(page + 1);
 			}
 		});
-		
+
 		mxEvent.addListener(nextPageDiv, 'click', nextPage);
 
 		var listGroups = mxUtils.bind(this, function(callback)
 		{
 			spinnerRequestStarted();
 			var req = new mxXmlRequest(this.baseUrl + '/groups?per_page=100', null, 'GET');
-			
+
 			this.executeRequest(req, mxUtils.bind(this, function(req)
 			{
 				this.ui.tryAndHandle(mxUtils.bind(this, function()
@@ -1273,7 +1273,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 				}));
 			}), error, true);
 		});
-		
+
 		listGroups(mxUtils.bind(this, function(groups)
 		{
 			if (this.user == null)
@@ -1285,7 +1285,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 				spinnerRequestStarted();
 				var req = new mxXmlRequest(this.baseUrl + '/users/' + this.user.id + '/projects?per_page=' +
 					pageSize + '&page=' + page, null, 'GET');
-				
+
 				this.executeRequest(req, mxUtils.bind(this, function(req)
 				{
 					var repos = JSON.parse(req.getText());
@@ -1310,7 +1310,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 										if (value != null)
 										{
 											var tokens = value.split('/');
-											
+
 											if (tokens.length > 1)
 											{
 												// Since paths and refs may contain slashes
@@ -1331,13 +1331,13 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 									dlg.init();
 								}
 							})));
-							
+
 							mxUtils.br(div);
 							mxUtils.br(div);
 						}
-						
+
 						var gray = true;
-						
+
 						for (var i = 0; i < repos.length; i++)
 						{
 							(mxUtils.bind(this, function(repository)
@@ -1346,7 +1346,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 								temp.style.backgroundColor = (gray) ?
 									((Editor.isDarkMode()) ? '#000000' : '#eeeeee') : '';
 								gray = !gray;
-								
+
 								temp.appendChild(createLink(repository.name_with_namespace, mxUtils.bind(this, function()
 								{
 									if (inFlightRequests === 0)
@@ -1354,11 +1354,11 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 										org = repository.owner.username;
 										repo = repository.path;
 										path = '';
-										
+
 										selectRef(null, true);
 									}
 								})));
-								
+
 								div.appendChild(temp);
 							}))(repos[i]);
 						}
@@ -1366,18 +1366,18 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 						for (var i = 0; i < groups.length; i++)
 						{
 							spinnerRequestStarted();
-							
+
 							listProjects(groups[i], (mxUtils.bind(this, function(group, projects)
 							{
 								spinnerRequestFinished();
-								
+
 								for (var j = 0; j < projects.length; j++)
 								{
 									var temp = listItem.cloneNode();
 									temp.style.backgroundColor = (gray) ?
 										((Editor.isDarkMode()) ? '#000000' : '#eeeeee') : '';
 									gray = !gray;
-									
+
 									(mxUtils.bind(this, function(project)
 									{
 										temp.appendChild(createLink(project.name_with_namespace, mxUtils.bind(this, function()
@@ -1390,20 +1390,20 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 												selectRef(null, true);
 											}
 										})));
-		
+
 										div.appendChild(temp);
 									}))(projects[j]);
 								}
 							})));
 						}
-						
+
 						spinnerRequestFinished();
 					}
 
 					if (repos.length == pageSize)
 					{
 						div.appendChild(nextPageDiv);
-						
+
 						scrollFn = function()
 						{
 							if (div.scrollTop >= div.scrollHeight - div.offsetHeight)
@@ -1411,7 +1411,7 @@ GitLabClient.prototype.showGitLabDialog = function(showFiles, fn, hideNoFilesErr
 								nextPage();
 							}
 						};
-						
+
 						mxEvent.addListener(div, 'scroll', scrollFn);
 					}
 				}), error);

@@ -11,7 +11,7 @@ var _token = null;
 window.DropboxClient = function(editorUi)
 {
 	DrawioClient.call(this, editorUi, 'dbauth');
-	
+
 	this.client = new Dropbox({clientId: this.clientId});
 };
 
@@ -53,7 +53,7 @@ DropboxClient.prototype.logout = function()
 	this.clearPersistentToken();
 	this.setUser(null);
 	_token = null;
-	
+
 	this.client.authTokenRevoke().then(mxUtils.bind(this, function()
 	{
 		this.client.setAccessToken(null);
@@ -66,38 +66,38 @@ DropboxClient.prototype.logout = function()
 DropboxClient.prototype.updateUser = function(success, error, failOnAuth)
 {
 	var acceptResponse = true;
-	
+
 	var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 	{
 		acceptResponse = false;
 		error({code: App.ERROR_TIMEOUT});
 	}), this.ui.timeout);
-	
+
 	var promise = this.client.usersGetCurrentAccount();
 	promise.then(mxUtils.bind(this, function(response)
 	{
-	    	window.clearTimeout(timeoutThread);
-	    	
-	    	if (acceptResponse)
-	    	{
+		window.clearTimeout(timeoutThread);
+
+		if (acceptResponse)
+		{
 			this.setUser(new DrawioUser(response.account_id,
 				response.email, response.name.display_name));
 			success();
-	    	}
+		}
 	}));
 	// Workaround for IE8/9 support with catch function
 	promise['catch'](mxUtils.bind(this, function(err)
 	{
-	    	window.clearTimeout(timeoutThread);
-	    	
-	    	if (acceptResponse)
-	    	{
+		window.clearTimeout(timeoutThread);
+
+		if (acceptResponse)
+		{
 			if (err != null && err.status === 401 && !failOnAuth)
 			{
 				this.setUser(null);
 				this.client.setAccessToken(null);
 				_token = null;
-				
+
 				this.authenticate(mxUtils.bind(this, function()
 				{
 					this.updateUser(success, error, true);
@@ -107,7 +107,7 @@ DropboxClient.prototype.updateUser = function(success, error, failOnAuth)
 			{
 				error({message: mxResources.get('accessDenied')});
 			}
-	    	}
+		}
 	}));
 };
 
@@ -117,7 +117,7 @@ DropboxClient.prototype.updateUser = function(success, error, failOnAuth)
 DropboxClient.prototype.authenticate = function(success, error)
 {
 	var req = new mxXmlRequest(this.redirectUri + '?getState=1', null, 'GET');
-	
+
 	req.send(mxUtils.bind(this, function(req)
 	{
 		if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -140,11 +140,11 @@ DropboxClient.prototype.authenticateStep2 = function(state, success, error)
 			var acceptAuthResponse = true;
 
 			var authRemembered = this.getPersistentToken(true);
-			
+
 			if (authRemembered != null)
 			{
 				var req = new mxXmlRequest(this.redirectUri + '?state=' + encodeURIComponent('cId=' + this.clientId + '&domain=' + window.location.host + '&token=' + state), null, 'GET'); //To identify which app/domain is used
-				
+
 				req.send(mxUtils.bind(this, function(req)
 				{
 					if (req.getStatus() >= 200 && req.getStatus() <= 299)
@@ -161,7 +161,7 @@ DropboxClient.prototype.authenticateStep2 = function(state, success, error)
 							error({message: mxResources.get('authFailed'), retry: auth});
 						}
 					}
-					else 
+					else
 					{
 						this.clearPersistentToken();
 						this.setUser(null);
@@ -188,7 +188,7 @@ DropboxClient.prototype.authenticateStep2 = function(state, success, error)
 						'&redirect_uri=' + encodeURIComponent(this.redirectUri) +
 						'&response_type=code&state=' + encodeURIComponent('cId=' + this.clientId + //To identify which app/domain is used
 							'&domain=' + window.location.host + '&token=' + state), 'dbauth');
-					
+
 					if (win != null)
 					{
 						window.onDropboxCallback = mxUtils.bind(this, function(newAuthInfo, authWindow)
@@ -197,7 +197,7 @@ DropboxClient.prototype.authenticateStep2 = function(state, success, error)
 							{
 								window.onDropboxCallback = null;
 								acceptAuthResponse = false;
-								
+
 								try
 								{
 									if (newAuthInfo == null)
@@ -210,16 +210,16 @@ DropboxClient.prototype.authenticateStep2 = function(state, success, error)
 										{
 											authSuccess();
 										}
-										
+
 										_token = newAuthInfo.access_token;
 										this.client.setAccessToken(_token);
 										this.setUser(null);
-										
+
 										if (remember)
 										{
 											this.setPersistentToken('remembered');
 										}
-										
+
 										success();
 									}
 								}
@@ -256,7 +256,7 @@ DropboxClient.prototype.authenticateStep2 = function(state, success, error)
 				}));
 			}
 		});
-		
+
 		auth();
 	}
 	else
@@ -273,21 +273,21 @@ DropboxClient.prototype.executePromise = function(promiseFn, success, error)
 	var doExecute = mxUtils.bind(this, function(failOnAuth)
 	{
 		var acceptResponse = true;
-		
+
 		var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 		{
 			acceptResponse = false;
 			error({code: App.ERROR_TIMEOUT, retry: fn});
 		}), this.ui.timeout);
-		
+
 		//Dropbox client start executing the promise once created so auth fails, so we send a function instead to delay promise creation
 		var promise = promiseFn();
-		
+
 		promise.then(mxUtils.bind(this, function(response)
 		{
-		    	window.clearTimeout(timeoutThread);
-		    	
-		    	if (acceptResponse && success != null)
+			window.clearTimeout(timeoutThread);
+
+			if (acceptResponse && success != null)
 			{
 				success(response);
 			}
@@ -295,17 +295,17 @@ DropboxClient.prototype.executePromise = function(promiseFn, success, error)
 		// Workaround for IE8/9 support with catch function
 		promise['catch'](mxUtils.bind(this, function(err)
 		{
-		    	window.clearTimeout(timeoutThread);
-		    	
-		    	if (acceptResponse)
-		    	{
-		    		if (err != null && (err.status == 500 || err.status == 400 ||
-		    			err.status == 401))
-			    	{
+			window.clearTimeout(timeoutThread);
+
+			if (acceptResponse)
+			{
+				if (err != null && (err.status == 500 || err.status == 400 ||
+					err.status == 401))
+				{
 					this.setUser(null);
 					this.client.setAccessToken(null);
 					_token = null;
-					
+
 					if (!failOnAuth)
 					{
 						this.authenticate(function()
@@ -323,15 +323,15 @@ DropboxClient.prototype.executePromise = function(promiseFn, success, error)
 							}, error);
 						})});
 					}
-			    	}
-		    		else
-		    		{
-		    			error({message: mxResources.get('error') + ' ' + err.status});
-		    		}
-		    	}
+				}
+				else
+				{
+					error({message: mxResources.get('error') + ' ' + err.status});
+				}
+			}
 		}));
 	});
-	
+
 	var fn = mxUtils.bind(this, function(failOnAuth)
 	{
 		if (this.user == null)
@@ -383,10 +383,10 @@ DropboxClient.prototype.getFile = function(path, success, error, asLibrary)
 		{
 			var tokens = path.split('/');
 			var name = (tokens.length > 0) ? tokens[tokens.length - 1] : path;
-	
+
 			this.ui.convertFile(path, name, null, this.extension, success, error);
 		});
-		
+
 		if (_token != null)
 		{
 			fn();
@@ -399,7 +399,7 @@ DropboxClient.prototype.getFile = function(path, success, error, asLibrary)
 	else
 	{
 		var arg = {path: '/' + path};
-		
+
 		if (urlParams['rev'] != null)
 		{
 			arg.rev = urlParams['rev'];
@@ -409,11 +409,11 @@ DropboxClient.prototype.getFile = function(path, success, error, asLibrary)
 		{
 			var index = (binary) ? data.lastIndexOf(',') : -1;
 			var file = null;
-			
+
 			if (index > 0)
 			{
 				var xml = this.ui.extractGraphModelFromPng(data);
-				
+
 				if (xml != null && xml.length > 0)
 				{
 					data = xml;
@@ -424,17 +424,17 @@ DropboxClient.prototype.getFile = function(path, success, error, asLibrary)
 					file = new LocalFile(this, data, path, true);
 				}
 			}
-			
+
 			success((file != null) ? file :
 				((asLibrary) ? new DropboxLibrary(this.ui, data, response) :
-	    			new DropboxFile(this.ui, data, response)));
+				new DropboxFile(this.ui, data, response)));
 		}), error, binary);
 	}
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -443,55 +443,55 @@ DropboxClient.prototype.readFile = function(arg, success, error, binary)
 	var doExecute = mxUtils.bind(this, function(failOnAuth)
 	{
 		var acceptResponse = true;
-		
+
 		var timeoutThread = window.setTimeout(mxUtils.bind(this, function()
 		{
 			acceptResponse = false;
 			error({code: App.ERROR_TIMEOUT});
 		}), this.ui.timeout);
-		
+
 		// Workaround for Uncaught DOMException in filesDownload is to
 		// get the metadata to handle the file not found case
 		var checkPromise = this.client.filesGetMetadata({path: '/' + arg.path.substring(1), include_deleted: false});
-		
+
 		checkPromise.then(mxUtils.bind(this, function(response)
 		{
-	    		// ignore
+			// ignore
 		}));
-		
+
 		// Workaround for IE8/9 support with catch function
 		checkPromise['catch'](function(err)
 		{
-		    	window.clearTimeout(timeoutThread);
-			    
-		    	if (acceptResponse && err != null && err.status == 409)
-		    	{
-		    		acceptResponse = false;
-		    		error({message: mxResources.get('fileNotFound')});
-		    	}
+			window.clearTimeout(timeoutThread);
+
+			if (acceptResponse && err != null && err.status == 409)
+			{
+				acceptResponse = false;
+				error({message: mxResources.get('fileNotFound')});
+			}
 		});
 
 		// Download file in parallel
 		// LATER: Report Uncaught DOMException with path/not_found in filesDownload
 		var promise = this.client.filesDownload(arg);
-		
+
 		promise.then(mxUtils.bind(this, function(response)
 		{
-		    	window.clearTimeout(timeoutThread);
-			    
-		    	if (acceptResponse)
-		    	{
-		    		acceptResponse = false;
-		    		
+			window.clearTimeout(timeoutThread);
+
+			if (acceptResponse)
+			{
+				acceptResponse = false;
+
 				try
 				{
 					var reader = new FileReader();
-					
+
 					reader.onload = mxUtils.bind(this, function(event)
 					{
 						success(reader.result, response);
 					});
-					
+
 					if (binary)
 					{
 						reader.readAsDataURL(response.fileBlob);
@@ -505,24 +505,24 @@ DropboxClient.prototype.readFile = function(arg, success, error, binary)
 				{
 					error(e);
 				}
-		    	}
+			}
 		}));
 		// Workaround for IE8/9 support with catch function
 		promise['catch'](mxUtils.bind(this, function(err)
 		{
-		    	window.clearTimeout(timeoutThread);
-			    
-		    	if (acceptResponse)
-		    	{
-		    		acceptResponse = false;
-	
-		    		if (err != null && (err.status == 500 || err.status == 400 ||
-		    			err.status == 401))
-			    	{
+			window.clearTimeout(timeoutThread);
+
+			if (acceptResponse)
+			{
+				acceptResponse = false;
+
+				if (err != null && (err.status == 500 || err.status == 400 ||
+					err.status == 401))
+				{
 					this.client.setAccessToken(null);
 					this.setUser(null);
 					_token = null;
-					
+
 					if (!failOnAuth)
 					{
 						this.authenticate(function()
@@ -540,15 +540,15 @@ DropboxClient.prototype.readFile = function(arg, success, error, binary)
 							}, error);
 						})});
 					}
-			    	}
-		    		else
-		    		{
-		    			error({message: mxResources.get('error') + ' ' + err.status});
-		    		}
-		    	}
+				}
+				else
+				{
+					error({message: mxResources.get('error') + ' ' + err.status});
+				}
+			}
 		}));
 	});
-	
+
 	var fn = mxUtils.bind(this, function(failOnAuth)
 	{
 		if (this.user == null)
@@ -579,7 +579,7 @@ DropboxClient.prototype.readFile = function(arg, success, error, binary)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -589,7 +589,7 @@ DropboxClient.prototype.checkExists = function(filename, fn, noConfirm)
 	{
 		return this.client.filesGetMetadata({path: '/' + filename.toLowerCase(), include_deleted: false});
 	});
-	
+
 	this.executePromise(promiseFn, mxUtils.bind(this, function(response)
 	{
 		if (noConfirm)
@@ -614,7 +614,7 @@ DropboxClient.prototype.checkExists = function(filename, fn, noConfirm)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -631,13 +631,13 @@ DropboxClient.prototype.renameFile = function(file, filename, success, error)
 		{
 			var path = file.stat.path_display.substring(1);
 			var idx = path.lastIndexOf('/');
-			
+
 			if (idx > 0)
 			{
 				filename = path.substring(0, idx + 1) + filename;
 			}
 		}
-		
+
 		if (file != null && filename != null && file.stat.path_lower.substring(1) !== filename.toLowerCase())
 		{
 			// Checks if file exists
@@ -650,12 +650,12 @@ DropboxClient.prototype.renameFile = function(file, filename, success, error)
 						var move = mxUtils.bind(this, function()
 						{
 							return this.client.filesMove({from_path: file.stat.path_display, to_path: '/' +
-								filename, autorename: false});	
+								filename, autorename: false});
 						});
-						
+
 						this.executePromise(move, success, error);
 					});
-					
+
 					// API fails on same name with different upper-/lowercase
 					if (!exists || response.path_lower.substring(1) === filename.toLowerCase())
 					{
@@ -668,7 +668,7 @@ DropboxClient.prototype.renameFile = function(file, filename, success, error)
 						{
 							return this.client.filesDelete({path: '/' + filename.toLowerCase()});
 						});
-						
+
 						this.executePromise(promiseFn, thenHandler, error);
 					}
 				}
@@ -688,7 +688,7 @@ DropboxClient.prototype.renameFile = function(file, filename, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -699,14 +699,14 @@ DropboxClient.prototype.insertLibrary = function(filename, data, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 DropboxClient.prototype.insertFile = function(filename, data, success, error, asLibrary)
 {
 	asLibrary = (asLibrary != null) ? asLibrary : false;
-	
+
 	this.checkExists(filename, mxUtils.bind(this, function(checked)
 	{
 		if (checked)
@@ -732,7 +732,7 @@ DropboxClient.prototype.insertFile = function(filename, data, success, error, as
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -750,7 +750,7 @@ DropboxClient.prototype.saveFile = function(filename, data, success, error, fold
 	else
 	{
 		folder = (folder != null) ? folder : '';
-		
+
 		// Mute switch is ignored
 		var promiseFn = mxUtils.bind(this, function()
 		{
@@ -758,14 +758,14 @@ DropboxClient.prototype.saveFile = function(filename, data, success, error, fold
 				mode: {'.tag': 'overwrite'}, mute: true,
 				contents: new Blob([data], {type: 'text/plain'})});
 		});
-		
+
 		this.executePromise(promiseFn, success, error);
 	}
 };
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -790,14 +790,14 @@ DropboxClient.prototype.pickLibrary = function(fn)
 					this.ui.spinner.stop();
 					this.ui.handleError(e);
 				});
-				
+
 				var tmp = (files[0].link != null) ? files[0].link.indexOf(this.appPath) : -1;
-	
+
 				if (tmp > 0)
 				{
 					// Checks if file is in app folder by loading file from there and comparing the ID
 					var rel = decodeURIComponent(files[0].link.substring(tmp + this.appPath.length - 1));
-					
+
 					this.readFile({path: rel}, mxUtils.bind(this, function(data, stat)
 					{
 						if (stat != null && stat.id == files[0].id)
@@ -830,7 +830,7 @@ DropboxClient.prototype.pickLibrary = function(fn)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -841,18 +841,18 @@ DropboxClient.prototype.createLibrary = function(file, success, error)
 	{
 		this.ui.editor.loadUrl(file.link, mxUtils.bind(this, function(data)
 	    {
-		    	this.insertFile(file.name, data, mxUtils.bind(this, function(newFile)
-		    	{
-		    		try
-		    		{
-		    			this.ui.spinner.stop();
-			    		success(newFile.getHash().substring(1), newFile);
+			this.insertFile(file.name, data, mxUtils.bind(this, function(newFile)
+			{
+				try
+				{
+					this.ui.spinner.stop();
+					success(newFile.getHash().substring(1), newFile);
 				}
 				catch (e)
 				{
 					error(e);
 				}
-		    	}), error, true);
+			}), error, true);
 	    }), error);
 	}), mxUtils.bind(this, function()
 	{
@@ -862,7 +862,7 @@ DropboxClient.prototype.createLibrary = function(file, success, error)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
@@ -874,7 +874,7 @@ DropboxClient.prototype.pickFile = function(fn, readOnly)
 		{
 			this.ui.loadFile((path != null) ? 'D' + encodeURIComponent(path) : file.getHash(), null, file);
 		});
-		
+
 		// Authentication will be carried out on open to make sure the
 		// autosave does not show an auth dialog. Showing it here will
 		// block the second dialog (the file picker) so it's too early.
@@ -902,15 +902,15 @@ DropboxClient.prototype.pickFile = function(fn, readOnly)
 							this.ui.spinner.stop();
 							this.ui.handleError(e);
 						});
-						
+
 						var success = mxUtils.bind(this, function(path, file)
 						{
 							this.ui.spinner.stop();
 							fn(path, file);
 						});
-						
+
 						var binary = /\.png$/i.test(files[0].name);
-						
+
 						if (/\.vsdx$/i.test(files[0].name) || /\.gliffy$/i.test(files[0].name) ||
 							(!Editor.useCanvasForExport && binary))
 						{
@@ -924,7 +924,7 @@ DropboxClient.prototype.pickFile = function(fn, readOnly)
 							{
 								// Checks if file is in app folder by loading file from there and comparing the ID
 								var rel = decodeURIComponent(files[0].link.substring(tmp + this.appPath.length - 1));
-								
+
 								this.readFile({path: rel}, mxUtils.bind(this, function(data, stat)
 								{
 									if (stat != null && stat.id == files[0].id)
@@ -932,11 +932,11 @@ DropboxClient.prototype.pickFile = function(fn, readOnly)
 										var index = (binary) ? data.lastIndexOf(',') : -1;
 										this.ui.spinner.stop();
 										var file = null;
-										
+
 										if (index > 0)
 										{
 											var xml = this.ui.extractGraphModelFromPng(data);
-											
+
 											if (xml != null && xml.length > 0)
 											{
 												data = xml;
@@ -947,7 +947,7 @@ DropboxClient.prototype.pickFile = function(fn, readOnly)
 												file = new LocalFile(this, data, rel, true);
 											}
 										}
-										
+
 										// No need to load file a second time
 										fn(rel.substring(1), (file != null) ? file : new DropboxFile(this.ui, data, stat));
 									}
@@ -975,14 +975,14 @@ DropboxClient.prototype.pickFile = function(fn, readOnly)
 
 /**
  * Translates this point by the given vector.
- * 
+ *
  * @param {number} dx X-coordinate of the translation.
  * @param {number} dy Y-coordinate of the translation.
  */
 DropboxClient.prototype.createFile = function(file, success, error)
 {
 	var binary = /(\.png)$/i.test(file.name);
-	
+
 	this.ui.editor.loadUrl(file.link, mxUtils.bind(this, function(data)
     {
 		if (data != null && data.length > 0)
@@ -990,24 +990,24 @@ DropboxClient.prototype.createFile = function(file, success, error)
 			this.ui.confirm(mxResources.get('note') + ': ' + mxResources.get('fileWillBeSavedInAppFolder', [file.name]), mxUtils.bind(this, function()
 			{
 				var index = (binary) ? data.lastIndexOf(',') : -1;
-				
+
 				if (index > 0)
 				{
 					var xml = this.ui.extractGraphModelFromPng(data.substring(index + 1));
-					
+
 					if (xml != null && xml.length > 0)
 					{
 						data = xml;
 					}
 				}
-				
+
 				this.insertFile(file.name, data, mxUtils.bind(this, function(newFile)
 			    {
 					success(file.name, newFile);
 			    }), error);
 			}), mxUtils.bind(this, function()
 			{
-	    			this.ui.spinner.stop();
+				this.ui.spinner.stop();
 			}));
 		}
 		else

@@ -9,13 +9,13 @@
  * needed, then this shape's <redrawPath> should be overridden.
  * This shape is registered under <mxConstants.SHAPE_CYLINDER>
  * in <mxCellRenderer>.
- * 
+ *
  * Constructor: mxBpmnShape
  *
  * Constructs a new cylinder shape.
- * 
+ *
  * Parameters:
- * 
+ *
  * bounds - <mxRectangle> that defines the bounds. This is stored in
  * <mxShape.bounds>.
  * fill - String that defines the fill color. This is stored in <fill>.
@@ -38,43 +38,43 @@ function mxBpmnShape(bounds, fill, stroke, strokewidth)
 mxUtils.extend(mxBpmnShape, mxShape);
 
 mxBpmnShape.prototype.customProperties = [
-	{name: 'symbol', dispName: 'Event', type: 'enum', defVal:'general', 
-		enumList: [{val: 'general', dispName: 'General'}, 
-				   {val: 'message', dispName: 'Message'}, 
-				   {val: 'timer', dispName: 'Timer'}, 
-				   {val: 'escalation', dispName: 'Escalation'}, 
-				   {val: 'conditional', dispName: 'Conditional'}, 
-				   {val: 'link', dispName: 'Link'}, 
-				   {val: 'error', dispName: 'Error'}, 
-				   {val: 'cancel', dispName: 'Cancel'}, 
-				   {val: 'compensation', dispName: 'Compensation'}, 
-				   {val: 'signal', dispName: 'Signal'}, 
-				   {val: 'multiple', dispName: 'Multiple'}, 
-				   {val: 'parallelMultiple', dispName: 'Parallel Multiple'}, 
-				   {val: 'terminate', dispName: 'Terminate'}, 
-				   {val: 'exclusiveGw', dispName: 'Exclusive Gw'}, 
-				   {val: 'parallelGw', dispName: 'Parallel Gw'}, 
+	{name: 'symbol', dispName: 'Event', type: 'enum', defVal:'general',
+		enumList: [{val: 'general', dispName: 'General'},
+				   {val: 'message', dispName: 'Message'},
+				   {val: 'timer', dispName: 'Timer'},
+				   {val: 'escalation', dispName: 'Escalation'},
+				   {val: 'conditional', dispName: 'Conditional'},
+				   {val: 'link', dispName: 'Link'},
+				   {val: 'error', dispName: 'Error'},
+				   {val: 'cancel', dispName: 'Cancel'},
+				   {val: 'compensation', dispName: 'Compensation'},
+				   {val: 'signal', dispName: 'Signal'},
+				   {val: 'multiple', dispName: 'Multiple'},
+				   {val: 'parallelMultiple', dispName: 'Parallel Multiple'},
+				   {val: 'terminate', dispName: 'Terminate'},
+				   {val: 'exclusiveGw', dispName: 'Exclusive Gw'},
+				   {val: 'parallelGw', dispName: 'Parallel Gw'},
 				   {val: 'complexGw', dispName: 'Complex Gw'}]
 	},
-	{name: 'outline', dispName: 'Event Type', type: 'enum', defVal:'standard', 
-		enumList: [{val: 'standard', dispName: 'Standard'}, 
-				   {val: 'eventInt', dispName: 'Interrupting'}, 
-				   {val: 'eventNonint', dispName: 'Non-Interrupting'}, 
-				   {val: 'catching', dispName: 'Catching'}, 
-				   {val: 'boundInt', dispName: 'Bound Interrupting'}, 
-				   {val: 'boundNonint', dispName: 'Bound Non-Interrupting'}, 
-				   {val: 'throwing', dispName: 'Throwing'}, 
-				   {val: 'end', dispName: 'End'}, 
+	{name: 'outline', dispName: 'Event Type', type: 'enum', defVal:'standard',
+		enumList: [{val: 'standard', dispName: 'Standard'},
+				   {val: 'eventInt', dispName: 'Interrupting'},
+				   {val: 'eventNonint', dispName: 'Non-Interrupting'},
+				   {val: 'catching', dispName: 'Catching'},
+				   {val: 'boundInt', dispName: 'Bound Interrupting'},
+				   {val: 'boundNonint', dispName: 'Bound Non-Interrupting'},
+				   {val: 'throwing', dispName: 'Throwing'},
+				   {val: 'end', dispName: 'End'},
 				   {val: 'none', dispName: 'None'}]
 	},
 	{name: 'background', dispName: 'Background', type: 'enum', defVal:'none',
-		enumList: [{val: 'gateway', dispName: 'Gateway'}, 
+		enumList: [{val: 'gateway', dispName: 'Gateway'},
 				   {val: 'none', dispName: 'None'}]
 }];
 
-mxBpmnShape.prototype.eventTypeEnum = { 
-		START_STANDARD : 'standard', 
-		EVENT_SP_INT : 'eventInt', 
+mxBpmnShape.prototype.eventTypeEnum = {
+		START_STANDARD : 'standard',
+		EVENT_SP_INT : 'eventInt',
 		EVENT_SP_NONINT : 'eventNonint',
 		CATCHING : 'catching',
 		BOUND_INT : 'boundInt',
@@ -84,19 +84,19 @@ mxBpmnShape.prototype.eventTypeEnum = {
 		NONE : 'none',
 		GATEWAY : 'gateway'};
 
-mxBpmnShape.prototype.eventEnum = { 
-		GENERAL 		: 'general', 
-		MESSAGE 		: 'message', 
-		TIMER 			: 'timer', 
-		ESCALATION 		: 'escalation', 
-		CONDITIONAL 	: 'conditional', 
-		LINK 			: 'link', 
-		ERROR			: 'error', 
-		CANCEL			: 'cancel', 
-		COMPENSATION 	: 'compensation', 
-		SIGNAL 			: 'signal', 
-		MULTIPLE		: 'multiple', 
-		PAR_MULTI		: 'parallelMultiple', 
+mxBpmnShape.prototype.eventEnum = {
+		GENERAL 		: 'general',
+		MESSAGE 		: 'message',
+		TIMER 			: 'timer',
+		ESCALATION 		: 'escalation',
+		CONDITIONAL 	: 'conditional',
+		LINK 			: 'link',
+		ERROR			: 'error',
+		CANCEL			: 'cancel',
+		COMPENSATION 	: 'compensation',
+		SIGNAL 			: 'signal',
+		MULTIPLE		: 'multiple',
+		PAR_MULTI		: 'parallelMultiple',
 		TERMINATE		: 'terminate',
 		GW_EXCLUSIVE 	: 'exclusiveGw',
 		GW_PARALLEL		: 'parallelGw',
@@ -110,7 +110,7 @@ mxBpmnShape.prototype.miscEnum = {
 
 /**
  * Function: paintVertexShape
- * 
+ *
  * Paints the vertex shape.
  */
 mxBpmnShape.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -156,7 +156,7 @@ mxBpmnShape.prototype.redrawPath = function(c, x, y, w, h, layer)
 			c.translate(w / 4, h / 4);
 			h /= 2;
 			w /= 2;
-			
+
 			//add rhombus connections here
 			this.constraints = [
 			                                      new mxConnectionConstraint(new mxPoint(0.5, 0), true),
@@ -293,9 +293,9 @@ mxBpmnShape.prototype.redrawPath = function(c, x, y, w, h, layer)
 					c.translate(w * 0.12, 0);
 					w = w * 0.76;
 				}
-				
+
 				var isInverse = false;
-				
+
 				if (s === 'star')
 				{
 					c.setFillColor(strokeColor);
@@ -308,7 +308,7 @@ mxBpmnShape.prototype.redrawPath = function(c, x, y, w, h, layer)
 				}
 
 				f.call(this, c, x, y, w, h, layer, isInverse);
-				
+
 				if (s === 'star')
 				{
 					c.setFillColor(fillColor);
@@ -475,7 +475,7 @@ mxBpmnShape.prototype.symbols = {
 					c.setStrokeColor('#ffffff');
 				}
 			}
-			
+
 			c.begin();
 			c.moveTo(0, 0);
 			c.lineTo(w * 0.5, h * 0.5);
@@ -514,7 +514,7 @@ mxBpmnShape.prototype.symbols = {
 			c.lineTo(w * 0.2854, h * 0.1281);
 			c.moveTo(w * 0.5246, h * 0.0706);
 			c.lineTo(w * 0.5, h * 0.5);
-			c.lineTo(w * 0.7804, h * 0.5118);	
+			c.lineTo(w * 0.7804, h * 0.5118);
 			c.stroke();
 		},
 		'escalation' : function(c, x, y, w, h)
@@ -744,7 +744,7 @@ mxBpmnShape.prototype.symbols = {
 			c.translate(w / 5, h / 6);
 			h *= 2 / 3;
 			w *= 3 / 5;
-			
+
 			c.begin();
 			c.moveTo(0, h / 4);
 			c.lineTo(w / 3, h / 4);
@@ -794,7 +794,7 @@ mxShapeBpmn2SendMarker.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2SendMarker.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -803,7 +803,7 @@ mxShapeBpmn2SendMarker.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	c.rect(0, 0, w, h);
 	c.fillAndStroke();
-	
+
 	c.setShadow(false);
 
 	c.begin();
@@ -831,9 +831,9 @@ function mxShapeBpmnEvent(bounds, fill, stroke, strokewidth)
  */
 mxUtils.extend(mxShapeBpmnEvent, mxShape);
 
-mxShapeBpmnEvent.prototype.eventTypeEnum = { 
-		START_STANDARD : 'standard', 
-		EVENT_SP_INT : 'eventInt', 
+mxShapeBpmnEvent.prototype.eventTypeEnum = {
+		START_STANDARD : 'standard',
+		EVENT_SP_INT : 'eventInt',
 		EVENT_SP_NONINT : 'eventNonint',
 		CATCHING : 'catching',
 		BOUND_INT : 'boundInt',
@@ -842,19 +842,19 @@ mxShapeBpmnEvent.prototype.eventTypeEnum = {
 		END : 'end',
 		NONE : 'none'};
 
-mxShapeBpmnEvent.prototype.eventEnum = { 
-		GENERAL 		: 'general', 
-		MESSAGE 		: 'message', 
-		TIMER 			: 'timer', 
-		ESCALATION 		: 'escalation', 
-		CONDITIONAL 	: 'conditional', 
-		LINK 			: 'link', 
-		ERROR			: 'error', 
-		CANCEL			: 'cancel', 
-		COMPENSATION 	: 'compensation', 
-		SIGNAL 			: 'signal', 
-		MULTIPLE		: 'multiple', 
-		PAR_MULTI		: 'parallelMultiple', 
+mxShapeBpmnEvent.prototype.eventEnum = {
+		GENERAL 		: 'general',
+		MESSAGE 		: 'message',
+		TIMER 			: 'timer',
+		ESCALATION 		: 'escalation',
+		CONDITIONAL 	: 'conditional',
+		LINK 			: 'link',
+		ERROR			: 'error',
+		CANCEL			: 'cancel',
+		COMPENSATION 	: 'compensation',
+		SIGNAL 			: 'signal',
+		MULTIPLE		: 'multiple',
+		PAR_MULTI		: 'parallelMultiple',
 		TERMINATE		: 'terminate'};
 
 mxShapeBpmnEvent.prototype.miscEnum = {
@@ -862,36 +862,36 @@ mxShapeBpmnEvent.prototype.miscEnum = {
 		SYMBOL			: 'symbol'};
 
 mxShapeBpmnEvent.prototype.customProperties = [
-	{name: mxShapeBpmnEvent.prototype.miscEnum.SYMBOL, dispName: 'Event', type: 'enum', defVal:mxShapeBpmnEvent.prototype.eventEnum.GENERAL, 
-		enumList: [{val: mxShapeBpmnEvent.prototype.eventEnum.GENERAL, dispName: 'General'}, 
-			   	   {val: mxShapeBpmnEvent.prototype.eventEnum.MESSAGE, dispName: 'Message'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.TIMER, dispName: 'Timer'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.ESCALATION, dispName: 'Escalation'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.CONDITIONAL, dispName: 'Conditional'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.LINK, dispName: 'Link'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.ERROR, dispName: 'Error'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.CANCEL, dispName: 'Cancel'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.COMPENSATION, dispName: 'Compensation'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.SIGNAL, dispName: 'Signal'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.MULTIPLE, dispName: 'Multiple'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventEnum.PAR_MULTI, dispName: 'Parallel Multiple'}, 
+	{name: mxShapeBpmnEvent.prototype.miscEnum.SYMBOL, dispName: 'Event', type: 'enum', defVal:mxShapeBpmnEvent.prototype.eventEnum.GENERAL,
+		enumList: [{val: mxShapeBpmnEvent.prototype.eventEnum.GENERAL, dispName: 'General'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.MESSAGE, dispName: 'Message'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.TIMER, dispName: 'Timer'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.ESCALATION, dispName: 'Escalation'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.CONDITIONAL, dispName: 'Conditional'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.LINK, dispName: 'Link'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.ERROR, dispName: 'Error'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.CANCEL, dispName: 'Cancel'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.COMPENSATION, dispName: 'Compensation'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.SIGNAL, dispName: 'Signal'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.MULTIPLE, dispName: 'Multiple'},
+				   {val: mxShapeBpmnEvent.prototype.eventEnum.PAR_MULTI, dispName: 'Parallel Multiple'},
 				   {val: mxShapeBpmnEvent.prototype.eventEnum.TERMINATE, dispName: 'Terminate'}]
 	},
-	{name: mxShapeBpmnEvent.prototype.miscEnum.OUTLINE, dispName: 'Event Type', type: 'enum', defVal:mxShapeBpmnEvent.prototype.eventTypeEnum.START_STANDARD, 
-		enumList: [{val: mxShapeBpmnEvent.prototype.eventTypeEnum.START_STANDARD, dispName: 'Standard'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.EVENT_SP_INT, dispName: 'Interrupting'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.EVENT_SP_NONINT, dispName: 'Non-Interrupting'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.CATCHING, dispName: 'Catching'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.BOUND_INT, dispName: 'Bound Interrupting'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.BOUND_NONINT, dispName: 'Bound Non-Interrupting'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.THROWING, dispName: 'Throwing'}, 
-				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.END, dispName: 'End'}, 
+	{name: mxShapeBpmnEvent.prototype.miscEnum.OUTLINE, dispName: 'Event Type', type: 'enum', defVal:mxShapeBpmnEvent.prototype.eventTypeEnum.START_STANDARD,
+		enumList: [{val: mxShapeBpmnEvent.prototype.eventTypeEnum.START_STANDARD, dispName: 'Standard'},
+				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.EVENT_SP_INT, dispName: 'Interrupting'},
+				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.EVENT_SP_NONINT, dispName: 'Non-Interrupting'},
+				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.CATCHING, dispName: 'Catching'},
+				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.BOUND_INT, dispName: 'Bound Interrupting'},
+				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.BOUND_NONINT, dispName: 'Bound Non-Interrupting'},
+				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.THROWING, dispName: 'Throwing'},
+				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.END, dispName: 'End'},
 				   {val: mxShapeBpmnEvent.prototype.eventTypeEnum.NONE, dispName: 'None'}]
 }];
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmnEvent.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -918,7 +918,7 @@ mxShapeBpmnEvent.prototype.strictDrawShape = function(c, x, y, w, h, outline, sy
 			f.call(this, c, x, y, w, h);
 		}
 	}
-	
+
 	// draw event symbol
 	if (symbol == null)
 	{
@@ -1011,9 +1011,9 @@ mxShapeBpmnEvent.prototype.strictDrawShape = function(c, x, y, w, h, outline, sy
 				c.translate(w * 0.12, 0);
 				w = w * 0.76;
 			}
-			
+
 			var isInverse = false;
-			
+
 			if (symbol === 'star')
 			{
 				c.setFillColor(strokeColor);
@@ -1026,7 +1026,7 @@ mxShapeBpmnEvent.prototype.strictDrawShape = function(c, x, y, w, h, outline, sy
 			}
 
 			f.call(this, c, x, y, w, h, isInverse);
-			
+
 			if (symbol === 'star')
 			{
 				c.setFillColor(fillColor);
@@ -1087,7 +1087,7 @@ mxShapeBpmnEvent.prototype.outlines = {
 			c.fillAndStroke();
 
 			c.setShadow(false);
-			
+
 			var inset = 2;
 			c.ellipse(inset, inset, w - 2 *inset, h - 2 * inset);
 			c.stroke();
@@ -1148,7 +1148,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 					c.setStrokeColor('#ffffff');
 				}
 			}
-			
+
 			c.begin();
 			c.moveTo(0, 0);
 			c.lineTo(w * 0.5, h * 0.5);
@@ -1187,7 +1187,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w * 0.2854, h * 0.1281);
 			c.moveTo(w * 0.5246, h * 0.0706);
 			c.lineTo(w * 0.5, h * 0.5);
-			c.lineTo(w * 0.7804, h * 0.5118);	
+			c.lineTo(w * 0.7804, h * 0.5118);
 			c.stroke();
 		},
 		'escalation' : function(c, x, y, w, h, isInverse)
@@ -1199,7 +1199,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w, h);
 			c.lineTo(w * 0.5, h * 0.5);
 			c.close();
-			
+
 			if (isInverse)
 			{
 				c.fill();
@@ -1235,7 +1235,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w * 0.63, h);
 			c.lineTo(w * 0.63, h * 0.76);
 			c.close();
-			
+
 			isInverse ? c.fill() : c.fillAndStroke();
 		},
 		'error' : function(c, x, y, w, h, isInverse)
@@ -1249,7 +1249,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w * 0.6625, h * 0.939);
 			c.lineTo(w * 0.3717, h * 0.5064);
 			c.close();
-			
+
 			isInverse ? c.fill() : c.fillAndStroke();
 		},
 		'cancel' : function(c, x, y, w, h, isInverse)
@@ -1268,7 +1268,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w * 0.373, h * 0.5);
 			c.lineTo(0, h * 0.1054);
 			c.close();
-			
+
 			isInverse ? c.fill() : c.fillAndStroke();
 		},
 		'compensation' : function(c, x, y, w, h, isInverse)
@@ -1283,7 +1283,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w, 0);
 			c.lineTo(w, h);
 			c.close();
-			
+
 			isInverse ? c.fill() : c.fillAndStroke();
 		},
 		'signal' : function(c, x, y, w, h, isInverse)
@@ -1293,7 +1293,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w * 0.5, 0);
 			c.lineTo(w, h);
 			c.close();
-			
+
 			isInverse ? c.fill() : c.fillAndStroke();
 		},
 		'multiple' : function(c, x, y, w, h, isInverse)
@@ -1305,7 +1305,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(w * 0.815, h);
 			c.lineTo(w * 0.185, h);
 			c.close();
-			
+
 			isInverse ? c.fill() : c.fillAndStroke();
 		},
 		'parallelMultiple' : function(c, x, y, w, h, isInverse)
@@ -1324,7 +1324,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.lineTo(0, h * 0.38);
 			c.lineTo(w * 0.38, h * 0.38);
 			c.close();
-			
+
 			isInverse ? c.fill() : c.fillAndStroke();
 		},
 		'terminate' : function(c, x, y, w, h, isInverse)
@@ -1337,7 +1337,7 @@ mxShapeBpmnEvent.prototype.symbols = {
 			c.translate(w / 5, h / 6);
 			h *= 2 / 3;
 			w *= 3 / 5;
-			
+
 			c.begin();
 			c.moveTo(0, h / 4);
 			c.lineTo(w / 3, h / 4);
@@ -1374,20 +1374,20 @@ function mxShapeBpmnGateway(bounds, fill, stroke, strokewidth)
 mxUtils.extend(mxShapeBpmnGateway, mxShape);
 
 mxShapeBpmnGateway.prototype.customProperties = mxShapeBpmnEvent.prototype.customProperties;
-mxShapeBpmnGateway.prototype.eventTypeEnum = mxShapeBpmnEvent.prototype.eventTypeEnum; 
-mxShapeBpmnGateway.prototype.eventEnum = mxShapeBpmnEvent.prototype.eventEnum; 
+mxShapeBpmnGateway.prototype.eventTypeEnum = mxShapeBpmnEvent.prototype.eventTypeEnum;
+mxShapeBpmnGateway.prototype.eventEnum = mxShapeBpmnEvent.prototype.eventEnum;
 mxShapeBpmnGateway.prototype.miscEnum = mxShapeBpmnEvent.prototype.miscEnum;
 
 mxShapeBpmnGateway.prototype.customProperties = mxShapeBpmnGateway.prototype.customProperties.concat(
-	{name: 'gwType', dispName: 'Gateway type', type: 'enum', defVal:'event', 
-		enumList: [{val: 'event', dispName: 'Event-based'}, 
-				   {val: 'exclusive', dispName: 'Exclusive'}, 
-				   {val: 'parallel', dispName: 'Parallel'}, 
+	{name: 'gwType', dispName: 'Gateway type', type: 'enum', defVal:'event',
+		enumList: [{val: 'event', dispName: 'Event-based'},
+				   {val: 'exclusive', dispName: 'Exclusive'},
+				   {val: 'parallel', dispName: 'Parallel'},
 				   {val: 'complex', dispName: 'Complex'}]});
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmnGateway.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1403,16 +1403,16 @@ mxShapeBpmnGateway.prototype.paintVertexShape = function(c, x, y, w, h)
 	c.fillAndStroke();
 
 	c.setShadow(false);
-	
+
 	var symbolW = w * 0.6;
 	var symbolH = h * 0.6;
-	
+
 	var gwType = mxUtils.getValue(this.style, 'gwType', 'event');
 	var outline = mxUtils.getValue(this.style, 'outline', 'none');
 	var symbol = mxUtils.getValue(this.style, 'symbol', 'standard');
 	var tmpW = w * 0.5;
 	var tmpH = h * 0.5;
-	
+
 	if (gwType === 'event' && outline !== null && outline !== 'none')
 	{
 		mxShapeBpmnEvent.prototype.strictDrawShape.call(this, c, (w - symbolW) * 0.5, (h - symbolH) * 0.5, symbolW, symbolH, outline, symbol);
@@ -1534,27 +1534,27 @@ function mxShapeBpmn2Task(bounds, fill, stroke, strokewidth)
 mxUtils.extend(mxShapeBpmn2Task, mxCellRenderer.prototype.getShape('mxgraph.basic.rect'));
 
 mxShapeBpmn2Task.prototype.customProperties = [
-	{name: 'bpmnShapeType', dispName: 'Type', defVal: 'task', type: 'enum', 
-		enumList: [{val: 'task', dispName: 'Task'}, 
-				   {val: 'transaction', dispName: 'Transaction'}, 
-				   {val: 'call', dispName: 'Call'}, 
-				   {val: 'subprocess', dispName: 'Sub-Process'}]}, 
-	{name: 'taskMarker', dispName: 'Task Marker', defVal: 'abstract', type: 'enum', 
-		enumList: [{val: 'abstract', dispName: 'Abstract'}, 
-				   {val: 'service', dispName: 'Service'}, 
-				   {val: 'send', dispName: 'Send'}, 
-				   {val: 'receive', dispName: 'Receive'}, 
+	{name: 'bpmnShapeType', dispName: 'Type', defVal: 'task', type: 'enum',
+		enumList: [{val: 'task', dispName: 'Task'},
+				   {val: 'transaction', dispName: 'Transaction'},
+				   {val: 'call', dispName: 'Call'},
+				   {val: 'subprocess', dispName: 'Sub-Process'}]},
+	{name: 'taskMarker', dispName: 'Task Marker', defVal: 'abstract', type: 'enum',
+		enumList: [{val: 'abstract', dispName: 'Abstract'},
+				   {val: 'service', dispName: 'Service'},
+				   {val: 'send', dispName: 'Send'},
+				   {val: 'receive', dispName: 'Receive'},
 				   {val: 'user', dispName: 'User'},
-				   
-				   {val: 'nime', dispName: 'Non-Interrupting Message Event'}, 
-				   
-				   {val: 'manual', dispName: 'Manual'}, 
-				   {val: 'businessRule', dispName: 'Business Rule'}, 
-				   {val: 'script', dispName: 'Script'}]}, 
-	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'}, 
-	{name: 'isLoopStandard', dispName: 'Standard Loop', type: 'bool'}, 
-	{name: 'isLoopMultiParallel', dispName: 'Multi-Instance Parallel Loop', type: 'bool'}, 
-	{name: 'isLoopMultiSeq', dispName: 'Multi-Instance Sequential Loop', type: 'bool'}, 
+
+				   {val: 'nime', dispName: 'Non-Interrupting Message Event'},
+
+				   {val: 'manual', dispName: 'Manual'},
+				   {val: 'businessRule', dispName: 'Business Rule'},
+				   {val: 'script', dispName: 'Script'}]},
+	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'},
+	{name: 'isLoopStandard', dispName: 'Standard Loop', type: 'bool'},
+	{name: 'isLoopMultiParallel', dispName: 'Multi-Instance Parallel Loop', type: 'bool'},
+	{name: 'isLoopMultiSeq', dispName: 'Multi-Instance Sequential Loop', type: 'bool'},
 	{name: 'isLoopComp', dispName: 'Compensation Loop', type: 'bool'},
 	{name: 'isAdHoc', dispName: 'Ad Hoc', type: 'bool'}
 ];
@@ -1562,8 +1562,8 @@ mxShapeBpmn2Task.prototype.customProperties = [
 mxShapeBpmn2Task.prototype.customProperties = mxShapeBpmn2Task.prototype.customProperties.concat(mxShapeBpmnEvent.prototype.customProperties);
 mxShapeBpmn2Task.prototype.customProperties = mxShapeBpmn2Task.prototype.customProperties.concat(mxCellRenderer.prototype.getShape('mxgraph.basic.rect').prototype.customProperties);
 
-mxShapeBpmn2Task.prototype.eventTypeEnum = mxShapeBpmnEvent.prototype.eventTypeEnum; 
-mxShapeBpmn2Task.prototype.eventEnum = mxShapeBpmnEvent.prototype.eventEnum; 
+mxShapeBpmn2Task.prototype.eventTypeEnum = mxShapeBpmnEvent.prototype.eventTypeEnum;
+mxShapeBpmn2Task.prototype.eventEnum = mxShapeBpmnEvent.prototype.eventEnum;
 mxShapeBpmn2Task.prototype.miscEnum = mxShapeBpmnEvent.prototype.miscEnum;
 
 mxShapeBpmn2Task.prototype.cst = {
@@ -1572,7 +1572,7 @@ mxShapeBpmn2Task.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2Task.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1584,13 +1584,13 @@ mxShapeBpmn2Task.prototype.paintVertexShape = function(c, x, y, w, h)
 	var inset = mxUtils.getValue(this.style, 'indent', 3);
 	var offsetY = 14;
 	var rectOutline = mxUtils.getValue(this.style, 'rectOutline', 'single');
-	
+
 	c.translate(x, y);
 
 	var superShape = mxCellRenderer.prototype.getShape('mxgraph.basic.rect');
-	
+
 	var overrideStyles = {};
-	
+
 	if (bpmnShapeType == 'transaction')
 	{
 		offsetY += inset;
@@ -1605,12 +1605,12 @@ mxShapeBpmn2Task.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		overrideStyles.strokeWidth = 4;
 	}
-	
+
 	superShape.prototype.strictDrawShape.call(this, c, 0, 0, w, h, overrideStyles);
 
 	c.setStrokeWidth(strokeWidth);
 	c.setDashed(dashed);
-	
+
 	if (bpmnShapeType == 'call')
 	{
 		c.setStrokeWidth(strokeWidth);
@@ -1627,32 +1627,32 @@ mxShapeBpmn2Task.prototype.paintVertexShape = function(c, x, y, w, h)
 	var isAdHoc = mxUtils.getValue(this.style, 'isAdHoc', false);
 
 	var loopnum = 0;
-	
+
 	if (isLoopStandard) loopnum++;
 	if (isLoopMultiParallel) loopnum++;
 	if (isLoopMultiSeq) loopnum++;
 	if (isLoopComp) loopnum++;
 	if (isLoopSub) loopnum++;
 	if (isAdHoc) loopnum++;
-	
+
 	var iconSpaceX = 14;
 	var currXOffset = - iconSpaceX * loopnum * 0.5;
-	
+
 	if (isLoopStandard)
 	{
 		var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.loop');
-		
+
 		if (stencil != null)
 		{
 			stencil.drawShape(c, this, w * 0.5 + currXOffset + 1, h - offsetY + 1, 12, 12);
 			currXOffset += iconSpaceX;
 		}
 	}
-	
+
 	if (isLoopMultiParallel)
 	{
 		c.translate(w * 0.5 + currXOffset + 1, h - offsetY + 1);
-		
+
 		c.begin();
 		c.moveTo(2.4, 0);
 		c.lineTo(2.4, 12);
@@ -1661,15 +1661,15 @@ mxShapeBpmn2Task.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(9.6, 0);
 		c.lineTo(9.6, 12);
 		c.stroke();
-		
+
 		c.translate(- w * 0.5 - currXOffset - 1, offsetY - 1 - h);
 		currXOffset += iconSpaceX;
 	}
-	
+
 	if (isLoopMultiSeq)
 	{
 		c.translate(w * 0.5 + currXOffset + 1, h - offsetY + 1);
-		
+
 		c.begin();
 		c.moveTo(0, 2.4);
 		c.lineTo(12, 2.4);
@@ -1678,134 +1678,134 @@ mxShapeBpmn2Task.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(0, 9.6);
 		c.lineTo(12, 9.6);
 		c.stroke();
-		
+
 		c.translate(- w * 0.5 - currXOffset - 1, offsetY - 1 - h);
 		currXOffset += iconSpaceX;
 	}
-	
+
 	if (isLoopComp)
 	{
 		var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.compensation');
-		
+
 		if (stencil != null)
 		{
 			stencil.drawShape(c, this, w * 0.5 + currXOffset, h - offsetY + 1, 14, 12);
 			currXOffset += iconSpaceX;
 		}
 	}
-	
+
 	if (isLoopSub)
 	{
 		c.translate(w * 0.5 + currXOffset, h - offsetY);
-		
+
 		c.rect(0, 0, 14, 14);
 		c.stroke();
-		
+
 		c.begin();
 		c.moveTo(4, 7);
 		c.lineTo(10, 7);
 		c.moveTo(7, 4);
 		c.lineTo(7, 10);
 		c.stroke();
-		
+
 		c.translate(- w * 0.5 - currXOffset, offsetY - h);
 		currXOffset += iconSpaceX;
 	}
-	
+
 	if (isAdHoc)
 	{
 		var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.ad_hoc');
-		
+
 		if (stencil != null)
 		{
 			var strokeColor = mxUtils.getValue(this.style, 'strokeColor', '#000000');
 			var fillColor = mxUtils.getValue(this.style, 'fillColor', '#ffffff');
-			
+
 			c.setStrokeColor('none');
 			c.setFillColor(strokeColor);
-			
+
 			stencil.drawShape(c, this, w * 0.5 + currXOffset + 1, h - offsetY + 4, 12, 6);
 			currXOffset += iconSpaceX;
-			
+
 			c.setStrokeColor(strokeColor);
 			c.setFillColor(fillColor);
 		}
 	}
-	
+
 	switch (taskMarker) {
 		case 'abstract':
 			break;
 		case 'service':
-		
+
 			c.setFillColor(mxUtils.getValue(this.style, 'fillColor', '#ffffff'));
-			
+
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.service_task');
-			
+
 			if (stencil != null)
 			{
 				stencil.drawShape(c, this, 2, 2, 16, 16);
 			}
-			
+
 			break;
 		case 'send':
 			var strokeColor = mxUtils.getValue(this.style, 'strokeColor', '#000000');
 			var fillColor = mxUtils.getValue(this.style, 'fillColor', '#ffffff');
-			
+
 			c.setStrokeColor(fillColor);
 			c.setFillColor(strokeColor);
-			
+
 			mxShapeBpmn2SendMarker.prototype.paintVertexShape(c, 4, 4, 18, 13);
-			
+
 			break;
 		case 'receive':
-			
+
 			mxShapeBpmn2SendMarker.prototype.paintVertexShape(c, 4, 4, 18, 13);
-			
+
 			break;
 		case 'user':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.user_task');
-			
+
 			if (stencil != null)
 			{
 				stencil.drawShape(c, this, 2, 2, 16, 16);
 			}
-			
+
 			break;
 		case 'manual':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.manual_task');
-			
+
 			if (stencil != null)
 			{
 				stencil.drawShape(c, this, 3, 3, 18, 14);
 			}
-			
+
 			break;
 		case 'businessRule':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.business_rule_task');
-			
+
 			if (stencil != null)
 			{
 				stencil.drawShape(c, this, 4, 4, 18, 14);
 			}
-			
+
 			break;
 		case 'script':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.script_task');
-			
+
 			if (stencil != null)
 			{
 				stencil.drawShape(c, this, 3, 3, 19, 18);
 			}
-			
+
 			break;
 	}
 
 	var symbolW = 20;
 	var symbolH = 20;
-	
+
 	var outline = mxUtils.getValue(this.style, 'outline', 'none');
 	var symbol = mxUtils.getValue(this.style, 'symbol', 'standard');
-	
+
 	mxShapeBpmnEvent.prototype.strictDrawShape.call(this, c, 0, 0, symbolW, symbolH, outline, symbol);
 
 };
@@ -1836,27 +1836,27 @@ function mxShapeBpmn2Task2(bounds, fill, stroke, strokewidth)
 mxUtils.extend(mxShapeBpmn2Task2, mxCellRenderer.prototype.getShape('mxgraph.basic.rect'));
 
 mxShapeBpmn2Task2.prototype.customProperties = [
-	{name: 'bpmnShapeType', dispName: 'Type', defVal: 'task', type: 'enum', 
-		enumList: [{val: 'task', dispName: 'Task'}, 
-				   {val: 'transaction', dispName: 'Transaction'}, 
-				   {val: 'call', dispName: 'Call'}, 
-				   {val: 'subprocess', dispName: 'Sub-Process'}]}, 
-	{name: 'taskMarker', dispName: 'Task Marker', defVal: 'abstract', type: 'enum', 
-		enumList: [{val: 'abstract', dispName: 'Abstract'}, 
-				   {val: 'service', dispName: 'Service'}, 
-				   {val: 'send', dispName: 'Send'}, 
-				   {val: 'receive', dispName: 'Receive'}, 
+	{name: 'bpmnShapeType', dispName: 'Type', defVal: 'task', type: 'enum',
+		enumList: [{val: 'task', dispName: 'Task'},
+				   {val: 'transaction', dispName: 'Transaction'},
+				   {val: 'call', dispName: 'Call'},
+				   {val: 'subprocess', dispName: 'Sub-Process'}]},
+	{name: 'taskMarker', dispName: 'Task Marker', defVal: 'abstract', type: 'enum',
+		enumList: [{val: 'abstract', dispName: 'Abstract'},
+				   {val: 'service', dispName: 'Service'},
+				   {val: 'send', dispName: 'Send'},
+				   {val: 'receive', dispName: 'Receive'},
 				   {val: 'user', dispName: 'User'},
-				   
-				   {val: 'nime', dispName: 'Non-Interrupting Message Event'}, 
-				   
-				   {val: 'manual', dispName: 'Manual'}, 
-				   {val: 'businessRule', dispName: 'Business Rule'}, 
-				   {val: 'script', dispName: 'Script'}]}, 
-	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'}, 
-	{name: 'isLoopStandard', dispName: 'Standard Loop', type: 'bool'}, 
-	{name: 'isLoopMultiParallel', dispName: 'Multi-Instance Parallel Loop', type: 'bool'}, 
-	{name: 'isLoopMultiSeq', dispName: 'Multi-Instance Sequential Loop', type: 'bool'}, 
+
+				   {val: 'nime', dispName: 'Non-Interrupting Message Event'},
+
+				   {val: 'manual', dispName: 'Manual'},
+				   {val: 'businessRule', dispName: 'Business Rule'},
+				   {val: 'script', dispName: 'Script'}]},
+	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'},
+	{name: 'isLoopStandard', dispName: 'Standard Loop', type: 'bool'},
+	{name: 'isLoopMultiParallel', dispName: 'Multi-Instance Parallel Loop', type: 'bool'},
+	{name: 'isLoopMultiSeq', dispName: 'Multi-Instance Sequential Loop', type: 'bool'},
 	{name: 'isLoopComp', dispName: 'Compensation Loop', type: 'bool'},
 	{name: 'isAdHoc', dispName: 'Ad Hoc', type: 'bool'}
 ];
@@ -1864,8 +1864,8 @@ mxShapeBpmn2Task2.prototype.customProperties = [
 mxShapeBpmn2Task2.prototype.customProperties = mxShapeBpmn2Task2.prototype.customProperties.concat(mxShapeBpmnEvent.prototype.customProperties);
 mxShapeBpmn2Task2.prototype.customProperties = mxShapeBpmn2Task2.prototype.customProperties.concat(mxCellRenderer.prototype.getShape('mxgraph.basic.rect').prototype.customProperties);
 
-mxShapeBpmn2Task2.prototype.eventTypeEnum = mxShapeBpmnEvent.prototype.eventTypeEnum; 
-mxShapeBpmn2Task2.prototype.eventEnum = mxShapeBpmnEvent.prototype.eventEnum; 
+mxShapeBpmn2Task2.prototype.eventTypeEnum = mxShapeBpmnEvent.prototype.eventTypeEnum;
+mxShapeBpmn2Task2.prototype.eventEnum = mxShapeBpmnEvent.prototype.eventEnum;
 mxShapeBpmn2Task2.prototype.miscEnum = mxShapeBpmnEvent.prototype.miscEnum;
 
 mxShapeBpmn2Task2.prototype.cst = {
@@ -1874,7 +1874,7 @@ mxShapeBpmn2Task2.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -1892,13 +1892,13 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 	}
 
 	var rectOutline = mxUtils.getValue(this.style, 'rectOutline', 'single');
-	
+
 	c.translate(x, y);
 
 	var superShape = mxCellRenderer.prototype.getShape('mxgraph.basic.rect');
-	
+
 	var overrideStyles = {};
-	
+
 	if (bpmnShapeType == 'transaction')
 	{
 		offsetY += inset;
@@ -1913,12 +1913,12 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 	{
 		overrideStyles.strokeWidth = strokeWidth * 4;
 	}
-	
+
 	superShape.prototype.strictDrawShape.call(this, c, 0, 0, w, h, overrideStyles);
 
 	c.setStrokeWidth(strokeWidth);
 	c.setDashed(dashed);
-	
+
 	if (bpmnShapeType == 'call')
 	{
 		c.setStrokeWidth(strokeWidth);
@@ -1942,16 +1942,16 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 	if (isLoopComp) loopnum++;
 	if (isLoopSub) loopnum++;
 	if (isAdHoc) loopnum++;
-	
+
 	var iconSpaceX = 14;
 	var currXOffset = - iconSpaceX * loopnum * 0.5;
-	
+
 	c.setStrokeWidth(1);
 
 	if (isLoopStandard)
 	{
 		var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.loop');
-		
+
 		if (stencil != null)
 		{
 			var previousSetStrokeWidth = c.setStrokeWidth;
@@ -1961,11 +1961,11 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 			currXOffset += iconSpaceX;
 		}
 	}
-	
+
 	if (isLoopMultiParallel)
 	{
 		c.translate(w * 0.5 + currXOffset + 1, h - offsetY + 1);
-		
+
 		c.begin();
 		c.moveTo(2.4, 0);
 		c.lineTo(2.4, 12);
@@ -1974,15 +1974,15 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(9.6, 0);
 		c.lineTo(9.6, 12);
 		c.stroke();
-		
+
 		c.translate(- w * 0.5 - currXOffset - 1, offsetY - 1 - h);
 		currXOffset += iconSpaceX;
 	}
-	
+
 	if (isLoopMultiSeq)
 	{
 		c.translate(w * 0.5 + currXOffset + 1, h - offsetY + 1);
-		
+
 		c.begin();
 		c.moveTo(0, 2.4);
 		c.lineTo(12, 2.4);
@@ -1991,15 +1991,15 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(0, 9.6);
 		c.lineTo(12, 9.6);
 		c.stroke();
-		
+
 		c.translate(- w * 0.5 - currXOffset - 1, offsetY - 1 - h);
 		currXOffset += iconSpaceX;
 	}
-	
+
 	if (isLoopComp)
 	{
 		var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.compensation');
-		
+
 		if (stencil != null)
 		{
 			var previousSetStrokeWidth = c.setStrokeWidth;
@@ -2009,62 +2009,62 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 			currXOffset += iconSpaceX;
 		}
 	}
-	
+
 	if (isLoopSub)
 	{
 		c.translate(w * 0.5 + currXOffset, h - offsetY);
-		
+
 		c.rect(0, 0, 14, 14);
 		c.stroke();
-		
+
 		c.begin();
 		c.moveTo(4, 7);
 		c.lineTo(10, 7);
 		c.moveTo(7, 4);
 		c.lineTo(7, 10);
 		c.stroke();
-		
+
 		c.translate(- w * 0.5 - currXOffset, offsetY - h);
 		currXOffset += iconSpaceX;
 	}
-	
+
 	if (isAdHoc)
 	{
 		var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.ad_hoc');
-		
+
 		if (stencil != null)
 		{
 			var strokeColor = mxUtils.getValue(this.style, 'strokeColor', '#000000');
 			var fillColor = mxUtils.getValue(this.style, 'fillColor', '#ffffff');
-			
+
 			c.setStrokeColor('none');
 			c.setFillColor(strokeColor);
-			
+
 			stencil.drawShape(c, this, w * 0.5 + currXOffset + 1, h - offsetY + 4, 12, 6);
 			currXOffset += iconSpaceX;
-			
+
 			c.setStrokeColor(strokeColor);
 			c.setFillColor(fillColor);
 			c.setStrokeWidth(1);
 		}
 	}
-	
+
 	var inlet = strokeWidth * 0.5;
 	if (bpmnShapeType == 'call')
 	{
 		inlet = strokeWidth * 2;
 	}
-	
-	
+
+
 	switch (taskMarker) {
 		case 'abstract':
 			break;
 		case 'service':
-		
+
 			c.setFillColor(mxUtils.getValue(this.style, 'fillColor', '#ffffff'));
-			
+
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.service_task');
-			
+
 			if (stencil != null)
 			{
 				var previousSetStrokeWidth = c.setStrokeWidth;
@@ -2072,26 +2072,26 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 				stencil.drawShape(c, this, inlet + 2, inlet + 2, 16, 16);
 				c.setStrokeWidth = previousSetStrokeWidth;
 			}
-			
+
 			break;
 		case 'send':
 			var strokeColor = mxUtils.getValue(this.style, 'strokeColor', '#000000');
 			var fillColor = mxUtils.getValue(this.style, 'fillColor', '#ffffff');
-			
+
 			c.setStrokeColor(fillColor);
 			c.setFillColor(strokeColor);
-			
+
 			mxShapeBpmn2SendMarker.prototype.paintVertexShape(c, inlet + 4, inlet + 4, 18, 13);
-			
+
 			break;
 		case 'receive':
-			
+
 			mxShapeBpmn2SendMarker.prototype.paintVertexShape(c, inlet + 4, inlet + 4, 18, 13);
-			
+
 			break;
 		case 'user':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.user_task');
-			
+
 			if (stencil != null)
 			{
 				var previousSetStrokeWidth = c.setStrokeWidth;
@@ -2099,11 +2099,11 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 				stencil.drawShape(c, this, inlet + 2, inlet + 2, 16, 16);
 				c.setStrokeWidth = previousSetStrokeWidth;
 			}
-			
+
 			break;
 		case 'manual':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.manual_task');
-			
+
 			if (stencil != null)
 			{
 				var previousSetStrokeWidth = c.setStrokeWidth;
@@ -2111,11 +2111,11 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 				stencil.drawShape(c, this, inlet + 3, inlet + 3, 18, 14);
 				c.setStrokeWidth = previousSetStrokeWidth;
 			}
-			
+
 			break;
 		case 'businessRule':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.business_rule_task');
-			
+
 			if (stencil != null)
 			{
 				var previousSetStrokeWidth = c.setStrokeWidth;
@@ -2123,11 +2123,11 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 				stencil.drawShape(c, this, inlet + 4, inlet + 4, 18, 14);
 				c.setStrokeWidth = previousSetStrokeWidth;
 			}
-			
+
 			break;
 		case 'script':
 			var stencil = mxStencilRegistry.getStencil('mxgraph.bpmn.script_task');
-			
+
 			if (stencil != null)
 			{
 				var previousSetStrokeWidth = c.setStrokeWidth;
@@ -2135,16 +2135,16 @@ mxShapeBpmn2Task2.prototype.paintVertexShape = function(c, x, y, w, h)
 				stencil.drawShape(c, this, inlet + 3, inlet + 3, 19, 18);
 				c.setStrokeWidth = previousSetStrokeWidth;
 			}
-			
+
 			break;
 	}
 
 	var symbolW = 20;
 	var symbolH = 20;
-	
+
 	var outline = mxUtils.getValue(this.style, 'outline', 'none');
 	var symbol = mxUtils.getValue(this.style, 'symbol', 'standard');
-	
+
 	var previousSetStrokeWidth = c.setStrokeWidth;
 	c.setStrokeWidth = function() { };
 	mxShapeBpmnEvent.prototype.strictDrawShape.call(this, c, inlet, inlet, symbolW, symbolH, outline, symbol);
@@ -2182,16 +2182,16 @@ mxShapeBpmn2Data.prototype.cst = {
 };
 
 mxShapeBpmn2Data.prototype.customProperties = [
-	{name: 'bpmnTransferType', dispName: 'Transfer Type', defVal: 'none', type: 'enum', 
-		enumList: [{val: 'none', dispName: 'None'}, 
-				   {val: 'input', dispName: 'Input'}, 
-				   {val: 'output', dispName: 'Output'}]}, 
+	{name: 'bpmnTransferType', dispName: 'Transfer Type', defVal: 'none', type: 'enum',
+		enumList: [{val: 'none', dispName: 'None'},
+				   {val: 'input', dispName: 'Input'},
+				   {val: 'output', dispName: 'Output'}]},
 	{name: 'isCollection', dispName: 'Collection', type: 'bool'}
 ];
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2Data.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2202,14 +2202,14 @@ mxShapeBpmn2Data.prototype.paintVertexShape = function(c, x, y, w, h)
 	var trType = mxUtils.getValue(this.style, 'bpmnTransferType', 'none');
 	var isColl = mxUtils.getValue(this.style, 'isCollection', false);
 	c.setShadow(false);
-	
+
 	if (trType === 'input' || trType === 'output')
 	{
 		var arrX = 3;
 		var arrY = 3;
 		var arrW = 14;
 		var arrH = 12;
-		
+
 		c.translate(arrX, arrY);
 		c.begin();
 		c.moveTo(0, arrH * 0.3);
@@ -2221,7 +2221,7 @@ mxShapeBpmn2Data.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.lineTo(0, arrH * 0.7);
 		c.close();
 		c.translate(-arrX, -arrY);
-		
+
 		if (trType === 'input')
 		{
 			c.stroke();
@@ -2230,17 +2230,17 @@ mxShapeBpmn2Data.prototype.paintVertexShape = function(c, x, y, w, h)
 		{
 			var fillColor = mxUtils.getValue(this.style, 'fillColor', '#ffffff');
 			var strokeColor = mxUtils.getValue(this.style, 'strokeColor', '#000000');
-			
+
 			c.setFillColor(strokeColor);
 			c.fillAndStroke();
 			c.setFillColor(fillColor);
 		}
 	}
-	
+
 	if (isColl)
 	{
 		c.translate(w * 0.5 - 6, h - 12);
-		
+
 		c.begin();
 		c.moveTo(2.4, 0);
 		c.lineTo(2.4, 12);
@@ -2249,7 +2249,7 @@ mxShapeBpmn2Data.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(9.6, 0);
 		c.lineTo(9.6, 12);
 		c.stroke();
-		
+
 		c.translate( - w * 0.5 + 6, - h + 12);
 	}
 };
@@ -2286,16 +2286,16 @@ mxShapeBpmn2Data2.prototype.cst = {
 };
 
 mxShapeBpmn2Data2.prototype.customProperties = [
-	{name: 'bpmnTransferType', dispName: 'Transfer Type', defVal: 'none', type: 'enum', 
-		enumList: [{val: 'none', dispName: 'None'}, 
-				   {val: 'input', dispName: 'Input'}, 
-				   {val: 'output', dispName: 'Output'}]}, 
+	{name: 'bpmnTransferType', dispName: 'Transfer Type', defVal: 'none', type: 'enum',
+		enumList: [{val: 'none', dispName: 'None'},
+				   {val: 'input', dispName: 'Input'},
+				   {val: 'output', dispName: 'Output'}]},
 	{name: 'isCollection', dispName: 'Collection', type: 'bool'}
 ];
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2Data2.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2306,9 +2306,9 @@ mxShapeBpmn2Data2.prototype.paintVertexShape = function(c, x, y, w, h)
 	var trType = mxUtils.getValue(this.style, 'bpmnTransferType', 'none');
 	var isColl = mxUtils.getValue(this.style, 'isCollection', false);
 	var strokeWidth = mxUtils.getValue(this.style, 'strokeWidth', 1);
-	
+
 	c.setShadow(false);
-	
+
 	c.setStrokeWidth(1);
 
 	if (trType === 'input' || trType === 'output')
@@ -2317,7 +2317,7 @@ mxShapeBpmn2Data2.prototype.paintVertexShape = function(c, x, y, w, h)
 		var arrY = 3 + strokeWidth * 0.5;
 		var arrW = 14;
 		var arrH = 12;
-		
+
 		c.translate(arrX, arrY);
 		c.begin();
 		c.moveTo(0, arrH * 0.3);
@@ -2329,7 +2329,7 @@ mxShapeBpmn2Data2.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.lineTo(0, arrH * 0.7);
 		c.close();
 		c.translate(-arrX, -arrY);
-		
+
 		if (trType === 'input')
 		{
 			c.stroke();
@@ -2338,17 +2338,17 @@ mxShapeBpmn2Data2.prototype.paintVertexShape = function(c, x, y, w, h)
 		{
 			var fillColor = mxUtils.getValue(this.style, 'fillColor', '#ffffff');
 			var strokeColor = mxUtils.getValue(this.style, 'strokeColor', '#000000');
-			
+
 			c.setFillColor(strokeColor);
 			c.fillAndStroke();
 			c.setFillColor(fillColor);
 		}
 	}
-	
+
 	if (isColl)
 	{
 		c.translate(w * 0.5 - 6, h - 12 - strokeWidth * 0.5);
-		
+
 		c.begin();
 		c.moveTo(2.4, 0);
 		c.lineTo(2.4, 12);
@@ -2357,7 +2357,7 @@ mxShapeBpmn2Data2.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(9.6, 0);
 		c.lineTo(9.6, 12);
 		c.stroke();
-		
+
 		c.translate( - w * 0.5 + 6, - h + 12);
 	}
 };
@@ -2399,7 +2399,7 @@ mxShapeBpmn2Swimlane.prototype.customProperties = [
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2Swimlane.prototype.paintVertexShape = function(c, x, y, w, h)
@@ -2408,11 +2408,11 @@ mxShapeBpmn2Swimlane.prototype.paintVertexShape = function(c, x, y, w, h)
 
 	var isColl = mxUtils.getValue(this.style, 'isCollection', false);
 	c.setShadow(false);
-	
+
 	if (isColl)
 	{
 		c.translate(w * 0.5 - 6, h - 12);
-		
+
 		c.begin();
 		c.moveTo(2.4, 0);
 		c.lineTo(2.4, 12);
@@ -2421,7 +2421,7 @@ mxShapeBpmn2Swimlane.prototype.paintVertexShape = function(c, x, y, w, h)
 		c.moveTo(9.6, 0);
 		c.lineTo(9.6, 12);
 		c.stroke();
-		
+
 		c.translate( - w * 0.5 + 6, - h + 12);
 	}
 };
@@ -2451,10 +2451,10 @@ function mxShapeBpmn2Conversation(bounds, fill, stroke, strokewidth)
 mxUtils.extend(mxShapeBpmn2Conversation, mxHexagon);
 
 mxShapeBpmn2Conversation.prototype.customProperties = [
-	{name: 'bpmnConversationType', dispName: 'Type', defVal: 'conv', type: 'enum', 
-		enumList: [{val: 'conv', dispName: 'Conversation'}, 
-				   {val: 'call', dispName: 'Call'}]}, 
-	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'} 
+	{name: 'bpmnConversationType', dispName: 'Type', defVal: 'conv', type: 'enum',
+		enumList: [{val: 'conv', dispName: 'Conversation'},
+				   {val: 'call', dispName: 'Call'}]},
+	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'}
 
 ];
 
@@ -2464,21 +2464,21 @@ mxShapeBpmn2Conversation.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2Conversation.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var bpmnConvType = mxUtils.getValue(this.style, 'bpmnConversationType', 'conv');
 	var strokeWidth = mxUtils.getValue(this.style, 'strokeWidth', 1);
-	
+
 	if (bpmnConvType == 'call')
 	{
 		c.setStrokeWidth(strokeWidth * 4);
 	}
 
 	c.translate(x, y);
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.lineTo(w * 0.25, 0);
@@ -2499,10 +2499,10 @@ mxShapeBpmn2Conversation.prototype.paintVertexShape = function(c, x, y, w, h)
 	if (isLoopSub)
 	{
 		c.translate(w * 0.5 - 7, h - 14);
-		
+
 		c.rect(0, 0, 14, 14);
 		c.stroke();
-		
+
 		c.begin();
 		c.moveTo(4, 7);
 		c.lineTo(10, 7);
@@ -2535,10 +2535,10 @@ function mxShapeBpmn2Conversation2(bounds, fill, stroke, strokewidth)
 mxUtils.extend(mxShapeBpmn2Conversation2, mxHexagon);
 
 mxShapeBpmn2Conversation2.prototype.customProperties = [
-	{name: 'bpmnConversationType', dispName: 'Type', defVal: 'conv', type: 'enum', 
-		enumList: [{val: 'conv', dispName: 'Conversation'}, 
-				   {val: 'call', dispName: 'Call'}]}, 
-	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'} 
+	{name: 'bpmnConversationType', dispName: 'Type', defVal: 'conv', type: 'enum',
+		enumList: [{val: 'conv', dispName: 'Conversation'},
+				   {val: 'call', dispName: 'Call'}]},
+	{name: 'isLoopSub', dispName: 'Subprocess', type: 'bool'}
 
 ];
 
@@ -2548,21 +2548,21 @@ mxShapeBpmn2Conversation2.prototype.cst = {
 
 /**
 * Function: paintVertexShape
-* 
+*
 * Paints the vertex shape.
 */
 mxShapeBpmn2Conversation2.prototype.paintVertexShape = function(c, x, y, w, h)
 {
 	var bpmnConvType = mxUtils.getValue(this.style, 'bpmnConversationType', 'conv');
 	var strokeWidth = mxUtils.getValue(this.style, 'strokeWidth', 1);
-	
+
 	if (bpmnConvType == 'call')
 	{
 		c.setStrokeWidth(strokeWidth * 4);
 	}
 
 	c.translate(x, y);
-	
+
 	c.begin();
 	c.moveTo(0, h * 0.5);
 	c.lineTo(w * 0.25, 0);
@@ -2587,10 +2587,10 @@ mxShapeBpmn2Conversation2.prototype.paintVertexShape = function(c, x, y, w, h)
 		{
 			c.translate(w * 0.5 - 7, h - 14 - strokeWidth * 0.5);
 		}
-		
+
 		c.rect(0, 0, 14, 14);
 		c.stroke();
-		
+
 		c.begin();
 		c.moveTo(4, 7);
 		c.lineTo(10, 7);

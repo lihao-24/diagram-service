@@ -81,40 +81,40 @@ window.DRAWIO_CONFIG = window.DRAWIO_CONFIG || null;
 // save a GET request. This requires that all resources be present in
 // the special bundle.
 window.mxLoadResources = window.mxLoadResources || false;
-window.mxLanguage = window.mxLanguage || (function() 
+window.mxLanguage = window.mxLanguage || (function()
 {
 	var lang = urlParams['lang'];
-	
+
 	// Known issue: No JSON object at this point in quirks in IE8
 	if (lang == null && typeof(JSON) != 'undefined')
 	{
 		// Cannot use mxSettings here
-		if (isLocalStorage) 
+		if (isLocalStorage)
 		{
 			try
 			{
 				var value = localStorage.getItem('.drawio-config');
-				
+
 				if (value != null)
 				{
 					lang = JSON.parse(value).language || null;
 				}
-				
+
 				if (!lang && window.mxIsElectron)
 				{
 					lang = urlParams['appLang'];
-					
+
 					if (lang != null)
-			    	{
-			    		var dash = lang.indexOf('-');
-			    		
-			    		if (dash >= 0)
-			    		{
-			    			lang = lang.substring(0, dash);
-			    		}
-			    		
-			    		lang = lang.toLowerCase();
-			    	}
+				{
+					var dash = lang.indexOf('-');
+
+					if (dash >= 0)
+					{
+						lang = lang.substring(0, dash);
+					}
+
+					lang = lang.toLowerCase();
+				}
 				}
 			}
 			catch (e)
@@ -125,7 +125,7 @@ window.mxLanguage = window.mxLanguage || (function()
 			}
 		}
 	}
-	
+
 	return lang;
 })();
 
@@ -188,7 +188,7 @@ if (typeof window.mxBasePath === 'undefined')
 if (window.mxLanguages == null)
 {
 	window.mxLanguages = [];
-	
+
 	// Populates the list of supported special language bundles
 	for (var lang in mxLanguageMap)
 	{
@@ -214,7 +214,7 @@ if (window.mxLanguages == null)
 		if (lang != null)
 		{
 			var dash = lang.indexOf('-');
-				
+
 			if (dash > 0)
 			{
 				lang = lang.substring(0, dash);
@@ -248,7 +248,7 @@ if (urlParams['extAuth'] == '1' && /((iPhone|iPod|iPad).*AppleWebKit(?!.*Version
 if (window.location.hostname == 'viewer.diagrams.net')
 {
 	urlParams['lightbox'] = '1';
-}	
+}
 
 // Lightbox enables chromeless mode
 if (urlParams['lightbox'] == '1')
@@ -280,7 +280,7 @@ function setCurrentXml(data, filename)
 /**
  * Returns the global UI setting before running static draw.io code
  */
-window.uiTheme = window.uiTheme || (function() 
+window.uiTheme = window.uiTheme || (function()
 {
 	var ui = urlParams['ui'];
 
@@ -296,7 +296,7 @@ window.uiTheme = window.uiTheme || (function()
 		try
 		{
 			var value = localStorage.getItem('.drawio-config');
-			
+
 			if (value != null)
 			{
 				ui = JSON.parse(value).ui || null;
@@ -309,44 +309,44 @@ window.uiTheme = window.uiTheme || (function()
 			isLocalStorage = false;
 		}
 	}
-	
+
 	// Redirects dark UI parameter
 	if (urlParams['ui'] == 'dark' && urlParams['dark'] == null)
 	{
 		urlParams['dark'] = '1';
 	}
-	
+
 	// Activates sketch mode in Confluence Cloud sketch theme
 	if (ui == 'sketch' && urlParams['sketch'] == null &&
 		window.location.hostname === 'ac.draw.io')
 	{
 		urlParams['sketch'] = '1';
 	}
-	
+
 	return ui;
 })();
 
 /**
  * Overrides splash URL parameter via local storage
  */
-(function() 
+(function()
 {
 	if (typeof JSON !== 'undefined')
 	{
 		// Cannot use mxSettings here
-		if (isLocalStorage) 
+		if (isLocalStorage)
 		{
 			try
 			{
 				var key = (urlParams['sketch'] == '1') ? '.sketch-config' : '.drawio-config';
 				var value = localStorage.getItem(key);
 				var showSplash = false;
-				
+
 				if (value != null)
 				{
 					showSplash = JSON.parse(value).showStartScreen;
 				}
-				
+
 				if (showSplash == false && urlParams['splash'] == null)
 				{
 					urlParams['splash'] = '0';
@@ -356,7 +356,7 @@ window.uiTheme = window.uiTheme || (function()
 			{
 				// ignore
 			}
-			
+
 			// Handles lockdown configuration
 			try
 			{
@@ -368,7 +368,7 @@ window.uiTheme = window.uiTheme || (function()
 					var config = JSON.parse(value);
 					lockdown = config.lockdown;
 				}
-				
+
 				if (lockdown != null)
 				{
 					urlParams['lockdown'] = lockdown;
@@ -380,19 +380,19 @@ window.uiTheme = window.uiTheme || (function()
 			}
 		}
 	}
-	
+
 	// Customizes export URL
 	var ex = urlParams['export'];
 
 	if (ex != null)
 	{
 		ex = decodeURIComponent(ex);
-		
+
 		if (ex.substring(0, 7) != 'http://' &&  ex.substring(0, 8) != 'https://')
 		{
 			ex = 'http://' + ex;
 		}
-		
+
 		EXPORT_URL = ex;
 	}
 
@@ -402,15 +402,15 @@ window.uiTheme = window.uiTheme || (function()
 	if (glUrl != null)
 	{
 		glUrl = decodeURIComponent(glUrl);
-		
+
 		if (glUrl.substring(0, 7) != 'http://' &&  glUrl.substring(0, 8) != 'https://')
 		{
 			glUrl = 'http://' + glUrl;
 		}
-		
+
 		DRAWIO_GITLAB_URL = glUrl;
 	}
-	
+
 	var glId = urlParams['gitlab-id'];
 
 	if (glId != null)
@@ -423,13 +423,13 @@ window.uiTheme = window.uiTheme || (function()
 
 	//Adds hard-coded logging domain for draw.io domains
 	var host = window.location.host;
-	
+
 	if (host != 'test.draw.io')
 	{
 		var searchString = 'diagrams.net';
 		var position = host.length - searchString.length;
 		var lastIndex = host.lastIndexOf(searchString, position);
-		
+
 		if (lastIndex !== -1 && lastIndex === position)
 		{
 			window.DRAWIO_LOG_URL = 'https://log.diagrams.net';
@@ -440,7 +440,7 @@ window.uiTheme = window.uiTheme || (function()
 			var searchString = 'draw.io';
 			var position = host.length - searchString.length;
 			var lastIndex = host.lastIndexOf(searchString, position);
-			
+
 			if (lastIndex !== -1 && lastIndex === position)
 			{
 				window.DRAWIO_LOG_URL = 'https://log.draw.io';
@@ -456,7 +456,7 @@ if (urlParams['gapi-stealth'] == '1')
 }
 
 // Enables offline mode
-if (urlParams['offline'] == '1' || urlParams['demo'] == '1' || 
+if (urlParams['offline'] == '1' || urlParams['demo'] == '1' ||
 	urlParams['stealth'] == '1' || urlParams['local'] == '1' ||
 	urlParams['lockdown'] == '1')
 {
@@ -470,7 +470,7 @@ if (urlParams['offline'] == '1' || urlParams['demo'] == '1' ||
 }
 
 // Do not insert code between above and below blocks
-// se mode. Ensure this comes after the block above. 
+// se mode. Ensure this comes after the block above.
 if (window.location.hostname == 'se.diagrams.net')
 {
 	urlParams['db'] = '0';
