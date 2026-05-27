@@ -3,8 +3,10 @@ import { isLikelyDrawioXml, isValidDiagramTitle } from "@/lib/diagrams/validatio
 
 const deleteDraft = vi.fn();
 const createVersion = vi.fn();
+const getVersionPreview = vi.fn();
 const updateVersionPreview = vi.fn();
 const writeSvgPreview = vi.fn();
+const readFile = vi.fn();
 
 vi.mock("@/lib/auth/session", () => ({
   requireAuthenticatedUser: vi.fn(async () => ({ id: "user-1", email: "user@example.com" })),
@@ -19,11 +21,16 @@ vi.mock("@/lib/db/connection", () => ({
 }));
 
 vi.mock("@/lib/diagrams/repository", () => ({
-  createDiagramRepository: vi.fn(() => ({ createVersion, deleteDraft, updateVersionPreview })),
+  createDiagramRepository: vi.fn(() => ({ createVersion, deleteDraft, getVersionPreview, updateVersionPreview })),
 }));
 
 vi.mock("@/lib/diagrams/preview-storage", () => ({
   writeSvgPreview,
+}));
+
+vi.mock("node:fs/promises", () => ({
+  default: { readFile },
+  readFile,
 }));
 
 describe("diagram validation", () => {
@@ -67,6 +74,8 @@ describe("diagram draft API", () => {
 describe("diagram versions API", () => {
   beforeEach(() => {
     createVersion.mockReset();
+    getVersionPreview.mockReset();
+    readFile.mockReset();
     updateVersionPreview.mockReset();
     writeSvgPreview.mockReset();
   });
@@ -135,5 +144,58 @@ describe("diagram versions API", () => {
     });
     expect(response.status).toBe(201);
     expect(updateVersionPreview).not.toHaveBeenCalled();
+  });
+});
+
+describe("diagram preview API", () => {
+  beforeEach(() => {
+    getVersionPreview.mockReset();
+    readFile.mockReset();
+  });
+
+  it("returns the authenticated owner's svg preview", async () => {
+    vi.resetModules();
+    getVersionPreview.mockReturnValue({ svgPreviewPath: "/api/diagrams/d1/previews/v1.svg" });
+    readFile.mockResolvedValue("<svg></svg>");
+    const { GET } = await import("@/app/api/diagrams/[diagramId]/previews/[versionId]/route");
+
+    const response = await GET(new Request("http://localhost/api/diagrams/d1/previews/v1.svg"), {
+      params: Promise.resolve({ diagramId: "d1", versionId: "v1" }),
+    });
+
+    await expect(response.text()).resolves.toBe("<svg></svg>");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/svg+xml; charset=utf-8");
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(getVersionPreview).toHaveBeenCalledWith({ userId: "user-1", diagramId: "d1", versionId: "v1" });
+    expect(readFile).toHaveBeenCalledWith("/tmp/diagram-service-test/previews/d1/v1.svg", "utf8");
+  });
+
+  it.each([null, { svgPreviewPath: null }])("returns 404 without reading a file when preview is %s", async (preview) => {
+    vi.resetModules();
+    getVersionPreview.mockReturnValue(preview);
+    const { GET } = await import("@/app/api/diagrams/[diagramId]/previews/[versionId]/route");
+
+    const response = await GET(new Request("http://localhost/api/diagrams/d1/previews/v1.svg"), {
+      params: Promise.resolve({ diagramId: "d1", versionId: "v1" }),
+    });
+
+    await expect(response.json()).resolves.toEqual({ error: "Preview not found" });
+    expect(response.status).toBe(404);
+    expect(readFile).not.toHaveBeenCalled();
+  });
+
+  it("returns 404 when the stored preview file is missing", async () => {
+    vi.resetModules();
+    getVersionPreview.mockReturnValue({ svgPreviewPath: "/api/diagrams/d1/previews/v1.svg" });
+    readFile.mockRejectedValue(Object.assign(new Error("missing"), { code: "ENOENT" }));
+    const { GET } = await import("@/app/api/diagrams/[diagramId]/previews/[versionId]/route");
+
+    const response = await GET(new Request("http://localhost/api/diagrams/d1/previews/v1.svg"), {
+      params: Promise.resolve({ diagramId: "d1", versionId: "v1" }),
+    });
+
+    await expect(response.json()).resolves.toEqual({ error: "Preview not found" });
+    expect(response.status).toBe(404);
   });
 });

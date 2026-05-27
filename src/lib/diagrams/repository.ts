@@ -300,6 +300,24 @@ export function createDiagramRepository(db: Database.Database) {
       ).run(input);
     },
 
+    getVersionPreview(input: DiagramInput & { versionId: string }): { svgPreviewPath: string | null } | null {
+      return (
+        (db
+          .prepare(
+            `
+            SELECT v.svg_preview_path AS svgPreviewPath
+            FROM diagram_versions v
+            JOIN diagrams d ON d.id = v.diagram_id
+            WHERE v.id = @versionId
+              AND d.id = @diagramId
+              AND d.user_id = @userId
+              AND d.deleted_at IS NULL
+          `,
+          )
+          .get(input) as { svgPreviewPath: string | null } | undefined) ?? null
+      );
+    },
+
     listVersions(input: DiagramInput) {
       return db
         .prepare(
