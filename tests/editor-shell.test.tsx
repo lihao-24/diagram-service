@@ -128,7 +128,7 @@ describe("EditorShell", () => {
     );
 
     expect(postMessage).toHaveBeenCalledWith(
-      { action: "load", xml: "<mxfile>saved</mxfile>" },
+      JSON.stringify({ action: "load", xml: "<mxfile>saved</mxfile>" }),
       window.location.origin,
     );
   });
@@ -177,7 +177,7 @@ describe("EditorShell", () => {
     });
     expect(iframe).toHaveAttribute("data-initial-xml", "<mxfile>restored</mxfile>");
     expect(postMessage).toHaveBeenCalledWith(
-      { action: "load", xml: "<mxfile>restored</mxfile>" },
+      JSON.stringify({ action: "load", xml: "<mxfile>restored</mxfile>" }),
       window.location.origin,
     );
   });
@@ -420,7 +420,7 @@ describe("EditorShell", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1/draft", { method: "DELETE" });
     expect(iframe).toHaveAttribute("data-initial-xml", "<mxfile>saved</mxfile>");
     expect(postMessage).toHaveBeenCalledWith(
-      { action: "load", xml: "<mxfile>saved</mxfile>" },
+      JSON.stringify({ action: "load", xml: "<mxfile>saved</mxfile>" }),
       window.location.origin,
     );
     expect(screen.queryByText("发现未保存草稿")).not.toBeInTheDocument();
@@ -511,7 +511,7 @@ describe("EditorShell", () => {
 
     expect(postMessage).toHaveBeenCalledTimes(1);
     expect(postMessage).toHaveBeenCalledWith(
-      { action: "export", format: "svg", xml: "<mxfile></mxfile>" },
+      JSON.stringify({ action: "export", format: "svg", xml: "<mxfile></mxfile>" }),
       window.location.origin,
     );
 
