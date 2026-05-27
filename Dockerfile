@@ -1,6 +1,7 @@
 FROM node:24-alpine AS deps
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
+RUN apk add --no-cache python3 make g++
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN corepack enable && pnpm install --frozen-lockfile
 
 FROM node:24-alpine AS builder
