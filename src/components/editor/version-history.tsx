@@ -34,7 +34,7 @@ export function VersionHistory({ currentVersionId, onRestoreVersion, versions }:
   const [failedVersionId, setFailedVersionId] = useState<string | null>(null);
 
   async function restoreVersion(versionId: string) {
-    if (!window.confirm("恢复这个版本？")) return;
+    if (!window.confirm("恢复这个版本？会基于该版本创建一个新版本，不会覆盖当前历史。")) return;
 
     setRestoringVersionId(versionId);
     setFailedVersionId(null);

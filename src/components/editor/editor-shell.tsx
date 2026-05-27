@@ -36,6 +36,7 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
   const [saveStatus, setSaveStatus] = useState<SaveStatusValue>(shouldUseDraft ? "draft-saved" : "version-saved");
   const [currentXml, setCurrentXml] = useState(initialEditorXml);
   const [svgExportStatus, setSvgExportStatus] = useState<"idle" | "exporting" | "failed">("idle");
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const editorUrl = useMemo(() => buildDrawioEditorUrl(), []);
   const currentVersionId = versions[0]?.id ?? null;
   const clientSessionId = useMemo(() => crypto.randomUUID(), []);
@@ -235,6 +236,25 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     router.refresh();
   }
 
+  async function handleDeleteDiagram() {
+    if (!window.confirm(`删除“${title}”？此操作会删除图表和版本历史，无法在当前版本中恢复。`)) {
+      return;
+    }
+
+    setDeleteError(null);
+
+    try {
+      const response = await fetch(`/api/diagrams/${diagramId}`, { method: "DELETE" });
+      if (!response.ok) {
+        throw new Error("Failed to delete diagram");
+      }
+
+      router.push("/diagrams");
+    } catch {
+      setDeleteError("删除失败，请重试。");
+    }
+  }
+
   function requestSvgExport() {
     if (previewExportRequestRef.current) {
       return;
@@ -385,7 +405,9 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
         svgExportStatus={svgExportStatus}
         title={title}
         versions={versions}
+        deleteError={deleteError}
         onClose={() => setDrawerOpen(false)}
+        onDeleteDiagram={handleDeleteDiagram}
         onRequestSvgExport={requestSvgExport}
         onRestoreVersion={handleRestoreVersion}
       />

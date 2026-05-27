@@ -3,10 +3,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EditorShell } from "@/components/editor/editor-shell";
 
 const fetchMock = vi.fn();
+const pushMock = vi.fn();
+const refreshMock = vi.fn();
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: pushMock,
+    refresh: refreshMock,
+  }),
+}));
 
 describe("EditorShell", () => {
   beforeEach(() => {
     fetchMock.mockReset();
+    pushMock.mockReset();
+    refreshMock.mockReset();
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => ({ id: "v2", xml: "<mxfile>restored</mxfile>" }),
@@ -210,6 +221,101 @@ describe("EditorShell", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1/versions/v1/restore", {
       method: "POST",
     });
+  });
+
+  it("uses explicit restore confirmation copy", async () => {
+    const confirmMock = vi.fn(() => false);
+    vi.stubGlobal("confirm", confirmMock);
+
+    render(
+      <EditorShell
+        currentVersionCreatedAt="2026-05-25T10:00:00.000Z"
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        versions={[
+          { id: "v2", versionNumber: 2, saveReason: "manual", createdAt: "2026-05-25T10:05:00.000Z" },
+          { id: "v1", versionNumber: 1, saveReason: "manual", createdAt: "2026-05-25T10:00:00.000Z" },
+        ]}
+        draft={null}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "打开图表工具" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "恢复为新版本" })[1]!);
+
+    expect(confirmMock).toHaveBeenCalledWith("恢复这个版本？会基于该版本创建一个新版本，不会覆盖当前历史。");
+  });
+
+  it("shows a low-frequency delete entry in editor tools", () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "打开图表工具" }));
+
+    expect(screen.getByRole("button", { name: "删除图表" })).toBeInTheDocument();
+  });
+
+  it("deletes the diagram from editor tools after confirmation", async () => {
+    const confirmMock = vi.fn(() => true);
+    vi.stubGlobal("confirm", confirmMock);
+
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "打开图表工具" }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "删除图表" }));
+    });
+
+    expect(confirmMock).toHaveBeenCalledWith(
+      "删除“系统架构图”？此操作会删除图表和版本历史，无法在当前版本中恢复。",
+    );
+    expect(fetchMock).toHaveBeenCalledWith("/api/diagrams/d1", { method: "DELETE" });
+    expect(pushMock).toHaveBeenCalledWith("/diagrams");
+  });
+
+  it("does not delete the diagram when editor tools confirmation is canceled", async () => {
+    const confirmMock = vi.fn(() => false);
+    vi.stubGlobal("confirm", confirmMock);
+
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "打开图表工具" }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "删除图表" }));
+    });
+
+    expect(confirmMock).toHaveBeenCalledWith(
+      "删除“系统架构图”？此操作会删除图表和版本历史，无法在当前版本中恢复。",
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(pushMock).not.toHaveBeenCalled();
   });
 
   it("prompts when a newer draft exists", () => {
