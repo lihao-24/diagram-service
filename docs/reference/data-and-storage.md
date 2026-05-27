@@ -65,22 +65,24 @@ diagram_exports
 
 - 手动保存永久保留。
 - 自动保存只保留每个图表最新一份草稿。
-- 编辑页当前优先加载草稿；“草稿比正式版本新时让用户选择继续草稿或使用上次保存版本”的 UI 尚未落地。
+- 编辑页当前优先检查草稿；当草稿比正式版本新时，UI 已支持选择继续草稿或使用上次保存版本。
 - 历史恢复不覆盖旧版本，而是生成一个新版本。
 - 历史恢复会清理该图表现有草稿，避免旧草稿在刷新后覆盖恢复出的正式版本。
 
 ## 预览策略
 
-列表页不直接解析完整 XML。目标策略是保存时尽量生成 SVG 预览：
+列表页不直接解析完整 XML。当前策略是保存时尽量生成 SVG 预览：
 
 ```text
 diagram-service 保存 XML
   -> 请求 draw.io iframe 导出 SVG
-  -> SVG 写入本地预览目录
-  -> diagram_versions.svg_preview_path 指向预览文件
+  -> SVG 写入 DIAGRAM_DATA_DIR/previews/<diagramId>/<versionId>.svg
+  -> diagram_versions.svg_preview_path 指向 /api/diagrams/<diagramId>/previews/<versionId>.svg
 ```
 
-当前真实 draw.io 资源尚未 vendored，SVG 预览生成尚未完成；列表页使用占位预览。
+`src/lib/diagrams/preview-storage.ts` 负责将 SVG preview 写入 `DIAGRAM_DATA_DIR/previews/<diagramId>/<versionId>.svg`。版本 API 返回 `/api/diagrams/<diagramId>/previews/<versionId>.svg` 路径，并回填 `diagram_versions.svg_preview_path`。
+
+preview 写入或回填失败不阻塞 XML 版本保存；此时接口返回 `svgPreviewPath: null`。列表页有 `svgPreviewPath` 时显示 SVG preview，否则显示占位预览。
 
 ## 存储路径建议
 

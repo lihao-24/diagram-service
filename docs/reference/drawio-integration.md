@@ -18,7 +18,7 @@ diagram-service 编辑页
 https://diagram.lihao66.top
 ```
 
-当前 `public/drawio/index.html` 是开发占位页，用于保证 iframe 路径存在；真实 diagrams.net / draw.io 静态构建尚未 vendored。替换真实资源应作为独立变更，并记录来源版本和获取方式。
+当前 `public/drawio/` 已 vendored 真实 diagrams.net / draw.io 静态构建，来源为 v30.0.2 `draw.war`，Imported at 2026-05-27，SHA-256 记录见 `public/drawio/README.md`。升级或替换真实资源应作为独立变更，并继续记录来源版本、获取方式和校验值。
 
 ## 为什么不做组件化
 
@@ -82,4 +82,4 @@ draw.io 资源建议作为 vendored 第三方产物处理：
 - 导出 SVG 可用于列表预览。
 - iframe 消息只接受预期来源和预期事件。
 
-当前已实现父页面消息边界、保存/草稿/恢复/导出父侧 wiring 和 E2E shell smoke；由于真实 draw.io 资源尚未落地，上述编辑器能力仍需在 vendored 资源替换后完成浏览器验收。
+当前已实现父页面消息边界、保存/草稿/恢复/导出父侧 wiring、编辑器工具低频删除入口和 automated E2E smoke。E2E smoke 已覆盖 iframe `/drawio/index.html` 可访问和真实 HTML 标记存在；完整真实编辑、快捷键、XML 往返和复杂导出流程仍建议人工验收。

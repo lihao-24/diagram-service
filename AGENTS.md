@@ -3,10 +3,10 @@
 ## 项目定位
 
 - `diagram-service` 是个人图表服务，目标是成为类似 KnowNest 和 image-service 的自有 Web 服务。
-- 当前已初始化 Next.js App Router 应用、Supabase Auth 边界、SQLite schema/repository、Quiet Workshop UI、API routes、编辑器外壳、E2E smoke 和 Docker 部署骨架。
+- 当前已初始化 Next.js App Router 应用、Supabase Auth 边界、SQLite schema/repository、Quiet Workshop UI、API routes、编辑器外壳、真实 draw.io 静态资源、E2E smoke 和 Docker 部署骨架。
 - 核心方案是将 draw.io / diagrams.net 作为 vendored 静态编辑器资源集成在本项目中，并通过 iframe + `postMessage` 使用。
 - `diagram-service` 负责登录、图表列表、保存、自动保存、版本历史、恢复、导入导出和部署；draw.io 只负责编辑器 UI 和图表编辑能力。
-- 当前 `public/drawio/index.html` 只是开发占位页，尚未 vendored 真实 diagrams.net / draw.io 静态构建；真实编辑、SVG 导出和 iframe 行为需要在替换资源后重新验证。
+- `public/drawio/` 已 vendored 真实 diagrams.net / draw.io v30.0.2 静态构建，来源、导入时间和 SHA-256 记录见 `public/drawio/README.md`；升级 draw.io 或验证完整真实编辑、快捷键和复杂导出流程时仍需独立验收。
 
 ## 先读入口
 
@@ -28,7 +28,7 @@
 - `src/lib/db/`：SQLite 连接、schema 和查询 helper。
 - `src/lib/diagrams/`：图表、版本、草稿和导入导出逻辑。
 - `src/lib/drawio/`：iframe 消息协议、导出格式和编辑器配置。
-- `public/drawio/`：draw.io 静态资源位置；当前只有开发占位和 vendoring 说明。
+- `public/drawio/`：vendored draw.io 静态资源位置；来源记录见 `public/drawio/README.md`。
 - `compose/prod/`：生产 Docker Compose。
 - `env/`：本地和生产 `.env.example`。
 - `tests/`：单元/组件/数据层/API 和消息协议测试。

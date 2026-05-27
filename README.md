@@ -2,9 +2,9 @@
 
 `diagram-service` 是个人图表服务，目标是提供类似 KnowNest 和 image-service 的自有入口，用于管理、编辑、保存和恢复 draw.io / diagrams.net 图表。
 
-当前项目已落地第一版 MVP 骨架：Next.js App Router、Supabase Auth 边界、SQLite 数据层、图表库 UI、导入确认、编辑器外壳、草稿/版本 API、E2E smoke 和 Docker 部署骨架。
+当前项目已落地第一版 MVP 骨架：Next.js App Router、Supabase Auth 边界、SQLite 数据层、图表库 UI、搜索/删除、用户菜单、导入确认、编辑器外壳、草稿/版本 API、E2E smoke 和 Docker 部署骨架。
 
-注意：`public/drawio/index.html` 当前仍是开发占位页，尚未替换为真实 diagrams.net / draw.io 静态构建。真实编辑器加载、XML 往返和 SVG 导出需要在 vendored 资源落地后重新验证。
+`public/drawio/` 已 vendored 真实 diagrams.net / draw.io 静态资源，当前来源为 v30.0.2 `draw.war`；来源、导入时间和 SHA-256 记录见 `public/drawio/README.md`。真实 iframe 可访问和 HTML 标记已有 automated E2E smoke 覆盖，完整真实编辑、快捷键和复杂导出流程仍建议人工验收。
 
 ## 目标
 
@@ -45,14 +45,16 @@ https://diagram.lihao66.top/drawio/
 
 - 登录保护。
 - 图表列表。
+- 搜索、空状态导入、卡片删除和用户菜单。
 - 新建空白图表。
 - 打开编辑器。
 - 手动保存 XML。
 - 自动保存草稿。
+- 草稿冲突时选择继续草稿或使用上次保存版本。
 - 版本历史列表。
 - 从历史版本恢复。
 - 导入 `.drawio` / `.xml`。
-- 导出 `.drawio` 和 SVG。
+- 导出 `.drawio` 和 SVG，保存时 best-effort 写入 SVG 预览。
 - Docker 生产部署到本机 `3020` 端口。
 
 暂不做：

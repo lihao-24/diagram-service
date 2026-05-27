@@ -14,7 +14,7 @@
 
 `docs/reference/` 记录当前已落地实现和仍然有效的系统边界。阶段性设计和实施计划保留在 `docs/superpowers/` 下，作为本轮 MVP 任务来源和历史记录。
 
-当前实现已经包含应用代码、SQLite schema、API routes、UI、测试和部署骨架；但 `public/drawio/` 仍只有开发占位页，尚未包含真实 diagrams.net / draw.io 静态构建。
+当前实现已经包含应用代码、SQLite schema、API routes、UI、测试、部署骨架和 vendored diagrams.net / draw.io 静态构建。`public/drawio/` 当前来源为 v30.0.2 `draw.war`，导入记录和 SHA-256 见 `public/drawio/README.md`。
 
 后续建议按需增加：
 
