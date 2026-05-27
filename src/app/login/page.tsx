@@ -1,3 +1,4 @@
+import { Brand } from "@/components/app/app-shell";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { redirect } from "next/navigation";
 
@@ -26,7 +27,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="auth-page">
       <header className="auth-topbar">
-        <span className="brand">diagram-service</span>
+        <Brand />
       </header>
       <section className="auth-panel">
         <p className="eyebrow">diagram-service</p>
