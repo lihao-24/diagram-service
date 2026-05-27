@@ -16,7 +16,16 @@ function notFound() {
 
 export async function GET(_request: Request, context: RouteContext) {
   const user = await requireAuthenticatedUser();
-  const { diagramId, versionId } = await context.params;
+  const { diagramId, versionId: versionFileName } = await context.params;
+  if (!versionFileName.endsWith(".svg")) {
+    return notFound();
+  }
+
+  const versionId = versionFileName.slice(0, -4);
+  if (!versionId) {
+    return notFound();
+  }
+
   const repo = createDiagramRepository(getDatabase());
   const preview = repo.getVersionPreview({ userId: user.id, diagramId, versionId });
 

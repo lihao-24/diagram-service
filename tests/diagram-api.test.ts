@@ -160,7 +160,7 @@ describe("diagram preview API", () => {
     const { GET } = await import("@/app/api/diagrams/[diagramId]/previews/[versionId]/route");
 
     const response = await GET(new Request("http://localhost/api/diagrams/d1/previews/v1.svg"), {
-      params: Promise.resolve({ diagramId: "d1", versionId: "v1" }),
+      params: Promise.resolve({ diagramId: "d1", versionId: "v1.svg" }),
     });
 
     await expect(response.text()).resolves.toBe("<svg></svg>");
