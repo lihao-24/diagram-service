@@ -114,6 +114,33 @@ describe("diagram repository", () => {
     expect(edit?.currentVersionCreatedAt).toEqual(expect.any(String));
   });
 
+  it("renames a diagram for its owner", () => {
+    const db = new Database(":memory:");
+    runMigrations(db);
+    const repo = createDiagramRepository(db);
+    const created = repo.createBlankDiagram({
+      userId: "user-1",
+      title: "旧标题",
+      xml: "<mxfile>v1</mxfile>",
+    });
+
+    const renamed = repo.renameDiagram({
+      userId: "user-1",
+      diagramId: created.id,
+      title: "新标题",
+    });
+
+    expect(renamed.title).toBe("新标题");
+    expect(repo.getDiagramForEdit({ userId: "user-1", diagramId: created.id })?.title).toBe("新标题");
+    expect(() =>
+      repo.renameDiagram({
+        userId: "user-2",
+        diagramId: created.id,
+        title: "越权标题",
+      }),
+    ).toThrow("Diagram not found");
+  });
+
   it("deletes an autosave draft", () => {
     const db = new Database(":memory:");
     runMigrations(db);

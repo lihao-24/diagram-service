@@ -4,6 +4,7 @@ import type { DiagramDraft, DiagramForEdit, DiagramSummary, DiagramVersion, Save
 
 type CreateDiagramInput = { userId: string; title: string; xml: string };
 type DiagramInput = { userId: string; diagramId: string };
+type RenameDiagramInput = DiagramInput & { title: string };
 type DraftInput = DiagramInput & { xml: string; clientSessionId: string };
 type VersionInput = DiagramInput & { xml: string; saveReason: SaveReason };
 
@@ -168,6 +169,25 @@ export function createDiagramRepository(db: Database.Database) {
         versions: this.listVersions(input) as DiagramVersion[],
         draft: this.getDraft(input),
       };
+    },
+
+    renameDiagram(input: RenameDiagramInput) {
+      const updatedAt = nowIso();
+      const result = db
+        .prepare(
+          `
+          UPDATE diagrams
+          SET title = @title, updated_at = @updatedAt
+          WHERE id = @diagramId
+            AND user_id = @userId
+            AND deleted_at IS NULL
+        `,
+        )
+        .run({ ...input, updatedAt });
+
+      if (result.changes === 0) throw new Error("Diagram not found");
+
+      return { id: input.diagramId, title: input.title };
     },
 
     saveDraft(input: DraftInput): DiagramDraft {

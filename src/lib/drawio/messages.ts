@@ -8,13 +8,16 @@ export type DrawioEvent =
 
 export type DrawioMessage =
   | { event: "init" }
+  | { event: "load" }
   | { event: "save"; xml: string }
   | { event: "autosave"; xml: string }
-  | { event: "export"; data: string; format: "xml" | "svg" }
+  | { event: "export"; data: string; format: "svg" }
+  | { event: "export"; format: "xml"; xml: string }
   | { event: "exit" };
 
 const knownEvents = new Set<string>([
   "init",
+  "load",
   "save",
   "autosave",
   "export",
@@ -31,16 +34,16 @@ export function isDrawioMessage(value: unknown): value is DrawioMessage {
 
   switch (message.event) {
     case "init":
+    case "load":
     case "exit":
       return true;
     case "save":
     case "autosave":
       return typeof message.xml === "string";
     case "export":
-      return (
-        typeof message.data === "string" &&
-        (message.format === "xml" || message.format === "svg")
-      );
+      return message.format === "svg"
+        ? typeof message.data === "string"
+        : message.format === "xml" && typeof message.xml === "string";
   }
 
   return false;

@@ -2,8 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { isLikelyDrawioXml, isValidDiagramTitle } from "@/lib/diagrams/validation";
 
 const deleteDraft = vi.fn();
+const deleteDiagram = vi.fn();
 const createVersion = vi.fn();
 const getVersionPreview = vi.fn();
+const renameDiagram = vi.fn();
 const updateVersionPreview = vi.fn();
 const writeSvgPreview = vi.fn();
 const readFile = vi.fn();
@@ -21,7 +23,14 @@ vi.mock("@/lib/db/connection", () => ({
 }));
 
 vi.mock("@/lib/diagrams/repository", () => ({
-  createDiagramRepository: vi.fn(() => ({ createVersion, deleteDraft, getVersionPreview, updateVersionPreview })),
+  createDiagramRepository: vi.fn(() => ({
+    createVersion,
+    deleteDiagram,
+    deleteDraft,
+    getVersionPreview,
+    renameDiagram,
+    updateVersionPreview,
+  })),
 }));
 
 vi.mock("@/lib/diagrams/preview-storage", () => ({
@@ -68,6 +77,52 @@ describe("diagram draft API", () => {
 
     await expect(response.json()).resolves.toEqual({ ok: true });
     expect(deleteDraft).toHaveBeenCalledWith({ userId: "user-1", diagramId: "d1" });
+  });
+});
+
+describe("diagram detail API", () => {
+  beforeEach(() => {
+    deleteDiagram.mockReset();
+    renameDiagram.mockReset();
+  });
+
+  it("renames the authenticated user's diagram", async () => {
+    vi.resetModules();
+    renameDiagram.mockReturnValue({ id: "d1", title: "系统架构图" });
+    const { PATCH } = await import("@/app/api/diagrams/[diagramId]/route");
+
+    const response = await PATCH(
+      new Request("http://localhost/api/diagrams/d1", {
+        method: "PATCH",
+        body: JSON.stringify({ title: "  系统架构图  " }),
+      }),
+      { params: Promise.resolve({ diagramId: "d1" }) },
+    );
+
+    await expect(response.json()).resolves.toEqual({ id: "d1", title: "系统架构图" });
+    expect(response.status).toBe(200);
+    expect(renameDiagram).toHaveBeenCalledWith({
+      userId: "user-1",
+      diagramId: "d1",
+      title: "系统架构图",
+    });
+  });
+
+  it("rejects invalid diagram titles", async () => {
+    vi.resetModules();
+    const { PATCH } = await import("@/app/api/diagrams/[diagramId]/route");
+
+    const response = await PATCH(
+      new Request("http://localhost/api/diagrams/d1", {
+        method: "PATCH",
+        body: JSON.stringify({ title: "   " }),
+      }),
+      { params: Promise.resolve({ diagramId: "d1" }) },
+    );
+
+    await expect(response.json()).resolves.toEqual({ error: "Invalid title" });
+    expect(response.status).toBe(400);
+    expect(renameDiagram).not.toHaveBeenCalled();
   });
 });
 

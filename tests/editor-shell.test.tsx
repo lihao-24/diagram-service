@@ -50,6 +50,65 @@ describe("EditorShell", () => {
     expect(screen.getByTitle("draw.io editor")).toBeInTheDocument();
   });
 
+  it("renames the diagram from the editor title", async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ id: "d1", title: "新标题" }),
+    });
+
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "重命名图表：系统架构图" }));
+    fireEvent.change(screen.getByLabelText("图表标题"), { target: { value: "新标题" } });
+
+    await act(async () => {
+      fireEvent.keyDown(screen.getByLabelText("图表标题"), { key: "Enter" });
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/diagrams/d1",
+      expect.objectContaining({
+        method: "PATCH",
+        body: JSON.stringify({ title: "新标题" }),
+      }),
+    );
+    expect(screen.getByRole("button", { name: "重命名图表：新标题" })).toBeInTheDocument();
+  });
+
+  it("shows an error when renaming fails", async () => {
+    fetchMock.mockResolvedValueOnce({ ok: false });
+
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "重命名图表：系统架构图" }));
+    fireEvent.change(screen.getByLabelText("图表标题"), { target: { value: "新标题" } });
+
+    await act(async () => {
+      fireEvent.blur(screen.getByLabelText("图表标题"));
+    });
+
+    expect(screen.getByText("重命名失败，请重试。")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "重命名图表：系统架构图" })).toBeInTheDocument();
+  });
+
   it("ignores messages from windows other than the drawio iframe", async () => {
     render(
       <EditorShell
@@ -126,6 +185,58 @@ describe("EditorShell", () => {
         data: { event: "init" },
       }),
     );
+
+    expect(postMessage).toHaveBeenCalledWith(
+      JSON.stringify({ action: "load", xml: "<mxfile>saved</mxfile>" }),
+      window.location.origin,
+    );
+  });
+
+  it("retries loading xml after iframe load if drawio init is missed", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    fireEvent.load(iframe);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(500);
+    });
+
+    expect(postMessage).toHaveBeenCalledWith(
+      JSON.stringify({ action: "load", xml: "<mxfile>saved</mxfile>" }),
+      window.location.origin,
+    );
+  });
+
+  it("starts loading xml after mount if iframe load and drawio init are both missed", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(500);
+    });
 
     expect(postMessage).toHaveBeenCalledWith(
       JSON.stringify({ action: "load", xml: "<mxfile>saved</mxfile>" }),
@@ -519,12 +630,86 @@ describe("EditorShell", () => {
       fireEvent.click(screen.getByRole("button", { name: "保存版本" }));
     });
 
-    expect(postMessage).toHaveBeenCalledTimes(1);
+    expect(postMessage).toHaveBeenCalledTimes(2);
+    expect(postMessage).toHaveBeenCalledWith(
+      JSON.stringify({ action: "export", format: "xml" }),
+      window.location.origin,
+    );
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          origin: window.location.origin,
+          source: iframe.contentWindow,
+          data: JSON.stringify({ event: "export", format: "xml", xml: "<mxfile>current</mxfile>" }),
+        }),
+      );
+    });
+
+    expect(postMessage).toHaveBeenCalledTimes(2);
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/diagrams/d1/versions",
       expect.objectContaining({
         method: "POST",
-        body: JSON.stringify({ xml: "<mxfile></mxfile>" }),
+        body: JSON.stringify({ xml: "<mxfile>current</mxfile>" }),
+      }),
+    );
+  });
+
+  it("requests current drawio xml before saving a manual version", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>initial</mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "保存版本" }));
+    });
+
+    expect(postMessage).toHaveBeenCalledWith(
+      JSON.stringify({ action: "export", format: "xml" }),
+      window.location.origin,
+    );
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          origin: window.location.origin,
+          source: iframe.contentWindow,
+          data: JSON.stringify({ event: "export", format: "xml", xml: "<mxfile>current</mxfile>" }),
+        }),
+      );
+    });
+
+    expect(postMessage).toHaveBeenCalledWith(
+      JSON.stringify({ action: "export", format: "svg", xml: "<mxfile>current</mxfile>" }),
+      window.location.origin,
+    );
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          origin: window.location.origin,
+          source: iframe.contentWindow,
+          data: JSON.stringify({ event: "export", format: "svg", data: "<svg />" }),
+        }),
+      );
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/diagrams/d1/versions",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ xml: "<mxfile>current</mxfile>", svg: "<svg />" }),
       }),
     );
   });

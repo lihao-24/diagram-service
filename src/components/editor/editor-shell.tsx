@@ -33,6 +33,11 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showDraftChoice, setShowDraftChoice] = useState(Boolean(draftIsNewer));
   const [draftChoiceError, setDraftChoiceError] = useState<string | null>(null);
+  const [diagramTitle, setDiagramTitle] = useState(title);
+  const [titleDraft, setTitleDraft] = useState(title);
+  const [titleEditing, setTitleEditing] = useState(false);
+  const [titleSaving, setTitleSaving] = useState(false);
+  const [titleError, setTitleError] = useState<string | null>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatusValue>(shouldUseDraft ? "draft-saved" : "version-saved");
   const [currentXml, setCurrentXml] = useState(initialEditorXml);
   const [svgExportStatus, setSvgExportStatus] = useState<"idle" | "exporting" | "failed">("idle");
@@ -46,6 +51,13 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
   const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autosaveAbortRef = useRef<AbortController | null>(null);
   const draftRequestIdRef = useRef(0);
+  const editorReadyRef = useRef(false);
+  const loadRetryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const xmlExportRequestRef = useRef<{
+    reject: () => void;
+    resolve: (xml: string) => void;
+    timer: ReturnType<typeof setTimeout>;
+  } | null>(null);
   const previewExportRequestRef = useRef<{
     reject: () => void;
     resolve: (svg: string) => void;
@@ -68,6 +80,13 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     iframeRef.current?.contentWindow?.postMessage(JSON.stringify(message), window.location.origin);
   }, []);
 
+  const cancelLoadRetry = useCallback(() => {
+    if (loadRetryTimerRef.current) {
+      clearTimeout(loadRetryTimerRef.current);
+      loadRetryTimerRef.current = null;
+    }
+  }, []);
+
   const syncCurrentXml = useCallback((xml: string) => {
     latestXmlRef.current = xml;
     setCurrentXml(xml);
@@ -77,6 +96,29 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     syncCurrentXml(xml);
     postDrawioMessage({ action: "load", xml });
   }, [postDrawioMessage, syncCurrentXml]);
+
+  const scheduleInitialLoadRetry = useCallback(() => {
+    cancelLoadRetry();
+
+    let attempts = 0;
+    const retry = () => {
+      if (editorReadyRef.current) {
+        loadRetryTimerRef.current = null;
+        return;
+      }
+
+      postDrawioMessage({ action: "load", xml: latestXmlRef.current });
+      attempts += 1;
+
+      if (attempts < 8) {
+        loadRetryTimerRef.current = setTimeout(retry, 500);
+      } else {
+        loadRetryTimerRef.current = null;
+      }
+    };
+
+    loadRetryTimerRef.current = setTimeout(retry, 500);
+  }, [cancelLoadRetry, postDrawioMessage]);
 
   const scheduleDraftSave = useCallback(
     (xml: string) => {
@@ -135,6 +177,50 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     draftRequestIdRef.current += 1;
   }, []);
 
+  const handleEditorFrameLoad = useCallback(() => {
+    editorReadyRef.current = false;
+    scheduleInitialLoadRetry();
+  }, [scheduleInitialLoadRetry]);
+
+  const requestCurrentXmlExport = useCallback(() => {
+    return new Promise<string>((resolve, reject) => {
+      const editorWindow = iframeRef.current?.contentWindow;
+      if (!editorWindow) {
+        reject();
+        return;
+      }
+
+      xmlExportRequestRef.current?.reject();
+
+      const timer = setTimeout(() => {
+        xmlExportRequestRef.current = null;
+        reject();
+      }, 3000);
+
+      xmlExportRequestRef.current = {
+        resolve: (xml: string) => {
+          clearTimeout(timer);
+          xmlExportRequestRef.current = null;
+          resolve(xml);
+        },
+        reject: () => {
+          clearTimeout(timer);
+          xmlExportRequestRef.current = null;
+          reject();
+        },
+        timer,
+      };
+
+      editorWindow.postMessage(
+        JSON.stringify({
+          action: "export",
+          format: "xml",
+        }),
+        window.location.origin,
+      );
+    });
+  }, []);
+
   const requestPreviewSvgExport = useCallback(() => {
     return new Promise<string>((resolve, reject) => {
       if (svgExportStatus === "exporting") {
@@ -186,6 +272,8 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     setSaveStatus("saving-version");
 
     try {
+      const currentXml = await requestCurrentXmlExport();
+      syncCurrentXml(currentXml);
       let svg: string | null = null;
       try {
         svg = await requestPreviewSvgExport();
@@ -198,7 +286,7 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ xml: latestXmlRef.current, svg: svg ?? undefined }),
+        body: JSON.stringify({ xml: currentXml, svg: svg ?? undefined }),
       });
 
       if (!response.ok) {
@@ -206,10 +294,59 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
       }
 
       setSaveStatus("version-saved");
-      lastPersistedXmlRef.current = latestXmlRef.current;
+      lastPersistedXmlRef.current = currentXml;
       router.refresh();
     } catch {
       setSaveStatus("version-failed");
+    }
+  }
+
+  function cancelTitleEdit() {
+    setTitleDraft(diagramTitle);
+    setTitleEditing(false);
+    setTitleError(null);
+  }
+
+  async function commitTitleEdit() {
+    const nextTitle = titleDraft.trim();
+    if (titleSaving) return;
+    if (!nextTitle || nextTitle.length > 120) {
+      setTitleError("标题不能为空，且不能超过 120 个字符。");
+      return;
+    }
+    if (nextTitle === diagramTitle) {
+      cancelTitleEdit();
+      return;
+    }
+
+    setTitleSaving(true);
+    setTitleError(null);
+
+    try {
+      const response = await fetch(`/api/diagrams/${diagramId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ title: nextTitle }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to rename diagram");
+      }
+
+      const renamed = (await response.json()) as { title?: unknown };
+      const savedTitle = typeof renamed.title === "string" ? renamed.title : nextTitle;
+      setDiagramTitle(savedTitle);
+      setTitleDraft(savedTitle);
+      setTitleEditing(false);
+      router.refresh();
+    } catch {
+      setTitleDraft(diagramTitle);
+      setTitleEditing(false);
+      setTitleError("重命名失败，请重试。");
+    } finally {
+      setTitleSaving(false);
     }
   }
 
@@ -274,10 +411,19 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
       }
 
       if (message.event === "init") {
+        editorReadyRef.current = false;
         loadXmlIntoEditor(latestXmlRef.current);
       }
 
+      if (message.event === "load") {
+        editorReadyRef.current = true;
+        cancelLoadRetry();
+      }
+
       if (message.event === "autosave") {
+        editorReadyRef.current = true;
+        cancelLoadRetry();
+
         if (message.xml === latestXmlRef.current && message.xml === lastPersistedXmlRef.current) {
           return;
         }
@@ -287,8 +433,16 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
       }
 
       if (message.event === "save") {
+        editorReadyRef.current = true;
+        cancelLoadRetry();
         syncCurrentXml(message.xml);
         setSaveStatus("dirty");
+      }
+
+      if (message.event === "export" && message.format === "xml") {
+        if (xmlExportRequestRef.current) {
+          xmlExportRequestRef.current.resolve(message.xml);
+        }
       }
 
       if (message.event === "export" && message.format === "svg") {
@@ -309,10 +463,12 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     window.addEventListener("message", handleMessage);
     return () => {
       window.removeEventListener("message", handleMessage);
+      cancelLoadRetry();
       cancelDraftSave();
+      xmlExportRequestRef.current?.reject();
       previewExportRequestRef.current?.reject();
     };
-  }, [cancelDraftSave, loadXmlIntoEditor, scheduleDraftSave, syncCurrentXml, title]);
+  }, [cancelDraftSave, cancelLoadRetry, loadXmlIntoEditor, scheduleDraftSave, syncCurrentXml, title]);
 
   useEffect(() => {
     if (svgExportStatus !== "exporting") return;
@@ -324,6 +480,11 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     return () => clearTimeout(timer);
   }, [svgExportStatus]);
 
+  useEffect(() => {
+    scheduleInitialLoadRetry();
+    return cancelLoadRetry;
+  }, [cancelLoadRetry, scheduleInitialLoadRetry]);
+
   return (
     <div className="editor-shell" data-diagram-id={diagramId}>
       <header className="editor-topbar">
@@ -331,7 +492,44 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
           <Link className="editor-topbar__back" href="/diagrams">
             图表库
           </Link>
-          <h1>{title}</h1>
+          <div className="editor-title">
+            {titleEditing ? (
+              <input
+                aria-label="图表标题"
+                autoFocus
+                className="editor-title__input"
+                disabled={titleSaving}
+                maxLength={120}
+                value={titleDraft}
+                onBlur={commitTitleEdit}
+                onChange={(event) => setTitleDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    void commitTitleEdit();
+                  }
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    cancelTitleEdit();
+                  }
+                }}
+              />
+            ) : (
+              <button
+                aria-label={`重命名图表：${diagramTitle}`}
+                className="editor-title__button"
+                type="button"
+                onClick={() => {
+                  setTitleDraft(diagramTitle);
+                  setTitleEditing(true);
+                  setTitleError(null);
+                }}
+              >
+                {diagramTitle}
+              </button>
+            )}
+            {titleError ? <span className="editor-title__error">{titleError}</span> : null}
+          </div>
         </div>
 
         <div className="editor-topbar__actions">
@@ -352,6 +550,7 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
           title="draw.io editor"
           src={editorUrl}
           data-initial-xml={currentXml}
+          onLoad={handleEditorFrameLoad}
         />
       </main>
 
