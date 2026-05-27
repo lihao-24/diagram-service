@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
 import { getDatabase } from "@/lib/db/connection";
+import { writeSvgPreview } from "@/lib/diagrams/preview-storage";
 import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { readServerEnv } from "@/lib/env";
 
 type RouteContext = {
   params: Promise<{ diagramId: string }>;
@@ -44,6 +46,7 @@ export async function POST(request: Request, context: RouteContext) {
     return badRequest("xml is required");
   }
 
+  const svg = typeof body.svg === "string" && body.svg.trim().startsWith("<svg") ? body.svg : null;
   const repo = createDiagramRepository(getDatabase());
   try {
     const version = repo.createVersion({
@@ -52,7 +55,25 @@ export async function POST(request: Request, context: RouteContext) {
       xml: body.xml,
       saveReason: "manual",
     });
-    return NextResponse.json(version, { status: 201 });
+    const preview = svg
+      ? writeSvgPreview({
+          dataDir: readServerEnv().dataDir,
+          diagramId,
+          versionId: version.id,
+          svg,
+        })
+      : null;
+
+    if (preview) {
+      repo.updateVersionPreview({
+        userId: user.id,
+        diagramId,
+        versionId: version.id,
+        svgPreviewPath: preview.publicPath,
+      });
+    }
+
+    return NextResponse.json({ ...version, svgPreviewPath: preview ? preview.publicPath : null }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && error.message === "Diagram not found") {
       return notFound("Diagram not found");

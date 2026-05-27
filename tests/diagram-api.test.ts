@@ -2,9 +2,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { isLikelyDrawioXml, isValidDiagramTitle } from "@/lib/diagrams/validation";
 
 const deleteDraft = vi.fn();
+const createVersion = vi.fn();
+const updateVersionPreview = vi.fn();
+const writeSvgPreview = vi.fn();
 
 vi.mock("@/lib/auth/session", () => ({
   requireAuthenticatedUser: vi.fn(async () => ({ id: "user-1", email: "user@example.com" })),
+}));
+
+vi.mock("@/lib/env", () => ({
+  readServerEnv: vi.fn(() => ({ dataDir: "/tmp/diagram-service-test" })),
 }));
 
 vi.mock("@/lib/db/connection", () => ({
@@ -12,7 +19,11 @@ vi.mock("@/lib/db/connection", () => ({
 }));
 
 vi.mock("@/lib/diagrams/repository", () => ({
-  createDiagramRepository: vi.fn(() => ({ deleteDraft })),
+  createDiagramRepository: vi.fn(() => ({ createVersion, deleteDraft, updateVersionPreview })),
+}));
+
+vi.mock("@/lib/diagrams/preview-storage", () => ({
+  writeSvgPreview,
 }));
 
 describe("diagram validation", () => {
@@ -50,5 +61,52 @@ describe("diagram draft API", () => {
 
     await expect(response.json()).resolves.toEqual({ ok: true });
     expect(deleteDraft).toHaveBeenCalledWith({ userId: "user-1", diagramId: "d1" });
+  });
+});
+
+describe("diagram versions API", () => {
+  beforeEach(() => {
+    createVersion.mockReset();
+    updateVersionPreview.mockReset();
+    writeSvgPreview.mockReset();
+  });
+
+  it("stores a provided svg preview for a new manual version", async () => {
+    vi.resetModules();
+    createVersion.mockReturnValue({ id: "version-1", versionNumber: 2 });
+    writeSvgPreview.mockReturnValue({
+      filePath: "/tmp/diagram-service-test/previews/d1/version-1.svg",
+      publicPath: "/api/diagrams/d1/previews/version-1.svg",
+    });
+    const { POST } = await import("@/app/api/diagrams/[diagramId]/versions/route");
+
+    const response = await POST(
+      new Request("http://localhost/api/diagrams/d1/versions", {
+        method: "POST",
+        body: JSON.stringify({ xml: "<mxfile></mxfile>", svg: "<svg><rect /></svg>" }),
+      }),
+      {
+        params: Promise.resolve({ diagramId: "d1" }),
+      },
+    );
+
+    await expect(response.json()).resolves.toEqual({
+      id: "version-1",
+      versionNumber: 2,
+      svgPreviewPath: "/api/diagrams/d1/previews/version-1.svg",
+    });
+    expect(response.status).toBe(201);
+    expect(writeSvgPreview).toHaveBeenCalledWith({
+      dataDir: "/tmp/diagram-service-test",
+      diagramId: "d1",
+      versionId: "version-1",
+      svg: "<svg><rect /></svg>",
+    });
+    expect(updateVersionPreview).toHaveBeenCalledWith({
+      userId: "user-1",
+      diagramId: "d1",
+      versionId: "version-1",
+      svgPreviewPath: "/api/diagrams/d1/previews/version-1.svg",
+    });
   });
 });

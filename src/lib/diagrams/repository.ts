@@ -284,6 +284,22 @@ export function createDiagramRepository(db: Database.Database) {
       return create();
     },
 
+    updateVersionPreview(input: { userId: string; diagramId: string; versionId: string; svgPreviewPath: string }) {
+      db.prepare(
+        `
+        UPDATE diagram_versions
+        SET svg_preview_path = @svgPreviewPath
+        WHERE id = @versionId
+          AND diagram_id IN (
+            SELECT id FROM diagrams
+            WHERE id = @diagramId
+              AND user_id = @userId
+              AND deleted_at IS NULL
+          )
+      `,
+      ).run(input);
+    },
+
     listVersions(input: DiagramInput) {
       return db
         .prepare(

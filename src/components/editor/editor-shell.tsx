@@ -45,6 +45,11 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
   const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autosaveAbortRef = useRef<AbortController | null>(null);
   const draftRequestIdRef = useRef(0);
+  const previewExportRequestRef = useRef<{
+    reject: () => void;
+    resolve: (svg: string) => void;
+    timer: ReturnType<typeof setTimeout>;
+  } | null>(null);
 
   function downloadFile(input: { content: string; fileName: string; mimeType: string }) {
     const blob = new Blob([input.content], { type: input.mimeType });
@@ -131,18 +136,65 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     draftRequestIdRef.current += 1;
   }, []);
 
+  const requestPreviewSvgExport = useCallback(() => {
+    return new Promise<string>((resolve, reject) => {
+      const editorWindow = iframeRef.current?.contentWindow;
+      if (!editorWindow) {
+        reject();
+        return;
+      }
+
+      previewExportRequestRef.current?.reject();
+
+      const timer = setTimeout(() => {
+        previewExportRequestRef.current = null;
+        reject();
+      }, 3000);
+
+      previewExportRequestRef.current = {
+        resolve: (svg: string) => {
+          clearTimeout(timer);
+          previewExportRequestRef.current = null;
+          resolve(svg);
+        },
+        reject: () => {
+          clearTimeout(timer);
+          previewExportRequestRef.current = null;
+          reject();
+        },
+        timer,
+      };
+
+      editorWindow.postMessage(
+        {
+          action: "export",
+          format: "svg",
+          xml: latestXmlRef.current,
+        },
+        window.location.origin,
+      );
+    });
+  }, []);
+
   async function handleManualSave() {
     cancelDraftSave();
 
     setSaveStatus("saving-version");
 
     try {
+      let svg: string | null = null;
+      try {
+        svg = await requestPreviewSvgExport();
+      } catch {
+        svg = null;
+      }
+
       const response = await fetch(`/api/diagrams/${diagramId}/versions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ xml: latestXmlRef.current }),
+        body: JSON.stringify({ xml: latestXmlRef.current, svg: svg ?? undefined }),
       });
 
       if (!response.ok) {
@@ -216,6 +268,11 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
       }
 
       if (message.event === "export" && message.format === "svg") {
+        if (previewExportRequestRef.current) {
+          previewExportRequestRef.current.resolve(message.data);
+          return;
+        }
+
         downloadFile({
           fileName: `${safeFileName(title)}.svg`,
           content: message.data,
@@ -229,6 +286,7 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     return () => {
       window.removeEventListener("message", handleMessage);
       cancelDraftSave();
+      previewExportRequestRef.current?.reject();
     };
   }, [cancelDraftSave, scheduleDraftSave, title]);
 
