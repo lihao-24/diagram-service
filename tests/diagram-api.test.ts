@@ -109,4 +109,31 @@ describe("diagram versions API", () => {
       svgPreviewPath: "/api/diagrams/d1/previews/version-1.svg",
     });
   });
+
+  it("keeps the manual version save successful when svg preview writing fails", async () => {
+    vi.resetModules();
+    createVersion.mockReturnValue({ id: "version-1", versionNumber: 2 });
+    writeSvgPreview.mockImplementation(() => {
+      throw new Error("preview disk unavailable");
+    });
+    const { POST } = await import("@/app/api/diagrams/[diagramId]/versions/route");
+
+    const response = await POST(
+      new Request("http://localhost/api/diagrams/d1/versions", {
+        method: "POST",
+        body: JSON.stringify({ xml: "<mxfile></mxfile>", svg: "<svg><rect /></svg>" }),
+      }),
+      {
+        params: Promise.resolve({ diagramId: "d1" }),
+      },
+    );
+
+    await expect(response.json()).resolves.toEqual({
+      id: "version-1",
+      versionNumber: 2,
+      svgPreviewPath: null,
+    });
+    expect(response.status).toBe(201);
+    expect(updateVersionPreview).not.toHaveBeenCalled();
+  });
 });

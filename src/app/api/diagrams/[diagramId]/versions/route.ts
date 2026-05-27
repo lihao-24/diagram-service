@@ -55,25 +55,29 @@ export async function POST(request: Request, context: RouteContext) {
       xml: body.xml,
       saveReason: "manual",
     });
-    const preview = svg
-      ? writeSvgPreview({
+    let svgPreviewPath: string | null = null;
+
+    if (svg) {
+      try {
+        const preview = writeSvgPreview({
           dataDir: readServerEnv().dataDir,
           diagramId,
           versionId: version.id,
           svg,
-        })
-      : null;
-
-    if (preview) {
-      repo.updateVersionPreview({
-        userId: user.id,
-        diagramId,
-        versionId: version.id,
-        svgPreviewPath: preview.publicPath,
-      });
+        });
+        repo.updateVersionPreview({
+          userId: user.id,
+          diagramId,
+          versionId: version.id,
+          svgPreviewPath: preview.publicPath,
+        });
+        svgPreviewPath = preview.publicPath;
+      } catch (error) {
+        console.error("Failed to store version svg preview", error);
+      }
     }
 
-    return NextResponse.json({ ...version, svgPreviewPath: preview ? preview.publicPath : null }, { status: 201 });
+    return NextResponse.json({ ...version, svgPreviewPath }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && error.message === "Diagram not found") {
       return notFound("Diagram not found");

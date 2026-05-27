@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EditorShell } from "@/components/editor/editor-shell";
 
@@ -353,5 +353,44 @@ describe("EditorShell", () => {
     expect(screen.getByText("草稿处理失败，请重试。")).toBeInTheDocument();
     expect(iframe).toHaveAttribute("data-initial-xml", "<mxfile>draft</mxfile>");
     expect(postMessage).not.toHaveBeenCalled();
+  });
+
+  it("skips preview export when saving while a user svg export is running", async () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile></mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    fireEvent.click(screen.getByRole("button", { name: "打开图表工具" }));
+    fireEvent.click(screen.getByRole("tab", { name: "导出" }));
+    fireEvent.click(within(screen.getByText("SVG").closest("article")!).getByRole("button", { name: "导出" }));
+
+    expect(postMessage).toHaveBeenCalledTimes(1);
+    expect(postMessage).toHaveBeenCalledWith(
+      { action: "export", format: "svg", xml: "<mxfile></mxfile>" },
+      window.location.origin,
+    );
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "保存版本" }));
+    });
+
+    expect(postMessage).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/diagrams/d1/versions",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ xml: "<mxfile></mxfile>" }),
+      }),
+    );
   });
 });

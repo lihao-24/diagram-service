@@ -138,6 +138,11 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
 
   const requestPreviewSvgExport = useCallback(() => {
     return new Promise<string>((resolve, reject) => {
+      if (svgExportStatus === "exporting") {
+        reject();
+        return;
+      }
+
       const editorWindow = iframeRef.current?.contentWindow;
       if (!editorWindow) {
         reject();
@@ -174,7 +179,7 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
         window.location.origin,
       );
     });
-  }, []);
+  }, [svgExportStatus]);
 
   async function handleManualSave() {
     cancelDraftSave();
@@ -231,6 +236,10 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
   }
 
   function requestSvgExport() {
+    if (previewExportRequestRef.current) {
+      return;
+    }
+
     setSvgExportStatus("exporting");
     iframeRef.current?.contentWindow?.postMessage(
       {
