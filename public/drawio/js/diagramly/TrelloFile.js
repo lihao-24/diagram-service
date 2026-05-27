@@ -181,4 +181,3 @@ TrelloFile.prototype.saveFile = function(title, revision, success, error)
 		error({code: App.ERROR_BUSY});
 	}
 };
-

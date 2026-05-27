@@ -1520,4 +1520,3 @@ mxShapeAndroidSpinner2.prototype.paintVertexShape = function(c, x, y, w, h)
 mxCellRenderer.registerShape(mxShapeAndroidSpinner2.prototype.cst.SPINNER, mxShapeAndroidSpinner2);
 
 mxShapeAndroidSpinner2.prototype.constraints = null;
-

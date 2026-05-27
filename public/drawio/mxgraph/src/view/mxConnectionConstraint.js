@@ -64,4 +64,3 @@ mxConnectionConstraint.prototype.dx = null;
  * Optional float that specifies the vertical offset of the constraint.
  */
 mxConnectionConstraint.prototype.dy = null;
-

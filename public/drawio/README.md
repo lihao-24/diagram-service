@@ -11,6 +11,7 @@ Import notes:
 
 ```bash
 curl -L -o /tmp/drawio-v30.0.2/draw.war https://github.com/jgraph/drawio/releases/download/v30.0.2/draw.war
+shasum -a 256 /tmp/drawio-v30.0.2/draw.war
 unzip /tmp/drawio-v30.0.2/draw.war -d /tmp/drawio-v30.0.2/webapp
 cp -R /tmp/drawio-v30.0.2/webapp/. public/drawio/
 rm -rf public/drawio/WEB-INF public/drawio/META-INF

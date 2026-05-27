@@ -236,4 +236,3 @@ mxImageExport.prototype.drawOverlays = function(state, canvas)
 		});
 	}
 };
-

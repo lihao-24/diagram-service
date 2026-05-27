@@ -443,4 +443,3 @@ mxShapeDFDLoop.prototype.getConstraints = function(style, w, h)
 
 	return (constr);
 }
-

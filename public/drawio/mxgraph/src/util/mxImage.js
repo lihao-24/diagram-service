@@ -54,4 +54,3 @@ mxImage.prototype.height = 0;
   * Integer that specifies the y-coordinate of the image.
   */
  mxImage.prototype.y = 0;
-
