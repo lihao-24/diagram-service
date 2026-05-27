@@ -104,6 +104,35 @@ describe("EditorShell", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("loads the initial xml when drawio reports init", () => {
+    render(
+      <EditorShell
+        diagramId="d1"
+        title="系统架构图"
+        initialXml="<mxfile>saved</mxfile>"
+        currentVersionCreatedAt={null}
+        versions={[]}
+        draft={null}
+      />,
+    );
+
+    const iframe = screen.getByTitle("draw.io editor") as HTMLIFrameElement;
+    const postMessage = vi.spyOn(iframe.contentWindow!, "postMessage");
+
+    window.dispatchEvent(
+      new MessageEvent("message", {
+        origin: window.location.origin,
+        source: iframe.contentWindow,
+        data: { event: "init" },
+      }),
+    );
+
+    expect(postMessage).toHaveBeenCalledWith(
+      { action: "load", xml: "<mxfile>saved</mxfile>" },
+      window.location.origin,
+    );
+  });
+
   it("loads restored xml into state and iframe after restore", async () => {
     render(
       <EditorShell

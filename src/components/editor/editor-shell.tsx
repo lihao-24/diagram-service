@@ -64,12 +64,12 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
     URL.revokeObjectURL(url);
   }
 
-  function syncCurrentXml(xml: string) {
+  const syncCurrentXml = useCallback((xml: string) => {
     latestXmlRef.current = xml;
     setCurrentXml(xml);
-  }
+  }, []);
 
-  function loadXmlIntoEditor(xml: string) {
+  const loadXmlIntoEditor = useCallback((xml: string) => {
     syncCurrentXml(xml);
     iframeRef.current?.contentWindow?.postMessage(
       {
@@ -78,7 +78,7 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
       },
       window.location.origin,
     );
-  }
+  }, [syncCurrentXml]);
 
   const scheduleDraftSave = useCallback(
     (xml: string) => {
@@ -282,6 +282,10 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
         return;
       }
 
+      if (message.event === "init") {
+        loadXmlIntoEditor(latestXmlRef.current);
+      }
+
       if (message.event === "autosave") {
         if (message.xml === latestXmlRef.current && message.xml === lastPersistedXmlRef.current) {
           return;
@@ -317,7 +321,7 @@ export function EditorShell({ diagramId, title, initialXml, currentVersionCreate
       cancelDraftSave();
       previewExportRequestRef.current?.reject();
     };
-  }, [cancelDraftSave, scheduleDraftSave, title]);
+  }, [cancelDraftSave, loadXmlIntoEditor, scheduleDraftSave, syncCurrentXml, title]);
 
   useEffect(() => {
     if (svgExportStatus !== "exporting") return;
