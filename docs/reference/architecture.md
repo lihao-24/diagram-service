@@ -24,7 +24,7 @@ diagram-service
   -> 本地磁盘数据目录
 ```
 
-当前实现已包含 Next.js App Router 页面、API routes、Supabase Auth helper、SQLite 连接/schema/repository、图表库、导入确认、编辑器外壳和部署骨架。`public/drawio/` 已 vendored diagrams.net / draw.io v30.0.2 静态构建，来源记录见 `public/drawio/README.md`。
+当前实现已包含 Next.js App Router 页面、API routes、Supabase Auth helper、SQLite 连接/schema/repository、图表库、导入确认、编辑器外壳、应用品牌图标和生产 Docker 部署链路。`public/drawio/` 已 vendored diagrams.net / draw.io v30.0.2 静态构建，来源记录见 `public/drawio/README.md`。
 
 ## 核心边界
 
@@ -80,7 +80,7 @@ public/drawio/
   vendored draw.io 静态资源位置；来源记录见 public/drawio/README.md
 
 compose/prod/
-  生产 Docker Compose 骨架
+  生产 Docker Compose 和部署说明
 ```
 
 ## 生产端口建议
