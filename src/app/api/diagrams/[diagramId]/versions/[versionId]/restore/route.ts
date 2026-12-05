@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
-import { getDatabase } from "@/lib/db/connection";
-import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { getDiagramRepository } from "@/lib/diagrams/repository";
 
 type RouteContext = {
   params: Promise<{ diagramId: string; versionId: string }>;
@@ -14,7 +13,7 @@ function notFound(message: string) {
 export async function POST(_request: Request, context: RouteContext) {
   const user = await requireAuthenticatedUser();
   const { diagramId, versionId } = await context.params;
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
 
   try {
     const version = repo.restoreVersion({ userId: user.id, diagramId, versionId });

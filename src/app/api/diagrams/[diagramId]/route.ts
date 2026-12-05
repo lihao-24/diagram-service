@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
-import { getDatabase } from "@/lib/db/connection";
-import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { getDiagramRepository } from "@/lib/diagrams/repository";
 import { isValidDiagramTitle } from "@/lib/diagrams/validation";
 
 type RouteContext = {
@@ -11,7 +10,7 @@ type RouteContext = {
 export async function DELETE(_request: Request, context: RouteContext) {
   const user = await requireAuthenticatedUser();
   const { diagramId } = await context.params;
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   repo.deleteDiagram({ userId: user.id, diagramId });
   return NextResponse.json({ ok: true });
 }
@@ -35,7 +34,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Invalid title" }, { status: 400 });
   }
 
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   const diagram = repo.renameDiagram({ userId: user.id, diagramId, title });
   return NextResponse.json(diagram);
 }

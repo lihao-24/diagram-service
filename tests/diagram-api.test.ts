@@ -18,12 +18,8 @@ vi.mock("@/lib/env", () => ({
   readServerEnv: vi.fn(() => ({ dataDir: "/tmp/diagram-service-test" })),
 }));
 
-vi.mock("@/lib/db/connection", () => ({
-  getDatabase: vi.fn(() => ({ database: true })),
-}));
-
 vi.mock("@/lib/diagrams/repository", () => ({
-  createDiagramRepository: vi.fn(() => ({
+  getDiagramRepository: vi.fn(() => ({
     createVersion,
     deleteDiagram,
     deleteDraft,

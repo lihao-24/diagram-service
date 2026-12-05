@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
 import { EditorShell } from "@/components/editor/editor-shell";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
-import { getDatabase } from "@/lib/db/connection";
-import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { getDiagramRepository } from "@/lib/diagrams/repository";
 
 export default async function DiagramEditorPage({
   params,
@@ -11,7 +10,7 @@ export default async function DiagramEditorPage({
 }) {
   const user = await requireAuthenticatedUser();
   const { diagramId } = await params;
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   const diagram = repo.getDiagramForEdit({ userId: user.id, diagramId });
 
   if (!diagram) notFound();

@@ -16,4 +16,4 @@ env/*.env
 data/
 imports/
 exports/
-previews/
+/previews/

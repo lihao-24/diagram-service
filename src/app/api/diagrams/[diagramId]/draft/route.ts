@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
-import { getDatabase } from "@/lib/db/connection";
-import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { getDiagramRepository } from "@/lib/diagrams/repository";
 
 type RouteContext = {
   params: Promise<{ diagramId: string }>;
@@ -39,7 +38,7 @@ export async function POST(request: Request, context: RouteContext) {
     return badRequest("clientSessionId is required");
   }
 
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   try {
     const draft = repo.saveDraft({
       userId: user.id,
@@ -64,7 +63,7 @@ export async function POST(request: Request, context: RouteContext) {
 export async function DELETE(_request: Request, context: RouteContext) {
   const user = await requireAuthenticatedUser();
   const { diagramId } = await context.params;
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   repo.deleteDraft({ userId: user.id, diagramId });
   return NextResponse.json({ ok: true });
 }

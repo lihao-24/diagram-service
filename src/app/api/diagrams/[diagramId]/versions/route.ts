@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
-import { getDatabase } from "@/lib/db/connection";
 import { writeSvgPreview } from "@/lib/diagrams/preview-storage";
-import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { getDiagramRepository } from "@/lib/diagrams/repository";
 import { readServerEnv } from "@/lib/env";
 
 type RouteContext = {
@@ -29,7 +28,7 @@ async function readJsonObject(request: Request) {
 export async function GET(_request: Request, context: RouteContext) {
   const user = await requireAuthenticatedUser();
   const { diagramId } = await context.params;
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   const versions = repo.listVersions({ userId: user.id, diagramId });
   return NextResponse.json(versions);
 }
@@ -47,7 +46,7 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   const svg = typeof body.svg === "string" && body.svg.trim().startsWith("<svg") ? body.svg : null;
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   try {
     const version = repo.createVersion({
       userId: user.id,

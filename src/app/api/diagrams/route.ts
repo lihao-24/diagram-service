@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
-import { getDatabase } from "@/lib/db/connection";
-import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { getDiagramRepository } from "@/lib/diagrams/repository";
 import { isValidDiagramTitle } from "@/lib/diagrams/validation";
 
 const EMPTY_XML =
@@ -29,7 +28,7 @@ export async function POST(request: Request) {
       ? body.title.trim()
       : fallbackTitle();
   const xml = typeof body.xml === "string" ? body.xml : EMPTY_XML;
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   const diagram = repo.createBlankDiagram({ userId: user.id, title, xml });
   return NextResponse.json(diagram, { status: 201 });
 }

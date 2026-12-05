@@ -2,8 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
-import { getDatabase } from "@/lib/db/connection";
-import { createDiagramRepository } from "@/lib/diagrams/repository";
+import { getDiagramRepository } from "@/lib/diagrams/repository";
 import { readServerEnv } from "@/lib/env";
 
 type RouteContext = {
@@ -26,7 +25,7 @@ export async function GET(_request: Request, context: RouteContext) {
     return notFound();
   }
 
-  const repo = createDiagramRepository(getDatabase());
+  const repo = getDiagramRepository();
   const preview = repo.getVersionPreview({ userId: user.id, diagramId, versionId });
 
   if (!preview?.svgPreviewPath) {
