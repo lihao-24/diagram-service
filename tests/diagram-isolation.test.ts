@@ -86,3 +86,13 @@ it("refuses a rename by a non-owner without modifying any records", async () => 
   await expect(rename(request("PATCH", { title: "reader title" }), params())).rejects.toThrow("Diagram not found");
   expect(snapshot()).toEqual(before);
 });
+
+it.each(["different diagram", "soft-deleted diagram"])("rejects restores for a %s with zero writes", (scenario) => {
+  const owned = { userId: "owner", diagramId };
+  const sibling = repo.createBlankDiagram({ userId: owned.userId, title: "other", xml: "other XML" });
+  const requestedVersion = scenario === "different diagram" ? sibling.currentVersionId : versionId;
+  if (scenario === "soft-deleted diagram") repo.deleteDiagram(owned);
+  const before = snapshot();
+  expect(() => repo.restoreVersion({ ...owned, versionId: requestedVersion })).toThrow("Version not found");
+  expect(snapshot()).toEqual(before);
+});

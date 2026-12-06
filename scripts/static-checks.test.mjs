@@ -56,7 +56,6 @@ function missingLinks(file, content) {
       // Existing project references also use backticked .md paths (some are repo-root relative).
       if (child.type === "code_inline" && /^[\w./-]+\.md$/.test(child.content)) {
         const ref = child.content;
-        if (file === "docs/README.md" && ref === "reference/auth-and-security.md") continue; // explicitly proposed future doc
         if (!existsSync(path.resolve(path.dirname(file), ref)) && !existsSync(ref)) missing.push(ref);
       }
     }
@@ -65,7 +64,7 @@ function missingLinks(file, content) {
 }
 
 test("current first-party Markdown has resolvable relative file links", () => {
-  for (const file of tracked.filter((p) => p.endsWith(".md") && !p.startsWith("public/drawio/") && !p.startsWith("docs/superpowers/"))) {
+  for (const file of tracked.filter((p) => p.endsWith(".md") && !p.startsWith("public/drawio/"))) {
     assert.deepEqual(missingLinks(file, read(file)), [], file);
   }
 });

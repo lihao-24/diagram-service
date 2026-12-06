@@ -2,7 +2,6 @@ import Database from "better-sqlite3";
 import { describe, expect, it } from "vitest";
 import { runMigrations } from "@/lib/db/migrate";
 import { createDiagramRepository } from "@/lib/diagrams/repository";
-import type { DiagramVersion } from "@/lib/diagrams/types";
 
 describe("diagram repository", () => {
   it("creates a diagram with an initial manual version", () => {
@@ -154,43 +153,49 @@ describe("diagram repository", () => {
     expect(repo.getDraft({ userId, diagramId: created.id })).toBeNull();
   });
 
-  it("clears stale draft after restoring a version", () => {
+  function restoreFixture() {
     const db = new Database(":memory:");
     runMigrations(db);
     const repo = createDiagramRepository(db);
-    const diagram = repo.createBlankDiagram({
-      userId: "user-1",
-      title: "Restore",
-      xml: "<mxfile>one</mxfile>",
-    });
+    const userId = "owner";
+    const first = repo.createBlankDiagram({ userId, title: "Target", xml: "original" });
+    const scope = { userId, diagramId: first.id };
+    repo.createVersion({ ...scope, xml: "current", saveReason: "manual" });
+    repo.saveDraft({ ...scope, xml: "unsaved", clientSessionId: "editor" });
+    return { db, repo, scope, versionId: first.currentVersionId };
+  }
 
-    repo.createVersion({
-      userId: "user-1",
-      diagramId: diagram.id,
-      xml: "<mxfile>two</mxfile>",
-      saveReason: "manual",
-    });
-    repo.saveDraft({
-      userId: "user-1",
-      diagramId: diagram.id,
-      xml: "<mxfile>stale-draft</mxfile>",
-      clientSessionId: "session-1",
-    });
+  it("rolls back the new version, current XML, pointer and draft when draft deletion fails", () => {
+    const { db, repo, scope, versionId } = restoreFixture();
+    try {
+      const before = repo.getDiagramForEdit(scope);
+      db.exec(`CREATE TRIGGER reject_delete BEFORE DELETE ON diagram_autosaves
+               BEGIN SELECT RAISE(ABORT, 'draft delete failed'); END`);
+      expect(() => repo.restoreVersion({ ...scope, versionId })).toThrow("draft delete failed");
+      expect(repo.getDiagramForEdit(scope)).toEqual(before);
+    } finally {
+      db.close();
+    }
+  });
 
-    const initialVersion = (repo
-      .listVersions({ userId: "user-1", diagramId: diagram.id }) as DiagramVersion[])
-      .find((version) => version.versionNumber === 1);
-
-    const restored = repo.restoreVersion({
-      userId: "user-1",
-      diagramId: diagram.id,
-      versionId: initialVersion!.id,
-    });
-
-    expect(restored.xml).toBe("<mxfile>one</mxfile>");
-    expect(repo.getDraft({ userId: "user-1", diagramId: diagram.id })).toBeNull();
-    expect(repo.getDiagramForEdit({ userId: "user-1", diagramId: diagram.id })?.xml).toBe(
-      "<mxfile>one</mxfile>",
-    );
+  it("appends consecutive restores without overwriting history or changing another diagram", () => {
+    const { db, repo, scope, versionId } = restoreFixture();
+    try {
+      const sibling = repo.createBlankDiagram({ userId: scope.userId, title: "Sibling", xml: "sibling" });
+      const other = { ...scope, diagramId: sibling.id };
+      repo.saveDraft({ ...other, xml: "other draft", clientSessionId: "other editor" });
+      const siblingBefore = repo.getDiagramForEdit(other);
+      const history = () => db.prepare("SELECT * FROM diagram_versions WHERE diagram_id = ? ORDER BY version_number").all(scope.diagramId);
+      for (const versionNumber of [3, 4]) {
+        const previous = history();
+        const restored = repo.restoreVersion({ ...scope, versionId });
+        expect(restored).toEqual({ id: expect.any(String), versionNumber, xml: "original" });
+        expect(history()).toEqual([...previous, expect.objectContaining({ id: restored.id, save_reason: "restore", version_number: versionNumber })]);
+        expect(repo.getDiagramForEdit(scope)).toMatchObject({ currentVersionId: restored.id, xml: "original", draft: null });
+        expect(repo.getDiagramForEdit(other)).toEqual(siblingBefore);
+      }
+    } finally {
+      db.close();
+    }
   });
 });

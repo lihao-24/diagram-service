@@ -166,7 +166,7 @@ export function createDiagramRepository(db: Database.Database) {
         xml: diagram.xml,
         currentVersionId: diagram.currentVersionId,
         currentVersionCreatedAt: diagram.currentVersionCreatedAt,
-        versions: this.listVersions(input) as DiagramVersion[],
+        versions: this.listVersions(input),
         draft: this.getDraft(input),
       };
     },
@@ -338,7 +338,7 @@ export function createDiagramRepository(db: Database.Database) {
       );
     },
 
-    listVersions(input: DiagramInput) {
+    listVersions(input: DiagramInput): DiagramVersion[] {
       return db
         .prepare(
           `
@@ -355,41 +355,45 @@ export function createDiagramRepository(db: Database.Database) {
           ORDER BY v.version_number DESC
         `,
         )
-        .all(input);
+        .all(input) as DiagramVersion[];
     },
 
     restoreVersion(input: DiagramInput & { versionId: string }) {
-      const version = db
-        .prepare(
+      const restore = db.transaction(() => {
+        const version = db
+          .prepare(
+            `
+            SELECT v.xml
+            FROM diagram_versions v
+            JOIN diagrams d ON d.id = v.diagram_id
+            WHERE v.id = @versionId
+              AND d.id = @diagramId
+              AND d.user_id = @userId
+              AND d.deleted_at IS NULL
+          `,
+          )
+          .get(input) as { xml: string } | undefined;
+
+        if (!version) throw new Error("Version not found");
+
+        const restoredVersion = this.createVersion({
+          userId: input.userId,
+          diagramId: input.diagramId,
+          xml: version.xml,
+          saveReason: "restore",
+        });
+
+        db.prepare(
           `
-          SELECT v.xml
-          FROM diagram_versions v
-          JOIN diagrams d ON d.id = v.diagram_id
-          WHERE v.id = @versionId
-            AND d.id = @diagramId
-            AND d.user_id = @userId
-            AND d.deleted_at IS NULL
+          DELETE FROM diagram_autosaves
+          WHERE diagram_id = @diagramId
         `,
-        )
-        .get(input) as { xml: string } | undefined;
+        ).run({ diagramId: input.diagramId });
 
-      if (!version) throw new Error("Version not found");
-
-      const restoredVersion = this.createVersion({
-        userId: input.userId,
-        diagramId: input.diagramId,
-        xml: version.xml,
-        saveReason: "restore",
+        return { ...restoredVersion, xml: version.xml };
       });
 
-      db.prepare(
-        `
-        DELETE FROM diagram_autosaves
-        WHERE diagram_id = @diagramId
-      `,
-      ).run({ diagramId: input.diagramId });
-
-      return { ...restoredVersion, xml: version.xml };
+      return restore();
     },
 
     deleteDiagram(input: DiagramInput): void {
